@@ -24,24 +24,31 @@
     .drawer-nav a { display: block; color: #fff; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); text-decoration: none; font-size: 17px; }
     .site-footer { background: #e6e6e6; padding: 18px 14px; text-align: center; font-size: 16px; color: #333; margin-top: 24px; }
   </style>
-  <style>
+  <style id="ioSitemapOverrideStyle">
     .sitemap-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
     .breadcrumb-bar { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
     .cat-page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 12px; }
     .sitemap-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 16px 0 10px; border-radius: 2px; text-decoration: none; }
+    .sitemap-bar:hover { background: #264d73; color: #fff; text-decoration: none; }
     .sitemap-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 768px) { .menu-btn { display: none; } .drawer-nav { display: none !important; } .sitemap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
+    @media (min-width: 768px) {
+      .menu-btn { display: none; }
+      .drawer-nav { display: none !important; }
+      .sitemap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; }
+    }
     .sitemap-list a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
+    .sitemap-list a:hover { color: #c81e1e; }
     .sitemap-pages { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
     .sitemap-pages a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
+    .sitemap-pages a:hover { color: #c81e1e; }
   </style>
 </head>
-<body>
+<body class="subpage-desk-view">
   <div id="ioHeaderSlot">
     <header class="calc-header">
       <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
       <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
-      <div class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
+      <div class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span id="ioClkCS">00</span></div>
     </header>
   </div>
   <div id="ioDrawerSlot">
@@ -51,12 +58,12 @@
       <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
       <a href="/math-calculator.html">Math Calculators</a>
       <a href="/other-calculator.html">Other Calculators</a>
-      <a href="/sitemap.html">All Calculators</a>
+      <a href="/sitemap.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">All Calculators</a>
     </nav>
   </div>
 
   <main class="sitemap-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html">sitemap</a></div>
+    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">sitemap</a></div>
     <h1 class="cat-page-title">Sitemap</h1>
     <div id="sitemapLinks"></div>
     <ul class="sitemap-pages">
@@ -74,15 +81,37 @@
   </div>
 
   <script>
-    const CACHE_KEY = "io_index_sync_v1";
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Age Calculator": "/age-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
     const FALLBACK_CATS = [
       { title: "Financial Calculators", route: "/financial-calculator.html", items: ["Mortgage Calculator", "Loan Calculator", "Auto Loan Calculator", "Compound Interest Calculator", "ROI Calculator"] },
       { title: "Fitness and Health Calculators", route: "/fitness-and-health-calculator.html", items: ["BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Pregnancy Calculator"] },
-      { title: "Math Calculators", route: "/math-calculator.html", items: ["Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Quadratic Formula Calculator", "Probability Calculator"] },
-      { title: "Other Calculators", route: "/other-calculator.html", items: ["Age Calculator", "Date Calculator", "Time Calculator", "Sleep Calculator", "Tip Calculator", "Roman Numeral Converter"] }
+      { title: "Math Calculators", route: "/math-calculator.html", items: ["Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Quadratic Formula Calculator", "Probability Calculator"] },
+      { title: "Other Calculators", route: "/other-calculator.html", items: ["Age Calculator", "Date Calculator", "Time Calculator", "Sleep Calculator", "Tip Calculator", "Roman Numeral Converter"] },
+      { title: "Calculators for Your Site", route: "/site-calculators.html", items: ["Mortgage Calculator for Your Site", "Scientific Calculator for Your Site", "Concrete Calculator for Your Site", "Math Calculator for Your Site", "Love Calculator for Your Site"] }
     ];
 
     let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+
+    function ensureOverrideLast() {
+      const ov = document.getElementById("ioSitemapOverrideStyle");
+      if (ov && ov.parentNode) ov.parentNode.appendChild(ov);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function getDeviceTimeParts() {
       const now = new Date();
@@ -141,21 +170,22 @@
     function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
 
     function slugify(name) {
-      if (name === "Age Calculator") return "/age-calculator.html";
-      if (name === "Day Counter") return "/day-counter-calculator.html";
-      return "/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
     }
 
     function renderLinks(cats) {
       document.getElementById("sitemapLinks").innerHTML = cats.map(cat => `
-        <a class="sitemap-bar" href="${cat.route}">${cat.title}</a>
-        <ul class="sitemap-list">${cat.items.map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}</ul>
+        <a class="sitemap-bar" href="${escapeHtml(cat.route)}">${escapeHtml(cat.title)}</a>
+        <ul class="sitemap-list">${(cat.items || []).map(nm => `<li><a href="${slugify(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul>
       `).join("");
+      ensureOverrideLast();
     }
 
     function applyBundle(bundle) {
       if (!bundle) return;
       if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
       if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
       if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
       if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
