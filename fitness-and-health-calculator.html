@@ -9,22 +9,103 @@
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
   <style id="ioCatOverrideStyle">
-    .cat-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; width: 100%; }
-    .cat-sub { font-size: 17px; color: #222222; margin: 6px 0 16px; }
-    .cat-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .cat-col { display: flex; flex-direction: column; gap: 18px; }
-    .cat-heading { font-size: 19px; font-weight: 800; color: #111111; margin: 0 0 8px; }
-    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      white-space: nowrap;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .cat-wrap .cat-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.45;
+      margin: 6px 0 18px;
+      max-width: 620px;
+    }
+    .cat-wrap .cat-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: #111111;
+      margin: 0 0 10px;
+    }
+    .cat-wrap .cat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+    }
+    .cat-wrap .cat-list li {
+      font-size: 19px;
+      line-height: 1.55;
+    }
     .cat-wrap .cat-list a,
     .cat-wrap .cat-list a:link,
-    .cat-wrap .cat-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; font-size: 18px; }
-    .cat-wrap .cat-list a:hover { color: #c81e1e !important; text-decoration: underline !important; }
-    .cat-bottom-box { margin-top: 22px; }
-    .cat-bottom-box .side-search-form { margin-bottom: 12px; }
+    .cat-wrap .cat-list a:visited {
+      color: #1b4f82 !important;
+      text-decoration: underline !important;
+    }
+    .cat-wrap .cat-list a:hover {
+      color: #c81e1e !important;
+      text-decoration: underline !important;
+    }
+
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
     @media (min-width: 768px) {
-      .cat-wrap { padding: 14px 22px 32px; }
-      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 38px; }
-      .cat-bottom-box { max-width: 420px; }
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+      .cat-wrap .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 36px;
+        align-items: start;
+      }
+      .cat-wrap .cat-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
     }
   </style>
 </head>
@@ -32,25 +113,36 @@
   <div id="ioHeaderSlot"></div>
   <div id="ioDrawerSlot"></div>
 
-  <main class="cat-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/fitness-and-health-calculator.html">fitness &amp; health</a></div>
-    <h1 class="cat-page-title">Fitness and Health Calculators</h1>
-    <p class="cat-sub">The following is a complete list of our fitness and health related calculators.</p>
-    <div id="fitnessSubgroups"></div>
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <main class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/fitness-and-health-calculator.html">fitness &amp; health</a></div>
+        <h1 class="cat-page-title" id="catPageTitle">Fitness and Health Calculators</h1>
+        <p class="cat-sub">The following is a complete list of our fitness and health related calculators.</p>
+        <div id="fitnessSubgroups"></div>
+      </main>
 
-    <div class="cat-bottom-box">
-      <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
-        <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
-        <button type="submit">Search</button>
-        <div class="search-dropdown" id="sideSearchDropdown"></div>
-      </form>
-      <div id="sideQuickBox"></div>
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="fitness-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
     </div>
-  </main>
+  </div>
 
   <div id="ioFooterSlot"></div>
 
   <script>
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
     const CACHE_KEY = "io_index_sync_v2";
     const EXACT_LINKS = {
       "Age Calculator": "/age-calculator.html",
@@ -113,13 +205,14 @@
       const flat = [];
       for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
       const shortItems = flat.slice(0, 12);
+      const selfRoute = (catObj && catObj.route) || "/fitness-and-health-calculator.html";
       box.innerHTML =
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>" + escapeHtml(catObj.title || "Fitness and Health Calculators") + "</div>" +
           "<div class='side-cat-cols'>" +
             shortItems.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") +
           "</div>" +
-          "<div class='side-cat-more'><a href='/sitemap.html'>More fitness &amp; health Calculators</a></div>" +
+          "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "' onclick='window.scrollTo(0,0);window.location.reload();return false;'>More fitness &amp; health Calculators</a></div>" +
           "<div class='side-cat-footer'>" +
             "<a href='/financial-calculator.html'>Financial</a>" +
             "<a href='/fitness-and-health-calculator.html' class='active-side-link'>Fitness and Health</a>" +
