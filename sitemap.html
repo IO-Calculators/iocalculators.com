@@ -7,20 +7,53 @@
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
-  <style id="ioIndexStyle"></style>
+  <style id="ioIndexStyle">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; line-height: 1.45; }
+    .calc-header { background: #003366; color: #fff; height: 58px; padding: 0 10px 0 54px; display: flex; align-items: center; gap: 12px; position: relative; z-index: 60; }
+    .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; width: 34px; height: 30px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .menu-btn span { display: block; width: 100%; height: 4px; background: #fff; }
+    .brand-title { font-size: 26px; font-weight: 700; white-space: nowrap; }
+    .brand-title a { color: #fff; text-decoration: none; display: inline-flex; align-items: baseline; }
+    .brand-io { font-family: Georgia, serif; font-style: italic; color: #b8dcff; margin-right: 3px; }
+    .brand-calc { font-family: Georgia, serif; font-style: italic; color: #fff; }
+    .header-live-clock { margin-left: auto; display: inline-flex; align-items: center; border: 2px solid #b8dcff; border-radius: 3px; padding: 0 6px; height: 31px; font-family: Georgia, serif; font-style: italic; font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .header-live-clock.colon-off .io-colon { opacity: 0.15; }
+    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; background: rgba(14,14,14,0.97); padding: 8px 12px 14px; z-index: 55; }
+    .drawer-nav.open { display: block; }
+    .drawer-nav a { display: block; color: #fff; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); text-decoration: none; font-size: 17px; }
+    .site-footer { background: #e6e6e6; padding: 18px 14px; text-align: center; font-size: 16px; color: #333; margin-top: 24px; }
+  </style>
   <style>
     .sitemap-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
-    .sitemap-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 16px 0 10px; border-radius: 2px; }
+    .breadcrumb-bar { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
+    .cat-page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 12px; }
+    .sitemap-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 16px 0 10px; border-radius: 2px; text-decoration: none; }
     .sitemap-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 768px) { .sitemap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
+    @media (min-width: 768px) { .menu-btn { display: none; } .drawer-nav { display: none !important; } .sitemap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
     .sitemap-list a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
     .sitemap-pages { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
     .sitemap-pages a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
   </style>
 </head>
 <body>
-  <div id="ioHeaderSlot"></div>
-  <div id="ioDrawerSlot"></div>
+  <div id="ioHeaderSlot">
+    <header class="calc-header">
+      <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
+      <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
+      <div class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
+    </header>
+  </div>
+  <div id="ioDrawerSlot">
+    <nav class="drawer-nav" id="drawerNav">
+      <a href="/">Home</a>
+      <a href="/financial-calculator.html">Financial Calculators</a>
+      <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
+      <a href="/math-calculator.html">Math Calculators</a>
+      <a href="/other-calculator.html">Other Calculators</a>
+      <a href="/sitemap.html">All Calculators</a>
+    </nav>
+  </div>
 
   <main class="sitemap-wrap">
     <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html">sitemap</a></div>
@@ -36,9 +69,12 @@
     </ul>
   </main>
 
-  <div id="ioFooterSlot"></div>
+  <div id="ioFooterSlot">
+    <footer class="site-footer">&#169; 2020 - 2026 <a href="/">IO Calculators</a></footer>
+  </div>
 
   <script>
+    const CACHE_KEY = "io_index_sync_v1";
     const FALLBACK_CATS = [
       { title: "Financial Calculators", route: "/financial-calculator.html", items: ["Mortgage Calculator", "Loan Calculator", "Auto Loan Calculator", "Compound Interest Calculator", "ROI Calculator"] },
       { title: "Fitness and Health Calculators", route: "/fitness-and-health-calculator.html", items: ["BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Pregnancy Calculator"] },
@@ -51,69 +87,39 @@
     function getDeviceTimeParts() {
       const now = new Date();
       return {
-        hh: String(now.getHours()).padStart(2, "0"),
-        mm: String(now.getMinutes()).padStart(2, "0"),
-        ss: String(now.getSeconds()).padStart(2, "0"),
-        cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
-        hNum: now.getHours(),
-        mNum: now.getMinutes(),
-        sNum: now.getSeconds(),
-        ms: now.getMilliseconds()
+        hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"),
+        ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
+        hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds()
       };
     }
 
     function updateLiveClockFavicon(tp) {
       try {
-        if (!ioFaviconCanvas) {
-          ioFaviconCanvas = document.createElement("canvas");
-          ioFaviconCanvas.width = 64;
-          ioFaviconCanvas.height = 64;
-          ioFaviconCtx = ioFaviconCanvas.getContext("2d");
-        }
-        const ctx = ioFaviconCtx;
-        if (!ctx) return;
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
         const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
         const cx = 32, cy = 32, r = 30.8;
         ctx.clearRect(0, 0, 64, 64);
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? "#ffffff" : "#141920";
-        ctx.fill();
-        ctx.lineWidth = 1.6;
-        ctx.strokeStyle = dark ? "#cbd5e1" : "#384352";
-        ctx.stroke();
-
-        const smoothSec = tp.sNum + tp.ms / 1000;
-        const smoothMin = tp.mNum + smoothSec / 60;
-        const smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
         const drawHand = (ang, back, len, w, col) => {
           const a = ang - Math.PI / 2;
-          ctx.beginPath();
-          ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back);
+          ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back);
           ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
-          ctx.lineWidth = w;
-          ctx.lineCap = "round";
-          ctx.strokeStyle = col;
-          ctx.stroke();
+          ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke();
         };
         drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
         drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
         drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
-
-        const dataUrl = ioFaviconCanvas.toDataURL("image/png");
-        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.href = dataUrl;
-        });
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
       } catch (e) {}
     }
 
     function renderHeaderClock24(tp) {
-      const hh = document.getElementById("ioClkHH");
-      const mm = document.getElementById("ioClkMM");
-      const ss = document.getElementById("ioClkSS");
-      const cs = document.getElementById("ioClkCS");
-      const wrap = document.getElementById("headerLiveClock");
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
       if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
       if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
       if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
@@ -125,20 +131,14 @@
       const step = () => {
         const tp = getDeviceTimeParts();
         renderHeaderClock24(tp);
-        if (ioLastSecTick !== tp.sNum) {
-          ioLastSecTick = tp.sNum;
-          updateLiveClockFavicon(tp);
-        }
+        if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
         ioRafId = window.requestAnimationFrame(step);
       };
       if (ioRafId) window.cancelAnimationFrame(ioRafId);
       step();
     }
 
-    function toggleDrawer() {
-      const d = document.getElementById("drawerNav");
-      if (d) d.classList.toggle("open");
-    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
 
     function slugify(name) {
       if (name === "Age Calculator") return "/age-calculator.html";
@@ -147,50 +147,61 @@
     }
 
     function renderLinks(cats) {
-      const box = document.getElementById("sitemapLinks");
-      box.innerHTML = cats.map(cat => `
+      document.getElementById("sitemapLinks").innerHTML = cats.map(cat => `
         <a class="sitemap-bar" href="${cat.route}">${cat.title}</a>
-        <ul class="sitemap-list">
-          ${cat.items.map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}
-        </ul>
+        <ul class="sitemap-list">${cat.items.map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}</ul>
       `).join("");
     }
 
-    async function syncFromIndex() {
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      if (Array.isArray(bundle.cats) && bundle.cats.length) renderLinks(bundle.cats);
+      startLiveClock();
+    }
+
+    async function fastSyncIndex() {
       renderLinks(FALLBACK_CATS);
       startLiveClock();
+
       try {
-        const res = await fetch("/index.html", { cache: "no-store" });
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) applyBundle(JSON.parse(cached));
+      } catch (e) {}
+
+      try {
+        const res = await fetch("/index.html");
         if (!res.ok) return;
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, "text/html");
-
         const styleEl = doc.querySelector("head style");
         const header = doc.querySelector("header.calc-header");
         const drawer = doc.querySelector("nav.drawer-nav");
         const footer = doc.querySelector("footer.site-footer");
 
-        if (styleEl) document.getElementById("ioIndexStyle").textContent = styleEl.textContent;
-        if (header) document.getElementById("ioHeaderSlot").innerHTML = header.outerHTML;
-        if (drawer) document.getElementById("ioDrawerSlot").innerHTML = drawer.outerHTML;
-        if (footer) document.getElementById("ioFooterSlot").innerHTML = footer.outerHTML;
-
-        startLiveClock();
-
+        let cats = null;
         const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
         if (match) {
           const catsData = Function('"use strict"; return (' + match[1] + ');')();
-          const mapped = catsData.map(c => ({
-            title: c.title,
-            route: c.route,
-            items: (c.subgroups || []).flatMap(sg => sg.items || [])
-          }));
-          renderLinks(mapped);
+          cats = catsData.map(c => ({ title: c.title, route: c.route, items: (c.subgroups || []).flatMap(sg => sg.items || []) }));
         }
+
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          cats
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
       } catch (e) {}
     }
 
-    syncFromIndex();
+    fastSyncIndex();
   </script>
 </body>
 </html>
