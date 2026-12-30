@@ -3,177 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IO Calculators Sitemap</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
-    a { color: #1b4f82; text-decoration: none; }
-    a:hover { text-decoration: underline; color: #c81e1e; }
-
-    .calc-header { background: #003366; color: #fff; height: 58px; padding: 0 12px; display: flex; align-items: center; gap: 14px; }
-    .brand-title { font-size: 26px; font-weight: 700; white-space: nowrap; }
-    .brand-title a { color: #fff; display: inline-flex; align-items: baseline; }
-    .brand-io { font-family: Georgia, serif; font-style: italic; color: #b8dcff; margin-right: 3px; }
-    .brand-calc { font-family: Georgia, serif; font-style: italic; color: #fff; }
-    .header-live-clock {
-      margin-left: auto; font-family: Georgia, serif; font-style: italic; font-weight: 700;
-      font-size: 20px; color: #fff; border: 2px solid #b8dcff; border-radius: 3px; padding: 2px 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
-    .breadcrumb { font-size: 14px; margin-bottom: 8px; }
-    .page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 14px; }
-
-    .search-row { display: flex; gap: 8px; max-width: 520px; margin-bottom: 18px; position: relative; }
-    .search-row input { flex: 1; height: 38px; padding: 0 10px; border: 1px solid #336699; border-radius: 2px; font-size: 15px; }
-    .search-row button { height: 38px; padding: 0 16px; background: #336699; color: #fff; border: 0; border-radius: 2px; font-weight: 700; cursor: pointer; }
-    .dropdown { display: none; position: absolute; top: 40px; left: 0; right: 0; background: #fff; border: 1px solid #336699; z-index: 30; max-height: 260px; overflow-y: auto; }
-    .dropdown.show { display: block; }
-    .dropdown a { display: block; padding: 8px 10px; border-bottom: 1px solid #eee; color: #003366; }
-    .dropdown a:hover { background: #e8f1fa; }
-
-    .cat-section { margin-bottom: 22px; }
-    .cat-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; border-radius: 2px; margin-bottom: 10px; }
-    .cat-bar:hover { background: #264d73; color: #fff; text-decoration: none; }
-    .calc-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 768px) { .calc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
-    .calc-list li { font-size: 17px; }
-    .calc-list a { text-decoration: underline; }
-
-    .pages-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #ddd; }
-    .pages-list a { text-decoration: underline; font-size: 16px; }
-
-    .site-footer { background: #e6e6e6; padding: 18px 14px; text-align: center; font-size: 15px; color: #333; }
-    .site-footer a { text-decoration: underline; }
-  </style>
+  <title>Sitemap - IO Calculators</title>
+  <link rel="stylesheet" href="/io-shared.css" />
 </head>
 <body>
-  <header class="calc-header">
-    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
-    <div class="header-live-clock" id="liveClock">00:00:00</div>
-  </header>
+  <div id="ioShell" data-title="Sitemap" data-crumb='<a href="/">home</a> / <a href="/sitemap.html">sitemap</a>'>
+    <div id="sitemapAuto"></div>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="/">home</a> / <span>sitemap</span></div>
-    <h1 class="page-title">IO Calculators Sitemap</h1>
-
-    <form class="search-row" onsubmit="onSearchSubmit(event)">
-      <input id="qInput" type="text" placeholder="Search calculators..." autocomplete="off" oninput="onSearchInput()" />
-      <button type="submit">Search</button>
-      <div class="dropdown" id="qDrop"></div>
-    </form>
-
-    <div id="sitemapContainer"></div>
-
-    <ul class="pages-list">
-      <li><a href="/">Home</a></li>
+    <ul class="calc-list" style="margin-top:22px;padding-top:14px;border-top:1px solid #dddddd;">
+      <li><a href="/">Home Page</a></li>
       <li><a href="/about-us.html">About Us</a></li>
-      <li><a href="/terms.html">Terms of Use</a></li>
       <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="/terms.html">Terms of Use</a></li>
       <li><a href="/account-policy.html">Account Policy</a></li>
       <li><a href="/sign-in.html">Sign In</a></li>
     </ul>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    © 2020 - 2026 <a href="/">IO Calculators</a>
-  </footer>
-
+  <script src="/io-shared.js"></script>
   <script>
-    const EXACT_LINKS = {
-      "Age Calculator": "/age-calculator.html",
-      "Scientific Calculator": "/scientific-calculator.html",
-      "Day Counter": "/day-counter-calculator.html"
-    };
+    (function renderSitemap() {
+      var mount = document.getElementById("sitemapAuto");
+      var cats = window.IO_CATEGORIES || [];
+      if (!mount) return;
 
-    const CATEGORIES = [
-      {
-        title: "Financial Calculators",
-        route: "/financial-calculator.html",
-        items: [
-          "Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator",
-          "Rent Calculator", "Debt-to-Income Ratio Calculator", "Loan Calculator", "Compound Interest Calculator",
-          "Savings Calculator", "ROI Calculator", "Sales Tax Calculator", "Retirement Calculator", "401K Calculator"
-        ]
-      },
-      {
-        title: "Fitness and Health Calculators",
-        route: "/fitness-and-health-calculator.html",
-        items: [
-          "BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Ideal Weight Calculator",
-          "Pace Calculator", "Pregnancy Calculator", "Due Date Calculator", "Ovulation Calculator", "Macro Calculator", "TDEE Calculator"
-        ]
-      },
-      {
-        title: "Math Calculators",
-        route: "/math-calculator.html",
-        items: [
-          "Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator",
-          "Quadratic Formula Calculator", "Exponent Calculator", "Binary Calculator", "Hex Calculator",
-          "Standard Deviation Calculator", "Probability Calculator", "Triangle Calculator", "Volume Calculator", "Area Calculator"
-        ]
-      },
-      {
-        title: "Other Calculators",
-        route: "/other-calculator.html",
-        items: [
-          "Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator", "Time Duration Calculator",
-          "Day Counter", "IP Subnet Calculator", "Password Generator", "Base64 Encode / Decode", "URL Encode / Decode",
-          "Concrete Calculator", "Square Footage Calculator", "GPA Calculator", "Tip Calculator", "Sleep Calculator",
-          "Roman Numeral Converter", "Fuel Cost Calculator", "Dice Roller", "Love Calculator"
-        ]
-      }
-    ];
+      mount.innerHTML = cats.map(function (cat) {
+        var itemsHtml = (cat.items || []).map(function (name) {
+          var href = typeof window.ioSlugify === "function"
+            ? window.ioSlugify(name)
+            : "/" + String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+          return '<li><a href="' + href + '">' + name + '</a></li>';
+        }).join("");
 
-    function slugify(name) {
-      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
-      return "/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
-    }
-
-    const container = document.getElementById("sitemapContainer");
-    container.innerHTML = CATEGORIES.map(cat => `
-      <section class="cat-section">
-        <a class="cat-bar" href="${cat.route}">${cat.title}</a>
-        <ul class="calc-list">
-          ${cat.items.map(name => `<li><a href="${slugify(name)}">${name}</a></li>`).join("")}
-        </ul>
-      </section>
-    `).join("");
-
-    const ALL_ITEMS = CATEGORIES.flatMap(c => c.items);
-    const qInput = document.getElementById("qInput");
-    const qDrop = document.getElementById("qDrop");
-
-    function onSearchInput() {
-      const q = qInput.value.trim().toLowerCase();
-      if (!q) { qDrop.classList.remove("show"); qDrop.innerHTML = ""; return; }
-      const matches = ALL_ITEMS.filter(n => n.toLowerCase().includes(q)).slice(0, 10);
-      qDrop.innerHTML = matches.length
-        ? matches.map(n => `<a href="${slugify(n)}">${n}</a>`).join("")
-        : `<div style="padding:8px 10px;color:#555;">No matching calculator found</div>`;
-      qDrop.classList.add("show");
-    }
-
-    function onSearchSubmit(e) {
-      e.preventDefault();
-      const q = qInput.value.trim().toLowerCase();
-      if (!q) return;
-      const hit = ALL_ITEMS.find(n => n.toLowerCase().includes(q));
-      if (hit) window.location.href = slugify(hit);
-    }
-
-    document.addEventListener("click", ev => {
-      if (!ev.target.closest(".search-row")) qDrop.classList.remove("show");
-    });
-
-    function tickClock() {
-      const now = new Date();
-      const p = n => String(n).padStart(2, "0");
-      document.getElementById("liveClock").textContent = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
-    }
-    tickClock();
-    setInterval(tickClock, 1000);
+        return (
+          '<section class="cat-section">' +
+            '<a class="cat-bar" href="' + cat.route + '">' + cat.title + '</a>' +
+            '<ul class="calc-list">' + itemsHtml + '</ul>' +
+          '</section>'
+        );
+      }).join("");
+    })();
   </script>
 </body>
 </html>
