@@ -543,17 +543,20 @@
 
     function formatExpHtml(raw) {
       var s = String(raw || "");
+      s = s.replace(/<÷sup>/g, "</sup>").replace(/×10<sup>/g, " × 10<sup>");
       s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) {
-        return " × 10<sup>" + expPart.replace(/^\+/, "") + "</sup>";
+        return " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
       });
       s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
       s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
-        return base + " × 10<sup>" + expPart.replace(/^\+/, "") + "</sup>";
+        return base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
         return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
       });
-      return s.replace(/\*/g, "×").replace(/\//g, "÷");
+      s = s.replace(/\*/g, "×");
+      s = s.replace(/\/(?![^<]*>)/g, "÷");
+      return s;
     }
 
     function formatSciScreenHtml(num) {
@@ -577,16 +580,19 @@
     function safeEval(exprStr) {
       var s = String(exprStr || "").replace(/\s+/g, "");
       if (!s) return 0;
-      s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, "($1*(10**($2)))");
+      s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
+        return "(" + base + "*Math.pow(10," + Number(exp) + "))";
+      });
       s = s.replace(/(\d+(?:\.\d+)?)e[+-]?$/gi, "$1");
       s = s.replace(/\^/g, "**");
-      if (!/^[0-9+\-*/().*eE]+$/.test(s)) return "Error";
+      var open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+      if (open < 0) return "Error";
+      for (var i = 0; i < open; i++) s += ")";
+      s = s.replace(/[+\-*/]+$/, "");
+      if (!s) return 0;
+      var check = s.replace(/Math\.pow/g, "");
+      if (!/^[0-9+\-*/().,eE]+$/.test(check)) return "Error";
       try {
-        var open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
-        if (open < 0) return "Error";
-        for (var i = 0; i < open; i++) s += ")";
-        s = s.replace(/[+\-*/]+$/, "");
-        if (!s) return 0;
         var res = (new Function("return (" + s + ");"))();
         if (typeof res !== "number" || !isFinite(res)) return "Error";
         return Number(res.toPrecision(12));
@@ -596,18 +602,15 @@
     }
 
     function evalMathExpr(raw) {
-      if (!raw || !raw.trim()) return 0;
+      if (!raw || !String(raw).trim()) return 0;
       var s = String(raw).replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_, a, b) {
         return "Math.pow(" + a + ",1/(" + b + "))";
       });
-      if (s.indexOf("Math.pow") !== -1) {
-        s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, "($1*Math.pow(10,$2))");
-        s = s.replace(/\^/g, ",");
-        try {
-          var r = (new Function("return (" + s + ");"))();
-          return (typeof r !== "number" || !isFinite(r)) ? "Error" : Number(r.toPrecision(12));
-        } catch (e) { return "Error"; }
+      if (s.indexOf("yroot") === -1 && s.indexOf("Math.pow") !== -1) {
+        s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
+          return "(" + base + "*Math.pow(10," + Number(exp) + "))";
+        });
       }
       return safeEval(s);
     }
@@ -1245,9 +1248,10 @@
     }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
-      calcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
+      var htmlExp = formatExpHtml(expStr);
+      calcHistoryList.unshift({ exp: htmlExp, res: String(resStr) });
       if (calcHistoryList.length > 4) calcHistoryList.pop();
-      box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+      box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + String(r.res).replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
     function loadHistoryItem(v) { exprVal = String(v); mainJustEvaluated = false; syncDisp(); }
     function pressNum(n) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? n : exprVal + n; mainJustEvaluated = false; syncDisp(); }
@@ -1363,9 +1367,10 @@
     }
     function appendMiniHistory(expStr, resStr) {
       var box = document.getElementById("miniCalcHistory"); if (!box) return;
-      miniCalcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
+      var htmlExp = formatExpHtml(expStr);
+      miniCalcHistoryList.unshift({ exp: htmlExp, res: String(resStr) });
       if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
-      box.innerHTML = miniCalcHistoryList.map(function(r){ return "<div onclick='loadMiniHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+      box.innerHTML = miniCalcHistoryList.map(function(r){ return "<div onclick='loadMiniHistoryItem(\"" + String(r.res).replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
     function loadMiniHistoryItem(v) { miniExpr = String(v); miniJustEvaluated = false; syncMiniDisp(); }
     function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0" || miniExpr === "Error") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
