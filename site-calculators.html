@@ -69,7 +69,7 @@
     @media (min-width: 768px) {
       .cat-wrap .cat-page-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
         gap: 32px;
         align-items: start;
       }
@@ -79,12 +79,24 @@
         margin-top: 0;
       }
       .cat-wrap .subgroups-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px 36px;
         align-items: start;
       }
+      .cat-wrap .subgroup-list li {
+        white-space: nowrap;
+      }
       .cat-wrap .cat-col-stack {
         gap: 20px;
+      }
+      .cat-wrap .side-cat-cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+      .cat-wrap .side-cat-cols a {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
   </style>
