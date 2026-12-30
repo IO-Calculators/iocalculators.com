@@ -31,9 +31,9 @@
   <div id="ioDrawerSlot"></div>
 
   <main class="cat-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/fitness-and-health-calculator.html">fitness</a></div>
+    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/fitness-and-health-calculator.html">fitness &amp; health</a></div>
     <h1 class="cat-page-title">Fitness and Health Calculators</h1>
-    <p class="cat-sub">The following is a complete list of our fitness and health calculators.</p>
+    <p class="cat-sub">The following is a complete list of our fitness and health related calculators.</p>
     <div id="fitnessSubgroups"></div>
 
     <div class="cat-bottom-box">
@@ -60,7 +60,7 @@
       id: "cat-fitness",
       slug: "fitness",
       route: "/fitness-and-health-calculator.html",
-      subSlug: "fitness and health",
+      subSlug: "fitness & health",
       title: "Fitness and Health Calculators",
       subgroups: [
         { heading: "Fitness", items: ["BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Ideal Weight Calculator", "Pace Calculator", "Lean Body Mass Calculator", "Healthy Weight Calculator", "Calories Burned Calculator", "One Rep Max Calculator", "Target Heart Rate Calculator", "Army Body Fat Calculator"] },
@@ -111,7 +111,7 @@
           "<div class='side-cat-cols'>" +
             shortItems.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") +
           "</div>" +
-          "<div class='side-cat-more'><a href='/sitemap.html'>More " + escapeHtml(catObj.subSlug || "fitness and health") + " Calculators</a></div>" +
+          "<div class='side-cat-more'><a href='/sitemap.html'>More fitness &amp; health Calculators</a></div>" +
           "<div class='side-cat-footer'>" +
             "<a href='/financial-calculator.html'>Financial</a>" +
             "<a href='/fitness-and-health-calculator.html' class='active-side-link'>Fitness and Health</a>" +
