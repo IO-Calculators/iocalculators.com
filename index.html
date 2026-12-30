@@ -586,7 +586,9 @@
       var s = String(exprStr || "").replace(/\s+/g, "");
       s = s.replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
-        return "(" + base + "*Math.pow(10," + parseInt(exp, 10) + "))";
+        var eNum = parseInt(exp, 10);
+        if (!isFinite(eNum)) return "NaN";
+        return "(" + base + "*Math.pow(10," + eNum + "))";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e[+-]?$/gi, "$1");
       s = s.replace(/\^/g, "**");
@@ -596,13 +598,14 @@
     function safeEval(exprStr) {
       var s = normalizeScientificTokens(exprStr);
       if (!s) return 0;
+      if (s.indexOf("NaN") !== -1) return "Error";
       var open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
       if (open < 0) return "Error";
       for (var i = 0; i < open; i++) s += ")";
       s = s.replace(/[+\-*/]+$/, "");
       if (!s) return 0;
-      var check = s.replace(/Math\.pow/g, "");
-      if (!/^[0-9+\-*/().,*eE]+$/.test(check)) return "Error";
+      var stripped = s.replace(/Math\.pow/g, "");
+      if (!/^[0-9+\-*/().,eE]+$/.test(stripped)) return "Error";
       try {
         var res = (new Function("return (" + s + ");"))();
         if (typeof res !== "number" || !isFinite(res)) return "Error";
