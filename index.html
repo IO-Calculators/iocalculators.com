@@ -122,11 +122,20 @@
 
     .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-num:hover { background: #9ab0ca; }
+    .k-num:active { background: #8c8f94; color: #050505; border-color: #63666a; }
     .k-op { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
+    .k-op:hover { background: #e8eef5; }
+    .k-op:active { background: #141414; color: #ffffff; border-color: #000000; }
     .k-fn { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; font-size: 14px; }
+    .k-fn:hover { background: #e8eef5; }
+    .k-fn:active { background: #141414; color: #ffffff; border-color: #000000; }
     .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
+    .k-pm:hover { background: #e8eef5; }
+    .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
     .k-ac { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-ac:hover { background: #9ab0ca; }
     .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-eq:hover { background: #9ab0ca; }
     .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
 
     .calc-history { margin-top: 3px; text-align: right; font-size: 12px; color: #666666; line-height: 1.3; max-height: 44px; overflow-y: auto; padding-right: 2px; }
@@ -206,7 +215,6 @@
     .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .side-search-form .search-dropdown { top: 35px; }
 
-    /* Side Box: Big bold links + 3 Account options + Tight touching 4-category footer */
     .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; width: 100%; }
     .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; line-height: 1.25; }
     .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; align-items: start; }
@@ -1243,68 +1251,125 @@
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
     function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
 
-    function setMode(m) { document.getElementById("btnSci").classList.toggle("active", m === "sci"); document.getElementById("btnBasic").classList.toggle("active", m !== "sci"); document.getElementById("sciPanel").classList.toggle("show", m === "sci"); }
+    function setMode(m) {
+      var b1 = document.getElementById("btnBasic"), b2 = document.getElementById("btnSci"), sp = document.getElementById("sciPanel");
+      if (m === "sci") { b2.classList.add("active"); b1.classList.remove("active"); sp.classList.add("show"); }
+      else { b1.classList.add("active"); b2.classList.remove("active"); sp.classList.remove("show"); }
+    }
     function setAngleMode(mode) { angleMode = mode; }
-    function syncDisp() { document.getElementById("calcDisp").value = exprVal === "" ? "0" : formatExprDisplay(exprVal); document.getElementById("subDisp").textContent = formatExprDisplay(exprVal); }
+    function syncDisp() {
+      var el = document.getElementById("calcDisp"), sub = document.getElementById("subDisp");
+      if (el) el.value = exprVal === "" ? "0" : formatExprDisplay(exprVal);
+      if (sub) sub.textContent = formatExprDisplay(exprVal);
+    }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
       calcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) });
       if (calcHistoryList.length > 4) calcHistoryList.pop();
-      box.innerHTML = calcHistoryList.map(function(r) { return "<div onclick='loadHistoryItem(\"" + r.res + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+      box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
     function loadHistoryItem(v) { exprVal = String(v); mainJustEvaluated = false; syncDisp(); }
     function pressNum(n) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? n : exprVal + n; mainJustEvaluated = false; syncDisp(); }
-    function pressDot() { if (mainJustEvaluated || exprVal === "" || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; } else if (exprVal.split(/[\+\-\*\/\(\)\^]/).pop().indexOf(".") === -1) exprVal += "."; syncDisp(); }
-    function pressOp(op) { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0, -1) + op : exprVal + op; syncDisp(); }
-    function pressBinaryOp(op) { pressOp(op === "^" ? "^" : op); }
+    function pressDot() {
+      if (mainJustEvaluated || exprVal === "" || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; }
+      else { var p = exprVal.split(/[\+\-\*\/\(\)\^]/); if (p[p.length - 1].indexOf(".") === -1) exprVal += "."; }
+      syncDisp();
+    }
+    function pressOp(op) { if (exprVal === "Error" || exprVal === "") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
+    function pressBinaryOp(op) { if (exprVal === "" || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
     function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
-    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || mainJustEvaluated) ? v : exprVal + "*" + v; mainJustEvaluated = false; syncDisp(); }
-    function pressExp() { exprVal = (exprVal === "" || exprVal === "Error") ? "1e+" : exprVal + "e+"; mainJustEvaluated = false; syncDisp(); }
-    function pressRnd() { exprVal = String(Math.random()); mainJustEvaluated = false; syncDisp(); }
-    function pressBack() { exprVal = mainJustEvaluated ? "" : exprVal.slice(0, -1); mainJustEvaluated = false; syncDisp(); }
-    function pressAC() { exprVal = ""; mainJustEvaluated = false; syncDisp(); }
-    function pressAns() { exprVal = String(lastAns); mainJustEvaluated = false; syncDisp(); }
-    function pressSign() { if (exprVal && exprVal !== "0") { exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal; syncDisp(); } }
+    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
+    function pressExp() { if (exprVal === "" || exprVal === "Error") exprVal = "1"; mainJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(exprVal)) exprVal += "e+"; syncDisp(); }
+    function pressRnd() { var r = String(Math.random()); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? r : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + r : exprVal + r); mainJustEvaluated = false; syncDisp(); }
+    function pressBack() { if (mainJustEvaluated || exprVal === "Error") { exprVal = ""; mainJustEvaluated = false; } else exprVal = exprVal.slice(0,-1); syncDisp(); }
+    function pressAC() { exprVal = ""; mainJustEvaluated = false; var s = document.getElementById("subDisp"); if (s) s.textContent = ""; syncDisp(); }
+    function pressAns() { var a = String(lastAns); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? a : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + a : exprVal + a); mainJustEvaluated = false; syncDisp(); }
+    function pressSign() {
+      if (!exprVal || exprVal === "0" || exprVal === "Error") return;
+      mainJustEvaluated = false;
+      var m = exprVal.match(/(.*?)([0-9\.]+(?:e[\+\-]?[0-9]+)?)$/i);
+      if (m) {
+        if (m[1].endsWith("(-")) exprVal = m[1].slice(0,-2) + m[2];
+        else if (m[1].endsWith("-")) exprVal = m[1].slice(0,-1) + "+" + m[2];
+        else if (m[1].endsWith("+")) exprVal = m[1].slice(0,-1) + "-" + m[2];
+        else exprVal = m[1] + "(-" + m[2] + ")";
+      } else exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
+      syncDisp();
+    }
     function evalMathExpr(raw) {
-      try {
-        var s = String(raw || "0").replace(/×/g, "*").replace(/÷/g, "/").replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, "Math.pow($1,$2)");
-        var res = new Function("return (" + s + ");")();
-        return (typeof res === "number" && isFinite(res)) ? Math.round(res * 1e12) / 1e12 : "Error";
-      } catch (e) { return "Error"; }
+      if (!raw || !raw.trim()) return 0;
+      var s = raw.replace(/×/g, "*").replace(/÷/g, "/");
+      s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
+      s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
+      var res = (new Function("return (" + s + ");"))();
+      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Math.round(res * 1e12) / 1e12;
     }
     function sciUnary(op) {
-      var cur = evalMathExpr(exprVal || "0"); if (cur === "Error") return;
+      var cur = evalMathExpr(exprVal === "" ? "0" : exprVal);
+      if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
       var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
-      if (op === "sin") out = Math.sin(rad); else if (op === "cos") out = Math.cos(rad); else if (op === "tan") out = Math.tan(rad);
-      else if (op === "sqrt") out = Math.sqrt(cur); else if (op === "sq") out = cur * cur; else if (op === "cube") out = cur * cur * cur;
-      else if (op === "inv") out = 1 / cur; else if (op === "pct") out = cur / 100; else out = cur;
-      out = Math.round(out * 1e12) / 1e12; lastAns = out; appendHistory(op + "(" + cur + ")", out); exprVal = String(out); mainJustEvaluated = true; syncDisp();
+      switch (op) {
+        case "sin": out = Math.sin(rad); break; case "cos": out = Math.cos(rad); break; case "tan": out = Math.tan(rad); break;
+        case "asin": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.asin(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "acos": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.acos(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "atan": out = Math.atan(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "sq": out = cur * cur; break; case "cube": out = cur * cur * cur; break; case "exp": out = Math.exp(cur); break; case "pow10": out = Math.pow(10, cur); break;
+        case "sqrt": if (cur < 0) { exprVal = "Error"; syncDisp(); return; } out = Math.sqrt(cur); break;
+        case "cbrt": out = Math.cbrt(cur); break;
+        case "ln": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log(cur); break;
+        case "log": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log10 ? Math.log10(cur) : Math.log(cur) / Math.LN10; break;
+        case "inv": if (cur === 0) { exprVal = "Error"; syncDisp(); return; } out = 1 / cur; break;
+        case "pct": out = cur / 100; break;
+        case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
+      }
+      var cleanOut = Math.round(out * 1e12) / 1e12;
+      appendHistory(op + "(" + (exprVal || "0") + ")", cleanOut);
+      lastAns = cleanOut; exprVal = String(cleanOut); mainJustEvaluated = true; syncDisp();
     }
-    function pressEq() { if (!exprVal) return; var raw = exprVal, res = evalMathExpr(raw); if (res === "Error") { exprVal = "Error"; syncDisp(); return; } lastAns = res; appendHistory(raw, res); exprVal = String(res); mainJustEvaluated = true; document.getElementById("subDisp").textContent = formatExprDisplay(raw) + " ="; document.getElementById("calcDisp").value = String(res); }
-    function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; document.getElementById("mrBtn").textContent = "MR"; } }
-    function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; document.getElementById("mrBtn").textContent = "MR"; } }
-    function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); syncDisp(); mrShowMC = true; document.getElementById("mrBtn").textContent = "MC"; } else { memVal = 0; mrShowMC = false; document.getElementById("mrBtn").textContent = "MR"; } }
+    function pressEq() {
+      if (!exprVal) return;
+      var rawExp = exprVal, res = evalMathExpr(rawExp);
+      if (res === "Error") { exprVal = "Error"; mainJustEvaluated = true; syncDisp(); return; }
+      lastAns = res; appendHistory(rawExp, res); exprVal = String(res); mainJustEvaluated = true;
+      var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp");
+      if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
+      if (el) el.value = String(res);
+    }
+    function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
+    function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; updateMrBtnLabel(); } }
+    function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; updateMrBtnLabel(); } }
+    function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); mainJustEvaluated = false; syncDisp(); mrShowMC = true; } else { memVal = 0; mrShowMC = false; } updateMrBtnLabel(); }
 
-    function syncMiniDisp() { document.getElementById("miniCalcDisp").value = miniExpr === "" ? "0" : formatExprDisplay(miniExpr); document.getElementById("miniSubDisp").textContent = formatExprDisplay(miniExpr); }
+    function syncMiniDisp() { var el = document.getElementById("miniCalcDisp"), sub = document.getElementById("miniSubDisp"); if (el) el.value = miniExpr === "" ? "0" : formatExprDisplay(miniExpr); if (sub) sub.textContent = formatExprDisplay(miniExpr); }
     function appendMiniHistory(expStr, resStr) {
       var box = document.getElementById("miniCalcHistory"); if (!box) return;
-      miniCalcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) }); if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
-      box.innerHTML = miniCalcHistoryList.map(function(r) { return "<div onclick='loadMiniHistoryItem(\"" + r.res + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+      miniCalcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) });
+      if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
+      box.innerHTML = miniCalcHistoryList.map(function(r){ return "<div onclick='loadMiniHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
     function loadMiniHistoryItem(v) { miniExpr = String(v); miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressDot() { if (miniExpr.indexOf(".") === -1) { miniExpr = (miniExpr || "0") + "."; syncMiniDisp(); } }
-    function miniPressOp(op) { miniExpr = /[\+\-\*\/]$/.test(miniExpr || "0") ? (miniExpr || "0").slice(0, -1) + op : (miniExpr || "0") + op; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressExp() { miniExpr = (miniExpr || "1") + "e+"; syncMiniDisp(); }
-    function miniPressRnd() { miniExpr = String(Math.random()); syncMiniDisp(); }
-    function miniPressBack() { miniExpr = miniExpr.slice(0, -1); syncMiniDisp(); }
-    function miniPressAC() { miniExpr = ""; syncMiniDisp(); }
-    function miniPressAns() { miniExpr = String(miniLastAns); syncMiniDisp(); }
-    function miniPressSign() { if (miniExpr) { miniExpr = miniExpr.startsWith("-") ? miniExpr.slice(1) : "-" + miniExpr; syncMiniDisp(); } }
-    function miniPressEq() { if (!miniExpr) return; var raw = miniExpr, res = evalMathExpr(raw); if (res === "Error") return; miniLastAns = res; appendMiniHistory(raw, res); miniExpr = String(res); miniJustEvaluated = true; document.getElementById("miniCalcDisp").value = String(res); }
-    function miniMemAdd() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; document.getElementById("miniMrBtn").textContent = "MR"; } }
-    function miniMemSub() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal -= v; miniMrShowMC = false; document.getElementById("miniMrBtn").textContent = "MR"; } }
-    function miniMemMRorMC() { if (!miniMrShowMC) { miniExpr = String(miniMemVal); syncMiniDisp(); miniMrShowMC = true; document.getElementById("miniMrBtn").textContent = "MC"; } else { miniMemVal = 0; miniMrShowMC = false; document.getElementById("miniMrBtn").textContent = "MR"; } }
+    function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0" || miniExpr === "Error") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
+    function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { var p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length-1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
+    function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0,-1) + op : miniExpr + op; syncMiniDisp(); }
+    function miniPressExp() { if (miniExpr === "" || miniExpr === "Error") miniExpr = "1"; miniJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(miniExpr)) miniExpr += "e+"; syncMiniDisp(); }
+    function miniPressRnd() { var r = String(Math.random()); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? r : miniExpr + r; miniJustEvaluated = false; syncMiniDisp(); }
+    function miniPressBack() { if (miniJustEvaluated || miniExpr === "Error") { miniExpr = ""; miniJustEvaluated = false; } else miniExpr = miniExpr.slice(0,-1); syncMiniDisp(); }
+    function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; var s = document.getElementById("miniSubDisp"); if (s) s.textContent = ""; syncMiniDisp(); }
+    function miniPressAns() { var a = String(miniLastAns); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? a : miniExpr + a; miniJustEvaluated = false; syncMiniDisp(); }
+    function miniPressSign() { if (!miniExpr || miniExpr === "0" || miniExpr === "Error") return; miniJustEvaluated = false; miniExpr = miniExpr.startsWith("-") ? miniExpr.slice(1) : "-" + miniExpr; syncMiniDisp(); }
+    function miniPressEq() {
+      if (!miniExpr) return;
+      var rawExp = miniExpr, res = evalMathExpr(rawExp);
+      if (res === "Error") { miniExpr = "Error"; miniJustEvaluated = true; syncMiniDisp(); return; }
+      miniLastAns = res; appendMiniHistory(rawExp, res); miniExpr = String(res); miniJustEvaluated = true;
+      var sub = document.getElementById("miniSubDisp"), el = document.getElementById("miniCalcDisp");
+      if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
+      if (el) el.value = String(res);
+    }
+    function updateMiniMrLabel() { var b = document.getElementById("miniMrBtn"); if (b) b.textContent = miniMrShowMC ? "MC" : "MR"; }
+    function miniMemAdd() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; updateMiniMrLabel(); } }
+    function miniMemSub() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal -= v; miniMrShowMC = false; updateMiniMrLabel(); } }
+    function miniMemMRorMC() { if (!miniMrShowMC) { miniExpr = String(miniMemVal); miniJustEvaluated = false; syncMiniDisp(); miniMrShowMC = true; } else { miniMemVal = 0; miniMrShowMC = false; } updateMiniMrLabel(); }
 
     var allCalculatorsData = [];
     for (var c = 0; c < catsData.length; c++) for (var sg = 0; sg < catsData[c].subgroups.length; sg++) for (var k = 0; k < catsData[c].subgroups[sg].items.length; k++) allCalculatorsData.push({ name: catsData[c].subgroups[sg].items[k], catId: catsData[c].id });
