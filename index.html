@@ -366,21 +366,21 @@
     <div class="brand-title"><a href="/" onclick="showHomeView(event)"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
     <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
     <nav class="desk-top-nav" id="deskTopNav">
-      <a data-cat="cat-financial" href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>Financial</a>
-      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html" onclick='openCategoryPage("cat-fitness", event)'>Fitness &amp; Health</a>
-      <a data-cat="cat-math" href="/math-calculator.html" onclick='openCategoryPage("cat-math", event)'>Math</a>
-      <a data-cat="cat-other" href="/other-calculator.html" onclick='openCategoryPage("cat-other", event)'>Other</a>
+      <a data-cat="cat-financial" href="/financial-calculator.html">Financial</a>
+      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a data-cat="cat-math" href="/math-calculator.html">Math</a>
+      <a data-cat="cat-other" href="/other-calculator.html">Other</a>
     </nav>
     <a class="desk-signin-link" href="/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <nav class="drawer-nav" id="drawerNav">
-    <a href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>Financial Calculators</a>
-    <a href="/fitness-and-health-calculator.html" onclick='openCategoryPage("cat-fitness", event)'>Fitness &amp; Health Calculators</a>
-    <a href="/math-calculator.html" onclick='openCategoryPage("cat-math", event)'>Math Calculators</a>
-    <a href="/other-calculator.html" onclick='openCategoryPage("cat-other", event)'>Other Calculators</a>
-    <a href="/sitemap.html" onclick="openAllCalculatorsPage(event)">All Calculators</a>
+    <a href="/financial-calculator.html">Financial Calculators</a>
+    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
+    <a href="/math-calculator.html">Math Calculators</a>
+    <a href="/other-calculator.html">Other Calculators</a>
+    <a href="/sitemap.html">All Calculators</a>
     <a href="/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
     <div class="search-wrapper">
       <form class="drawer-search" onsubmit='handleSearchSubmit(event, "calcSearchInput", "searchDropdown")'>
@@ -461,7 +461,7 @@
       <div id="dynamicCategories"></div>
 
       <div class="all-calc-btn-wrap">
-        <a class="all-calc-btn" href="/sitemap.html" onclick="openAllCalculatorsPage(event)">All Calculators &#9656;</a>
+        <a class="all-calc-btn" href="/sitemap.html">All Calculators &#9656;</a>
       </div>
 
       <div class="info-summary-box">
@@ -524,7 +524,7 @@
       <span class="sep">|</span>
       <a href="/account-policy.html" onclick='openLegalPagesHub("account", event)'>account policy</a>
       <span class="sep">|</span>
-      <a href="/sitemap.html" onclick="openAllCalculatorsPage(event)">sitemap</a>
+      <a href="/sitemap.html">sitemap</a>
       <span class="sep">|</span>
       <a href="/" onclick="showHomeView(event)">iocalculators.com</a>
     </div>
@@ -969,10 +969,10 @@
     function buildSingleLineCategoryFooter(activeCatId) {
       return "" +
         "<div class='side-cat-footer'>" +
-          "<a href='/financial-calculator.html' onclick='openCategoryPage(\"cat-financial\", event)' class='" + (activeCatId === "cat-financial" ? "active-side-link" : "") + "'>Financial</a>" +
-          "<a href='/fitness-and-health-calculator.html' onclick='openCategoryPage(\"cat-fitness\", event)' class='" + (activeCatId === "cat-fitness" ? "active-side-link" : "") + "'>Fitness and Health</a>" +
-          "<a href='/math-calculator.html' onclick='openCategoryPage(\"cat-math\", event)' class='" + (activeCatId === "cat-math" ? "active-side-link" : "") + "'>Math</a>" +
-          "<a href='/other-calculator.html' onclick='openCategoryPage(\"cat-other\", event)' class='" + (activeCatId === "cat-other" ? "active-side-link" : "") + "'>Other</a>" +
+          "<a href='/financial-calculator.html' class='" + (activeCatId === "cat-financial" ? "active-side-link" : "") + "'>Financial</a>" +
+          "<a href='/fitness-and-health-calculator.html' class='" + (activeCatId === "cat-fitness" ? "active-side-link" : "") + "'>Fitness and Health</a>" +
+          "<a href='/math-calculator.html' class='" + (activeCatId === "cat-math" ? "active-side-link" : "") + "'>Math</a>" +
+          "<a href='/other-calculator.html' class='" + (activeCatId === "cat-other" ? "active-side-link" : "") + "'>Other</a>" +
         "</div>";
     }
 
@@ -999,7 +999,7 @@
             "<a href='/account-policy.html' onclick='openLegalPagesHub(\"account\", event)' class='" + (activeTab === "account" ? "active-side-link" : "") + "'>Account Policy</a>" +
             "<a href='/terms.html' onclick='openLegalPagesHub(\"terms\", event)' class='" + (activeTab === "terms" ? "active-side-link" : "") + "'>Terms of Use</a>" +
             "<a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)' class='" + (activeTab === "contact" ? "active-side-link" : "") + "'>Contact Us</a>" +
-            "<a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>Sitemap</a>" +
+            "<a href='/sitemap.html'>Sitemap</a>" +
           "</div>" +
           buildSingleLineCategoryFooter("") +
         "</div>";
@@ -1014,7 +1014,7 @@
         var fullName = shortItems[j], label = fullName.replace(" Calculator", "");
         html += "<a href='" + slugifyName(fullName) + "'>" + label + "</a>";
       }
-      html += "</div><div class='side-cat-more'><a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>More " + found.subSlug + " Calculators</a></div>";
+      html += "</div><div class='side-cat-more'><a href='/sitemap.html'>More " + found.subSlug + " Calculators</a></div>";
       html += buildSingleLineCategoryFooter(activeFooterCatId || "") + "</div>";
       return html;
     }
@@ -1038,7 +1038,7 @@
         var flat = getFlatCategoryItems(catObj);
         var limitCount = isDesk ? (deskHomeLimit[catObj.id] || flat.length) : (mobHomeLimit[catObj.id] || flat.length);
         var barLabel = isDesk ? catObj.title : (mobBarTitles[catObj.id] || catObj.title);
-        html += "<div class='cat-card'><div class='cat-thumb-wrap'><a href='" + catObj.route + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'><span class='cat-thumb-circle'>" + (fluffyCatArt[catObj.id] || fluffyCatArt["cat-other"]) + "</span></a></div><a class='cat-bar' href='" + catObj.route + "' id='" + catObj.id + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'>" + barLabel + "</a><ul class='cat-list'>";
+        html += "<div class='cat-card'><div class='cat-thumb-wrap'><a href='" + catObj.route + "'><span class='cat-thumb-circle'>" + (fluffyCatArt[catObj.id] || fluffyCatArt["cat-other"]) + "</span></a></div><a class='cat-bar' href='" + catObj.route + "' id='" + catObj.id + "'>" + barLabel + "</a><ul class='cat-list'>";
         for (var j = 0; j < Math.min(limitCount, flat.length); j++) {
           var itemName = flat[j];
           html += "<li><a href='" + slugifyName(itemName) + "'>" + itemName + "</a></li>";
@@ -1116,7 +1116,7 @@
       for (var c = 0; c < orderIds.length; c++) {
         var catObj = getCatById(orderIds[c]); if (!catObj) continue;
         var flatItems = getFlatCategoryItems(catObj);
-        html += "<div class='sitemap-cat-section'><a class='sitemap-cat-bar' href='" + catObj.route + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'>" + escapeHtmlText(mobBarTitles[catObj.id] || catObj.title) + "</a><ul class='sitemap-calc-list'>";
+        html += "<div class='sitemap-cat-section'><a class='sitemap-cat-bar' href='" + catObj.route + "'>" + escapeHtmlText(mobBarTitles[catObj.id] || catObj.title) + "</a><ul class='sitemap-calc-list'>";
         for (var i = 0; i < flatItems.length; i++) {
           var nm = flatItems[i];
           html += "<li><a href='" + slugifyName(nm) + "'>" + escapeHtmlText(nm) + "</a></li>";
@@ -1305,7 +1305,20 @@
     }
 
     function refreshCurrentPage(e) { if (e) e.preventDefault(); showHomeView(null, false); }
-    window.addEventListener("popstate", function() { showHomeView(null, true); });
+    window.addEventListener("popstate", function() {
+      var p = window.location.pathname || "/";
+      if (
+        p === "/financial-calculator.html" ||
+        p === "/fitness-and-health-calculator.html" ||
+        p === "/math-calculator.html" ||
+        p === "/other-calculator.html" ||
+        p === "/sitemap.html"
+      ) {
+        window.location.reload();
+        return;
+      }
+      showHomeView(null, true);
+    });
     showHomeView(null, true);
 
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
