@@ -9,62 +9,57 @@
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
   <style id="ioCatOverrideStyle">
-    .cat-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; width: 100%; }
-    .cat-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .cat-col { display: flex; flex-direction: column; gap: 18px; }
-    .cat-heading { font-size: 19px; font-weight: 800; color: #111111; margin: 0 0 8px; }
-    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .cat-wrap .cat-list a,
-    .cat-wrap .cat-list a:link,
-    .cat-wrap .cat-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; font-size: 18px; }
-    .cat-wrap .cat-list a:hover { color: #c81e1e !important; text-decoration: underline !important; }
-    .cat-bottom-box { margin-top: 22px; }
-    .cat-bottom-box .side-search-form { margin-bottom: 12px; }
-    @media (min-width: 768px) {
-      .cat-wrap { padding: 14px 22px 32px; }
-      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 38px; }
-      .cat-bottom-box { max-width: 420px; }
-    }
+    .cat-wrap .subgroup-list a,
+    .cat-wrap .subgroup-list a:link,
+    .cat-wrap .subgroup-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; }
+    .cat-wrap .subgroup-list a:hover { color: #c81e1e !important; text-decoration: underline !important; }
   </style>
 </head>
 <body class="subpage-desk-view">
   <div id="ioHeaderSlot"></div>
   <div id="ioDrawerSlot"></div>
 
-  <main class="cat-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/math-calculator.html">math</a></div>
-    <h1 class="cat-page-title">Math Calculators</h1>
-
-    <div id="mathMiniCalc">
-      <div class="calc-panel math-mini-calc">
-        <div class="calc-top-expr" id="miniSubDisp"></div>
-        <div class="calc-screen-box">
-          <div class="calc-screen-rich" id="miniCalcDispRich" style="display:none;"></div>
-          <input class="calc-screen" id="miniCalcDisp" readonly="readonly" type="text" value="0" />
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/math-calculator.html">math</a></div>
+        <div class="math-intro-top" id="catTopIntroBox">
+          <div>
+            <h1 class="cat-page-title" id="catPageTitle">Math Calculators</h1>
+          </div>
+          <div id="mathMiniCalc">
+            <div class="calc-panel math-mini-calc">
+              <div class="calc-top-expr" id="miniSubDisp"></div>
+              <div class="calc-screen-box">
+                <div class="calc-screen-rich" id="miniCalcDispRich" style="display:none;"></div>
+                <input class="calc-screen" id="miniCalcDisp" readonly="readonly" type="text" value="0" />
+              </div>
+              <div class="keys-grid">
+                <button class="k-btn k-num" onclick='miniPressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='miniPressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='miniPressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='miniPressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="miniPressBack()" type="button">Back</button>
+                <button class="k-btn k-num" onclick='miniPressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='miniPressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='miniPressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='miniPressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="miniPressAns()" type="button">Ans</button>
+                <button class="k-btn k-num" onclick='miniPressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='miniPressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='miniPressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='miniPressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="miniMemAdd()" type="button">M+</button>
+                <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
+                <button class="k-btn k-pm" onclick="miniPressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="miniPressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="miniPressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="miniPressEq()" type="button">=</button><button class="k-btn k-fn" id="miniMrBtn" onclick="miniMemMRorMC()" type="button">MR</button>
+              </div>
+              <div class="calc-history" id="miniCalcHistory"></div>
+            </div>
+            <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
+          </div>
         </div>
-        <div class="keys-grid">
-          <button class="k-btn k-num" onclick='miniPressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='miniPressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='miniPressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='miniPressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="miniPressBack()" type="button">Back</button>
-          <button class="k-btn k-num" onclick='miniPressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='miniPressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='miniPressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='miniPressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="miniPressAns()" type="button">Ans</button>
-          <button class="k-btn k-num" onclick='miniPressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='miniPressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='miniPressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='miniPressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="miniMemAdd()" type="button">M+</button>
-          <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
-          <button class="k-btn k-pm" onclick="miniPressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="miniPressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="miniPressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="miniPressEq()" type="button">=</button><button class="k-btn k-fn" id="miniMrBtn" onclick="miniMemMRorMC()" type="button">MR</button>
-        </div>
-        <div class="calc-history" id="miniCalcHistory"></div>
+        <div id="catSingleContent"></div>
       </div>
-      <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
-    </div>
 
-    <div id="mathSubgroups"></div>
-
-    <div class="cat-bottom-box">
-      <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
-        <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
-        <button type="submit">Search</button>
-        <div class="search-dropdown" id="sideSearchDropdown"></div>
-      </form>
-      <div id="sideQuickBox"></div>
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
     </div>
-  </main>
+  </div>
 
   <div id="ioFooterSlot"></div>
 
@@ -292,16 +287,16 @@
     function miniMemMRorMC() { if (!miniMrShowMC) { miniExpr = String(miniMemVal); miniJustEvaluated = false; syncMiniDisp(); miniMrShowMC = true; } else { miniMemVal = 0; miniMrShowMC = false; } updateMiniMrLabel(); }
 
     function renderSubgroups(catObj) {
-      const box = document.getElementById("mathSubgroups");
+      const box = document.getElementById("catSingleContent");
       const list = (catObj && Array.isArray(catObj.subgroups) && catObj.subgroups.length) ? catObj.subgroups : FALLBACK_CAT.subgroups;
       if (window.innerWidth >= 768) {
         const left = [], right = [];
         let lLoad = 0, rLoad = 0;
         for (const sg of list) { const w = 2 + (sg.items ? sg.items.length : 0); if (lLoad <= rLoad) { left.push(sg); lLoad += w; } else { right.push(sg); rLoad += w; } }
-        const colHtml = arr => `<div class="cat-col">${arr.map(sg => `<div><h2 class="cat-heading">${escapeHtml(sg.heading)}</h2><ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
-        box.innerHTML = `<div class="cat-grid">${colHtml(left)}${colHtml(right)}</div>`;
+        const colHtml = arr => `<div class="cat-col-stack">${arr.map(sg => `<div class="subgroup-box"><h2 class="subgroup-heading">${escapeHtml(sg.heading)}</h2><ul class="subgroup-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+        box.innerHTML = `<div class="subgroups-grid">${colHtml(left)}${colHtml(right)}</div>`;
       } else {
-        box.innerHTML = `<div class="cat-grid">${list.map(sg => `<div><h2 class="cat-heading">${escapeHtml(sg.heading)}</h2><ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+        box.innerHTML = `<div class="subgroups-grid">${list.map(sg => `<div class="subgroup-box"><h2 class="subgroup-heading">${escapeHtml(sg.heading)}</h2><ul class="subgroup-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
       }
       ensureOverrideLast();
     }
