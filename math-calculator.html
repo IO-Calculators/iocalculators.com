@@ -10,9 +10,6 @@
   <style id="ioIndexStyle"></style>
   <style id="ioCatOverrideStyle">
     .cat-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; width: 100%; }
-    .cat-sub { font-size: 17px; color: #222222; margin: 6px 0 16px; }
-    .math-mini-wrap { max-width: 440px; margin: 10px 0 16px; }
-    .math-below-calc-note { font-size: 17px; color: #111111; line-height: 1.45; margin: 10px 0 14px; }
     .cat-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
     .cat-col { display: flex; flex-direction: column; gap: 18px; }
     .cat-heading { font-size: 19px; font-weight: 800; color: #111111; margin: 0 0 8px; }
@@ -37,7 +34,26 @@
   <main class="cat-wrap">
     <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/math-calculator.html">math</a></div>
     <h1 class="cat-page-title">Math Calculators</h1>
-    <div class="math-mini-wrap" id="ioMiniCalcSlot"></div>
+
+    <div id="mathMiniCalc">
+      <div class="calc-panel math-mini-calc">
+        <div class="calc-top-expr" id="miniSubDisp"></div>
+        <div class="calc-screen-box">
+          <div class="calc-screen-rich" id="miniCalcDispRich" style="display:none;"></div>
+          <input class="calc-screen" id="miniCalcDisp" readonly="readonly" type="text" value="0" />
+        </div>
+        <div class="keys-grid">
+          <button class="k-btn k-num" onclick='miniPressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='miniPressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='miniPressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='miniPressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="miniPressBack()" type="button">Back</button>
+          <button class="k-btn k-num" onclick='miniPressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='miniPressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='miniPressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='miniPressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="miniPressAns()" type="button">Ans</button>
+          <button class="k-btn k-num" onclick='miniPressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='miniPressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='miniPressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='miniPressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="miniMemAdd()" type="button">M+</button>
+          <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
+          <button class="k-btn k-pm" onclick="miniPressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="miniPressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="miniPressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="miniPressEq()" type="button">=</button><button class="k-btn k-fn" id="miniMrBtn" onclick="miniMemMRorMC()" type="button">MR</button>
+        </div>
+        <div class="calc-history" id="miniCalcHistory"></div>
+      </div>
+      <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
+    </div>
+
     <div id="mathSubgroups"></div>
 
     <div class="cat-bottom-box">
@@ -63,70 +79,216 @@
     const FALLBACK_CAT = {
       id: "cat-math", slug: "math", route: "/math-calculator.html", subSlug: "math", title: "Math Calculators",
       subgroups: [
-        { heading: "Math", items: ["Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Triangle Calculator", "Standard Deviation Calculator", "Number Sequence Calculator", "Sample Size Calculator", "Probability Calculator", "Statistics Calculator", "Slope Calculator", "Area Calculator"] }
+        { heading: "Math", items: ["Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Percent Error Calculator", "Exponent Calculator", "Binary Calculator", "Hex Calculator", "Half-Life Calculator", "Quadratic Formula Calculator", "Log Calculator", "Ratio Calculator", "Root Calculator", "Least Common Multiple Calculator", "Greatest Common Factor Calculator", "Factor Calculator", "Rounding Calculator", "Matrix Calculator", "Scientific Notation Calculator", "Big Number Calculator", "Basic Calculator", "Average Calculator", "Number Sequence Calculator", "Slope Calculator", "Prime Factorization Calculator", "Common Factor Calculator", "Long Division Calculator", "P-value Calculator"] },
+        { heading: "Statistics", items: ["Standard Deviation Calculator", "Number Sequence Calculator", "Sample Size Calculator", "Probability Calculator", "Statistics Calculator", "Mean, Median, Mode, Range Calculator", "Permutation and Combination Calculator", "Z-score Calculator", "Confidence Interval Calculator"] },
+        { heading: "Geometry", items: ["Triangle Calculator", "Volume Calculator", "Slope Calculator", "Area Calculator", "Distance Calculator", "Circle Calculator", "Surface Area Calculator", "Pythagorean Theorem Calculator", "Right Triangle Calculator"] }
       ]
     };
 
     let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
     let currentCatObj = FALLBACK_CAT, allSearchItems = [];
-    let miniExpr = "", miniLastAns = 0, miniMemVal = 0, miniMrShowMC = false, miniHistory = [], miniJustEvaluated = false;
+    let miniExpr = "", miniLastAns = 0, miniMemVal = 0, miniMrShowMC = false, miniCalcHistoryList = [], miniJustEvaluated = false;
 
     function slugifyName(name) {
       if (EXACT_LINKS[name]) return EXACT_LINKS[name];
       return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
     }
-    function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function ensureOverrideLast() {
-      const ov = document.getElementById("ioCatOverrideStyle");
-      if (ov && ov.parentNode) ov.parentNode.appendChild(ov);
-    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
 
-    function evalMini(raw) {
-      if (!raw || !String(raw).trim()) return 0;
-      const clean = String(raw).replace(/×/g, "*").replace(/÷/g, "/");
-      if (/^[0-9+\-*/().eE\s]+$/.test(clean)) {
-        try {
-          const val = Function('"use strict"; return (' + clean + ');')();
-          return (typeof val === "number" && isFinite(val)) ? val : "Error";
-        } catch (e) { return "Error"; }
+    function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+    function formatExpHtml(raw) {
+      let s = String(raw || "");
+      s = s.replace(/<÷sup>/g, "</sup>").replace(/×10<sup>/g, " × 10<sup>");
+      s = s.replace(/\*1?e\+?(-?\d+)/gi, (_, expPart) => " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>");
+      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, (_, base, expPart) => base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, (_, base) => base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
+      s = s.replace(/\*/g, "×").replace(/\/(?![^<]*>)/g, "÷");
+      return s;
+    }
+    function formatSciScreenHtml(num) {
+      if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
+      const absN = Math.abs(num);
+      if (absN >= 1e15 || absN < 1e-12) {
+        const expStr = num.toExponential(12).split("e");
+        return expStr[0].replace(/\.?0+$/, "") + " ×10<sup>" + parseInt(expStr[1], 10) + "</sup>";
       }
-      return "Error";
+      return null;
     }
+    function formatPreciseNumber(num) {
+      if (typeof num !== "number" || !isFinite(num)) return "Error";
+      if (num === 0) return "0";
+      const absN = Math.abs(num);
+      if (absN >= 1e15 || absN < 1e-12) {
+        const expStr = num.toExponential(12).split("e");
+        return expStr[0].replace(/\.?0+$/, "") + "e" + parseInt(expStr[1], 10);
+      }
+      return Number(num.toPrecision(12)).toString();
+    }
+    function hasIncompleteOperator(raw) {
+      const s = String(raw || "").trim();
+      return !s || /[+\-*/^]$/.test(s) || /yroot\s*$/i.test(s) || /e[+-]?$/i.test(s);
+    }
+    function tokenizeMathExpr(exprStr) {
+      const s = String(exprStr || "").replace(/\s+/g, "").replace(/×/g, "*").replace(/÷/g, "/");
+      const tokens = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if ((ch >= "0" && ch <= "9") || ch === ".") {
+          const start = i;
+          let hasDot = false, hasExp = false;
+          while (i < s.length) {
+            const c = s[i];
+            if (c >= "0" && c <= "9") i++;
+            else if (c === "." && !hasDot && !hasExp) { hasDot = true; i++; }
+            else if ((c === "e" || c === "E") && !hasExp) {
+              hasExp = true; i++;
+              if (i < s.length && (s[i] === "+" || s[i] === "-")) i++;
+              if (i >= s.length || !(s[i] >= "0" && s[i] <= "9")) return null;
+            } else break;
+          }
+          const num = Number(s.slice(start, i));
+          if (!isFinite(num)) return null;
+          tokens.push({ type: "num", value: num });
+          continue;
+        }
+        if (s.slice(i, i + 5).toLowerCase() === "yroot") { tokens.push({ type: "op", value: "yroot" }); i += 5; continue; }
+        if ("+-*/^".indexOf(ch) !== -1) { tokens.push({ type: "op", value: ch }); i++; continue; }
+        if (ch === "(" || ch === ")") { tokens.push({ type: "paren", value: ch }); i++; continue; }
+        return null;
+      }
+      return tokens;
+    }
+    function parseMathExpression(exprStr) {
+      const tokens = tokenizeMathExpr(exprStr);
+      if (!tokens || !tokens.length) return "Error";
+      let pos = 0;
+      function parseExpr() {
+        let left = parseTerm(); if (left === null) return null;
+        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
+          const op = tokens[pos++].value, right = parseTerm(); if (right === null) return null;
+          left = op === "+" ? left + right : left - right;
+        }
+        return left;
+      }
+      function parseTerm() {
+        let left = parsePower(); if (left === null) return null;
+        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "*" || tokens[pos].value === "/")) {
+          const op = tokens[pos++].value, right = parsePower(); if (right === null) return null;
+          if (op === "/") { if (right === 0) return null; left = left / right; } else left = left * right;
+        }
+        return left;
+      }
+      function parsePower() {
+        let base = parseUnary(); if (base === null) return null;
+        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "^" || tokens[pos].value === "yroot")) {
+          const op = tokens[pos++].value, exp = parsePower(); if (exp === null) return null;
+          if (op === "^") base = Math.pow(base, exp);
+          else { if (exp === 0) return null; base = Math.pow(base, 1 / exp); }
+        }
+        return base;
+      }
+      function parseUnary() {
+        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
+          const op = tokens[pos++].value, v = parseUnary(); if (v === null) return null;
+          return op === "-" ? -v : v;
+        }
+        return parsePrimary();
+      }
+      function parsePrimary() {
+        if (pos >= tokens.length) return null;
+        const t = tokens[pos++];
+        if (t.type === "num") return t.value;
+        if (t.type === "paren" && t.value === "(") {
+          const v = parseExpr();
+          if (v === null || pos >= tokens.length || tokens[pos].type !== "paren" || tokens[pos].value !== ")") return null;
+          pos++; return v;
+        }
+        return null;
+      }
+      const result = parseExpr();
+      return (result === null || pos !== tokens.length || typeof result !== "number" || !isFinite(result)) ? "Error" : result;
+    }
+    function evalMathExpr(raw) { return (!raw || !String(raw).trim()) ? 0 : (hasIncompleteOperator(raw) ? "Error" : parseMathExpression(raw)); }
+    function computeLivePreview(raw) {
+      if (!raw || raw === "Error" || /^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim()) || hasIncompleteOperator(raw)) return null;
+      const r = evalMathExpr(raw);
+      return r === "Error" ? "Error" : r;
+    }
+    function setScreenValue(inputId, richId, rawVal, richHtml) {
+      const inp = document.getElementById(inputId), rich = document.getElementById(richId);
+      if (richHtml) { if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; } if (inp) inp.style.display = "none"; }
+      else { if (rich) { rich.style.display = "none"; rich.innerHTML = ""; } if (inp) { inp.style.display = "block"; inp.value = rawVal; } }
+    }
+    function isHistoryWorthyExpr(rawExp) { const s = String(rawExp || "").trim(); return !!s && !/^[+-]?\d+(\.\d+)?$/.test(s); }
+
     function syncMiniDisp() {
-      const inp = document.getElementById("miniCalcDisp"), sub = document.getElementById("miniSubDisp");
-      if (!inp) return;
-      if (sub) sub.textContent = miniJustEvaluated ? "" : miniExpr.replace(/\*/g, "×").replace(/\//g, "÷");
-      inp.value = miniExpr === "" ? "0" : miniExpr.replace(/\*/g, "×").replace(/\//g, "÷");
+      const sub = document.getElementById("miniSubDisp"); if (!sub) return;
+      if (miniExpr === "") { sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", "0", null); return; }
+      if (miniExpr === "Error") { sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null); return; }
+      const expChainMatch = miniExpr.match(/\*1?e\+?(-?\d*)$/i);
+      if (expChainMatch && !miniJustEvaluated) {
+        sub.innerHTML = formatExpHtml(miniExpr);
+        const val = expChainMatch[1] === "" ? evalMathExpr(miniExpr.replace(/\*1?e\+?$/i, "")) : evalMathExpr(miniExpr);
+        setScreenValue("miniCalcDisp", "miniCalcDispRich", val === "Error" ? "Error" : formatPreciseNumber(val), val === "Error" ? null : formatSciScreenHtml(val));
+        return;
+      }
+      const expMatch = miniExpr.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
+      if (expMatch && !miniJustEvaluated) {
+        sub.innerHTML = formatExpHtml(miniExpr);
+        if (expMatch[2] === "") setScreenValue("miniCalcDisp", "miniCalcDispRich", expMatch[1], null);
+        else { const liveExp = evalMathExpr(miniExpr); setScreenValue("miniCalcDisp", "miniCalcDispRich", liveExp === "Error" ? "Error" : formatPreciseNumber(liveExp), liveExp === "Error" ? null : formatSciScreenHtml(liveExp)); }
+        return;
+      }
+      const live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
+      if (live !== null) {
+        sub.innerHTML = formatExpHtml(miniExpr);
+        setScreenValue("miniCalcDisp", "miniCalcDispRich", live === "Error" ? "Error" : formatPreciseNumber(live), live === "Error" ? null : formatSciScreenHtml(live));
+      } else {
+        sub.textContent = "";
+        const numCheck = Number(miniExpr);
+        const richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(miniExpr)) ? formatSciScreenHtml(numCheck) : null;
+        setScreenValue("miniCalcDisp", "miniCalcDispRich", formatExprDisplay(miniExpr), richSci);
+      }
     }
+    function appendMiniHistory(expStr, resStr) {
+      const box = document.getElementById("miniCalcHistory"); if (!box) return;
+      miniCalcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
+      if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
+      box.innerHTML = miniCalcHistoryList.map(r => "<div onclick='loadMiniHistoryItem(\"" + String(r.res).replace(/"/g, "&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>").join("");
+    }
+    function loadMiniHistoryItem(v) { miniExpr = String(v); miniJustEvaluated = false; syncMiniDisp(); }
     function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0" || miniExpr === "Error") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else if (!/\.\d*$/.test(miniExpr)) miniExpr += "."; syncMiniDisp(); }
-    function miniPressOp(op) { if (!miniExpr || miniExpr === "Error") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[+\-*/]$/.test(miniExpr) ? miniExpr.slice(0, -1) + op : miniExpr + op; syncMiniDisp(); }
-    function miniPressExp() { if (!miniExpr || miniExpr === "Error") miniExpr = "0"; miniJustEvaluated = false; miniExpr += "e+"; syncMiniDisp(); }
-    function miniPressRnd() { miniExpr = String(Math.random()); miniJustEvaluated = true; syncMiniDisp(); }
+    function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { const p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length - 1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
+    function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0, -1) + op : miniExpr + op; syncMiniDisp(); }
+    function miniPressExp() {
+      if (miniExpr === "" || miniExpr === "Error") miniExpr = "0";
+      miniJustEvaluated = false;
+      if (/(\*1?e\+?$|e[\+\-]?$)/i.test(miniExpr)) return;
+      if (/e[\+\-]?\d+$/i.test(miniExpr)) { miniExpr += "*1e+"; syncMiniDisp(); return; }
+      miniExpr += "e+"; syncMiniDisp();
+    }
+    function miniPressRnd() { const r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); miniExpr = r || "0"; miniJustEvaluated = true; const sub = document.getElementById("miniSubDisp"); if (sub) sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", miniExpr, null); }
     function miniPressBack() { if (miniJustEvaluated || miniExpr === "Error") { miniExpr = ""; miniJustEvaluated = false; } else miniExpr = miniExpr.slice(0, -1); syncMiniDisp(); }
-    function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressAns() { miniExpr = String(miniLastAns); miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressSign() { if (!miniExpr || miniExpr === "0" || miniExpr === "Error") return; miniExpr = miniExpr.startsWith("-") ? miniExpr.slice(1) : "-" + miniExpr; syncMiniDisp(); }
+    function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; const s = document.getElementById("miniSubDisp"); if (s) s.textContent = ""; syncMiniDisp(); }
+    function miniPressAns() { const a = String(miniLastAns); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? a : miniExpr + a; miniJustEvaluated = false; syncMiniDisp(); }
+    function miniPressSign() { if (!miniExpr || miniExpr === "0" || miniExpr === "Error") return; miniJustEvaluated = false; miniExpr = miniExpr.startsWith("-") ? miniExpr.slice(1) : "-" + miniExpr; syncMiniDisp(); }
     function miniPressEq() {
       if (!miniExpr) return;
-      const res = evalMini(miniExpr);
-      const sub = document.getElementById("miniSubDisp");
-      if (res === "Error") { miniExpr = "Error"; miniJustEvaluated = true; syncMiniDisp(); return; }
-      const clean = Number(res.toPrecision(12)).toString();
-      if (sub) sub.textContent = miniExpr.replace(/\*/g, "×").replace(/\//g, "÷") + " =";
-      miniHistory.unshift(miniExpr.replace(/\*/g, "×").replace(/\//g, "÷") + " = " + clean);
-      if (miniHistory.length > 4) miniHistory.pop();
-      const hb = document.getElementById("miniCalcHistory");
-      if (hb) hb.innerHTML = miniHistory.map(x => "<div>" + escapeHtml(x) + "</div>").join("");
-      miniLastAns = res; miniExpr = clean; miniJustEvaluated = true;
-      const inp = document.getElementById("miniCalcDisp");
-      if (inp) inp.value = clean;
+      const rawExp = miniExpr, res = evalMathExpr(rawExp), sub = document.getElementById("miniSubDisp");
+      if (res === "Error") { miniExpr = "Error"; miniJustEvaluated = true; if (sub) sub.innerHTML = formatExpHtml(rawExp); setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null); return; }
+      const cleanRes = formatPreciseNumber(res);
+      miniLastAns = res;
+      if (isHistoryWorthyExpr(rawExp)) appendMiniHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
+      miniExpr = cleanRes; miniJustEvaluated = true;
+      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
+      setScreenValue("miniCalcDisp", "miniCalcDispRich", cleanRes, formatSciScreenHtml(res));
     }
     function updateMiniMrLabel() { const b = document.getElementById("miniMrBtn"); if (b) b.textContent = miniMrShowMC ? "MC" : "MR"; }
-    function miniMemAdd() { const v = evalMini(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; updateMiniMrLabel(); } }
-    function miniMemSub() { const v = evalMini(miniExpr || "0"); if (v !== "Error") { miniMemVal -= v; miniMrShowMC = false; updateMiniMrLabel(); } }
+    function miniMemAdd() { const v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; updateMiniMrLabel(); } }
+    function miniMemSub() { const v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal -= v; miniMrShowMC = false; updateMiniMrLabel(); } }
     function miniMemMRorMC() { if (!miniMrShowMC) { miniExpr = String(miniMemVal); miniJustEvaluated = false; syncMiniDisp(); miniMrShowMC = true; } else { miniMemVal = 0; miniMrShowMC = false; } updateMiniMrLabel(); }
 
     function renderSubgroups(catObj) {
@@ -135,10 +297,7 @@
       if (window.innerWidth >= 768) {
         const left = [], right = [];
         let lLoad = 0, rLoad = 0;
-        for (const sg of list) {
-          const w = 2 + (sg.items ? sg.items.length : 0);
-          if (lLoad <= rLoad) { left.push(sg); lLoad += w; } else { right.push(sg); rLoad += w; }
-        }
+        for (const sg of list) { const w = 2 + (sg.items ? sg.items.length : 0); if (lLoad <= rLoad) { left.push(sg); lLoad += w; } else { right.push(sg); rLoad += w; } }
         const colHtml = arr => `<div class="cat-col">${arr.map(sg => `<div><h2 class="cat-heading">${escapeHtml(sg.heading)}</h2><ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
         box.innerHTML = `<div class="cat-grid">${colHtml(left)}${colHtml(right)}</div>`;
       } else {
@@ -148,14 +307,12 @@
     }
 
     function renderIndexQuickBox(catObj) {
-      const box = document.getElementById("sideQuickBox");
-      if (!box) return;
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
       const flat = [];
       for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
-      const shortItems = flat.slice(0, 12);
       box.innerHTML =
         "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Math Calculators") + "</div>" +
-        "<div class='side-cat-cols'>" + shortItems.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
         "<div class='side-cat-more'><a href='/sitemap.html'>More " + escapeHtml(catObj.subSlug || "math") + " Calculators</a></div>" +
         "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html' class='active-side-link'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
     }
@@ -166,10 +323,8 @@
       for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
     }
     function showSearchDropdown(inputId, dropdownId) {
-      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId);
-      if (!inp || !drop) return;
-      const q = inp.value.trim().toLowerCase();
-      if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
       const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
       drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
       drop.classList.add("show");
@@ -189,10 +344,8 @@
       try {
         if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
         const ctx = ioFaviconCtx; if (!ctx) return;
-        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        const cx = 32, cy = 32, r = 30.8;
-        ctx.clearRect(0, 0, 64, 64);
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
         ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
         const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
         const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
@@ -225,7 +378,7 @@
       if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
       if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
       if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
-      if (bundle.miniCalc) document.getElementById("ioMiniCalcSlot").innerHTML = bundle.miniCalc;
+      if (bundle.miniCalc) document.getElementById("mathMiniCalc").innerHTML = bundle.miniCalc;
       document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-math"));
       if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
         rebuildSearchIndex(bundle.catsRaw);
@@ -264,7 +417,7 @@
           header: header ? header.outerHTML : "",
           drawer: drawer ? drawer.outerHTML : "",
           footer: footer ? footer.outerHTML : "",
-          miniCalc: miniCalc ? miniCalc.outerHTML : "",
+          miniCalc: miniCalc ? miniCalc.innerHTML : "",
           catsRaw
         };
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
