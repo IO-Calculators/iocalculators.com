@@ -537,14 +537,27 @@
 
     function formatExpHtml(raw) {
       var s = String(raw || "");
+      var tokens = [];
+      s = s.replace(/<[^>]+>/g, function(tag) {
+        var key = "\u0000T" + tokens.length + "\u0000";
+        tokens.push(tag);
+        return key;
+      });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
-        return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
+        var key = "\u0000T" + tokens.length + "\u0000";
+        tokens.push("<span class='exp-box-slot' aria-hidden='true'></span>");
+        return base + " × 10" + key;
       });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
         var cleanExp = String(expPart).replace(/^\+/, "");
-        return base + " × 10<sup>" + cleanExp + "</sup>";
+        var key = "\u0000T" + tokens.length + "\u0000";
+        tokens.push("<sup>" + cleanExp + "</sup>");
+        return base + " × 10" + key;
       });
       s = s.replace(/\*/g, "×").replace(/\//g, "÷");
+      for (var i = 0; i < tokens.length; i++) {
+        s = s.replace("\u0000T" + i + "\u0000", tokens[i]);
+      }
       return s;
     }
 
@@ -1169,7 +1182,7 @@
           el.value = "0";
         } else {
           var liveExp = computeLivePreview(exprVal);
-          el.value = liveExp !== null ? liveExp : exprVal;
+          el.value = liveExp !== null ? liveExp : formatPreciseNumber(evalMathExpr(exprVal));
         }
         return;
       }
@@ -1273,7 +1286,7 @@
           el.value = "0";
         } else {
           var liveExp = computeLivePreview(miniExpr);
-          el.value = liveExp !== null ? liveExp : miniExpr;
+          el.value = liveExp !== null ? liveExp : formatPreciseNumber(evalMathExpr(miniExpr));
         }
         return;
       }
