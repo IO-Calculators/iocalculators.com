@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sitemap - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
   <style>
     .sitemap-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
@@ -17,6 +20,7 @@
 </head>
 <body>
   <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
 
   <main class="sitemap-wrap">
     <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html">sitemap</a></div>
@@ -42,6 +46,100 @@
       { title: "Other Calculators", route: "/other-calculator.html", items: ["Age Calculator", "Date Calculator", "Time Calculator", "Sleep Calculator", "Tip Calculator", "Roman Numeral Converter"] }
     ];
 
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return {
+        hh: String(now.getHours()).padStart(2, "0"),
+        mm: String(now.getMinutes()).padStart(2, "0"),
+        ss: String(now.getSeconds()).padStart(2, "0"),
+        cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
+        hNum: now.getHours(),
+        mNum: now.getMinutes(),
+        sNum: now.getSeconds(),
+        ms: now.getMilliseconds()
+      };
+    }
+
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) {
+          ioFaviconCanvas = document.createElement("canvas");
+          ioFaviconCanvas.width = 64;
+          ioFaviconCanvas.height = 64;
+          ioFaviconCtx = ioFaviconCanvas.getContext("2d");
+        }
+        const ctx = ioFaviconCtx;
+        if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? "#ffffff" : "#141920";
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = dark ? "#cbd5e1" : "#384352";
+        ctx.stroke();
+
+        const smoothSec = tp.sNum + tp.ms / 1000;
+        const smoothMin = tp.mNum + smoothSec / 60;
+        const smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => {
+          const a = ang - Math.PI / 2;
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back);
+          ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+          ctx.lineWidth = w;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = col;
+          ctx.stroke();
+        };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+
+        const dataUrl = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = dataUrl;
+        });
+      } catch (e) {}
+    }
+
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH");
+      const mm = document.getElementById("ioClkMM");
+      const ss = document.getElementById("ioClkSS");
+      const cs = document.getElementById("ioClkCS");
+      const wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+
+    function startLiveClock() {
+      const step = () => {
+        const tp = getDeviceTimeParts();
+        renderHeaderClock24(tp);
+        if (ioLastSecTick !== tp.sNum) {
+          ioLastSecTick = tp.sNum;
+          updateLiveClockFavicon(tp);
+        }
+        ioRafId = window.requestAnimationFrame(step);
+      };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+
+    function toggleDrawer() {
+      const d = document.getElementById("drawerNav");
+      if (d) d.classList.toggle("open");
+    }
+
     function slugify(name) {
       if (name === "Age Calculator") return "/age-calculator.html";
       if (name === "Day Counter") return "/day-counter-calculator.html";
@@ -60,18 +158,24 @@
 
     async function syncFromIndex() {
       renderLinks(FALLBACK_CATS);
+      startLiveClock();
       try {
         const res = await fetch("/index.html", { cache: "no-store" });
         if (!res.ok) return;
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, "text/html");
 
-        const header = doc.querySelector("header.calc-header");
-        const footer = doc.querySelector("footer.site-footer");
         const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+
         if (styleEl) document.getElementById("ioIndexStyle").textContent = styleEl.textContent;
         if (header) document.getElementById("ioHeaderSlot").innerHTML = header.outerHTML;
+        if (drawer) document.getElementById("ioDrawerSlot").innerHTML = drawer.outerHTML;
         if (footer) document.getElementById("ioFooterSlot").innerHTML = footer.outerHTML;
+
+        startLiveClock();
 
         const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
         if (match) {
