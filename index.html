@@ -29,11 +29,12 @@
   </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; overflow-x: hidden; position: relative; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; position: relative; }
     a { color: #1b4f82; text-decoration: none; }
     a:hover { text-decoration: underline; color: #c81e1e; }
 
-    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; }
+    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; width: 100%; }
     .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; z-index: 2; }
     .menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
     .brand-title { font-size: 26.5px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0; line-height: 58px; }
@@ -90,7 +91,7 @@
     .search-dropdown a:hover { background: #e2eef9; text-decoration: none; }
     .search-dropdown .no-res { padding: 9px 10px; font-size: 14px; color: #555555; }
 
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 10px 14px 0 14px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 10px 14px 0 14px; width: 100%; }
 
     .top-calc-row { display: block; }
     .calc-left-col { width: 100%; max-width: 440px; margin: 0 auto; }
@@ -101,17 +102,21 @@
     .tab-btn { padding: 9px 18px; min-width: 105px; font-size: 16.5px; font-weight: bold; border: 1px solid #8f9aa5; border-bottom: none; background: #336699; color: #ffffff; cursor: pointer; border-radius: 3px 3px 0 0; text-align: center; }
     .tab-btn.active { background: #ebebeb; color: #000000; border-color: #8f9aa5; padding-bottom: 10px; margin-bottom: -1px; }
 
-    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 7px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; }
-    .calc-top-expr { font-size: 13px; font-weight: 600; color: #222222; text-align: right; min-height: 16px; line-height: 16px; padding: 0 3px 2px 3px; font-family: Arial, sans-serif; }
-    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 4px 8px; margin-bottom: 8px; }
-    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 27px; font-weight: 600; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; }
+    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 7px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
+    .calc-top-expr {
+      font-size: 13px; font-weight: 600; color: #222222; text-align: right;
+      min-height: 17px; line-height: 17px; padding: 0 3px 2px 3px;
+      font-family: Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 4px 8px; margin-bottom: 8px; overflow: hidden; }
+    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 27px; font-weight: 600; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .calc-body-unified { display: block; }
     .sci-panel { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
     .sci-panel.show { display: grid; }
     .k-sci { height: 40px; font-size: 14px; font-weight: 700; border: 1px solid #7d91a8; border-radius: 4px; cursor: pointer; background: linear-gradient(to bottom, #d4dfec 0%, #bdcde0 100%); color: #2b5b8c; min-width: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     .k-sci:hover { background: linear-gradient(to bottom, #c5d3e3 0%, #aec2da 100%); }
-    .k-sci:active { background: #14386b; color: #ffffff; border-color: #0c2447; }
+    .k-sci:active { background: #2b5b8c; color: #ffffff; border-color: #1c3f63; }
     .k-sci sup { font-size: 9px; }
     .deg-rad-box { grid-column: span 2; display: flex; align-items: center; justify-content: space-around; padding: 0 2px; font-size: 13px; font-weight: 700; color: #2b5b8c; min-width: 0; }
     .deg-rad-box label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
@@ -122,24 +127,24 @@
 
     .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-num:hover { background: #9ab0ca; }
-    .k-num:active { background: #8c8f94; color: #050505; border-color: #63666a; }
+    .k-num:active { background: #6b88ab; color: #ffffff; border-color: #4b6585; }
     .k-op { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
     .k-op:hover { background: #e8eef5; }
-    .k-op:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-op:active { background: #336699; color: #ffffff; border-color: #224466; }
     .k-fn { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; font-size: 14px; }
     .k-fn:hover { background: #e8eef5; }
-    .k-fn:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-fn:active { background: #d6e4f2; color: #003366; border-color: #5a7fa6; }
     .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
     .k-pm:hover { background: #e8eef5; }
-    .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-pm:active { background: #d6e4f2; color: #003366; border-color: #5a7fa6; }
     .k-ac { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-ac:hover { background: #9ab0ca; }
     .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-eq:hover { background: #9ab0ca; }
-    .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
+    .k-ac:active, .k-eq:active { background: #487322; color: #ffffff; border-color: #325216; }
 
     .calc-history { margin-top: 3px; text-align: right; font-size: 12px; color: #666666; line-height: 1.3; max-height: 44px; overflow-y: auto; padding-right: 2px; }
-    .calc-history div { cursor: pointer; }
+    .calc-history div { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-history div:hover { color: #003366; text-decoration: underline; }
 
     .sec-heading { display: block; text-align: center; font-size: 24px; font-weight: bold; color: #003366; margin: 18px 0 12px 0; }
@@ -226,8 +231,9 @@
 
     .side-cat-footer {
       background: #e8eef5;
-      border-top: 1px solid #c8d5e3;
-      padding: 12px 4px;
+      border-top: 1px solid #b8c9dc;
+      padding: 18px 8px;
+      min-height: 64px;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
@@ -236,18 +242,18 @@
       width: 100%;
     }
     .side-cat-footer a {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 900;
       color: #1b4f82;
       text-decoration: underline;
-      line-height: 1.1;
+      line-height: 1.2;
       white-space: nowrap;
-      letter-spacing: -0.4px;
-      padding: 0 2px;
+      letter-spacing: -0.3px;
+      padding: 8px 4px;
       flex: 0 1 auto;
     }
     .side-cat-footer a:hover { color: #c81e1e; }
-    .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 800; }
+    .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 900; }
 
     .info-page-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px 0; border-bottom: 2px solid #003366; padding-bottom: 10px; }
     .info-page-tab-btn { background: #e8eef5; color: #1b4f82; border: 1px solid #8ca3bd; border-radius: 3px; padding: 7px 14px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -549,6 +555,14 @@
     var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2";
 
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+    function formatPreciseNumber(num) {
+      if (typeof num !== "number" || !isFinite(num)) return "Error";
+      if (num === 0) return "0";
+      var absN = Math.abs(num);
+      if (absN >= 1e15 || absN < 1e-12) return num.toExponential(9).replace(/\.?0+e/, "e");
+      var str = Number(num.toPrecision(12)).toString();
+      return str;
+    }
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
     function getDeviceTimeParts() {
       var now = new Date();
@@ -967,7 +981,7 @@
           "</div>" +
           "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
             "<button type='button' class='auth-primary-btn' onclick='runGenericToolCalc(\"" + escapeHtmlText(calcName).replace(/"/g, "&quot;") + "\", \"" + catId + "\")'>Calculate</button>" +
-            "<button type='button' class='auth-secondary-btn' onclick='window.location.reload()'>Reload Calculator</button>" +
+            "<button type='button' class='auth-secondary-btn' onclick='showHomeView(event)'>Back to Home</button>" +
           "</div>" +
           "<div id='ioToolResultBox' class='tool-result-box'>Enter values and click <strong>Calculate</strong>.</div>" +
         "</div>" +
@@ -980,7 +994,7 @@
       var b = parseFloat(document.getElementById("ioToolValB").value) || 0;
       var res = (a * b) / 100;
       var box = document.getElementById("ioToolResultBox");
-      if (box) box.innerHTML = "<strong>Result:</strong> " + res.toLocaleString(undefined, { maximumFractionDigits: 6 }) + " <button type='button' class='io-result-save-btn' onclick='saveGenericToolResult(\"" + escapeHtmlText(calcName).replace(/"/g, "&quot;") + "\", \"" + catId + "\", \"" + res + "\")'>Save</button>";
+      if (box) box.innerHTML = "<strong>Result:</strong> " + formatPreciseNumber(res) + " <button type='button' class='io-result-save-btn' onclick='saveGenericToolResult(\"" + escapeHtmlText(calcName).replace(/"/g, "&quot;") + "\", \"" + catId + "\", \"" + res + "\")'>Save</button>";
     }
 
     function saveGenericToolResult(calcName, catId, resVal) {
@@ -1219,35 +1233,16 @@
 
     function refreshCurrentPage(e) {
       if (e) e.preventDefault();
-      if (currentPageMode === "category" && activeCategoryObj) openCategoryPage(activeCategoryObj.id, null, true);
-      else if (currentPageMode === "tool" && currentCalcName) openCalculatorTool(currentCalcName, activeCategoryObj ? activeCategoryObj.id : "cat-other", null, true);
-      else if (currentPageMode === "sitemap") openAllCalculatorsPage(null, true);
-      else if (currentPageMode === "legal") openLegalPagesHub(currentLegalTab, null, true);
-      else if (currentPageMode === "account") openAccountHub(currentAuthTab, null, true);
-      else showHomeView(null, true);
+      showHomeView(null, false);
     }
 
     function routeByPathname(path, skipPush) {
-      var p = (path || "/").toLowerCase().replace(/\/+$/, "") || "/";
-      p = p.replace(/^\/p\//, "/");
-      if (p === "/" || p === "/index.html") { showHomeView(null, skipPush); return; }
-      if (p === "/sitemap.html") { openAllCalculatorsPage(null, skipPush); return; }
-      if (p === "/sign-in.html") { openAccountHub("signin", null, skipPush); return; }
-      if (p === "/sign-up.html") { openAccountHub("signup", null, skipPush); return; }
-      if (p === "/forgot-password.html") { openAccountHub("forgot", null, skipPush); return; }
-      if (legalPageMap[p]) { openLegalPagesHub(legalPageMap[p], null, skipPush); return; }
-      for (var c = 0; c < catsData.length; c++) {
-        if (catsData[c].route.toLowerCase() === p) { openCategoryPage(catsData[c].id, null, skipPush); return; }
-        var items = getFlatCategoryItems(catsData[c]);
-        for (var i = 0; i < items.length; i++) {
-          if (slugifyName(items[i]).toLowerCase() === p) { openCalculatorTool(items[i], catsData[c].id, null, skipPush); return; }
-        }
-      }
+      // Always open Home on initial load / refresh as requested
       showHomeView(null, skipPush);
     }
 
-    window.addEventListener("popstate", function() { routeByPathname(window.location.pathname, true); });
-    routeByPathname(window.location.pathname, true);
+    window.addEventListener("popstate", function() { showHomeView(null, true); });
+    showHomeView(null, true);
 
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
     function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
@@ -1265,7 +1260,7 @@
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
       s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
       var res = (new Function("return (" + s + ");"))();
-      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Math.round(res * 1e12) / 1e12;
+      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Number(res.toPrecision(12));
     }
 
     function computeLivePreview(raw) {
@@ -1280,31 +1275,18 @@
       try {
         var r = evalMathExpr(balanced);
         if (r === "Error" || typeof r !== "number" || !isFinite(r)) return null;
-        return String(r);
+        return formatPreciseNumber(r);
       } catch (e) { return null; }
     }
 
     function syncDisp() {
       var el = document.getElementById("calcDisp"), sub = document.getElementById("subDisp");
       if (!el || !sub) return;
-      if (exprVal === "") {
-        sub.textContent = "";
-        el.value = "0";
-        return;
-      }
-      if (exprVal === "Error") {
-        sub.textContent = "";
-        el.value = "Error";
-        return;
-      }
+      if (exprVal === "") { sub.textContent = ""; el.value = "0"; return; }
+      if (exprVal === "Error") { sub.textContent = ""; el.value = "Error"; return; }
       var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
-      if (live !== null) {
-        sub.textContent = formatExprDisplay(exprVal);
-        el.value = live;
-      } else {
-        sub.textContent = "";
-        el.value = formatExprDisplay(exprVal);
-      }
+      if (live !== null) { sub.textContent = formatExprDisplay(exprVal); el.value = live; }
+      else { sub.textContent = ""; el.value = formatExprDisplay(exprVal); }
     }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
@@ -1324,7 +1306,7 @@
     function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
     function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
     function pressExp() { if (exprVal === "" || exprVal === "Error") exprVal = "1"; mainJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(exprVal)) exprVal += "e+"; syncDisp(); }
-    function pressRnd() { var r = String(Math.random()); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? r : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + r : exprVal + r); mainJustEvaluated = false; syncDisp(); }
+    function pressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); exprVal = r || "0"; mainJustEvaluated = true; var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp"); if (sub) sub.textContent = ""; if (el) el.value = exprVal; }
     function pressBack() { if (mainJustEvaluated || exprVal === "Error") { exprVal = ""; mainJustEvaluated = false; } else exprVal = exprVal.slice(0,-1); syncDisp(); }
     function pressAC() { exprVal = ""; mainJustEvaluated = false; var s = document.getElementById("subDisp"); if (s) s.textContent = ""; syncDisp(); }
     function pressAns() { var a = String(lastAns); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? a : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + a : exprVal + a); mainJustEvaluated = false; syncDisp(); }
@@ -1346,7 +1328,9 @@
       if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
       var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
       switch (op) {
-        case "sin": out = Math.sin(rad); break; case "cos": out = Math.cos(rad); break; case "tan": out = Math.tan(rad); break;
+        case "sin": out = (angleMode === "deg" && cur % 180 === 0) ? 0 : Math.sin(rad); break;
+        case "cos": out = (angleMode === "deg" && Math.abs(cur) % 180 === 90) ? 0 : Math.cos(rad); break;
+        case "tan": if (angleMode === "deg" && Math.abs(cur) % 180 === 90) { exprVal = "Error"; syncDisp(); return; } out = Math.tan(rad); break;
         case "asin": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.asin(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
         case "acos": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.acos(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
         case "atan": out = Math.atan(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
@@ -1359,21 +1343,23 @@
         case "pct": out = cur / 100; break;
         case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
       }
-      var cleanOut = Math.round(out * 1e12) / 1e12;
+      var cleanOut = formatPreciseNumber(out);
+      if (cleanOut === "Error") { exprVal = "Error"; syncDisp(); return; }
       appendHistory(op + "(" + baseRaw + ")", cleanOut);
-      lastAns = cleanOut; exprVal = String(cleanOut); mainJustEvaluated = true;
+      lastAns = Number(cleanOut); exprVal = cleanOut; mainJustEvaluated = true;
       var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp");
       if (sub) sub.textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
-      if (el) el.value = String(cleanOut);
+      if (el) el.value = cleanOut;
     }
     function pressEq() {
       if (!exprVal) return;
       var rawExp = exprVal, res = evalMathExpr(rawExp);
       if (res === "Error") { exprVal = "Error"; mainJustEvaluated = true; syncDisp(); return; }
-      lastAns = res; appendHistory(rawExp, res); exprVal = String(res); mainJustEvaluated = true;
+      var cleanRes = formatPreciseNumber(res);
+      lastAns = res; appendHistory(rawExp, cleanRes); exprVal = cleanRes; mainJustEvaluated = true;
       var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp");
       if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
-      if (el) el.value = String(res);
+      if (el) el.value = cleanRes;
     }
     function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
     function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; updateMrBtnLabel(); } }
@@ -1400,7 +1386,7 @@
     function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { var p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length-1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
     function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0,-1) + op : miniExpr + op; syncMiniDisp(); }
     function miniPressExp() { if (miniExpr === "" || miniExpr === "Error") miniExpr = "1"; miniJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(miniExpr)) miniExpr += "e+"; syncMiniDisp(); }
-    function miniPressRnd() { var r = String(Math.random()); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? r : miniExpr + r; miniJustEvaluated = false; syncMiniDisp(); }
+    function miniPressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); miniExpr = r || "0"; miniJustEvaluated = true; var sub = document.getElementById("miniSubDisp"), el = document.getElementById("miniCalcDisp"); if (sub) sub.textContent = ""; if (el) el.value = miniExpr; }
     function miniPressBack() { if (miniJustEvaluated || miniExpr === "Error") { miniExpr = ""; miniJustEvaluated = false; } else miniExpr = miniExpr.slice(0,-1); syncMiniDisp(); }
     function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; var s = document.getElementById("miniSubDisp"); if (s) s.textContent = ""; syncMiniDisp(); }
     function miniPressAns() { var a = String(miniLastAns); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? a : miniExpr + a; miniJustEvaluated = false; syncMiniDisp(); }
@@ -1409,10 +1395,11 @@
       if (!miniExpr) return;
       var rawExp = miniExpr, res = evalMathExpr(rawExp);
       if (res === "Error") { miniExpr = "Error"; miniJustEvaluated = true; syncMiniDisp(); return; }
-      miniLastAns = res; appendMiniHistory(rawExp, res); miniExpr = String(res); miniJustEvaluated = true;
+      var cleanRes = formatPreciseNumber(res);
+      miniLastAns = res; appendMiniHistory(rawExp, cleanRes); miniExpr = cleanRes; miniJustEvaluated = true;
       var sub = document.getElementById("miniSubDisp"), el = document.getElementById("miniCalcDisp");
       if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
-      if (el) el.value = String(res);
+      if (el) el.value = cleanRes;
     }
     function updateMiniMrLabel() { var b = document.getElementById("miniMrBtn"); if (b) b.textContent = miniMrShowMC ? "MC" : "MR"; }
     function miniMemAdd() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; updateMiniMrLabel(); } }
