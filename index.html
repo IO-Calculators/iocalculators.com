@@ -549,26 +549,26 @@
         tokens.push(tag);
         return key;
       });
-      s = s.replace(/\*(1?e\+?)/gi, function(_, expTag) {
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push(" × 10<span class='exp-box-slot' aria-hidden='true'></span>");
-        return key;
-      });
       s = s.replace(/\*(1?e\+?(-?\d+))/gi, function(_, full, expPart) {
         var cleanExp = String(expPart).replace(/^\+/, "");
         var key = "\u0000T" + tokens.length + "\u0000";
         tokens.push(" × 10<sup>" + cleanExp + "</sup>");
         return key;
       });
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
+      s = s.replace(/\*(1?e\+?)/gi, function() {
         var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push("<span class='exp-box-slot' aria-hidden='true'></span>");
-        return base + " × 10" + key;
+        tokens.push(" × 10<span class='exp-box-slot' aria-hidden='true'></span>");
+        return key;
       });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
         var cleanExp = String(expPart).replace(/^\+/, "");
         var key = "\u0000T" + tokens.length + "\u0000";
         tokens.push("<sup>" + cleanExp + "</sup>");
+        return base + " × 10" + key;
+      });
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
+        var key = "\u0000T" + tokens.length + "\u0000";
+        tokens.push("<span class='exp-box-slot' aria-hidden='true'></span>");
         return base + " × 10" + key;
       });
       s = s.replace(/\*/g, "×").replace(/\//g, "÷");
@@ -1174,13 +1174,20 @@
     }
     function setAngleMode(mode) { angleMode = mode; syncDisp(); }
 
-    function evalMathExpr(raw) {
-      if (!raw || !raw.trim()) return 0;
-      var s = raw.replace(/×/g, "*").replace(/÷/g, "/");
+    function normalizeEvalString(raw) {
+      var s = String(raw || "").replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
       s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
-      s = s.replace(/\*(1?e\+?)$/gi, "");
-      s = s.replace(/e\+?$/i, "e+0");
+      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) { return "*Math.pow(10," + expPart + ")"; });
+      s = s.replace(/\*1?e\+?$/gi, "");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) { return "(" + base + "*Math.pow(10," + expPart + "))"; });
+      s = s.replace(/e\+?$/i, "*1");
+      return s;
+    }
+
+    function evalMathExpr(raw) {
+      if (!raw || !raw.trim()) return 0;
+      var s = normalizeEvalString(raw);
       var res = (new Function("return (" + s + ");"))();
       return (typeof res !== "number" || !isFinite(res)) ? "Error" : Number(res.toPrecision(12));
     }
@@ -1192,7 +1199,8 @@
       var openCnt = (balanced.match(/\(/g) || []).length - (balanced.match(/\)/g) || []).length;
       if (openCnt < 0) return null;
       for (var i = 0; i < openCnt; i++) balanced += ")";
-      balanced = balanced.replace(/\*(1?e\+?)$/gi, "");
+      balanced = balanced.replace(/\*1?e\+?$/gi, "");
+      balanced = balanced.replace(/e\+?$/i, "");
       balanced = balanced.replace(/[\+\-\*\/\^]+$/i, "");
       if (!balanced) return null;
       try {
@@ -1229,10 +1237,7 @@
         } else {
           var liveNum = computeLivePreview(exprVal);
           if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-          else {
-            var rHtml = formatSciScreenHtml(liveNum);
-            setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveNum), rHtml);
-          }
+          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
         }
         return;
       }
@@ -1245,10 +1250,7 @@
         } else {
           var liveExp = computeLivePreview(exprVal);
           if (liveExp === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-          else {
-            var rHtml2 = formatSciScreenHtml(liveExp);
-            setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), rHtml2);
-          }
+          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
         }
         return;
       }
@@ -1256,10 +1258,7 @@
       if (live !== null) {
         sub.innerHTML = formatExpHtml(exprVal);
         if (live === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-        else {
-          var rHtml3 = formatSciScreenHtml(live);
-          setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), rHtml3);
-        }
+        else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
       } else {
         sub.textContent = "";
         setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), null);
@@ -1283,7 +1282,7 @@
     function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
     function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
     function pressExp() {
-      if (exprVal === "" || exprVal === "Error") exprVal = "1";
+      if (exprVal === "" || exprVal === "Error") exprVal = "0";
       mainJustEvaluated = false;
       if (/(\*1?e\+?$|e[\+\-]?$)/i.test(exprVal)) return;
       if (/e[\+\-]?\d+$/i.test(exprVal)) { exprVal += "*1e+"; syncDisp(); return; }
@@ -1403,7 +1402,7 @@
     function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { var p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length-1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
     function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0,-1) + op : miniExpr + op; syncMiniDisp(); }
     function miniPressExp() {
-      if (miniExpr === "" || miniExpr === "Error") miniExpr = "1";
+      if (miniExpr === "" || miniExpr === "Error") miniExpr = "0";
       miniJustEvaluated = false;
       if (/(\*1?e\+?$|e[\+\-]?$)/i.test(miniExpr)) return;
       if (/e[\+\-]?\d+$/i.test(miniExpr)) { miniExpr += "*1e+"; syncMiniDisp(); return; }
