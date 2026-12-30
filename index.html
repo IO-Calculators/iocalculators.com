@@ -537,57 +537,31 @@
     var activeCategoryObj = null, currentPageMode = "home", currentCalcName = "", currentLegalTab = "about", currentAuthTab = "signin";
 
     var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
-    var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2";
+    var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2";
 
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
 
     function formatExpHtml(raw) {
       var s = String(raw || "");
-      var tokens = [];
-      s = s.replace(/<[^>]+>/g, function(tag) {
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push(tag);
-        return key;
+      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) {
+        return " × 10<sup>" + expPart.replace(/^\+/, "") + "</sup>";
       });
-      s = s.replace(/\*(1?e\+?(-?\d+))/gi, function(_, full, expPart) {
-        var cleanExp = String(expPart).replace(/^\+/, "");
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push(" × 10<sup>" + cleanExp + "</sup>");
-        return key;
-      });
-      s = s.replace(/\*(1?e\+?)/gi, function() {
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push(" × 10<span class='exp-box-slot' aria-hidden='true'></span>");
-        return key;
-      });
+      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
       s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
-        var cleanExp = String(expPart).replace(/^\+/, "");
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push("<sup>" + cleanExp + "</sup>");
-        return base + " × 10" + key;
+        return base + " × 10<sup>" + expPart.replace(/^\+/, "") + "</sup>";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
-        var key = "\u0000T" + tokens.length + "\u0000";
-        tokens.push("<span class='exp-box-slot' aria-hidden='true'></span>");
-        return base + " × 10" + key;
+        return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
       });
-      s = s.replace(/\*/g, "×").replace(/\//g, "÷");
-      for (var i = 0; i < tokens.length; i++) {
-        s = s.replace("\u0000T" + i + "\u0000", tokens[i]);
-      }
-      return s;
+      return s.replace(/\*/g, "×").replace(/\//g, "÷");
     }
 
     function formatSciScreenHtml(num) {
-      if (typeof num !== "number" || !isFinite(num)) return null;
-      if (num === 0) return null;
+      if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
       var absN = Math.abs(num);
       if (absN >= 1e15 || absN < 1e-12) {
-        var expStr = num.toExponential(9);
-        var parts = expStr.split("e");
-        var coeff = parts[0].replace(/\.?0+$/, "");
-        var expNum = String(parseInt(parts[1], 10));
-        return coeff + " ×10<sup>" + expNum + "</sup>";
+        var expStr = num.toExponential(9).split("e");
+        return expStr[0].replace(/\.?0+$/, "") + " ×10<sup>" + parseInt(expStr[1], 10) + "</sup>";
       }
       return null;
     }
@@ -598,6 +572,62 @@
       var absN = Math.abs(num);
       if (absN >= 1e15 || absN < 1e-12) return num.toExponential(9).replace(/\.?0+e/, "e");
       return Number(num.toPrecision(12)).toString();
+    }
+
+    function safeEval(exprStr) {
+      var s = String(exprStr || "").replace(/\s+/g, "");
+      if (!s) return 0;
+      s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, "($1*(10**($2)))");
+      s = s.replace(/(\d+(?:\.\d+)?)e[+-]?$/gi, "$1");
+      s = s.replace(/\^/g, "**");
+      if (!/^[0-9+\-*/().*eE]+$/.test(s)) return "Error";
+      try {
+        var open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+        if (open < 0) return "Error";
+        for (var i = 0; i < open; i++) s += ")";
+        s = s.replace(/[+\-*/]+$/, "");
+        if (!s) return 0;
+        var res = (new Function("return (" + s + ");"))();
+        if (typeof res !== "number" || !isFinite(res)) return "Error";
+        return Number(res.toPrecision(12));
+      } catch (e) {
+        return "Error";
+      }
+    }
+
+    function evalMathExpr(raw) {
+      if (!raw || !raw.trim()) return 0;
+      var s = String(raw).replace(/×/g, "*").replace(/÷/g, "/");
+      s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_, a, b) {
+        return "Math.pow(" + a + ",1/(" + b + "))";
+      });
+      if (s.indexOf("Math.pow") !== -1) {
+        s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, "($1*Math.pow(10,$2))");
+        s = s.replace(/\^/g, ",");
+        try {
+          var r = (new Function("return (" + s + ");"))();
+          return (typeof r !== "number" || !isFinite(r)) ? "Error" : Number(r.toPrecision(12));
+        } catch (e) { return "Error"; }
+      }
+      return safeEval(s);
+    }
+
+    function computeLivePreview(raw) {
+      if (!raw || raw === "Error") return null;
+      if (/^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim())) return null;
+      var r = evalMathExpr(raw);
+      return (r === "Error") ? "Error" : r;
+    }
+
+    function setScreenValue(inputId, richId, rawVal, richHtml) {
+      var inp = document.getElementById(inputId), rich = document.getElementById(richId);
+      if (richHtml) {
+        if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; }
+        if (inp) inp.style.display = "none";
+      } else {
+        if (rich) { rich.style.display = "none"; rich.innerHTML = ""; }
+        if (inp) { inp.style.display = "block"; inp.value = rawVal; }
+      }
     }
 
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
@@ -1174,53 +1204,6 @@
     }
     function setAngleMode(mode) { angleMode = mode; syncDisp(); }
 
-    function normalizeEvalString(raw) {
-      var s = String(raw || "").replace(/×/g, "*").replace(/÷/g, "/");
-      s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
-      s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
-      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) { return "*Math.pow(10," + expPart + ")"; });
-      s = s.replace(/\*1?e\+?$/gi, "");
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) { return "(" + base + "*Math.pow(10," + expPart + "))"; });
-      s = s.replace(/e\+?$/i, "*1");
-      return s;
-    }
-
-    function evalMathExpr(raw) {
-      if (!raw || !raw.trim()) return 0;
-      var s = normalizeEvalString(raw);
-      var res = (new Function("return (" + s + ");"))();
-      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Number(res.toPrecision(12));
-    }
-
-    function computeLivePreview(raw) {
-      if (!raw || raw === "Error") return null;
-      if (/^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim())) return null;
-      var balanced = raw;
-      var openCnt = (balanced.match(/\(/g) || []).length - (balanced.match(/\)/g) || []).length;
-      if (openCnt < 0) return null;
-      for (var i = 0; i < openCnt; i++) balanced += ")";
-      balanced = balanced.replace(/\*1?e\+?$/gi, "");
-      balanced = balanced.replace(/e\+?$/i, "");
-      balanced = balanced.replace(/[\+\-\*\/\^]+$/i, "");
-      if (!balanced) return null;
-      try {
-        var r = evalMathExpr(balanced);
-        if (r === "Error" || typeof r !== "number" || !isFinite(r)) return "Error";
-        return r;
-      } catch (e) { return "Error"; }
-    }
-
-    function setScreenValue(inputId, richId, rawVal, richHtml) {
-      var inp = document.getElementById(inputId), rich = document.getElementById(richId);
-      if (richHtml) {
-        if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; }
-        if (inp) inp.style.display = "none";
-      } else {
-        if (rich) { rich.style.display = "none"; rich.innerHTML = ""; }
-        if (inp) { inp.style.display = "block"; inp.value = rawVal; }
-      }
-    }
-
     function syncDisp() {
       var sub = document.getElementById("subDisp");
       if (!sub) return;
@@ -1229,11 +1212,9 @@
       var expChainMatch = exprVal.match(/\*1?e\+?(-?\d*)$/i);
       if (expChainMatch && !mainJustEvaluated) {
         sub.innerHTML = formatExpHtml(exprVal);
-        var expDigits = expChainMatch[1];
-        if (expDigits === "") {
-          var prevNum = computeLivePreview(exprVal);
-          var prevRich = (prevNum !== null && prevNum !== "Error") ? formatSciScreenHtml(prevNum) : null;
-          setScreenValue("calcDisp", "calcDispRich", prevNum === "Error" ? "Error" : (prevNum !== null ? formatPreciseNumber(prevNum) : "0"), prevRich);
+        if (expChainMatch[1] === "") {
+          var prevNum = computeLivePreview(exprVal.replace(/\*1?e\+?$/i, ""));
+          setScreenValue("calcDisp", "calcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", null);
         } else {
           var liveNum = computeLivePreview(exprVal);
           if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
@@ -1244,10 +1225,8 @@
       var expMatch = exprVal.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
       if (expMatch && !mainJustEvaluated) {
         sub.innerHTML = formatExpHtml(exprVal);
-        var expDigits2 = expMatch[2];
-        if (expDigits2 === "") {
-          setScreenValue("calcDisp", "calcDispRich", "0", null);
-        } else {
+        if (expMatch[2] === "") setScreenValue("calcDisp", "calcDispRich", expMatch[1], null);
+        else {
           var liveExp = computeLivePreview(exprVal);
           if (liveExp === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
           else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
@@ -1296,13 +1275,7 @@
     function pressSign() {
       if (!exprVal || exprVal === "0" || exprVal === "Error") return;
       mainJustEvaluated = false;
-      var m = exprVal.match(/(.*?)([0-9\.]+(?:e[\+\-]?[0-9]+)?)$/i);
-      if (m) {
-        if (m[1].endsWith("(-")) exprVal = m[1].slice(0,-2) + m[2];
-        else if (m[1].endsWith("-")) exprVal = m[1].slice(0,-1) + "+" + m[2];
-        else if (m[1].endsWith("+")) exprVal = m[1].slice(0,-1) + "-" + m[2];
-        else exprVal = m[1] + "(-" + m[2] + ")";
-      } else exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
+      exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
       syncDisp();
     }
     function sciUnary(op) {
@@ -1321,7 +1294,7 @@
         case "sqrt": if (cur < 0) { exprVal = "Error"; syncDisp(); return; } out = Math.sqrt(cur); break;
         case "cbrt": out = Math.cbrt(cur); break;
         case "ln": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log(cur); break;
-        case "log": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log10 ? Math.log10(cur) : Math.log(cur) / Math.LN10; break;
+        case "log": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log10(cur); break;
         case "inv": if (cur === 0) { exprVal = "Error"; syncDisp(); return; } out = 1 / cur; break;
         case "pct": out = cur / 100; break;
         case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
@@ -1357,11 +1330,9 @@
       var expChainMatch = miniExpr.match(/\*1?e\+?(-?\d*)$/i);
       if (expChainMatch && !miniJustEvaluated) {
         sub.innerHTML = formatExpHtml(miniExpr);
-        var expDigits = expChainMatch[1];
-        if (expDigits === "") {
-          var prevNum = computeLivePreview(miniExpr);
-          var prevRich = (prevNum !== null && prevNum !== "Error") ? formatSciScreenHtml(prevNum) : null;
-          setScreenValue("miniCalcDisp", "miniCalcDispRich", prevNum === "Error" ? "Error" : (prevNum !== null ? formatPreciseNumber(prevNum) : "0"), prevRich);
+        if (expChainMatch[1] === "") {
+          var prevNum = computeLivePreview(miniExpr.replace(/\*1?e\+?$/i, ""));
+          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", null);
         } else {
           var liveNum = computeLivePreview(miniExpr);
           if (liveNum === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
@@ -1372,8 +1343,7 @@
       var expMatch = miniExpr.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
       if (expMatch && !miniJustEvaluated) {
         sub.innerHTML = formatExpHtml(miniExpr);
-        var expDigits2 = expMatch[2];
-        if (expDigits2 === "") setScreenValue("miniCalcDisp", "miniCalcDispRich", "0", null);
+        if (expMatch[2] === "") setScreenValue("miniCalcDisp", "miniCalcDispRich", expMatch[1], null);
         else {
           var liveExp = computeLivePreview(miniExpr);
           if (liveExp === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
