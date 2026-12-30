@@ -27,12 +27,12 @@
   <style>
     .cat-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
     .breadcrumb-bar { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
-    .cat-page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 12px; }
-    .cat-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 16px 0 10px; border-radius: 2px; text-decoration: none; }
-    .cat-sub { font-size: 17px; font-weight: 700; color: #003366; margin: 14px 0 6px; }
-    .cat-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 768px) { .menu-btn { display: none; } .drawer-nav { display: none !important; } .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
-    .cat-list a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
+    .cat-page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 6px; }
+    .cat-intro { font-size: 17px; color: #222; margin-bottom: 14px; }
+    .cat-sub { font-size: 18px; font-weight: 700; color: #000; margin: 16px 0 8px; }
+    .cat-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 768px) { .menu-btn { display: none; } .drawer-nav { display: none !important; } .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 36px; } }
+    .cat-list a { color: #1b4f82; text-decoration: underline; font-size: 18px; }
   </style>
 </head>
 <body>
@@ -55,8 +55,9 @@
   </div>
 
   <main class="cat-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html">sitemap</a> / <span>financial</span></div>
+    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/financial-calculator.html">financial</a></div>
     <h1 class="cat-page-title">Financial Calculators</h1>
+    <p class="cat-intro">The following is a complete list of our financial calculators.</p>
     <div id="financialLinks"></div>
   </main>
 
@@ -67,18 +68,9 @@
   <script>
     const CACHE_KEY = "io_index_sync_v1";
     const FALLBACK_FINANCIAL = [
-      {
-        heading: "Mortgage and Real Estate",
-        items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Loan Calculator"]
-      },
-      {
-        heading: "Investment and Retirement",
-        items: ["Compound Interest Calculator", "Interest Calculator", "Investment Calculator", "Retirement Calculator", "401K Calculator", "ROI Calculator", "Savings Calculator"]
-      },
-      {
-        heading: "Tax, Debt and Auto",
-        items: ["Income Tax Calculator", "Salary Calculator", "Sales Tax Calculator", "Auto Loan Calculator", "Credit Card Calculator", "Debt Payoff Calculator"]
-      }
+      { heading: "Mortgage and Real Estate", items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Loan Calculator"] },
+      { heading: "Investment and Retirement", items: ["Compound Interest Calculator", "Interest Calculator", "Investment Calculator", "Retirement Calculator", "401K Calculator", "ROI Calculator", "Savings Calculator"] },
+      { heading: "Tax, Debt and Auto", items: ["Income Tax Calculator", "Salary Calculator", "Sales Tax Calculator", "Auto Loan Calculator", "Credit Card Calculator", "Debt Payoff Calculator"] }
     ];
 
     let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
@@ -146,12 +138,10 @@
     }
 
     function renderFinancial(subgroups) {
-      document.getElementById("financialLinks").innerHTML =
-        `<a class="cat-bar" href="/financial-calculator.html">Financial Calculators</a>` +
-        (subgroups || []).map(sg => `
-          <div class="cat-sub">${sg.heading}</div>
-          <ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}</ul>
-        `).join("");
+      document.getElementById("financialLinks").innerHTML = (subgroups || []).map(sg => `
+        <div class="cat-sub">${sg.heading}</div>
+        <ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}</ul>
+      `).join("");
     }
 
     function applyBundle(bundle) {
@@ -168,12 +158,7 @@
     async function fastSyncFinancial() {
       renderFinancial(FALLBACK_FINANCIAL);
       startLiveClock();
-
-      try {
-        const cached = sessionStorage.getItem(CACHE_KEY);
-        if (cached) applyBundle(JSON.parse(cached));
-      } catch (e) {}
-
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
       try {
         const res = await fetch("/index.html");
         if (!res.ok) return;
@@ -183,11 +168,9 @@
         const header = doc.querySelector("header.calc-header");
         const drawer = doc.querySelector("nav.drawer-nav");
         const footer = doc.querySelector("footer.site-footer");
-
         let catsRaw = null;
         const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
         if (match) catsRaw = Function('"use strict"; return (' + match[1] + ');')();
-
         const bundle = {
           style: styleEl ? styleEl.textContent : "",
           header: header ? header.outerHTML : "",
