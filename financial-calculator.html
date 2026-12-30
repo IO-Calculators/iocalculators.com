@@ -2,318 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Financial Calculators - IO Calculators</title>
-  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
-  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
-  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
-  <script type="text/javascript">
-    (function cleanUrlEarly() {
-      try {
-        var loc = window.location;
-        var pathAndSearch = (loc.pathname || "/") + (loc.search || "");
-        if (pathAndSearch.indexOf("?m=1") !== -1 || pathAndSearch.indexOf("&m=1") !== -1) {
-          pathAndSearch = pathAndSearch.replace(/([?&])m=1(&|$)/, function(m, sep, end) {
-            if (sep === "?" && end === "&") return "?";
-            if (sep === "?" && end === "") return "";
-            return end === "&" ? "&" : "";
-          });
-        }
-        var cleanHash = (loc.hash || "").indexOf("#time=") === 0 ? "" : (loc.hash || "");
-        var targetUrl = pathAndSearch + cleanHash;
-        if (window.history && window.history.replaceState && (loc.pathname + loc.search + loc.hash) !== targetUrl) {
-          window.history.replaceState({}, document.title, targetUrl);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <style id="ioIndexStyle"></style>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; position: relative; }
-    a { color: #1b4f82; text-decoration: none; }
-    a:hover { text-decoration: underline; color: #c81e1e; }
-
-    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; width: 100%; }
-    .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; z-index: 2; }
-    .menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
-    .brand-title { font-size: 26.5px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0; line-height: 58px; }
-    .brand-title a { color: #ffffff; text-decoration: none; display: inline-flex; align-items: baseline; }
-    .brand-io { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #b8dcff; letter-spacing: 0.3px; margin-right: 3px; }
-    .brand-calc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #ffffff; letter-spacing: 0.1px; }
-
-    .header-live-clock {
-      display: inline-flex; align-items: center; background: transparent;
-      border-top: 2.5px solid #b8dcff; border-left: 2.5px solid #b8dcff;
-      border-right: 2.5px solid #ffffff; border-bottom: 2.5px solid #ffffff;
-      border-radius: 3px; padding: 0 6px; height: 33px;
-      font-family: Georgia, "Times New Roman", serif; font-style: italic;
-      font-size: 23.5px; font-weight: 700; color: #ffffff; letter-spacing: 0.1px;
-      line-height: 1; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
-    }
-    .header-live-clock .io-colon { display: inline-block; color: #b8dcff; opacity: 1; transition: opacity 0.12s linear; margin: 0 0.5px; }
-    .header-live-clock.colon-off .io-colon { opacity: 0.15; }
-    .header-live-clock .io-cs { color: #b8dcff; }
-
-    .desk-top-nav { display: none; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; height: 100%; }
-    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; white-space: nowrap; }
-    .desk-top-nav a.active-tab { background: #5a8d2c; color: #ffffff; }
-    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 5px 12px; margin-left: auto; }
-
-    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
-    .drawer-nav.open { display: block; }
-    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; font-weight: 500; }
-
-    .search-wrapper { position: relative; margin-top: 8px; }
-    .drawer-search { display: flex; align-items: center; gap: 10px; width: 100%; }
-    .drawer-search input { flex: 1; height: 38px; padding: 4px 8px; font-size: 15px; border: 1px solid #336699; border-radius: 2px; background: #ffffff; color: #000000; outline: none; }
-    .drawer-search button { height: 38px; background: #336699; color: #ffffff; border: 1px solid #264d73; border-radius: 2px; padding: 0 14px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .search-dropdown { display: none; position: absolute; top: 39px; left: 0; width: 100%; max-height: 260px; overflow-y: auto; background: #ffffff; border: 1px solid #336699; z-index: 80; }
-    .search-dropdown.show { display: block; }
-    .search-dropdown a { display: block; padding: 9px 10px; font-size: 15px; color: #003366; border-bottom: 1px solid #e6e6e6; background: #ffffff; }
-
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 10px 14px 0 14px; width: 100%; }
-    .cat-single-view { display: block; padding: 2px 0 0 0; }
-    .breadcrumb-bar { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
-    .cat-page-title { font-size: 26px; font-weight: 800; color: #003366; margin-bottom: 6px; line-height: 1.2; }
-    .cat-page-title a { color: #003366; text-decoration: none; cursor: pointer; }
-    .cat-page-title a:hover { text-decoration: underline; color: #c81e1e; }
-    .cat-page-sub { font-size: 16px; color: #222222; margin-bottom: 16px; line-height: 1.4; }
-
-    .subgroups-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .cat-col-stack { display: flex; flex-direction: column; gap: 18px; }
-    .subgroup-heading { font-size: 18px; font-weight: 800; color: #111111; margin: 0 0 8px 0; }
-    .subgroup-list { list-style: none; }
-    .subgroup-list li { margin: 0 0 8px 0; font-size: 18px; line-height: 1.45; }
-    .subgroup-list li a { color: #1b4f82; text-decoration: underline; }
-    .subgroup-list li a:hover { color: #c81e1e; }
-
-    .cat-page-sidebar { margin-top: 18px; margin-bottom: 8px; }
-    .side-search-form { display: flex; gap: 6px; position: relative; margin-bottom: 12px; }
-    .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; }
-    .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; }
-    .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; }
-    .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; }
-    .side-cat-cols a { font-size: 15.5px; font-weight: 700; color: #1b4f82; text-decoration: underline; }
-    .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 17px; }
-    .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 800; }
-    .side-cat-footer { background: #e8eef5; border-top: 1px solid #b8c9dc; padding: 14px 8px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .side-cat-footer a { font-size: 16px; font-weight: 900; color: #1b4f82; text-decoration: underline; }
-    .side-cat-footer a.active-side-link { color: #2b7a1f; }
-
-    .site-footer { background: #e6e6e6; margin-top: 18px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; }
-    .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
-    .footer-links-row a { color: #1b4f82; text-decoration: underline; }
-    .footer-copy-line { margin-top: 10px; }
-
-    @media (min-width: 768px) {
-      .wrap { max-width: 1280px; padding: 12px 22px 0 22px; }
-      .menu-btn, .drawer-nav { display: none; }
-      .calc-header { justify-content: flex-start; padding: 0 24px 0 36px; gap: 18px; }
-      .brand-title { font-size: 32px; }
-      .header-live-clock { font-size: 27px; height: 35px; }
-      .desk-top-nav { display: flex; }
-      .desk-signin-link { display: inline-block; }
-      .cat-page-layout { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; }
-      .cat-page-main { flex: 1; min-width: 0; }
-      .cat-page-sidebar { flex: 0 0 360px; width: 360px; margin-top: 14px; }
-      .subgroups-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 38px; }
-    }
+    .cat-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
+    .cat-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 16px 0 10px; border-radius: 2px; }
+    .cat-sub { font-size: 17px; font-weight: 700; color: #003366; margin: 14px 0 6px; }
+    .cat-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 768px) { .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
+    .cat-list a { color: #1b4f82; text-decoration: underline; font-size: 17px; }
   </style>
 </head>
 <body>
-  <header class="calc-header">
-    <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
-    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
-    <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
-    <nav class="desk-top-nav" id="deskTopNav">
-      <a class="active-tab" href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>Financial</a>
-      <a href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
-      <a href="/math-calculator.html">Math</a>
-      <a href="/other-calculator.html">Other</a>
-    </nav>
-    <a class="desk-signin-link" href="/my-account/">Sign In</a>
-  </header>
+  <div id="ioHeaderSlot"></div>
 
-  <nav class="drawer-nav" id="drawerNav">
-    <a href="/">Home</a>
-    <a href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>Financial Calculators</a>
-    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
-    <a href="/math-calculator.html">Math Calculators</a>
-    <a href="/other-calculator.html">Other Calculators</a>
-    <a href="/sitemap.html">All Calculators</a>
-    <a href="/my-account/">Sign In</a>
-    <div class="search-wrapper">
-      <form class="drawer-search" onsubmit='handleSearchSubmit(event, "calcSearchInput", "searchDropdown")'>
-        <input autocomplete="off" id="calcSearchInput" oninput='showSearchDropdown("calcSearchInput", "searchDropdown")' placeholder="Search calculators..." type="text" />
-        <button type="submit">Search</button>
-      </form>
-      <div class="search-dropdown" id="searchDropdown"></div>
-    </div>
-  </nav>
+  <main class="cat-wrap">
+    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/sitemap.html">sitemap</a> / <span>financial</span></div>
+    <h1 class="cat-page-title">Financial Calculators</h1>
+    <div id="financialLinks"></div>
+  </main>
 
-  <div class="wrap">
-    <div class="cat-single-view active" id="singleCategoryView">
-      <div class="cat-page-layout">
-        <div class="cat-page-main">
-          <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>financial</a></div>
-          <h1 class="cat-page-title" id="catPageTitle"><a href="/financial-calculator.html" onclick='openCategoryPage("cat-financial", event)'>Financial Calculators</a></h1>
-          <div class="cat-page-sub" id="catPageSub">The following is a complete list of our financial calculators.</div>
-          <div id="catSingleContent"></div>
-        </div>
+  <div id="ioFooterSlot"></div>
 
-        <aside class="cat-page-sidebar" id="catPageSidebar">
-          <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
-            <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
-            <button type="submit">Search</button>
-            <div class="search-dropdown" id="sideSearchDropdown"></div>
-          </form>
-          <div id="sideQuickBox"></div>
-        </aside>
-      </div>
-    </div>
-  </div>
+  <script>
+    const FALLBACK_FINANCIAL = [
+      {
+        heading: "Mortgage and Real Estate",
+        items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Loan Calculator"]
+      },
+      {
+        heading: "Investment and Retirement",
+        items: ["Compound Interest Calculator", "Interest Calculator", "Investment Calculator", "Retirement Calculator", "401K Calculator", "ROI Calculator", "Savings Calculator"]
+      },
+      {
+        heading: "Tax, Debt and Auto",
+        items: ["Income Tax Calculator", "Salary Calculator", "Sales Tax Calculator", "Auto Loan Calculator", "Credit Card Calculator", "Debt Payoff Calculator"]
+      }
+    ];
 
-  <footer class="site-footer">
-    <div class="footer-links-row">
-      <a href="/about-us.html">about us</a>
-      <span>|</span>
-      <a href="/terms.html">terms of use</a>
-      <span>|</span>
-      <a href="/privacy-policy.html">privacy policy</a>
-      <span>|</span>
-      <a href="/account-policy.html">account policy</a>
-      <span>|</span>
-      <a href="/sitemap.html">sitemap</a>
-      <span>|</span>
-      <a href="/">iocalculators.com</a>
-    </div>
-    <div class="footer-copy-line">&#169; 2020 - <span id="autoFooterYear">2026</span> <a href="/">IO Calculators</a></div>
-  </footer>
-
-  <script type="text/javascript">
-    var exactPageLinks = {
-      "Age Calculator": "/age-calculator.html",
-      "Scientific Calculator": "/scientific-calculator.html",
-      "Day Counter": "/day-counter-calculator.html",
-      "Day Counter Calculator": "/day-counter-calculator.html"
-    };
-
-    var financialCat = {
-      id: "cat-financial",
-      slug: "financial",
-      route: "/financial-calculator.html",
-      subSlug: "financial",
-      title: "Financial Calculators",
-      subgroups: [
-        { heading: "Mortgage and Real Estate", items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Debt-to-Income Ratio Calculator", "Real Estate Calculator", "Refinance Calculator", "Rental Property Calculator", "APR Calculator", "FHA Loan Calculator", "VA Mortgage Calculator", "Home Equity Loan Calculator", "HELOC Calculator", "Down Payment Calculator", "Rent vs. Buy Calculator", "Canadian Mortgage Calculator", "Mortgage Calculator UK", "Mortgage Amortization Calculator"] },
-        { heading: "Retirement", items: ["Retirement Calculator", "401K Calculator", "Pension Calculator", "Social Security Calculator", "Annuity Calculator", "Annuity Payout Calculator", "Roth IRA Calculator", "IRA Calculator", "RMD Calculator"] },
-        { heading: "Tax and Salary", items: ["Income Tax Calculator", "Salary Calculator", "Marriage Tax Calculator", "Estate Tax Calculator", "Take-Home-Paycheck Calculator"] },
-        { heading: "Auto", items: ["Auto Loan Calculator", "Cash Back or Low Interest Calculator", "Auto Lease Calculator"] },
-        { heading: "Investment", items: ["Interest Calculator", "Investment Calculator", "Finance Calculator", "Compound Interest Calculator", "Interest Rate Calculator", "Savings Calculator", "Simple Interest Calculator", "CD Calculator", "Bond Calculator", "Mutual Fund Calculator", "Average Return Calculator", "IRR Calculator", "ROI Calculator", "Payback Period Calculator", "Present Value Calculator", "Future Value Calculator", "Percent Off Calculator"] },
-        { heading: "Other", items: ["Loan Calculator", "Payment Calculator", "Currency Calculator", "Inflation Calculator", "Sales Tax Calculator", "Credit Card Calculator", "Credit Cards Payoff Calculator", "Debt Payoff Calculator", "Debt Consolidation Calculator", "Repayment Calculator", "Student Loan Calculator", "College Cost Calculator", "VAT Calculator", "Depreciation Calculator", "Margin Calculator", "Discount Calculator", "Business Loan Calculator", "Personal Loan Calculator", "Boat Loan Calculator", "Lease Calculator", "Budget Calculator", "Commission Calculator"] }
-      ]
-    };
-
-    function slugifyName(name) {
-      if (exactPageLinks[name]) return exactPageLinks[name];
-      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    function slugify(name) {
+      if (name === "Age Calculator") return "/age-calculator.html";
+      if (name === "Day Counter") return "/day-counter-calculator.html";
+      return "/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
     }
 
-    function renderFinancialPage() {
-      var isDesk = window.innerWidth >= 768;
-      var sgs = financialCat.subgroups;
-      var html = "";
-      if (isDesk) {
-        var leftArr = [], rightArr = [], leftLoad = 0, rightLoad = 0;
-        for (var i = 0; i < sgs.length; i++) {
-          var w = 2 + sgs[i].items.length;
-          if (leftLoad <= rightLoad) { leftArr.push(sgs[i]); leftLoad += w; } else { rightArr.push(sgs[i]); rightLoad += w; }
+    function renderFinancial(subgroups) {
+      const box = document.getElementById("financialLinks");
+      box.innerHTML =
+        `<a class="cat-bar" href="/financial-calculator.html">Financial Calculators</a>` +
+        subgroups.map(sg => `
+          <div class="cat-sub">${sg.heading}</div>
+          <ul class="cat-list">
+            ${(sg.items || []).map(nm => `<li><a href="${slugify(nm)}">${nm}</a></li>`).join("")}
+          </ul>
+        `).join("");
+    }
+
+    async function syncFromIndex() {
+      renderFinancial(FALLBACK_FINANCIAL);
+      try {
+        const res = await fetch("/index.html", { cache: "no-store" });
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+
+        const header = doc.querySelector("header.calc-header");
+        const footer = doc.querySelector("footer.site-footer");
+        const styleEl = doc.querySelector("head style");
+        if (styleEl) document.getElementById("ioIndexStyle").textContent = styleEl.textContent;
+        if (header) document.getElementById("ioHeaderSlot").innerHTML = header.outerHTML;
+        if (footer) document.getElementById("ioFooterSlot").innerHTML = footer.outerHTML;
+
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        if (match) {
+          const catsData = Function('"use strict"; return (' + match[1] + ');')();
+          const fin = catsData.find(c => c.id === "cat-financial" || c.slug === "financial");
+          if (fin && Array.isArray(fin.subgroups)) renderFinancial(fin.subgroups);
         }
-        var renderCol = function(colList) {
-          var h = "<div class='cat-col-stack'>";
-          for (var j = 0; j < colList.length; j++) {
-            h += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + colList[j].heading + "</h2><ul class='subgroup-list'>";
-            for (var k = 0; k < colList[j].items.length; k++) {
-              var it = colList[j].items[k];
-              h += "<li><a href='" + slugifyName(it) + "'>" + it + "</a></li>";
-            }
-            h += "</ul></div>";
-          }
-          return h + "</div>";
-        };
-        html = "<div class='subgroups-grid'>" + renderCol(leftArr) + renderCol(rightArr) + "</div>";
-      } else {
-        html = "<div class='subgroups-grid'>";
-        for (var m = 0; m < sgs.length; m++) {
-          html += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + sgs[m].heading + "</h2><ul class='subgroup-list'>";
-          for (var n = 0; n < sgs[m].items.length; n++) {
-            var mItem = sgs[m].items[n];
-            html += "<li><a href='" + slugifyName(mItem) + "'>" + mItem + "</a></li>";
-          }
-          html += "</ul></div>";
-        }
-        html += "</div>";
-      }
-      var content = document.getElementById("catSingleContent");
-      if (content) content.innerHTML = html;
-
-      var flat = sgs.reduce(function(acc, sg) { return acc.concat(sg.items); }, []);
-      var sideHtml = "<div class='side-cat-box'><div class='side-cat-header'>" + financialCat.title + "</div><div class='side-cat-cols'>";
-      for (var j = 0; j < Math.min(12, flat.length); j++) {
-        var fullName = flat[j], label = fullName.replace(" Calculator", "");
-        sideHtml += "<a href='" + slugifyName(fullName) + "'>" + label + "</a>";
-      }
-      sideHtml += "</div><div class='side-cat-more'><a href='/sitemap.html'>More financial Calculators</a></div>";
-      sideHtml += "<div class='side-cat-footer'><a class='active-side-link' href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
-      var sideBox = document.getElementById("sideQuickBox");
-      if (sideBox) sideBox.innerHTML = sideHtml;
+      } catch (e) {}
     }
 
-    function openCategoryPage(catId, e) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      if (window.location.pathname !== "/financial-calculator.html") {
-        window.location.href = "/financial-calculator.html";
-        return;
-      }
-      renderFinancialPage();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
-    function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
-
-    var allItems = financialCat.subgroups.reduce(function(acc, sg) { return acc.concat(sg.items); }, []);
-    function showSearchDropdown(inputId, dropdownId) {
-      var inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
-      var q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
-      var matches = allItems.filter(function(it) { return it.toLowerCase().indexOf(q) !== -1; }).slice(0, 10);
-      drop.innerHTML = matches.map(function(it) { return "<a href='" + slugifyName(it) + "'>" + it + "</a>"; }).join("");
-      drop.classList.add("show");
-    }
-    function handleSearchSubmit(e, inputId) {
-      e.preventDefault();
-      var q = (document.getElementById(inputId).value || "").trim().toLowerCase(); if (!q) return;
-      var hit = allItems.find(function(it) { return it.toLowerCase().indexOf(q) !== -1; });
-      if (hit) window.location.href = slugifyName(hit);
-    }
-
-    renderFinancialPage();
-    window.addEventListener("resize", renderFinancialPage);
-
-    (function tickClock() {
-      var now = new Date();
-      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS");
-      if (hh) hh.textContent = String(now.getHours()).padStart(2, "0");
-      if (mm) mm.textContent = String(now.getMinutes()).padStart(2, "0");
-      if (ss) ss.textContent = String(now.getSeconds()).padStart(2, "0");
-      if (cs) cs.textContent = String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0");
-      requestAnimationFrame(tickClock);
-    })();
-    var yr = document.getElementById("autoFooterYear");
-    if (yr) yr.textContent = String(new Date().getFullYear());
+    syncFromIndex();
   </script>
 </body>
 </html>
