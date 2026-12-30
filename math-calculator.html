@@ -127,7 +127,7 @@
                 <button class="k-btn k-num" onclick='miniPressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='miniPressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='miniPressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='miniPressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="miniPressBack()" type="button">Back</button>
                 <button class="k-btn k-num" onclick='miniPressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='miniPressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='miniPressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='miniPressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="miniPressAns()" type="button">Ans</button>
                 <button class="k-btn k-num" onclick='miniPressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='miniPressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='miniPressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='miniPressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="miniMemAdd()" type="button">M+</button>
-                <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
+                <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick='miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
                 <button class="k-btn k-pm" onclick="miniPressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="miniPressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="miniPressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="miniPressEq()" type="button">=</button><button class="k-btn k-fn" id="miniMrBtn" onclick="miniMemMRorMC()" type="button">MR</button>
               </div>
               <div class="calc-history" id="miniCalcHistory"></div>
@@ -400,10 +400,11 @@
       const box = document.getElementById("sideQuickBox"); if (!box) return;
       const flat = [];
       for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/math-calculator.html";
       box.innerHTML =
         "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Math Calculators") + "</div>" +
         "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
-        "<div class='side-cat-more'><a href='/sitemap.html'>More " + escapeHtml(catObj.subSlug || "math") + " Calculators</a></div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "' onclick='window.scrollTo(0,0);window.location.reload();return false;'>More " + escapeHtml(catObj.subSlug || "math") + " Calculators</a></div>" +
         "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html' class='active-side-link'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
     }
 
