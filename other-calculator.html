@@ -211,13 +211,14 @@
       const flat = [];
       for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
       const shortItems = flat.slice(0, 12);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
       box.innerHTML =
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
           "<div class='side-cat-cols'>" +
             shortItems.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") +
           "</div>" +
-          "<div class='side-cat-more'><a href='/sitemap.html'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+          "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "' onclick='window.scrollTo(0,0);window.location.reload();return false;'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
           "<div class='side-cat-footer'>" +
             "<a href='/financial-calculator.html'>Financial</a>" +
             "<a href='/fitness-and-health-calculator.html'>Fitness and Health</a>" +
