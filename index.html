@@ -1164,9 +1164,9 @@
       if (!balanced) return null;
       try {
         var r = evalMathExpr(balanced);
-        if (r === "Error" || typeof r !== "number" || !isFinite(r)) return null;
+        if (r === "Error" || typeof r !== "number" || !isFinite(r)) return "Error";
         return formatPreciseNumber(r);
-      } catch (e) { return null; }
+      } catch (e) { return "Error"; }
     }
 
     function syncDisp() {
@@ -1212,7 +1212,14 @@
     function pressBinaryOp(op) { if (exprVal === "" || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
     function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
     function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
-    function pressExp() { if (exprVal === "" || exprVal === "Error") exprVal = "1"; mainJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(exprVal)) exprVal += "e+"; syncDisp(); }
+    function pressExp() {
+      if (exprVal === "" || exprVal === "Error") exprVal = "1";
+      mainJustEvaluated = false;
+      if (/e[\+\-]?$/i.test(exprVal)) return;
+      if (/e[\+\-]?\d+$/i.test(exprVal)) { exprVal += "*1e+"; syncDisp(); return; }
+      exprVal += "e+";
+      syncDisp();
+    }
     function pressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); exprVal = r || "0"; mainJustEvaluated = true; var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp"); if (sub) sub.textContent = ""; if (el) el.value = exprVal; }
     function pressBack() { if (mainJustEvaluated || exprVal === "Error") { exprVal = ""; mainJustEvaluated = false; } else exprVal = exprVal.slice(0,-1); syncDisp(); }
     function pressAC() { exprVal = ""; mainJustEvaluated = false; var s = document.getElementById("subDisp"); if (s) s.textContent = ""; syncDisp(); }
@@ -1309,7 +1316,14 @@
     function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0" || miniExpr === "Error") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
     function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { var p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length-1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
     function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0,-1) + op : miniExpr + op; syncMiniDisp(); }
-    function miniPressExp() { if (miniExpr === "" || miniExpr === "Error") miniExpr = "1"; miniJustEvaluated = false; if (!/e[\+\-]?[0-9]*$/i.test(miniExpr)) miniExpr += "e+"; syncMiniDisp(); }
+    function miniPressExp() {
+      if (miniExpr === "" || miniExpr === "Error") miniExpr = "1";
+      miniJustEvaluated = false;
+      if (/e[\+\-]?$/i.test(miniExpr)) return;
+      if (/e[\+\-]?\d+$/i.test(miniExpr)) { miniExpr += "*1e+"; syncMiniDisp(); return; }
+      miniExpr += "e+";
+      syncMiniDisp();
+    }
     function miniPressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); miniExpr = r || "0"; miniJustEvaluated = true; var sub = document.getElementById("miniSubDisp"), el = document.getElementById("miniCalcDisp"); if (sub) sub.textContent = ""; if (el) el.value = miniExpr; }
     function miniPressBack() { if (miniJustEvaluated || miniExpr === "Error") { miniExpr = ""; miniJustEvaluated = false; } else miniExpr = miniExpr.slice(0,-1); syncMiniDisp(); }
     function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; var s = document.getElementById("miniSubDisp"); if (s) s.textContent = ""; syncMiniDisp(); }
