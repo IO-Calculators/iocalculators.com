@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sitemap - IO Calculators</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #111111; line-height: 1.5; }
+    .site-header { background: #003366; color: #ffffff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .site-header a { color: #ffffff; text-decoration: none; font-weight: 700; }
+    .brand { font-family: Georgia, serif; font-style: italic; font-size: 24px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 36px; }
+    h1 { color: #003366; font-size: 28px; margin-bottom: 8px; }
+    .sub { color: #444444; margin-bottom: 20px; }
+    .cat-bar { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 22px 0 12px; border-radius: 2px; }
+    .cat-bar a { color: #ffffff; text-decoration: none; }
+    .calc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; }
+    .calc-list a { color: #1b4f82; text-decoration: underline; }
+    .calc-list a:hover { color: #c81e1e; }
+    .pages-box { background: #f4f7fa; border: 1px solid #c8d5e3; padding: 14px 16px; border-radius: 4px; margin-top: 24px; }
+    .pages-box h2 { color: #003366; font-size: 19px; margin-bottom: 10px; }
+    .pages-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; }
+    .pages-list a { color: #1b4f82; text-decoration: underline; }
+    footer { background: #e6e6e6; text-align: center; padding: 16px; margin-top: 28px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">IO Calculators</a>
+    <nav class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/financial-calculator.html">Financial</a>
+      <a href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a href="/math-calculator.html">Math</a>
+      <a href="/other-calculator.html">Other</a>
+      <a href="/about-us.html">About Us</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>IO Calculators Sitemap</h1>
+    <p class="sub">Complete directory of 4 calculator categories, 209 calculators, and core account/info pages.</p>
+
+    <div class="pages-box">
+      <h2>Main &amp; Account Pages</h2>
+      <ul class="pages-list">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/financial-calculator.html">Financial Calculators</a></li>
+        <li><a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a></li>
+        <li><a href="/math-calculator.html">Math Calculators</a></li>
+        <li><a href="/other-calculator.html">Other Calculators</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/about-us.html">About Us</a></li>
+        <li><a href="/about-us.html#terms">Terms of Use</a></li>
+        <li><a href="/about-us.html#privacy">Privacy Policy</a></li>
+        <li><a href="/my-account/sign-in.php">Sign In</a></li>
+        <li><a href="/my-account/create-account.php">Create Account</a></li>
+        <li><a href="/my-account/forget.php">Forgot Password</a></li>
+      </ul>
+    </div>
+
+    <div id="sitemapCategories"></div>
+  </main>
+
+  <footer>&copy; 2020 - 2026 IO Calculators</footer>
+
+  <script>
+    var groups = [
+      {
+        title: "Financial Calculators",
+        route: "/financial-calculator.html",
+        folder: "financial",
+        items: [
+          "Mortgage Calculator","Auto Loan Calculator","Payment Calculator","Amortization Calculator","Currency Calculator",
+          "Finance Calculator","Income Tax Calculator","Salary Calculator","Interest Rate Calculator","House Affordability Calculator",
+          "Rent Calculator","Estate Tax Calculator","Social Security Calculator","Annuity Payout Calculator","Credit Cards Payoff Calculator",
+          "Debt Consolidation Calculator","Student Loan Calculator","Simple Interest Calculator","Bond Calculator","IRA Calculator",
+          "VAT Calculator","Auto Lease Calculator","Average Return Calculator","Discount Calculator","Debt-to-Income Ratio Calculator",
+          "Take-Home-Paycheck Calculator","Boat Loan Calculator","Refinance Calculator","Rental Property Calculator","ROI Calculator",
+          "FHA Loan Calculator","Down Payment Calculator","Payback Period Calculator","Future Value Calculator","Mortgage Calculator UK",
+          "Mortgage Amortization Calculator","Loan Calculator","Interest Calculator","Retirement Calculator","Investment Calculator",
+          "Inflation Calculator","Mortgage Payoff Calculator","Compound Interest Calculator","401K Calculator","Sales Tax Calculator",
+          "Savings Calculator","Marriage Tax Calculator","Pension Calculator","Annuity Calculator","Credit Card Calculator",
+          "Debt Payoff Calculator","Repayment Calculator","College Cost Calculator","CD Calculator","Roth IRA Calculator",
+          "RMD Calculator","Cash Back or Low Interest Calculator","Depreciation Calculator","Margin Calculator","Business Loan Calculator",
+          "Real Estate Calculator","Personal Loan Calculator","Lease Calculator","Budget Calculator","IRR Calculator",
+          "APR Calculator","VA Mortgage Calculator","Rent vs. Buy Calculator","Present Value Calculator","Commission Calculator",
+          "Canadian Mortgage Calculator","Percent Off Calculator"
+        ]
+      },
+      {
+        title: "Fitness and Health Calculators",
+        route: "/fitness-and-health-calculator.html",
+        folder: "fitness-and-health",
+        items: [
+          "BMI Calculator","Body Fat Calculator","Macro Calculator","Pregnancy Calculator","Pregnancy Conception Calculator",
+          "Pace Calculator","Carbohydrate Calculator","Healthy Weight Calculator","One Rep Max Calculator","Protein Calculator",
+          "TDEE Calculator","Conception Calculator","GFR Calculator","Body Surface Area Calculator","Anorexic BMI Calculator",
+          "Overweight Calculator","Calorie Calculator","BMR Calculator","Ideal Weight Calculator","Pregnancy Weight Gain Calculator",
+          "Due Date Calculator","Army Body Fat Calculator","Lean Body Mass Calculator","Calories Burned Calculator","Target Heart Rate Calculator",
+          "Fat Intake Calculator","Ovulation Calculator","Period Calculator","Body Type Calculator","BAC Calculator",
+          "Weight Watcher Points Calculator"
+        ]
+      },
+      {
+        title: "Math Calculators",
+        route: "/math-calculator.html",
+        folder: "math",
+        items: [
+          "Scientific Calculator","Percentage Calculator","Volume Calculator","Random Number Generator","Percent Error Calculator",
+          "Binary Calculator","Half-Life Calculator","Slope Calculator","Area Calculator","Probability Calculator",
+          "Mean, Median, Mode, Range Calculator","Z-score Calculator","Ratio Calculator","Circle Calculator","Pythagorean Theorem Calculator",
+          "Root Calculator","Greatest Common Factor Calculator","Rounding Calculator","Scientific Notation Calculator","Prime Factorization Calculator",
+          "Basic Calculator","Average Calculator","Fraction Calculator","Triangle Calculator","Standard Deviation Calculator",
+          "Number Sequence Calculator","Exponent Calculator","Hex Calculator","Quadratic Formula Calculator","Log Calculator",
+          "Sample Size Calculator","Statistics Calculator","Permutation and Combination Calculator","Confidence Interval Calculator","Distance Calculator",
+          "Surface Area Calculator","Right Triangle Calculator","Least Common Multiple Calculator","Factor Calculator","Matrix Calculator",
+          "Big Number Calculator","Common Factor Calculator","Long Division Calculator","P-value Calculator"
+        ]
+      },
+      {
+        title: "Other Calculators",
+        route: "/other-calculator.html",
+        folder: "other",
+        items: [
+          "Age Calculator","Time Calculator","GPA Calculator","Height Calculator","IP Subnet Calculator",
+          "Password Generator","Conversion Calculator","Voltage Drop Calculator","Square Footage Calculator","Time Zone Calculator",
+          "GDP Calculator","Horsepower Calculator","Stair Calculator","Ohms Law Calculator","Shoe Size Conversion",
+          "Mileage Calculator","Mass Calculator","Speed Calculator","Molecular Weight Calculator","Golf Handicap Calculator",
+          "Tire Size Calculator","Tile Calculator","Gravel Calculator","Heat Index Calculator","Bandwidth Calculator",
+          "Day Counter","Date Calculator","Hours Calculator","Grade Calculator","Concrete Calculator",
+          "Bra Size Calculator","Dice Roller","Fuel Cost Calculator","BTU Calculator","Time Card Calculator",
+          "Love Calculator","Gas Mileage Calculator","Engine Horsepower Calculator","Resistor Calculator","Electricity Calculator",
+          "Tip Calculator","Density Calculator","Weight Calculator","Molarity Calculator","Roman Numeral Converter",
+          "Sleep Calculator","Roofing Calculator","Mulch Calculator","Wind Chill Calculator","Dew Point Calculator",
+          "Time Duration Calculator","Day of the Week Calculator","Calculators for Your Site","Mortgage Calculator for Your Site",
+          "Scientific Calculator for Your Site","Concrete Calculator for Your Site","Math Calculator for Your Site","Love Calculator for Your Site"
+        ]
+      }
+    ];
+
+    function slugify(name) {
+      return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+
+    var host = document.getElementById("sitemapCategories");
+    host.innerHTML = groups.map(function(g) {
+      return "<section>" +
+        "<div class='cat-bar'><a href='" + g.route + "'>" + g.title + "</a></div>" +
+        "<ul class='calc-list'>" +
+          g.items.map(function(item) {
+            return "<li><a href='/" + g.folder + "/" + slugify(item) + ".html'>" + item + "</a></li>";
+          }).join("") +
+        "</ul>" +
+      "</section>";
+    }).join("");
+  </script>
+</body>
+</html>
