@@ -9,6 +9,43 @@
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
   <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      white-space: nowrap;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .math-intro-top {
+      display: block !important;
+      margin-bottom: 18px;
+    }
+    .cat-wrap #mathMiniCalc {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 0;
+    }
+    .cat-wrap .math-mini-calc {
+      max-width: 440px;
+      margin-top: 0;
+    }
+    .cat-wrap .math-below-calc-note {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.45;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      max-width: 620px;
+    }
+    .cat-wrap .subgroup-heading {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+    }
+    .cat-wrap .subgroup-list li {
+      font-size: 19px;
+      line-height: 1.55;
+      margin-bottom: 9px;
+    }
     .cat-wrap .subgroup-list a,
     .cat-wrap .subgroup-list a:link,
     .cat-wrap .subgroup-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; }
@@ -20,13 +57,7 @@
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #64748b;
-      font-size: 13px;
     }
-    .cat-wrap .sidebar-ad-slot:empty { display: none; }
 
     .cat-wrap .side-cat-footer {
       display: flex;
@@ -47,7 +78,7 @@
       .cat-wrap .cat-page-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 340px;
-        gap: 28px;
+        gap: 32px;
         align-items: start;
       }
       .cat-wrap .cat-page-sidebar {
@@ -55,31 +86,13 @@
         flex: none;
         margin-top: 0;
       }
-      .cat-wrap .math-intro-top {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 340px;
-        gap: 24px;
+      .cat-wrap .subgroups-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 36px;
         align-items: start;
       }
-      .cat-wrap #mathMiniCalc {
-        width: 340px;
-        max-width: 340px;
-        margin-top: 0;
-      }
-      .cat-wrap .math-mini-calc {
-        max-width: 340px;
-        margin-top: 0;
-      }
-      .cat-wrap .math-below-calc-note {
-        font-size: 15px;
-        margin-top: 10px;
-      }
-      .cat-wrap .subgroups-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
       .cat-wrap .cat-col-stack {
-        gap: 18px;
+        gap: 20px;
       }
     }
   </style>
@@ -93,10 +106,7 @@
       <div class="cat-page-main">
         <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/math-calculator.html">math</a></div>
         <div class="math-intro-top" id="catTopIntroBox">
-          <div>
-            <h1 class="cat-page-title" id="catPageTitle">Math Calculators</h1>
-            <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
-          </div>
+          <h1 class="cat-page-title" id="catPageTitle">Math Calculators</h1>
           <div id="mathMiniCalc">
             <div class="calc-panel math-mini-calc">
               <div class="calc-top-expr" id="miniSubDisp"></div>
@@ -114,12 +124,13 @@
               <div class="calc-history" id="miniCalcHistory"></div>
             </div>
           </div>
+          <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
         </div>
         <div id="catSingleContent"></div>
       </div>
 
       <aside class="cat-page-sidebar" id="catPageSidebar">
-        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="math-sidebar">Ad Space</div>
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="math-sidebar"></div>
         <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
           <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
           <button type="submit">Search</button>
@@ -358,7 +369,15 @@
     function renderSubgroups(catObj) {
       const box = document.getElementById("catSingleContent");
       const list = (catObj && Array.isArray(catObj.subgroups) && catObj.subgroups.length) ? catObj.subgroups : FALLBACK_CAT.subgroups;
-      box.innerHTML = `<div class="subgroups-grid"><div class="cat-col-stack">${list.map(sg => `<div class="subgroup-box"><h2 class="subgroup-heading">${escapeHtml(sg.heading)}</h2><ul class="subgroup-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div></div>`;
+      if (window.innerWidth >= 768) {
+        const left = [], right = [];
+        let lLoad = 0, rLoad = 0;
+        for (const sg of list) { const w = 2 + (sg.items ? sg.items.length : 0); if (lLoad <= rLoad) { left.push(sg); lLoad += w; } else { right.push(sg); rLoad += w; } }
+        const colHtml = arr => `<div class="cat-col-stack">${arr.map(sg => `<div class="subgroup-box"><h2 class="subgroup-heading">${escapeHtml(sg.heading)}</h2><ul class="subgroup-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+        box.innerHTML = `<div class="subgroups-grid">${colHtml(left)}${colHtml(right)}</div>`;
+      } else {
+        box.innerHTML = `<div class="subgroups-grid">${list.map(sg => `<div class="subgroup-box"><h2 class="subgroup-heading">${escapeHtml(sg.heading)}</h2><ul class="subgroup-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+      }
       ensureOverrideLast();
     }
 
