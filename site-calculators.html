@@ -12,11 +12,12 @@
     .cat-wrap .cat-page-title {
       font-size: 30px;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .cat-wrap .cat-page-sub {
-      font-size: 18px;
-      color: #222222;
+      font-size: 19px;
+      color: #111111;
+      line-height: 1.5;
       margin-bottom: 18px;
     }
     .cat-wrap .subgroup-heading {
@@ -24,10 +25,19 @@
       font-weight: 800;
       margin: 0 0 10px 0;
     }
+    .cat-wrap .subgroup-list {
+      list-style: disc !important;
+      padding-left: 24px !important;
+    }
     .cat-wrap .subgroup-list li {
-      font-size: 19px;
-      line-height: 1.55;
-      margin-bottom: 9px;
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      color: #000000;
+    }
+    .cat-wrap .subgroup-list li::marker {
+      color: #000000;
+      font-size: 1.15em;
     }
     .cat-wrap .subgroup-list a,
     .cat-wrap .subgroup-list a:link,
@@ -84,6 +94,7 @@
         align-items: start;
       }
       .cat-wrap .subgroup-list li {
+        font-size: 22px;
         white-space: nowrap;
       }
       .cat-wrap .cat-col-stack {
@@ -111,7 +122,7 @@
         <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/site-calculators.html">site</a></div>
         <div id="catTopIntroBox">
           <h1 class="cat-page-title" id="catPageTitle">Calculators for Your Site</h1>
-          <div class="cat-page-sub" id="catPageSub">The following is a complete list of our embeddable calculators for your website.</div>
+          <div class="cat-page-sub" id="catPageSub">You can use the following calculators on your site with simple code copy and paste. If you know some HTML and CSS, you can customize the style of the calculator to match the color schema of your site.</div>
         </div>
         <div id="catSingleContent"></div>
       </div>
@@ -138,6 +149,7 @@
     window.addEventListener("pageshow", () => window.scrollTo(0, 0));
 
     const CACHE_KEY = "io_index_sync_v2";
+    const SITE_INTRO_TEXT = "You can use the following calculators on your site with simple code copy and paste. If you know some HTML and CSS, you can customize the style of the calculator to match the color schema of your site.";
     const EXACT_LINKS = {
       "Age Calculator": "/age-calculator.html",
       "Scientific Calculator": "/scientific-calculator.html",
@@ -176,6 +188,8 @@
 
     function renderSubgroups(catObj) {
       const box = document.getElementById("catSingleContent");
+      const sub = document.getElementById("catPageSub");
+      if (sub) sub.textContent = SITE_INTRO_TEXT;
       const list = (catObj && Array.isArray(catObj.subgroups) && catObj.subgroups.length) ? catObj.subgroups : FALLBACK_CAT.subgroups;
       if (window.innerWidth >= 768) {
         const left = [], right = [];
