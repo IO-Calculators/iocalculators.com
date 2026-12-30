@@ -8,15 +8,17 @@
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
-  <style>
+  <style id="ioCatOverrideStyle">
     .cat-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; width: 100%; }
     .cat-sub { font-size: 17px; color: #222222; margin: 6px 0 16px; }
     .cat-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
     .cat-col { display: flex; flex-direction: column; gap: 18px; }
     .cat-heading { font-size: 19px; font-weight: 800; color: #111111; margin: 0 0 8px; }
     .cat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .cat-list a { color: #1b4f82; text-decoration: underline; font-size: 18px; }
-    .cat-list a:hover { color: #c81e1e; }
+    .cat-wrap .cat-list a,
+    .cat-wrap .cat-list a:link,
+    .cat-wrap .cat-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; font-size: 18px; }
+    .cat-wrap .cat-list a:hover { color: #c81e1e !important; text-decoration: underline !important; }
     .cat-bottom-box { margin-top: 22px; }
     .cat-bottom-box .side-search-form { margin-bottom: 12px; }
     @media (min-width: 768px) {
@@ -82,6 +84,11 @@
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function ensureOverrideLast() {
+      const ov = document.getElementById("ioCatOverrideStyle");
+      if (ov && ov.parentNode) ov.parentNode.appendChild(ov);
+    }
+
     function renderSubgroups(catObj) {
       const box = document.getElementById("fitnessSubgroups");
       const list = (catObj && Array.isArray(catObj.subgroups) && catObj.subgroups.length) ? catObj.subgroups : FALLBACK_CAT.subgroups;
@@ -97,6 +104,7 @@
       } else {
         box.innerHTML = `<div class="cat-grid">${list.map(sg => `<div><h2 class="cat-heading">${escapeHtml(sg.heading)}</h2><ul class="cat-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
       }
+      ensureOverrideLast();
     }
 
     function renderIndexQuickBox(catObj) {
@@ -206,6 +214,7 @@
     function applyBundle(bundle) {
       if (!bundle) return;
       if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
       if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
       if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
       if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
