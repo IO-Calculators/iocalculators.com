@@ -7,6 +7,26 @@
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <script type="text/javascript">
+    (function cleanUrlEarly() {
+      try {
+        var loc = window.location;
+        var pathAndSearch = (loc.pathname || "/") + (loc.search || "");
+        if (pathAndSearch.indexOf("?m=1") !== -1 || pathAndSearch.indexOf("&m=1") !== -1) {
+          pathAndSearch = pathAndSearch.replace(/([?&])m=1(&|$)/, function(m, sep, end) {
+            if (sep === "?" && end === "&") return "?";
+            if (sep === "?" && end === "") return "";
+            return end === "&" ? "&" : "";
+          });
+        }
+        var cleanHash = (loc.hash || "").indexOf("#time=") === 0 ? "" : (loc.hash || "");
+        var targetUrl = pathAndSearch + cleanHash;
+        if (window.history && window.history.replaceState && (loc.pathname + loc.search + loc.hash) !== targetUrl) {
+          window.history.replaceState({}, document.title, targetUrl);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { max-width: 100%; overflow-x: hidden; }
@@ -35,34 +55,56 @@
     .header-live-clock.colon-off .io-colon { opacity: 0.15; }
     .header-live-clock .io-cs { color: #b8dcff; }
 
+    @media (max-width: 389px) {
+      .calc-header { padding: 0 6px 0 46px; gap: 8px; }
+      .menu-btn { left: 6px; width: 30px; height: 28px; }
+      .menu-btn span { height: 3.8px; }
+      .brand-title { font-size: 23px; }
+      .header-live-clock { font-size: 20px; height: 29px; padding: 0 5px; border-width: 2px; }
+    }
+
     .desk-top-nav { display: none; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; height: 100%; }
-    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; white-space: nowrap; }
+    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; transition: background 0.18s ease, color 0.18s ease; white-space: nowrap; }
     .desk-top-nav a:hover { background: rgba(255,255,255,0.16); color: #ffffff; text-decoration: none; }
     .desk-top-nav a.active-tab { background: #5a8d2c; color: #ffffff; }
 
-    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 5px 12px; line-height: 1.2; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 5px 12px; line-height: 1.2; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease; white-space: nowrap; flex-shrink: 0; }
     .desk-signin-link:hover { background: rgba(255,255,255,0.24); border-color: #ffffff; text-decoration: none; }
 
-    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
-    .drawer-nav.open { display: block; }
-    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; }
+    .drawer-backdrop { display: none !important; }
+    @keyframes drawerSlideOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); overflow: visible; }
+    .drawer-nav.open { display: block; animation: drawerSlideOpen 0.2s ease-out forwards; }
+    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; font-weight: 500; line-height: 1.3; }
     .drawer-nav > a:last-of-type { border-bottom: none; }
 
-    .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 24px 14px; }
+    .search-wrapper { position: relative; margin-top: 8px; }
+    .drawer-search { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    .drawer-search input { flex: 1; height: 38px; padding: 4px 8px; font-size: 15px; border: 1px solid #336699; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
+    .drawer-search button { height: 38px; background: #336699; color: #ffffff; border: 1px solid #264d73; border-radius: 2px; padding: 0 14px; font-size: 15px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .search-dropdown { display: none; position: absolute; top: 39px; left: 0; width: 100%; max-height: 260px; overflow-y: auto; background: #ffffff; border: 1px solid #336699; box-shadow: 0 6px 14px rgba(0,0,0,0.45); z-index: 80; }
+    .search-dropdown.show { display: block; }
+    .search-dropdown a { display: block; padding: 9px 10px; font-size: 15px; color: #003366; border-bottom: 1px solid #e6e6e6; background: #ffffff; }
+    .search-dropdown a:hover { background: #e2eef9; text-decoration: none; }
+    .search-dropdown .no-res { padding: 9px 10px; font-size: 14px; color: #555555; }
 
-    .breadcrumb-bar { font-size: 14.5px; color: #1b4f82; margin-bottom: 8px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 12px 14px 0 14px; width: 100%; }
+    .breadcrumb-bar { font-size: 14.5px; color: #1b4f82; margin-bottom: 6px; }
     .breadcrumb-bar a { color: #1b4f82; text-decoration: none; }
     .breadcrumb-bar a:hover { text-decoration: underline; }
+    .cat-page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 6px; line-height: 1.2; }
+    .cat-page-sub { font-size: 18px; color: #111111; margin-bottom: 16px; line-height: 1.45; max-width: 680px; }
 
-    .page-title { font-size: 30px; font-weight: 800; color: #003366; margin-bottom: 8px; line-height: 1.2; }
-    .page-intro { font-size: 19px; color: #111111; line-height: 1.48; margin-bottom: 18px; max-width: 680px; }
+    .calc-left-col { width: 100%; max-width: 440px; margin: 0 auto; }
+    .mode-tabs { display: flex; gap: 4px; position: relative; z-index: 2; }
+    .tab-btn { padding: 9px 18px; min-width: 105px; font-size: 16.5px; font-weight: bold; border: 1px solid #8f9aa5; border-bottom: none; background: #336699; color: #ffffff; cursor: pointer; border-radius: 3px 3px 0 0; text-align: center; }
+    .tab-btn.active { background: #ebebeb; color: #000000; border-color: #8f9aa5; padding-bottom: 10px; margin-bottom: -1px; }
 
-    .sci-page-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
-    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 8px; width: 100%; border-radius: 3px; overflow: hidden; }
+    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 8px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
     .calc-top-expr {
       font-size: 17px; font-weight: 500; color: #111111; text-align: right;
       min-height: 28px; line-height: 28px; padding: 2px 4px 5px 4px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-family: Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .calc-top-expr sup { font-size: 12px; line-height: 0; vertical-align: super; }
     .exp-box-slot {
@@ -74,26 +116,35 @@
     .calc-screen-rich { width: 100%; color: #ffffff; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-screen-rich sup { font-size: 18px; line-height: 0; vertical-align: super; }
 
-    .sci-panel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 5px; }
+    .calc-body-unified { display: block; }
+    .sci-panel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
     .k-sci { height: 40px; font-size: 14px; font-weight: 700; border: 1px solid #7d91a8; border-radius: 4px; cursor: pointer; background: linear-gradient(to bottom, #d4dfec 0%, #bdcde0 100%); color: #2b5b8c; min-width: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     .k-sci:hover { background: linear-gradient(to bottom, #c5d3e3 0%, #aec2da 100%); }
     .k-sci:active { background: #14386b; color: #ffffff; border-color: #0c2447; }
     .k-sci sup { font-size: 9px; }
-    .deg-rad-box { grid-column: span 2; display: flex; align-items: center; justify-content: space-around; padding: 0 2px; font-size: 13.5px; font-weight: 700; color: #2b5b8c; min-width: 0; }
+    .deg-rad-box { grid-column: span 2; display: flex; align-items: center; justify-content: space-around; padding: 0 2px; font-size: 13px; font-weight: 700; color: #2b5b8c; min-width: 0; }
     .deg-rad-box label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
     .deg-rad-box input[type="radio"] { width: 14px; height: 14px; accent-color: #2b5b8c; cursor: pointer; }
 
     .keys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
     .k-btn { height: 44px; font-size: 17px; font-weight: 700; border-radius: 4px; cursor: pointer; color: #050505; min-width: 0; line-height: 1; -webkit-tap-highlight-color: transparent; user-select: none; }
+
     .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-num:hover { background: #9ab0ca; }
     .k-num:active { background: #8c8f94; color: #050505; border-color: #63666a; }
-    .k-op, .k-fn, .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
-    .k-fn { font-size: 14px; }
-    .k-op:hover, .k-fn:hover, .k-pm:hover { background: #e8eef5; }
-    .k-op:active, .k-fn:active, .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
-    .k-ac, .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
-    .k-ac:hover, .k-eq:hover { background: #9ab0ca; }
+    .k-op { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
+    .k-op:hover { background: #e8eef5; }
+    .k-op:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-fn { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; font-size: 14px; }
+    .k-fn:hover { background: #e8eef5; }
+    .k-fn:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
+    .k-pm:hover { background: #e8eef5; }
+    .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-ac { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-ac:hover { background: #9ab0ca; }
+    .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-eq:hover { background: #9ab0ca; }
     .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
 
     .calc-history { margin-top: 6px; text-align: right; font-size: 15px; color: #444444; line-height: 1.4; max-height: 60px; overflow-y: auto; padding-right: 3px; }
@@ -101,40 +152,52 @@
     .calc-history div:hover { color: #003366; text-decoration: underline; }
     .calc-history sup { font-size: 10px; line-height: 0; vertical-align: super; }
 
-    .site-footer { background: #e6e6e6; margin-top: 28px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
+    .site-footer { background: #e6e6e6; margin-top: 24px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
     .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; max-width: 560px; margin: 0 auto; }
-    .footer-links-row a { color: #1b4f82; text-decoration: underline; font-size: 16px; }
+    .footer-links-row a { color: #1b4f82; text-decoration: underline; font-size: 16px; font-weight: 500; }
+    .footer-links-row .sep { color: #555555; }
     .footer-copy-line { margin-top: 10px; font-size: 16px; color: #222222; }
 
     @media (min-width: 768px) {
-      .menu-btn, .drawer-nav { display: none !important; }
+      .wrap { max-width: 1280px; padding: 14px 22px 0 22px; }
+      .menu-btn { display: none; }
+      .drawer-nav, .drawer-backdrop { display: none !important; }
       .calc-header { justify-content: flex-start; padding: 0 24px 0 36px; gap: 18px; }
       .brand-title { font-size: 32px; line-height: 58px; }
-      .header-live-clock { font-size: 27px; height: 35px; }
+      .header-live-clock { font-size: 27px; height: 35px; line-height: 1; }
       .desk-top-nav { display: flex; }
       .desk-signin-link { display: inline-block; margin-left: auto; }
-      .sci-page-wrap { margin: 0; max-width: 565px; }
-      .calc-panel { display: grid; grid-template-columns: 1.08fr 1fr; gap: 10px; align-items: start; padding: 10px; }
-      .calc-top-expr, .calc-screen-box, .calc-history { grid-column: 1 / -1; }
-      .sci-panel { margin-bottom: 0; }
-      .k-sci, .k-btn { height: 38px; font-size: 14.5px; }
+      .calc-left-col { flex: 0 0 565px; max-width: 565px; margin: 0; }
+      .mode-tabs { display: none; }
+      .calc-panel { padding: 6px; border: 1px solid #7d8e9e; border-radius: 2px; }
+      .calc-body-unified { display: grid; grid-template-columns: 1.08fr 1fr; gap: 10px; align-items: start; }
+      .sci-panel { display: grid !important; margin-bottom: 0; gap: 4px; }
+      .keys-grid { gap: 4px; }
+      .k-sci, .k-btn { height: 36px; font-size: 14px; }
+      .k-fn { font-size: 13px; }
+      .calc-screen { font-size: 26px; }
+      .site-footer { padding: 20px 16px; font-size: 17px; }
+      .footer-links-row { flex-wrap: wrap; max-width: none; width: 100%; gap: 4px 12px; }
+      .footer-links-row a { font-size: 17px; white-space: nowrap; }
+      .footer-copy-line { font-size: 17px; margin-top: 10px; }
     }
   </style>
 </head>
-<body>
+<body class="subpage-desk-view">
   <header class="calc-header">
     <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
     <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
     <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
-    <nav class="desk-top-nav">
-      <a href="/financial-calculator.html">Financial</a>
-      <a href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
-      <a class="active-tab" href="/math-calculator.html">Math</a>
-      <a href="/other-calculator.html">Other</a>
+    <nav class="desk-top-nav" id="deskTopNav">
+      <a data-cat="cat-financial" href="/financial-calculator.html">Financial</a>
+      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a class="active-tab" data-cat="cat-math" href="/math-calculator.html">Math</a>
+      <a data-cat="cat-other" href="/other-calculator.html">Other</a>
     </nav>
     <a class="desk-signin-link" href="/sign-in.html">Sign In</a>
   </header>
 
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <nav class="drawer-nav" id="drawerNav">
     <a href="/financial-calculator.html">Financial Calculators</a>
     <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
@@ -142,119 +205,146 @@
     <a href="/other-calculator.html">Other Calculators</a>
     <a href="/sitemap.html">All Calculators</a>
     <a href="/sign-in.html">Sign In</a>
+    <div class="search-wrapper">
+      <form class="drawer-search" onsubmit="return false;">
+        <input autocomplete="off" id="calcSearchInput" placeholder="Search calculators..." type="text" />
+        <button type="button" onclick="window.location.href='/sitemap.html'">Search</button>
+      </form>
+    </div>
   </nav>
 
-  <main class="wrap">
-    <div class="breadcrumb-bar">
-      <a href="/">home</a> / <a href="/math-calculator.html">math</a> / <a href="/scientific-calculator.html">scientific calculator</a>
-    </div>
-    <h1 class="page-title">Scientific Calculator</h1>
-    <p class="page-intro">This is an online javascript scientific calculator. You can click the buttons or type to perform calculations as you would on a physical calculator.</p>
+  <div class="wrap">
+    <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/math-calculator.html">math</a> / <a href="/scientific-calculator.html">scientific calculator</a></div>
+    <h1 class="cat-page-title">Scientific Calculator</h1>
+    <div class="cat-page-sub">This is an online javascript scientific calculator. You can click the buttons or type to perform calculations as you would on a physical calculator.</div>
 
-    <div class="sci-page-wrap">
+    <div class="calc-left-col">
+      <div class="mode-tabs">
+        <button class="tab-btn" id="btnBasic" onclick='setMode("basic")' type="button">Basic</button>
+        <button class="tab-btn active" id="btnSci" onclick='setMode("sci")' type="button">Scientific</button>
+      </div>
       <div class="calc-panel">
         <div class="calc-top-expr" id="subDisp"></div>
         <div class="calc-screen-box">
           <div class="calc-screen-rich" id="calcDispRich" style="display:none;"></div>
           <input class="calc-screen" id="calcDisp" readonly="readonly" type="text" value="0" />
         </div>
-        <div class="sci-panel" id="sciPanel">
-          <button class="k-sci" onclick='sciUnary("sin")' type="button">sin</button>
-          <button class="k-sci" onclick='sciUnary("cos")' type="button">cos</button>
-          <button class="k-sci" onclick='sciUnary("tan")' type="button">tan</button>
-          <div class="deg-rad-box">
-            <label><input checked="checked" name="angleMode" onchange='setAngleMode("deg")' type="radio" value="deg" /> Deg</label>
-            <label><input name="angleMode" onchange='setAngleMode("rad")' type="radio" value="rad" /> Rad</label>
+        <div class="calc-body-unified">
+          <div class="sci-panel show" id="sciPanel">
+            <button class="k-sci" onclick='sciUnary("sin")' type="button">sin</button>
+            <button class="k-sci" onclick='sciUnary("cos")' type="button">cos</button>
+            <button class="k-sci" onclick='sciUnary("tan")' type="button">tan</button>
+            <div class="deg-rad-box">
+              <label><input checked="checked" name="angleMode" onchange='setAngleMode("deg")' type="radio" value="deg" /> Deg</label>
+              <label><input name="angleMode" onchange='setAngleMode("rad")' type="radio" value="rad" /> Rad</label>
+            </div>
+            <button class="k-sci" onclick='sciUnary("asin")' type="button">sin<sup>-1</sup></button>
+            <button class="k-sci" onclick='sciUnary("acos")' type="button">cos<sup>-1</sup></button>
+            <button class="k-sci" onclick='sciUnary("atan")' type="button">tan<sup>-1</sup></button>
+            <button class="k-sci" onclick='insertConst("pi")' type="button">π</button>
+            <button class="k-sci" onclick='insertConst("e")' type="button">e</button>
+            <button class="k-sci" onclick='pressBinaryOp("^")' type="button">x<sup>y</sup></button>
+            <button class="k-sci" onclick='sciUnary("cube")' type="button">x<sup>3</sup></button>
+            <button class="k-sci" onclick='sciUnary("sq")' type="button">x<sup>2</sup></button>
+            <button class="k-sci" onclick='sciUnary("exp")' type="button">e<sup>x</sup></button>
+            <button class="k-sci" onclick='sciUnary("pow10")' type="button">10<sup>x</sup></button>
+            <button class="k-sci" onclick='pressBinaryOp("yroot")' type="button"><sup>y</sup>&#8730;x</button>
+            <button class="k-sci" onclick='sciUnary("cbrt")' type="button"><sup>3</sup>&#8730;x</button>
+            <button class="k-sci" onclick='sciUnary("sqrt")' type="button">&#8730;x</button>
+            <button class="k-sci" onclick='sciUnary("ln")' type="button">ln</button>
+            <button class="k-sci" onclick='sciUnary("log")' type="button">log</button>
+            <button class="k-sci" onclick='pressParen("(")' type="button">(</button>
+            <button class="k-sci" onclick='pressParen(")")' type="button">)</button>
+            <button class="k-sci" onclick='sciUnary("inv")' type="button">1/x</button>
+            <button class="k-sci" onclick='sciUnary("pct")' type="button">%</button>
+            <button class="k-sci" onclick='sciUnary("fact")' type="button">n!</button>
           </div>
-          <button class="k-sci" onclick='sciUnary("asin")' type="button">sin<sup>-1</sup></button>
-          <button class="k-sci" onclick='sciUnary("acos")' type="button">cos<sup>-1</sup></button>
-          <button class="k-sci" onclick='sciUnary("atan")' type="button">tan<sup>-1</sup></button>
-          <button class="k-sci" onclick='insertConst("pi")' type="button">π</button>
-          <button class="k-sci" onclick='insertConst("e")' type="button">e</button>
-          <button class="k-sci" onclick='pressBinaryOp("^")' type="button">x<sup>y</sup></button>
-          <button class="k-sci" onclick='sciUnary("cube")' type="button">x<sup>3</sup></button>
-          <button class="k-sci" onclick='sciUnary("sq")' type="button">x<sup>2</sup></button>
-          <button class="k-sci" onclick='sciUnary("exp")' type="button">e<sup>x</sup></button>
-          <button class="k-sci" onclick='sciUnary("pow10")' type="button">10<sup>x</sup></button>
-          <button class="k-sci" onclick='pressBinaryOp("yroot")' type="button"><sup>y</sup>&#8730;x</button>
-          <button class="k-sci" onclick='sciUnary("cbrt")' type="button"><sup>3</sup>&#8730;x</button>
-          <button class="k-sci" onclick='sciUnary("sqrt")' type="button">&#8730;x</button>
-          <button class="k-sci" onclick='sciUnary("ln")' type="button">ln</button>
-          <button class="k-sci" onclick='sciUnary("log")' type="button">log</button>
-          <button class="k-sci" onclick='pressParen("(")' type="button">(</button>
-          <button class="k-sci" onclick='pressParen(")")' type="button">)</button>
-          <button class="k-sci" onclick='sciUnary("inv")' type="button">1/x</button>
-          <button class="k-sci" onclick='sciUnary("pct")' type="button">%</button>
-          <button class="k-sci" onclick='sciUnary("fact")' type="button">n!</button>
-        </div>
-        <div class="keys-grid">
-          <button class="k-btn k-num" onclick='pressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='pressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='pressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='pressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="pressBack()" type="button">Back</button>
-          <button class="k-btn k-num" onclick='pressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='pressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='pressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='pressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="pressAns()" type="button">Ans</button>
-          <button class="k-btn k-num" onclick='pressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='pressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='pressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='pressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="memAdd()" type="button">M+</button>
-          <button class="k-btn k-num" onclick='pressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="pressDot()" type="button">.</button><button class="k-btn k-fn" onclick="pressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='pressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="memSub()" type="button">M-</button>
-          <button class="k-btn k-pm" onclick="pressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="pressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="pressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="pressEq()" type="button">=</button><button class="k-btn k-fn" id="mrBtn" onclick="memMRorMC()" type="button">MR</button>
+          <div class="keys-grid">
+            <button class="k-btn k-num" onclick='pressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='pressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='pressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='pressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="pressBack()" type="button">Back</button>
+            <button class="k-btn k-num" onclick='pressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='pressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='pressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='pressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="pressAns()" type="button">Ans</button>
+            <button class="k-btn k-num" onclick='pressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='pressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='pressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='pressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="memAdd()" type="button">M+</button>
+            <button class="k-btn k-num" onclick='pressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="pressDot()" type="button">.</button><button class="k-btn k-fn" onclick="pressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='pressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="memSub()" type="button">M-</button>
+            <button class="k-btn k-pm" onclick="pressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="pressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="pressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="pressEq()" type="button">=</button><button class="k-btn k-fn" id="mrBtn" onclick="memMRorMC()" type="button">MR</button>
+          </div>
         </div>
         <div class="calc-history" id="calcHistory"></div>
       </div>
     </div>
-  </main>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-links-row">
       <a href="/about-us.html">about us</a>
-      <span>|</span>
-      <a href="/sitemap.html">sitemap</a>
-      <span>|</span>
+      <span class="sep">|</span>
       <a href="/terms.html">terms of use</a>
-      <span>|</span>
+      <span class="sep">|</span>
       <a href="/privacy-policy.html">privacy policy</a>
-      <span>|</span>
+      <span class="sep">|</span>
+      <a href="/account-policy.html">account policy</a>
+      <span class="sep">|</span>
+      <a href="/sitemap.html">sitemap</a>
+      <span class="sep">|</span>
       <a href="/">iocalculators.com</a>
     </div>
-    <div class="footer-copy-line">&#169; 2020 - 2026 <a href="/">IO Calculators</a></div>
+    <div class="footer-copy-line">&#169; 2020 - <span id="autoFooterYear">2026</span> <a href="/">IO Calculators</a></div>
   </footer>
 
-  <script>
+  <script type="text/javascript">
     var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], mainJustEvaluated = false;
     var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
 
-    function toggleDrawer() {
-      var d = document.getElementById("drawerNav");
-      if (d) d.classList.toggle("open");
-    }
-
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+
     function formatExpHtml(raw) {
       var s = String(raw || "");
-      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) { return " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>"; });
-      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot'></span>");
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) { return base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>"; });
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) { return base + " × 10<span class='exp-box-slot'></span>"; });
-      return s.replace(/\*/g, "×").replace(/\/(?![^<]*>)/g, "÷");
+      s = s.replace(/<÷sup>/g, "</sup>").replace(/×10<sup>/g, " × 10<sup>");
+      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) {
+        return " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
+      });
+      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
+        return base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
+      });
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
+        return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
+      });
+      s = s.replace(/\*/g, "×");
+      s = s.replace(/\/(?![^<]*>)/g, "÷");
+      return s;
     }
+
     function formatSciScreenHtml(num) {
       if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
       var absN = Math.abs(num);
       if (absN >= 1e15 || absN < 1e-12) {
-        var p = num.toExponential(12).split("e");
-        return p[0].replace(/\.?0+$/, "") + " ×10<sup>" + parseInt(p[1], 10) + "</sup>";
+        var expStr = num.toExponential(12).split("e");
+        var mant = expStr[0].replace(/\.?0+$/, "");
+        var expN = parseInt(expStr[1], 10);
+        return mant + " ×10<sup>" + expN + "</sup>";
       }
       return null;
     }
+
     function formatPreciseNumber(num) {
       if (typeof num !== "number" || !isFinite(num)) return "Error";
       if (num === 0) return "0";
       var absN = Math.abs(num);
       if (absN >= 1e15 || absN < 1e-12) {
-        var p = num.toExponential(12).split("e");
-        return p[0].replace(/\.?0+$/, "") + "e" + parseInt(p[1], 10);
+        var expStr = num.toExponential(12).split("e");
+        return expStr[0].replace(/\.?0+$/, "") + "e" + parseInt(expStr[1], 10);
       }
       return Number(num.toPrecision(12)).toString();
     }
+
     function hasIncompleteOperator(raw) {
       var s = String(raw || "").trim();
-      return !s || /[+\-*/^]$/.test(s) || /yroot\s*$/i.test(s) || /e[+-]?$/i.test(s);
+      if (!s) return true;
+      if (/[+\-*/^]$/.test(s)) return true;
+      if (/yroot\s*$/i.test(s)) return true;
+      if (/e[+-]?$/i.test(s)) return true;
+      return false;
     }
+
     function tokenizeMathExpr(exprStr) {
       var s = String(exprStr || "").replace(/\s+/g, "").replace(/×/g, "*").replace(/÷/g, "/");
       var tokens = [], i = 0;
@@ -264,7 +354,7 @@
           var start = i, hasDot = false, hasExp = false;
           while (i < s.length) {
             var c = s[i];
-            if (c >= "0" && c <= "9") i++;
+            if (c >= "0" && c <= "9") { i++; }
             else if (c === "." && !hasDot && !hasExp) { hasDot = true; i++; }
             else if ((c === "e" || c === "E") && !hasExp) {
               hasExp = true; i++;
@@ -275,51 +365,89 @@
           var num = Number(s.slice(start, i));
           if (!isFinite(num)) return null;
           tokens.push({ type: "num", value: num });
-        } else if (s.slice(i, i + 5).toLowerCase() === "yroot") {
-          tokens.push({ type: "op", value: "yroot" }); i += 5;
-        } else if ("+-*/^".indexOf(ch) !== -1) {
-          tokens.push({ type: "op", value: ch }); i++;
-        } else if (ch === "(" || ch === ")") {
-          tokens.push({ type: "paren", value: ch }); i++;
-        } else return null;
+          continue;
+        }
+        if (s.slice(i, i + 5).toLowerCase() === "yroot") {
+          tokens.push({ type: "op", value: "yroot" });
+          i += 5;
+          continue;
+        }
+        if (ch === "+" || ch === "-" || ch === "*" || ch === "/" || ch === "^") {
+          tokens.push({ type: "op", value: ch });
+          i++;
+          continue;
+        }
+        if (ch === "(" || ch === ")") {
+          tokens.push({ type: "paren", value: ch });
+          i++;
+          continue;
+        }
+        return null;
       }
       return tokens;
     }
+
     function parseMathExpression(exprStr) {
       var tokens = tokenizeMathExpr(exprStr);
       if (!tokens || !tokens.length) return "Error";
       var pos = 0;
+
       function parseExpr() {
-        var l = parseTerm(); if (l === null) return null;
+        var left = parseTerm();
+        if (left === null) return null;
         while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
-          var op = tokens[pos++].value, r = parseTerm(); if (r === null) return null;
-          l = op === "+" ? l + r : l - r;
+          var op = tokens[pos++].value;
+          var right = parseTerm();
+          if (right === null) return null;
+          left = (op === "+") ? (left + right) : (left - right);
         }
-        return l;
+        return left;
       }
+
       function parseTerm() {
-        var l = parsePower(); if (l === null) return null;
+        var left = parsePower();
+        if (left === null) return null;
         while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "*" || tokens[pos].value === "/")) {
-          var op = tokens[pos++].value, r = parsePower(); if (r === null) return null;
-          if (op === "/") { if (r === 0) return null; l /= r; } else l *= r;
+          var op = tokens[pos++].value;
+          var right = parsePower();
+          if (right === null) return null;
+          if (op === "/") {
+            if (right === 0) return null;
+            left = left / right;
+          } else {
+            left = left * right;
+          }
         }
-        return l;
+        return left;
       }
+
       function parsePower() {
-        var b = parseUnary(); if (b === null) return null;
+        var base = parseUnary();
+        if (base === null) return null;
         if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "^" || tokens[pos].value === "yroot")) {
-          var op = tokens[pos++].value, e = parsePower(); if (e === null) return null;
-          if (op === "^") b = Math.pow(b, e);
-          else { if (e === 0) return null; b = Math.pow(b, 1 / e); }
+          var op = tokens[pos++].value;
+          var exp = parsePower();
+          if (exp === null) return null;
+          if (op === "^") {
+            base = Math.pow(base, exp);
+          } else {
+            if (exp === 0) return null;
+            base = Math.pow(base, 1 / exp);
+          }
         }
-        return b;
+        return base;
       }
+
       function parseUnary() {
         if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
-          var op = tokens[pos++].value, v = parseUnary(); return v === null ? null : (op === "-" ? -v : v);
+          var op = tokens[pos++].value;
+          var v = parseUnary();
+          if (v === null) return null;
+          return (op === "-") ? -v : v;
         }
         return parsePrimary();
       }
+
       function parsePrimary() {
         if (pos >= tokens.length) return null;
         var t = tokens[pos++];
@@ -327,28 +455,165 @@
         if (t.type === "paren" && t.value === "(") {
           var v = parseExpr();
           if (v === null || pos >= tokens.length || tokens[pos].type !== "paren" || tokens[pos].value !== ")") return null;
-          pos++; return v;
+          pos++;
+          return v;
         }
         return null;
       }
-      var res = parseExpr();
-      return (res === null || pos !== tokens.length || typeof res !== "number" || !isFinite(res)) ? "Error" : res;
+
+      var result = parseExpr();
+      if (result === null || pos !== tokens.length || typeof result !== "number" || !isFinite(result)) return "Error";
+      return result;
     }
-    function evalMathExpr(raw) { return (!raw || !String(raw).trim()) ? 0 : (hasIncompleteOperator(raw) ? "Error" : parseMathExpression(raw)); }
+
+    function evalMathExpr(raw) {
+      if (!raw || !String(raw).trim()) return 0;
+      if (hasIncompleteOperator(raw)) return "Error";
+      return parseMathExpression(raw);
+    }
+
     function computeLivePreview(raw) {
-      if (!raw || raw === "Error" || /^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim()) || hasIncompleteOperator(raw)) return null;
-      return evalMathExpr(raw);
+      if (!raw || raw === "Error") return null;
+      if (/^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim())) return null;
+      if (hasIncompleteOperator(raw)) return null;
+      var r = evalMathExpr(raw);
+      return (r === "Error") ? "Error" : r;
     }
+
     function setScreenValue(inputId, richId, rawVal, richHtml) {
       var inp = document.getElementById(inputId), rich = document.getElementById(richId);
-      if (richHtml) { if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; } if (inp) inp.style.display = "none"; }
-      else { if (rich) { rich.style.display = "none"; rich.innerHTML = ""; } if (inp) { inp.style.display = "block"; inp.value = rawVal; } }
+      if (richHtml) {
+        if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; }
+        if (inp) inp.style.display = "none";
+      } else {
+        if (rich) { rich.style.display = "none"; rich.innerHTML = ""; }
+        if (inp) { inp.style.display = "block"; inp.value = rawVal; }
+      }
+    }
+
+    function isHistoryWorthyExpr(rawExp) {
+      var s = String(rawExp || "").trim();
+      if (!s) return false;
+      if (/^[+-]?\d+(\.\d+)?$/.test(s)) return false;
+      return true;
+    }
+
+    function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
+    function getDeviceTimeParts() {
+      var now = new Date();
+      return {
+        hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"),
+        ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
+        hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds()
+      };
+    }
+    function purgeDefaultFavicons() {
+      try {
+        var links = document.head.querySelectorAll("link[rel*='icon']");
+        for (var i = 0; i < links.length; i++) {
+          var l = links[i];
+          if (l.id !== "ioDynamicSvgIcon" && l.id !== "ioDynamicFavicon" && l.id !== "ioDynamicShortcutIcon" && l.parentNode) l.parentNode.removeChild(l);
+        }
+      } catch (e) {}
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        purgeDefaultFavicons();
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        var ctx = ioFaviconCtx; if (!ctx) return;
+        var dark = isSystemDarkMode(), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64);
+        var faceBg = dark ? "#ffffff" : "#141920", rimColor = dark ? "#cbd5e1" : "#384352", dotColor = dark ? "#141920" : "#e2e8f0";
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = faceBg; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = rimColor; ctx.stroke();
+        var svgDots = "";
+        for (var i = 0; i < 12; i++) {
+          var ang = (i * Math.PI) / 6 - Math.PI / 2, dx = cx + Math.cos(ang) * (r - 5.2), dy = cy + Math.sin(ang) * (r - 5.2), dRad = (i % 3 === 0) ? 2.15 : 1.55;
+          ctx.beginPath(); ctx.arc(dx, dy, dRad, 0, Math.PI * 2); ctx.fillStyle = dotColor; ctx.fill();
+          svgDots += "<circle cx='" + dx.toFixed(2) + "' cy='" + dy.toFixed(2) + "' r='" + dRad.toFixed(2) + "' fill='" + dotColor + "'/>";
+        }
+        var smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        var ha = smoothHour * Math.PI / 6 - Math.PI / 2, ma = smoothMin * Math.PI / 30 - Math.PI / 2, sa = smoothSec * Math.PI / 30 - Math.PI / 2;
+        function drawHand(a, back, len, w, col) {
+          ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+          ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke();
+        }
+        drawHand(ha, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(ma, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(sa, 6.4, 24.8, 2.0, "#ef4444");
+        var dataUrl = ioFaviconCanvas.toDataURL("image/png");
+        var iconLink = document.getElementById("ioDynamicFavicon"), shortLink = document.getElementById("ioDynamicShortcutIcon"), svgLink = document.getElementById("ioDynamicSvgIcon");
+        if (iconLink) iconLink.href = dataUrl; if (shortLink) shortLink.href = dataUrl;
+        if (svgLink) {
+          var svgStr = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30.8' fill='" + faceBg + "' stroke='" + rimColor + "' stroke-width='1.6'/>" + svgDots + "<line x1='32' y1='32' x2='" + (cx + Math.cos(ha) * 15.8).toFixed(2) + "' y2='" + (cy + Math.sin(ha) * 15.8).toFixed(2) + "' stroke='" + (dark ? "#0f172a" : "#ffffff") + "' stroke-width='4.4' stroke-linecap='round'/><line x1='32' y1='32' x2='" + (cx + Math.cos(ma) * 22).toFixed(2) + "' y2='" + (cy + Math.sin(ma) * 22).toFixed(2) + "' stroke='" + (dark ? "#1e293b" : "#e2e8f0") + "' stroke-width='3.2' stroke-linecap='round'/><line x1='32' y1='32' x2='" + (cx + Math.cos(sa) * 24.8).toFixed(2) + "' y2='" + (cy + Math.sin(sa) * 24.8).toFixed(2) + "' stroke='#ef4444' stroke-width='2' stroke-linecap='round'/></svg>";
+          svgLink.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+        }
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) { if (tp.ms >= 500) wrap.classList.add("colon-off"); else wrap.classList.remove("colon-off"); }
+    }
+    function updateTitleTimeOnly() {
+      var tp = getDeviceTimeParts(); renderHeaderClock24(tp);
+      try { document.title = "Scientific Calculator - IO Calculators"; } catch (e) {}
+      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
+    }
+    function runSmoothHeaderClockLoop() {
+      if (document.hidden) { ioRafId = null; return; }
+      var tp = getDeviceTimeParts(); renderHeaderClock24(tp);
+      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
+      ioRafId = window.requestAnimationFrame(runSmoothHeaderClockLoop);
+    }
+    function startHeaderClockEngine() {
+      updateTitleTimeOnly();
+      if (window.requestAnimationFrame && !document.hidden && !ioRafId) ioRafId = window.requestAnimationFrame(runSmoothHeaderClockLoop);
+    }
+    startHeaderClockEngine();
+    setInterval(updateTitleTimeOnly, 1000);
+
+    function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+    function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
+
+    function setMode(m) {
+      var b1 = document.getElementById("btnBasic"), b2 = document.getElementById("btnSci"), sp = document.getElementById("sciPanel");
+      if (m === "sci") { b2.classList.add("active"); b1.classList.remove("active"); sp.classList.add("show"); }
+      else { b1.classList.add("active"); b2.classList.remove("active"); sp.classList.remove("show"); }
     }
     function setAngleMode(mode) { angleMode = mode; syncDisp(); }
+
     function syncDisp() {
-      var sub = document.getElementById("subDisp"); if (!sub) return;
-      if (!exprVal) { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "0", null); return; }
+      var sub = document.getElementById("subDisp");
+      if (!sub) return;
+      if (exprVal === "") { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "0", null); return; }
       if (exprVal === "Error") { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "Error", null); return; }
+      var expChainMatch = exprVal.match(/\*1?e\+?(-?\d*)$/i);
+      if (expChainMatch && !mainJustEvaluated) {
+        sub.innerHTML = formatExpHtml(exprVal);
+        if (expChainMatch[1] === "") {
+          var prevNum = evalMathExpr(exprVal.replace(/\*1?e\+?$/i, ""));
+          setScreenValue("calcDisp", "calcDispRich", (prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
+        } else {
+          var liveNum = evalMathExpr(exprVal);
+          if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
+          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
+        }
+        return;
+      }
+      var expMatch = exprVal.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
+      if (expMatch && !mainJustEvaluated) {
+        sub.innerHTML = formatExpHtml(exprVal);
+        if (expMatch[2] === "") setScreenValue("calcDisp", "calcDispRich", expMatch[1], null);
+        else {
+          var liveExp = evalMathExpr(exprVal);
+          if (liveExp === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
+          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
+        }
+        return;
+      }
       var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
       if (live !== null) {
         sub.innerHTML = formatExpHtml(exprVal);
@@ -356,34 +621,50 @@
         else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
       } else {
         sub.textContent = "";
-        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), null);
+        var numCheck = Number(exprVal);
+        var richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(exprVal)) ? formatSciScreenHtml(numCheck) : null;
+        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), richSci);
       }
     }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
-      calcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
+      var htmlExp = formatExpHtml(expStr);
+      calcHistoryList.unshift({ exp: htmlExp, res: String(resStr) });
       if (calcHistoryList.length > 4) calcHistoryList.pop();
-      box.innerHTML = calcHistoryList.map(function(r) { return "<div onclick='loadHistoryItem(\"" + r.res.replace(/"/g, "&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+      box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + String(r.res).replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
     function loadHistoryItem(v) { exprVal = String(v); mainJustEvaluated = false; syncDisp(); }
     function pressNum(n) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? n : exprVal + n; mainJustEvaluated = false; syncDisp(); }
     function pressDot() {
-      if (mainJustEvaluated || !exprVal || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; }
+      if (mainJustEvaluated || exprVal === "" || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; }
       else { var p = exprVal.split(/[\+\-\*\/\(\)\^]/); if (p[p.length - 1].indexOf(".") === -1) exprVal += "."; }
       syncDisp();
     }
-    function pressOp(op) { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0, -1) + op : exprVal + op; syncDisp(); }
-    function pressBinaryOp(op) { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0, -1) + op : exprVal + op; syncDisp(); }
-    function pressParen(p) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
-    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (mainJustEvaluated || !exprVal || exprVal === "0" || exprVal === "Error") ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
-    function pressExp() { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; if (!/e[\+\-]?$/i.test(exprVal)) exprVal += "e+"; syncDisp(); }
-    function pressRnd() { exprVal = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, "") || "0"; mainJustEvaluated = true; setScreenValue("calcDisp", "calcDispRich", exprVal, null); }
-    function pressBack() { exprVal = (mainJustEvaluated || exprVal === "Error") ? "" : exprVal.slice(0, -1); mainJustEvaluated = false; syncDisp(); }
-    function pressAC() { exprVal = ""; mainJustEvaluated = false; document.getElementById("subDisp").textContent = ""; syncDisp(); }
-    function pressAns() { var a = String(lastAns); exprVal = (mainJustEvaluated || !exprVal || exprVal === "0" || exprVal === "Error") ? a : exprVal + a; mainJustEvaluated = false; syncDisp(); }
-    function pressSign() { if (!exprVal || exprVal === "0" || exprVal === "Error") return; mainJustEvaluated = false; exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal; syncDisp(); }
+    function pressOp(op) { if (exprVal === "Error" || exprVal === "") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
+    function pressBinaryOp(op) { if (exprVal === "" || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
+    function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
+    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
+    function pressExp() {
+      if (exprVal === "" || exprVal === "Error") exprVal = "0";
+      mainJustEvaluated = false;
+      if (/(\*1?e\+?$|e[\+\-]?$)/i.test(exprVal)) return;
+      if (/e[\+\-]?\d+$/i.test(exprVal)) { exprVal += "*1e+"; syncDisp(); return; }
+      exprVal += "e+";
+      syncDisp();
+    }
+    function pressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); exprVal = r || "0"; mainJustEvaluated = true; var sub = document.getElementById("subDisp"); if (sub) sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", exprVal, null); }
+    function pressBack() { if (mainJustEvaluated || exprVal === "Error") { exprVal = ""; mainJustEvaluated = false; } else exprVal = exprVal.slice(0,-1); syncDisp(); }
+    function pressAC() { exprVal = ""; mainJustEvaluated = false; var s = document.getElementById("subDisp"); if (s) s.textContent = ""; syncDisp(); }
+    function pressAns() { var a = String(lastAns); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? a : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + a : exprVal + a); mainJustEvaluated = false; syncDisp(); }
+    function pressSign() {
+      if (!exprVal || exprVal === "0" || exprVal === "Error") return;
+      mainJustEvaluated = false;
+      exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
+      syncDisp();
+    }
     function sciUnary(op) {
-      var baseRaw = exprVal || "0", cur = evalMathExpr(baseRaw);
+      var baseRaw = exprVal === "" ? "0" : exprVal;
+      var cur = evalMathExpr(baseRaw);
       if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
       var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
       switch (op) {
@@ -406,53 +687,33 @@
       if (cleanOut === "Error") { exprVal = "Error"; syncDisp(); return; }
       appendHistory(op + "(" + baseRaw + ")", cleanOut);
       lastAns = out; exprVal = cleanOut; mainJustEvaluated = true;
-      document.getElementById("subDisp").textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
+      var sub = document.getElementById("subDisp");
+      if (sub) sub.textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
       setScreenValue("calcDisp", "calcDispRich", cleanOut, formatSciScreenHtml(out));
     }
     function pressEq() {
       if (!exprVal) return;
       var rawExp = exprVal, res = evalMathExpr(rawExp);
-      if (res === "Error") { exprVal = "Error"; mainJustEvaluated = true; setScreenValue("calcDisp", "calcDispRich", "Error", null); return; }
+      var sub = document.getElementById("subDisp");
+      if (res === "Error") {
+        exprVal = "Error";
+        mainJustEvaluated = true;
+        if (sub) sub.innerHTML = formatExpHtml(rawExp);
+        setScreenValue("calcDisp", "calcDispRich", "Error", null);
+        return;
+      }
       var cleanRes = formatPreciseNumber(res);
       lastAns = res;
-      if (!/^[+-]?\d+(\.\d+)?$/.test(rawExp.trim())) appendHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
-      exprVal = cleanRes; mainJustEvaluated = true;
-      document.getElementById("subDisp").innerHTML = formatExpHtml(rawExp) + " =";
+      if (isHistoryWorthyExpr(rawExp)) appendHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
+      exprVal = cleanRes;
+      mainJustEvaluated = true;
+      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
       setScreenValue("calcDisp", "calcDispRich", cleanRes, formatSciScreenHtml(res));
     }
     function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
     function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; updateMrBtnLabel(); } }
     function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; updateMrBtnLabel(); } }
     function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); mainJustEvaluated = false; syncDisp(); mrShowMC = true; } else { memVal = 0; mrShowMC = false; } updateMrBtnLabel(); }
-
-    function getDeviceTimeParts() {
-      var now = new Date();
-      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
-    }
-    function updateLiveClockFavicon(tp) {
-      try {
-        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
-        var ctx = ioFaviconCtx; if (!ctx) return;
-        var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
-        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
-        var smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
-        function hand(ang, len, w, col) { var a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); }
-        hand(smoothHour * Math.PI / 6, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
-        hand(smoothMin * Math.PI / 30, 22, 3.2, dark ? "#1e293b" : "#e2e8f0");
-        hand(smoothSec * Math.PI / 30, 24.8, 2, "#ef4444");
-        var url = ioFaviconCanvas.toDataURL("image/png");
-        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(function(id) { var el = document.getElementById(id); if (el) el.href = url; });
-      } catch (e) {}
-    }
-    function renderClock() {
-      var tp = getDeviceTimeParts();
-      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
-      if (hh) hh.textContent = tp.hh; if (mm) mm.textContent = tp.mm; if (ss) ss.textContent = tp.ss; if (cs) cs.textContent = tp.cs;
-      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
-      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
-      ioRafId = window.requestAnimationFrame(renderClock);
-    }
-    renderClock();
   </script>
 </body>
 </html>
