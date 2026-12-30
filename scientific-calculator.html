@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Scientific Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; position: relative; }
+    a { color: #1b4f82; text-decoration: none; }
+    a:hover { text-decoration: underline; color: #c81e1e; }
+
+    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; width: 100%; }
+    .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; z-index: 2; }
+    .menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
+    .brand-title { font-size: 26.5px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0; line-height: 58px; }
+    .brand-title a { color: #ffffff; text-decoration: none; display: inline-flex; align-items: baseline; }
+    .brand-io { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #b8dcff; letter-spacing: 0.3px; margin-right: 3px; }
+    .brand-calc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #ffffff; letter-spacing: 0.1px; }
+
+    .header-live-clock {
+      display: inline-flex; align-items: center; background: transparent;
+      border-top: 2.5px solid #b8dcff; border-left: 2.5px solid #b8dcff;
+      border-right: 2.5px solid #ffffff; border-bottom: 2.5px solid #ffffff;
+      border-radius: 3px; padding: 0 6px; height: 33px;
+      font-family: Georgia, "Times New Roman", serif; font-style: italic;
+      font-size: 23.5px; font-weight: 700; color: #ffffff; letter-spacing: 0.1px;
+      line-height: 1; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .header-live-clock .io-colon { display: inline-block; color: #b8dcff; opacity: 1; transition: opacity 0.12s linear; margin: 0 0.5px; }
+    .header-live-clock.colon-off .io-colon { opacity: 0.15; }
+    .header-live-clock .io-cs { color: #b8dcff; }
+
+    .desk-top-nav { display: none; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; height: 100%; }
+    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; white-space: nowrap; }
+    .desk-top-nav a:hover { background: rgba(255,255,255,0.16); color: #ffffff; text-decoration: none; }
+    .desk-top-nav a.active-tab { background: #5a8d2c; color: #ffffff; }
+
+    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 5px 12px; line-height: 1.2; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .desk-signin-link:hover { background: rgba(255,255,255,0.24); border-color: #ffffff; text-decoration: none; }
+
+    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
+    .drawer-nav.open { display: block; }
+    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; }
+    .drawer-nav > a:last-of-type { border-bottom: none; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 24px 14px; }
+
+    .breadcrumb-bar { font-size: 14.5px; color: #1b4f82; margin-bottom: 8px; }
+    .breadcrumb-bar a { color: #1b4f82; text-decoration: none; }
+    .breadcrumb-bar a:hover { text-decoration: underline; }
+
+    .page-title { font-size: 30px; font-weight: 800; color: #003366; margin-bottom: 8px; line-height: 1.2; }
+    .page-intro { font-size: 19px; color: #111111; line-height: 1.48; margin-bottom: 18px; max-width: 680px; }
+
+    .sci-page-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 8px; width: 100%; border-radius: 3px; overflow: hidden; }
+    .calc-top-expr {
+      font-size: 17px; font-weight: 500; color: #111111; text-align: right;
+      min-height: 28px; line-height: 28px; padding: 2px 4px 5px 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .calc-top-expr sup { font-size: 12px; line-height: 0; vertical-align: super; }
+    .exp-box-slot {
+      display: inline-block; width: 14px; height: 15px; border: 1.5px solid #666666;
+      vertical-align: super; margin-left: 2px; background: #f7f7f7; border-radius: 1px;
+    }
+    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 5px 10px; margin-bottom: 9px; overflow: hidden; }
+    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-screen-rich { width: 100%; color: #ffffff; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-screen-rich sup { font-size: 18px; line-height: 0; vertical-align: super; }
+
+    .sci-panel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 5px; }
+    .k-sci { height: 40px; font-size: 14px; font-weight: 700; border: 1px solid #7d91a8; border-radius: 4px; cursor: pointer; background: linear-gradient(to bottom, #d4dfec 0%, #bdcde0 100%); color: #2b5b8c; min-width: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .k-sci:hover { background: linear-gradient(to bottom, #c5d3e3 0%, #aec2da 100%); }
+    .k-sci:active { background: #14386b; color: #ffffff; border-color: #0c2447; }
+    .k-sci sup { font-size: 9px; }
+    .deg-rad-box { grid-column: span 2; display: flex; align-items: center; justify-content: space-around; padding: 0 2px; font-size: 13.5px; font-weight: 700; color: #2b5b8c; min-width: 0; }
+    .deg-rad-box label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+    .deg-rad-box input[type="radio"] { width: 14px; height: 14px; accent-color: #2b5b8c; cursor: pointer; }
+
+    .keys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .k-btn { height: 44px; font-size: 17px; font-weight: 700; border-radius: 4px; cursor: pointer; color: #050505; min-width: 0; line-height: 1; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-num:hover { background: #9ab0ca; }
+    .k-num:active { background: #8c8f94; color: #050505; border-color: #63666a; }
+    .k-op, .k-fn, .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
+    .k-fn { font-size: 14px; }
+    .k-op:hover, .k-fn:hover, .k-pm:hover { background: #e8eef5; }
+    .k-op:active, .k-fn:active, .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
+    .k-ac, .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
+    .k-ac:hover, .k-eq:hover { background: #9ab0ca; }
+    .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
+
+    .calc-history { margin-top: 6px; text-align: right; font-size: 15px; color: #444444; line-height: 1.4; max-height: 60px; overflow-y: auto; padding-right: 3px; }
+    .calc-history div { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-history div:hover { color: #003366; text-decoration: underline; }
+    .calc-history sup { font-size: 10px; line-height: 0; vertical-align: super; }
+
+    .site-footer { background: #e6e6e6; margin-top: 28px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
+    .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; max-width: 560px; margin: 0 auto; }
+    .footer-links-row a { color: #1b4f82; text-decoration: underline; font-size: 16px; }
+    .footer-copy-line { margin-top: 10px; font-size: 16px; color: #222222; }
+
+    @media (min-width: 768px) {
+      .menu-btn, .drawer-nav { display: none !important; }
+      .calc-header { justify-content: flex-start; padding: 0 24px 0 36px; gap: 18px; }
+      .brand-title { font-size: 32px; line-height: 58px; }
+      .header-live-clock { font-size: 27px; height: 35px; }
+      .desk-top-nav { display: flex; }
+      .desk-signin-link { display: inline-block; margin-left: auto; }
+      .sci-page-wrap { margin: 0; max-width: 565px; }
+      .calc-panel { display: grid; grid-template-columns: 1.08fr 1fr; gap: 10px; align-items: start; padding: 10px; }
+      .calc-top-expr, .calc-screen-box, .calc-history { grid-column: 1 / -1; }
+      .sci-panel { margin-bottom: 0; }
+      .k-sci, .k-btn { height: 38px; font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="calc-header">
+    <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
+    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
+    <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
+    <nav class="desk-top-nav">
+      <a href="/financial-calculator.html">Financial</a>
+      <a href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a class="active-tab" href="/math-calculator.html">Math</a>
+      <a href="/other-calculator.html">Other</a>
+    </nav>
+    <a class="desk-signin-link" href="/sign-in.html">Sign In</a>
+  </header>
+
+  <nav class="drawer-nav" id="drawerNav">
+    <a href="/financial-calculator.html">Financial Calculators</a>
+    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
+    <a href="/math-calculator.html">Math Calculators</a>
+    <a href="/other-calculator.html">Other Calculators</a>
+    <a href="/sitemap.html">All Calculators</a>
+    <a href="/sign-in.html">Sign In</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="breadcrumb-bar">
+      <a href="/">home</a> / <a href="/math-calculator.html">math</a> / <a href="/scientific-calculator.html">scientific calculator</a>
+    </div>
+    <h1 class="page-title">Scientific Calculator</h1>
+    <p class="page-intro">This is an online javascript scientific calculator. You can click the buttons or type to perform calculations as you would on a physical calculator.</p>
+
+    <div class="sci-page-wrap">
+      <div class="calc-panel">
+        <div class="calc-top-expr" id="subDisp"></div>
+        <div class="calc-screen-box">
+          <div class="calc-screen-rich" id="calcDispRich" style="display:none;"></div>
+          <input class="calc-screen" id="calcDisp" readonly="readonly" type="text" value="0" />
+        </div>
+        <div class="sci-panel" id="sciPanel">
+          <button class="k-sci" onclick='sciUnary("sin")' type="button">sin</button>
+          <button class="k-sci" onclick='sciUnary("cos")' type="button">cos</button>
+          <button class="k-sci" onclick='sciUnary("tan")' type="button">tan</button>
+          <div class="deg-rad-box">
+            <label><input checked="checked" name="angleMode" onchange='setAngleMode("deg")' type="radio" value="deg" /> Deg</label>
+            <label><input name="angleMode" onchange='setAngleMode("rad")' type="radio" value="rad" /> Rad</label>
+          </div>
+          <button class="k-sci" onclick='sciUnary("asin")' type="button">sin<sup>-1</sup></button>
+          <button class="k-sci" onclick='sciUnary("acos")' type="button">cos<sup>-1</sup></button>
+          <button class="k-sci" onclick='sciUnary("atan")' type="button">tan<sup>-1</sup></button>
+          <button class="k-sci" onclick='insertConst("pi")' type="button">π</button>
+          <button class="k-sci" onclick='insertConst("e")' type="button">e</button>
+          <button class="k-sci" onclick='pressBinaryOp("^")' type="button">x<sup>y</sup></button>
+          <button class="k-sci" onclick='sciUnary("cube")' type="button">x<sup>3</sup></button>
+          <button class="k-sci" onclick='sciUnary("sq")' type="button">x<sup>2</sup></button>
+          <button class="k-sci" onclick='sciUnary("exp")' type="button">e<sup>x</sup></button>
+          <button class="k-sci" onclick='sciUnary("pow10")' type="button">10<sup>x</sup></button>
+          <button class="k-sci" onclick='pressBinaryOp("yroot")' type="button"><sup>y</sup>&#8730;x</button>
+          <button class="k-sci" onclick='sciUnary("cbrt")' type="button"><sup>3</sup>&#8730;x</button>
+          <button class="k-sci" onclick='sciUnary("sqrt")' type="button">&#8730;x</button>
+          <button class="k-sci" onclick='sciUnary("ln")' type="button">ln</button>
+          <button class="k-sci" onclick='sciUnary("log")' type="button">log</button>
+          <button class="k-sci" onclick='pressParen("(")' type="button">(</button>
+          <button class="k-sci" onclick='pressParen(")")' type="button">)</button>
+          <button class="k-sci" onclick='sciUnary("inv")' type="button">1/x</button>
+          <button class="k-sci" onclick='sciUnary("pct")' type="button">%</button>
+          <button class="k-sci" onclick='sciUnary("fact")' type="button">n!</button>
+        </div>
+        <div class="keys-grid">
+          <button class="k-btn k-num" onclick='pressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='pressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='pressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='pressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="pressBack()" type="button">Back</button>
+          <button class="k-btn k-num" onclick='pressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='pressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='pressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='pressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="pressAns()" type="button">Ans</button>
+          <button class="k-btn k-num" onclick='pressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='pressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='pressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='pressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="memAdd()" type="button">M+</button>
+          <button class="k-btn k-num" onclick='pressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="pressDot()" type="button">.</button><button class="k-btn k-fn" onclick="pressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='pressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="memSub()" type="button">M-</button>
+          <button class="k-btn k-pm" onclick="pressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="pressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="pressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="pressEq()" type="button">=</button><button class="k-btn k-fn" id="mrBtn" onclick="memMRorMC()" type="button">MR</button>
+        </div>
+        <div class="calc-history" id="calcHistory"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links-row">
+      <a href="/about-us.html">about us</a>
+      <span>|</span>
+      <a href="/sitemap.html">sitemap</a>
+      <span>|</span>
+      <a href="/terms.html">terms of use</a>
+      <span>|</span>
+      <a href="/privacy-policy.html">privacy policy</a>
+      <span>|</span>
+      <a href="/">iocalculators.com</a>
+    </div>
+    <div class="footer-copy-line">&#169; 2020 - 2026 <a href="/">IO Calculators</a></div>
+  </footer>
+
+  <script>
+    var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], mainJustEvaluated = false;
+    var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+
+    function toggleDrawer() {
+      var d = document.getElementById("drawerNav");
+      if (d) d.classList.toggle("open");
+    }
+
+    function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+    function formatExpHtml(raw) {
+      var s = String(raw || "");
+      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) { return " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>"; });
+      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot'></span>");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) { return base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>"; });
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) { return base + " × 10<span class='exp-box-slot'></span>"; });
+      return s.replace(/\*/g, "×").replace(/\/(?![^<]*>)/g, "÷");
+    }
+    function formatSciScreenHtml(num) {
+      if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
+      var absN = Math.abs(num);
+      if (absN >= 1e15 || absN < 1e-12) {
+        var p = num.toExponential(12).split("e");
+        return p[0].replace(/\.?0+$/, "") + " ×10<sup>" + parseInt(p[1], 10) + "</sup>";
+      }
+      return null;
+    }
+    function formatPreciseNumber(num) {
+      if (typeof num !== "number" || !isFinite(num)) return "Error";
+      if (num === 0) return "0";
+      var absN = Math.abs(num);
+      if (absN >= 1e15 || absN < 1e-12) {
+        var p = num.toExponential(12).split("e");
+        return p[0].replace(/\.?0+$/, "") + "e" + parseInt(p[1], 10);
+      }
+      return Number(num.toPrecision(12)).toString();
+    }
+    function hasIncompleteOperator(raw) {
+      var s = String(raw || "").trim();
+      return !s || /[+\-*/^]$/.test(s) || /yroot\s*$/i.test(s) || /e[+-]?$/i.test(s);
+    }
+    function tokenizeMathExpr(exprStr) {
+      var s = String(exprStr || "").replace(/\s+/g, "").replace(/×/g, "*").replace(/÷/g, "/");
+      var tokens = [], i = 0;
+      while (i < s.length) {
+        var ch = s[i];
+        if ((ch >= "0" && ch <= "9") || ch === ".") {
+          var start = i, hasDot = false, hasExp = false;
+          while (i < s.length) {
+            var c = s[i];
+            if (c >= "0" && c <= "9") i++;
+            else if (c === "." && !hasDot && !hasExp) { hasDot = true; i++; }
+            else if ((c === "e" || c === "E") && !hasExp) {
+              hasExp = true; i++;
+              if (i < s.length && (s[i] === "+" || s[i] === "-")) i++;
+              if (i >= s.length || !(s[i] >= "0" && s[i] <= "9")) return null;
+            } else break;
+          }
+          var num = Number(s.slice(start, i));
+          if (!isFinite(num)) return null;
+          tokens.push({ type: "num", value: num });
+        } else if (s.slice(i, i + 5).toLowerCase() === "yroot") {
+          tokens.push({ type: "op", value: "yroot" }); i += 5;
+        } else if ("+-*/^".indexOf(ch) !== -1) {
+          tokens.push({ type: "op", value: ch }); i++;
+        } else if (ch === "(" || ch === ")") {
+          tokens.push({ type: "paren", value: ch }); i++;
+        } else return null;
+      }
+      return tokens;
+    }
+    function parseMathExpression(exprStr) {
+      var tokens = tokenizeMathExpr(exprStr);
+      if (!tokens || !tokens.length) return "Error";
+      var pos = 0;
+      function parseExpr() {
+        var l = parseTerm(); if (l === null) return null;
+        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
+          var op = tokens[pos++].value, r = parseTerm(); if (r === null) return null;
+          l = op === "+" ? l + r : l - r;
+        }
+        return l;
+      }
+      function parseTerm() {
+        var l = parsePower(); if (l === null) return null;
+        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "*" || tokens[pos].value === "/")) {
+          var op = tokens[pos++].value, r = parsePower(); if (r === null) return null;
+          if (op === "/") { if (r === 0) return null; l /= r; } else l *= r;
+        }
+        return l;
+      }
+      function parsePower() {
+        var b = parseUnary(); if (b === null) return null;
+        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "^" || tokens[pos].value === "yroot")) {
+          var op = tokens[pos++].value, e = parsePower(); if (e === null) return null;
+          if (op === "^") b = Math.pow(b, e);
+          else { if (e === 0) return null; b = Math.pow(b, 1 / e); }
+        }
+        return b;
+      }
+      function parseUnary() {
+        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
+          var op = tokens[pos++].value, v = parseUnary(); return v === null ? null : (op === "-" ? -v : v);
+        }
+        return parsePrimary();
+      }
+      function parsePrimary() {
+        if (pos >= tokens.length) return null;
+        var t = tokens[pos++];
+        if (t.type === "num") return t.value;
+        if (t.type === "paren" && t.value === "(") {
+          var v = parseExpr();
+          if (v === null || pos >= tokens.length || tokens[pos].type !== "paren" || tokens[pos].value !== ")") return null;
+          pos++; return v;
+        }
+        return null;
+      }
+      var res = parseExpr();
+      return (res === null || pos !== tokens.length || typeof res !== "number" || !isFinite(res)) ? "Error" : res;
+    }
+    function evalMathExpr(raw) { return (!raw || !String(raw).trim()) ? 0 : (hasIncompleteOperator(raw) ? "Error" : parseMathExpression(raw)); }
+    function computeLivePreview(raw) {
+      if (!raw || raw === "Error" || /^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim()) || hasIncompleteOperator(raw)) return null;
+      return evalMathExpr(raw);
+    }
+    function setScreenValue(inputId, richId, rawVal, richHtml) {
+      var inp = document.getElementById(inputId), rich = document.getElementById(richId);
+      if (richHtml) { if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; } if (inp) inp.style.display = "none"; }
+      else { if (rich) { rich.style.display = "none"; rich.innerHTML = ""; } if (inp) { inp.style.display = "block"; inp.value = rawVal; } }
+    }
+    function setAngleMode(mode) { angleMode = mode; syncDisp(); }
+    function syncDisp() {
+      var sub = document.getElementById("subDisp"); if (!sub) return;
+      if (!exprVal) { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "0", null); return; }
+      if (exprVal === "Error") { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "Error", null); return; }
+      var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
+      if (live !== null) {
+        sub.innerHTML = formatExpHtml(exprVal);
+        if (live === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
+        else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
+      } else {
+        sub.textContent = "";
+        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), null);
+      }
+    }
+    function appendHistory(expStr, resStr) {
+      var box = document.getElementById("calcHistory"); if (!box) return;
+      calcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
+      if (calcHistoryList.length > 4) calcHistoryList.pop();
+      box.innerHTML = calcHistoryList.map(function(r) { return "<div onclick='loadHistoryItem(\"" + r.res.replace(/"/g, "&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
+    }
+    function loadHistoryItem(v) { exprVal = String(v); mainJustEvaluated = false; syncDisp(); }
+    function pressNum(n) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? n : exprVal + n; mainJustEvaluated = false; syncDisp(); }
+    function pressDot() {
+      if (mainJustEvaluated || !exprVal || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; }
+      else { var p = exprVal.split(/[\+\-\*\/\(\)\^]/); if (p[p.length - 1].indexOf(".") === -1) exprVal += "."; }
+      syncDisp();
+    }
+    function pressOp(op) { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0, -1) + op : exprVal + op; syncDisp(); }
+    function pressBinaryOp(op) { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0, -1) + op : exprVal + op; syncDisp(); }
+    function pressParen(p) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
+    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (mainJustEvaluated || !exprVal || exprVal === "0" || exprVal === "Error") ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
+    function pressExp() { if (!exprVal || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; if (!/e[\+\-]?$/i.test(exprVal)) exprVal += "e+"; syncDisp(); }
+    function pressRnd() { exprVal = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, "") || "0"; mainJustEvaluated = true; setScreenValue("calcDisp", "calcDispRich", exprVal, null); }
+    function pressBack() { exprVal = (mainJustEvaluated || exprVal === "Error") ? "" : exprVal.slice(0, -1); mainJustEvaluated = false; syncDisp(); }
+    function pressAC() { exprVal = ""; mainJustEvaluated = false; document.getElementById("subDisp").textContent = ""; syncDisp(); }
+    function pressAns() { var a = String(lastAns); exprVal = (mainJustEvaluated || !exprVal || exprVal === "0" || exprVal === "Error") ? a : exprVal + a; mainJustEvaluated = false; syncDisp(); }
+    function pressSign() { if (!exprVal || exprVal === "0" || exprVal === "Error") return; mainJustEvaluated = false; exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal; syncDisp(); }
+    function sciUnary(op) {
+      var baseRaw = exprVal || "0", cur = evalMathExpr(baseRaw);
+      if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
+      var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
+      switch (op) {
+        case "sin": out = (angleMode === "deg" && cur % 180 === 0) ? 0 : Math.sin(rad); break;
+        case "cos": out = (angleMode === "deg" && Math.abs(cur) % 180 === 90) ? 0 : Math.cos(rad); break;
+        case "tan": if (angleMode === "deg" && Math.abs(cur) % 180 === 90) { exprVal = "Error"; syncDisp(); return; } out = Math.tan(rad); break;
+        case "asin": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.asin(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "acos": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.acos(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "atan": out = Math.atan(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
+        case "sq": out = cur * cur; break; case "cube": out = cur * cur * cur; break; case "exp": out = Math.exp(cur); break; case "pow10": out = Math.pow(10, cur); break;
+        case "sqrt": if (cur < 0) { exprVal = "Error"; syncDisp(); return; } out = Math.sqrt(cur); break;
+        case "cbrt": out = Math.cbrt(cur); break;
+        case "ln": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log(cur); break;
+        case "log": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log10(cur); break;
+        case "inv": if (cur === 0) { exprVal = "Error"; syncDisp(); return; } out = 1 / cur; break;
+        case "pct": out = cur / 100; break;
+        case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
+      }
+      var cleanOut = formatPreciseNumber(out);
+      if (cleanOut === "Error") { exprVal = "Error"; syncDisp(); return; }
+      appendHistory(op + "(" + baseRaw + ")", cleanOut);
+      lastAns = out; exprVal = cleanOut; mainJustEvaluated = true;
+      document.getElementById("subDisp").textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
+      setScreenValue("calcDisp", "calcDispRich", cleanOut, formatSciScreenHtml(out));
+    }
+    function pressEq() {
+      if (!exprVal) return;
+      var rawExp = exprVal, res = evalMathExpr(rawExp);
+      if (res === "Error") { exprVal = "Error"; mainJustEvaluated = true; setScreenValue("calcDisp", "calcDispRich", "Error", null); return; }
+      var cleanRes = formatPreciseNumber(res);
+      lastAns = res;
+      if (!/^[+-]?\d+(\.\d+)?$/.test(rawExp.trim())) appendHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
+      exprVal = cleanRes; mainJustEvaluated = true;
+      document.getElementById("subDisp").innerHTML = formatExpHtml(rawExp) + " =";
+      setScreenValue("calcDisp", "calcDispRich", cleanRes, formatSciScreenHtml(res));
+    }
+    function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
+    function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; updateMrBtnLabel(); } }
+    function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; updateMrBtnLabel(); } }
+    function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); mainJustEvaluated = false; syncDisp(); mrShowMC = true; } else { memVal = 0; mrShowMC = false; } updateMrBtnLabel(); }
+
+    function getDeviceTimeParts() {
+      var now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        var ctx = ioFaviconCtx; if (!ctx) return;
+        var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        var smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        function hand(ang, len, w, col) { var a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); }
+        hand(smoothHour * Math.PI / 6, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        hand(smoothMin * Math.PI / 30, 22, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        hand(smoothSec * Math.PI / 30, 24.8, 2, "#ef4444");
+        var url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(function(id) { var el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderClock() {
+      var tp = getDeviceTimeParts();
+      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh) hh.textContent = tp.hh; if (mm) mm.textContent = tp.mm; if (ss) ss.textContent = tp.ss; if (cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
+      ioRafId = window.requestAnimationFrame(renderClock);
+    }
+    renderClock();
+  </script>
+</body>
+</html>
