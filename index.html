@@ -206,35 +206,36 @@
     .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .side-search-form .search-dropdown { top: 35px; }
 
-    /* Updated Side Box: Big bold links + 3 Account options + Single-line 4-category footer */
+    /* Side Box: Big bold links + 3 Account options + Tight touching 4-category footer */
     .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; width: 100%; }
     .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; line-height: 1.25; }
     .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; align-items: start; }
     .side-cat-cols a { font-size: 15.5px; font-weight: 700; color: #1b4f82; text-decoration: underline; display: block; line-height: 1.38; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
     .side-cat-cols a:hover { color: #c81e1e; }
     .side-cat-cols a.active-side-link { color: #2b7a1f; font-weight: 800; }
-    .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 15px; line-height: 1.3; }
+    .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 17px; line-height: 1.3; }
     .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 800; }
 
     .side-cat-footer {
       background: #e8eef5;
       border-top: 1px solid #c8d5e3;
-      padding: 10px 10px;
+      padding: 10px 6px;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      overflow-x: auto;
+      gap: 2px;
+      width: 100%;
     }
     .side-cat-footer a {
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #1b4f82;
       text-decoration: underline;
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
-      flex: 0 0 auto;
+      letter-spacing: -0.35px;
+      padding: 0 2px;
     }
     .side-cat-footer a:hover { color: #c81e1e; }
     .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 800; }
@@ -789,7 +790,7 @@
     function highlightHeaderTab(catId, isAccount) {
       var tabs = document.querySelectorAll("#deskTopNav a");
       for (var i = 0; i < tabs.length; i++) {
-        if (tabs[i].getAttribute("data-cat") === catId) tabs[i].classList.add("active-tab");
+        if (catId && tabs[i].getAttribute("data-cat") === catId) tabs[i].classList.add("active-tab");
         else tabs[i].classList.remove("active-tab");
       }
       var accLink = document.getElementById("deskAuthTopLink");
@@ -809,7 +810,6 @@
         "</div>";
     }
 
-    /* Account Options: strictly 3 links (Sign In, Create Account, Forgot Password) */
     function buildAccountSideBoxHtml(activeTab) {
       return "" +
         "<div class='side-cat-box'>" +
@@ -839,7 +839,7 @@
         "</div>";
     }
 
-    function buildQuickBoxHtml(found) {
+    function buildQuickBoxHtml(found, activeFooterCatId) {
       if (!found) return buildLegalSideBoxHtml("about");
       var flat = getFlatCategoryItems(found);
       var shortItems = flat.slice(0, 12);
@@ -849,16 +849,16 @@
         html += "<a href='" + slugifyName(fullName) + "' onclick='openCalculatorTool(\"" + fullName.replace(/"/g, "&quot;") + "\", \"" + found.id + "\", event)'>" + label + "</a>";
       }
       html += "</div><div class='side-cat-more'><a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>More " + found.subSlug + " Calculators</a></div>";
-      html += buildSingleLineCategoryFooter(found.id) + "</div>";
+      html += buildSingleLineCategoryFooter(activeFooterCatId || "") + "</div>";
       return html;
     }
 
-    function renderSidebarQuickBox(found, mode) {
+    function renderSidebarQuickBox(found, mode, activeFooterCatId) {
       var box = document.getElementById("sideQuickBox");
       if (!box) return;
       if (mode === "account") box.innerHTML = buildAccountSideBoxHtml(currentAuthTab);
       else if (mode === "legal") box.innerHTML = buildLegalSideBoxHtml(currentLegalTab);
-      else box.innerHTML = buildQuickBoxHtml(found);
+      else box.innerHTML = buildQuickBoxHtml(found, activeFooterCatId);
     }
 
     function renderCategories() {
@@ -938,7 +938,7 @@
       if (catId === "cat-math") { if (subEl) subEl.style.display = "none"; if (miniCalc) miniCalc.style.display = "block"; }
       else { if (subEl) { subEl.style.display = "block"; subEl.textContent = "The following is a complete list of our " + found.subSlug + " calculators."; } if (miniCalc) miniCalc.style.display = "none"; }
 
-      renderSidebarQuickBox(found, "category");
+      renderSidebarQuickBox(found, "category", found.id);
       document.getElementById("catSingleContent").innerHTML = buildSubgroupsHtml(found);
       singleDiv.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1003,7 +1003,7 @@
       if (subEl) { subEl.style.display = "block"; subEl.textContent = "Interactive online " + calcName.toLowerCase() + "."; }
       if (miniCalc) miniCalc.style.display = "none";
 
-      renderSidebarQuickBox(catObj, "tool");
+      renderSidebarQuickBox(catObj, "tool", catObj ? catObj.id : "");
       document.getElementById("catSingleContent").innerHTML = buildCalculatorToolHtml(calcName, catObj);
       singleDiv.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1053,7 +1053,7 @@
       document.getElementById("catPageTitle").textContent = "IO Calculators Sitemap";
       if (subEl) subEl.style.display = "none";
       if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(catsData[0], "category");
+      renderSidebarQuickBox(catsData[0], "category", "");
       document.getElementById("catSingleContent").innerHTML = buildSitemapHtml();
       singleDiv.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1081,7 +1081,7 @@
       ["about", "privacy", "account", "terms", "contact"].forEach(function(k) {
         var b = document.getElementById("tabBtn-" + k); if (b) b.classList.toggle("active", k === tabKey);
       });
-      renderSidebarQuickBox(null, "legal");
+      renderSidebarQuickBox(null, "legal", "");
       var el = document.getElementById(sectionId); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function submitLegalContactForm(e) {
@@ -1105,7 +1105,7 @@
       document.getElementById("catPageTitle").textContent = "IO Calculators";
       if (subEl) subEl.style.display = "none";
       if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(null, "legal");
+      renderSidebarQuickBox(null, "legal", "");
       document.getElementById("catSingleContent").innerHTML = buildSingleLegalHubHtml(currentLegalTab);
       singleDiv.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1140,7 +1140,7 @@
       document.getElementById("authPanel-signin").style.display = mode === "signin" ? "block" : "none";
       document.getElementById("authPanel-signup").style.display = mode === "signup" ? "block" : "none";
       document.getElementById("authPanel-forgot").style.display = mode === "forgot" ? "block" : "none";
-      renderSidebarQuickBox(null, "account");
+      renderSidebarQuickBox(null, "account", "");
     }
     function togglePasswordVisibility(id, btn) { var el = document.getElementById(id); if (!el) return; el.type = el.type === "password" ? "text" : "password"; btn.textContent = el.type === "password" ? "Show" : "Hide"; }
     function showAuthFeedback(type, txt) { var b = document.getElementById("authFeedbackBox"); if (!b) return; b.className = "auth-msg-box show auth-msg-" + type; b.textContent = txt; }
@@ -1188,7 +1188,7 @@
       document.getElementById("catPageTitle").textContent = currentAuthTab === "signup" ? "Create Account" : (currentAuthTab === "forgot" ? "Forgot Password" : "Sign In");
       if (subEl) subEl.style.display = "none";
       if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(null, "account");
+      renderSidebarQuickBox(null, "account", "");
       document.getElementById("catSingleContent").innerHTML = buildAccountHubHtml(currentAuthTab);
       singleDiv.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
