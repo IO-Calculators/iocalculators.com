@@ -563,8 +563,10 @@
       if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
       var absN = Math.abs(num);
       if (absN >= 1e15 || absN < 1e-12) {
-        var expStr = num.toExponential(9).split("e");
-        return expStr[0].replace(/\.?0+$/, "") + " ×10<sup>" + parseInt(expStr[1], 10) + "</sup>";
+        var expStr = num.toExponential(12).split("e");
+        var mant = expStr[0].replace(/\.?0+$/, "");
+        var expN = parseInt(expStr[1], 10);
+        return mant + " ×10<sup>" + expN + "</sup>";
       }
       return null;
     }
@@ -573,7 +575,10 @@
       if (typeof num !== "number" || !isFinite(num)) return "Error";
       if (num === 0) return "0";
       var absN = Math.abs(num);
-      if (absN >= 1e15 || absN < 1e-12) return num.toExponential(9).replace(/\.?0+e/, "e");
+      if (absN >= 1e15 || absN < 1e-12) {
+        var expStr = num.toExponential(12).split("e");
+        return expStr[0].replace(/\.?0+$/, "") + "e" + parseInt(expStr[1], 10);
+      }
       return Number(num.toPrecision(12)).toString();
     }
 
@@ -581,7 +586,7 @@
       var s = String(exprStr || "").replace(/\s+/g, "");
       s = s.replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
-        return "(" + base + "*(10**(" + parseInt(exp, 10) + ")))";
+        return "(" + base + "*Math.pow(10," + parseInt(exp, 10) + "))";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e[+-]?$/gi, "$1");
       s = s.replace(/\^/g, "**");
@@ -596,11 +601,12 @@
       for (var i = 0; i < open; i++) s += ")";
       s = s.replace(/[+\-*/]+$/, "");
       if (!s) return 0;
-      if (!/^[0-9+\-*/().*eE]+$/.test(s)) return "Error";
+      var check = s.replace(/Math\.pow/g, "");
+      if (!/^[0-9+\-*/().,*eE]+$/.test(check)) return "Error";
       try {
         var res = (new Function("return (" + s + ");"))();
         if (typeof res !== "number" || !isFinite(res)) return "Error";
-        return Number(res.toPrecision(12));
+        return res;
       } catch (e) {
         return "Error";
       }
@@ -610,7 +616,7 @@
       if (!raw || !String(raw).trim()) return 0;
       var s = String(raw).replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_, a, b) {
-        return "(" + a + "**(1/(" + b + ")))";
+        return "Math.pow(" + a + ",1/(" + b + "))";
       });
       return safeEval(s);
     }
@@ -1224,7 +1230,7 @@
         sub.innerHTML = formatExpHtml(exprVal);
         if (expChainMatch[1] === "") {
           var prevNum = computeLivePreview(exprVal.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("calcDisp", "calcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", null);
+          setScreenValue("calcDisp", "calcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
         } else {
           var liveNum = computeLivePreview(exprVal);
           if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
@@ -1250,7 +1256,9 @@
         else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
       } else {
         sub.textContent = "";
-        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), null);
+        var numCheck = Number(exprVal);
+        var richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(exprVal)) ? formatSciScreenHtml(numCheck) : null;
+        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), richSci);
       }
     }
     function appendHistory(expStr, resStr) {
@@ -1313,10 +1321,10 @@
       var cleanOut = formatPreciseNumber(out);
       if (cleanOut === "Error") { exprVal = "Error"; syncDisp(); return; }
       appendHistory(op + "(" + baseRaw + ")", cleanOut);
-      lastAns = Number(cleanOut); exprVal = cleanOut; mainJustEvaluated = true;
+      lastAns = out; exprVal = cleanOut; mainJustEvaluated = true;
       var sub = document.getElementById("subDisp");
       if (sub) sub.textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
-      setScreenValue("calcDisp", "calcDispRich", cleanOut, formatSciScreenHtml(Number(cleanOut)));
+      setScreenValue("calcDisp", "calcDispRich", cleanOut, formatSciScreenHtml(out));
     }
     function pressEq() {
       if (!exprVal) return;
@@ -1331,7 +1339,7 @@
       }
       var cleanRes = formatPreciseNumber(res);
       lastAns = res;
-      if (isHistoryWorthyExpr(rawExp)) appendHistory(rawExp, cleanRes);
+      if (isHistoryWorthyExpr(rawExp)) appendHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
       exprVal = cleanRes;
       mainJustEvaluated = true;
       if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
@@ -1352,7 +1360,7 @@
         sub.innerHTML = formatExpHtml(miniExpr);
         if (expChainMatch[1] === "") {
           var prevNum = computeLivePreview(miniExpr.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", null);
+          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
         } else {
           var liveNum = computeLivePreview(miniExpr);
           if (liveNum === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
@@ -1378,7 +1386,9 @@
         else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
       } else {
         sub.textContent = "";
-        setScreenValue("miniCalcDisp", "miniCalcDispRich", formatExprDisplay(miniExpr), null);
+        var numCheck = Number(miniExpr);
+        var richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(miniExpr)) ? formatSciScreenHtml(numCheck) : null;
+        setScreenValue("miniCalcDisp", "miniCalcDispRich", formatExprDisplay(miniExpr), richSci);
       }
     }
     function appendMiniHistory(expStr, resStr) {
@@ -1418,7 +1428,7 @@
       }
       var cleanRes = formatPreciseNumber(res);
       miniLastAns = res;
-      if (isHistoryWorthyExpr(rawExp)) appendMiniHistory(rawExp, cleanRes);
+      if (isHistoryWorthyExpr(rawExp)) appendMiniHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
       miniExpr = cleanRes;
       miniJustEvaluated = true;
       if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
