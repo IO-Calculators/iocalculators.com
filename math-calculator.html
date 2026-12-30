@@ -61,18 +61,23 @@
 
     .cat-wrap .side-cat-footer {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-start;
-      gap: 6px;
+      gap: 4px 10px;
+      min-height: 58px;
       padding: 14px 12px;
+      overflow: visible;
     }
     .cat-wrap .side-cat-footer a {
-      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 15.5px;
       font-weight: 800;
-      padding: 8px 6px;
-      line-height: 1.2;
+      padding: 7px 4px;
+      line-height: 1.25;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     @media (min-width: 768px) {
