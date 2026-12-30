@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>__CAT_TITLE__ | IO Calculators</title>
+  <link rel="canonical" href="https://www.iocalculators.com__CAT_ROUTE__" />
+  <link rel="stylesheet" href="/io-shared.css" />
+</head>
+<body class="subpage-desk-view" data-cat-id="__CAT_ID__">
+  <header class="calc-header">
+    <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
+    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
+    <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
+    <nav class="desk-top-nav" id="deskTopNav">
+      <a data-cat="cat-financial" href="/financial-calculator.html">Financial</a>
+      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a data-cat="cat-math" href="/math-calculator.html">Math</a>
+      <a data-cat="cat-other" href="/other-calculator.html">Other</a>
+    </nav>
+    <a class="desk-signin-link" href="/my-account/sign-in.html" id="deskAuthTopLink">Sign In</a>
+  </header>
+
+  <nav class="drawer-nav" id="drawerNav">
+    <a href="/financial-calculator.html">Financial Calculators</a>
+    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
+    <a href="/math-calculator.html">Math Calculators</a>
+    <a href="/other-calculator.html">Other Calculators</a>
+    <a href="/sitemap.html">All Calculators</a>
+    <a href="/my-account/sign-in.html" id="drawerAuthLink">Sign In</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="cat-single-view active">
+      <div class="cat-page-layout">
+        <div class="cat-page-main">
+          <div class="breadcrumb-bar" id="catBreadcrumbBar"></div>
+          <h1 class="cat-page-title" id="catPageTitle"></h1>
+          <div class="cat-page-sub" id="catPageSub"></div>
+          <div id="mathMiniCalcSlot"></div>
+          <div id="catSingleContent"></div>
+        </div>
+        <aside class="cat-page-sidebar" id="catPageSidebar"></aside>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links-row">
+      <a href="/about-us.html">about us</a><span class="sep">|</span>
+      <a href="/about-us.html#terms-of-use">terms of use</a><span class="sep">|</span>
+      <a href="/about-us.html#privacy">privacy policy</a><span class="sep">|</span>
+      <a href="/about-us.html#contact-us">contact us</a><span class="sep">|</span>
+      <a href="/sitemap.html">sitemap</a><span class="sep">|</span>
+      <a href="/">iocalculators.com</a>
+    </div>
+    <div class="footer-copy-line">&#169; 2020 - <span id="autoFooterYear">2026</span> <a href="/">IO Calculators</a></div>
+  </footer>
+
+  <script src="/io-shared.js"></script>
+  <script>
+    (function mountCategoryPage() {
+      var catId = document.body.getAttribute("data-cat-id");
+      var found = getCatById(catId);
+      if (!found) return;
+
+      activeCategoryObj = found;
+      highlightHeaderTab(catId, false);
+      document.getElementById("catBreadcrumbBar").innerHTML =
+        "<a href='/'>home</a> / <a href='" + found.route + "'>" + found.slug + "</a>";
+      document.getElementById("catPageTitle").textContent = found.title;
+
+      var subEl = document.getElementById("catPageSub");
+      var miniSlot = document.getElementById("mathMiniCalcSlot");
+      if (catId === "cat-math") {
+        subEl.style.display = "none";
+        if (miniSlot && typeof buildMathMiniCalcHtml === "function") {
+          miniSlot.innerHTML = buildMathMiniCalcHtml();
+        }
+      } else {
+        subEl.textContent = "The following is a complete list of our " + found.subSlug + " calculators.";
+      }
+
+      renderSidebarQuickBox(found, "category", found.id);
+      document.getElementById("catSingleContent").innerHTML = buildSubgroupsHtml(found);
+    })();
+  </script>
+</body>
+</html>
