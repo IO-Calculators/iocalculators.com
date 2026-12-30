@@ -8,21 +8,104 @@
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
   <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
   <style id="ioIndexStyle"></style>
-  <style>
-    .fin-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; width: 100%; }
-    .fin-sub { font-size: 17px; color: #222222; margin: 6px 0 16px; }
-    .fin-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .fin-col { display: flex; flex-direction: column; gap: 18px; }
-    .fin-heading { font-size: 19px; font-weight: 800; color: #111111; margin: 0 0 8px; }
-    .fin-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .fin-list a { color: #1b4f82; text-decoration: underline; font-size: 18px; }
-    .fin-list a:hover { color: #c81e1e; }
-    .fin-bottom-box { margin-top: 22px; }
-    .fin-bottom-box .side-search-form { margin-bottom: 12px; }
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      white-space: nowrap;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .cat-wrap .fin-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.45;
+      margin: 6px 0 18px;
+      max-width: 620px;
+    }
+    .cat-wrap .fin-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: #111111;
+      margin: 0 0 10px;
+    }
+    .cat-wrap .fin-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+    }
+    .cat-wrap .fin-list li {
+      font-size: 19px;
+      line-height: 1.55;
+    }
+    .cat-wrap .fin-list a,
+    .cat-wrap .fin-list a:link,
+    .cat-wrap .fin-list a:visited {
+      color: #1b4f82 !important;
+      text-decoration: underline !important;
+    }
+    .cat-wrap .fin-list a:hover {
+      color: #c81e1e !important;
+      text-decoration: underline !important;
+    }
+
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
     @media (min-width: 768px) {
-      .fin-wrap { padding: 14px 22px 32px; }
-      .fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 38px; }
-      .fin-bottom-box { max-width: 420px; }
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+      .cat-wrap .fin-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 36px;
+        align-items: start;
+      }
+      .cat-wrap .fin-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
     }
   </style>
 </head>
@@ -30,25 +113,36 @@
   <div id="ioHeaderSlot"></div>
   <div id="ioDrawerSlot"></div>
 
-  <main class="fin-wrap">
-    <div class="breadcrumb-bar"><a href="/">home</a> / <a href="/financial-calculator.html">financial</a></div>
-    <h1 class="cat-page-title">Financial Calculators</h1>
-    <p class="fin-sub">The following is a complete list of our financial calculators.</p>
-    <div id="financialSubgroups"></div>
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <main class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/financial-calculator.html">financial</a></div>
+        <h1 class="cat-page-title" id="catPageTitle">Financial Calculators</h1>
+        <p class="fin-sub">The following is a complete list of our financial calculators.</p>
+        <div id="financialSubgroups"></div>
+      </main>
 
-    <div class="fin-bottom-box">
-      <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
-        <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
-        <button type="submit">Search</button>
-        <div class="search-dropdown" id="sideSearchDropdown"></div>
-      </form>
-      <div id="sideQuickBox"></div>
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="financial-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
     </div>
-  </main>
+  </div>
 
   <div id="ioFooterSlot"></div>
 
   <script>
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
     const CACHE_KEY = "io_index_sync_v2";
     const EXACT_LINKS = {
       "Age Calculator": "/age-calculator.html",
@@ -85,6 +179,11 @@
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function ensureOverrideLast() {
+      const ov = document.getElementById("ioCatOverrideStyle");
+      if (ov && ov.parentNode) ov.parentNode.appendChild(ov);
+    }
+
     function renderSubgroups(finObj) {
       const box = document.getElementById("financialSubgroups");
       const list = (finObj && Array.isArray(finObj.subgroups) && finObj.subgroups.length) ? finObj.subgroups : FALLBACK_FIN.subgroups;
@@ -100,6 +199,7 @@
       } else {
         box.innerHTML = `<div class="fin-grid">${list.map(sg => `<div><h2 class="fin-heading">${escapeHtml(sg.heading)}</h2><ul class="fin-list">${(sg.items || []).map(nm => `<li><a href="${slugifyName(nm)}">${escapeHtml(nm)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
       }
+      ensureOverrideLast();
     }
 
     function renderIndexQuickBox(finObj) {
@@ -108,13 +208,14 @@
       const flat = [];
       for (const sg of (finObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
       const shortItems = flat.slice(0, 12);
+      const selfRoute = (finObj && finObj.route) || "/financial-calculator.html";
       box.innerHTML =
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>" + escapeHtml(finObj.title || "Financial Calculators") + "</div>" +
           "<div class='side-cat-cols'>" +
             shortItems.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") +
           "</div>" +
-          "<div class='side-cat-more'><a href='/sitemap.html'>More " + escapeHtml(finObj.subSlug || "financial") + " Calculators</a></div>" +
+          "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "' onclick='window.scrollTo(0,0);window.location.reload();return false;'>More " + escapeHtml(finObj.subSlug || "financial") + " Calculators</a></div>" +
           "<div class='side-cat-footer'>" +
             "<a href='/financial-calculator.html' class='active-side-link'>Financial</a>" +
             "<a href='/fitness-and-health-calculator.html'>Fitness and Health</a>" +
@@ -209,6 +310,7 @@
     function applyBundle(bundle) {
       if (!bundle) return;
       if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
       if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
       if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
       if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
