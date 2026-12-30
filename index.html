@@ -1327,10 +1327,10 @@
       if (expChainMatch && !mainJustEvaluated) {
         sub.innerHTML = formatExpHtml(exprVal);
         if (expChainMatch[1] === "") {
-          var prevNum = computeLivePreview(exprVal.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("calcDisp", "calcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
+          var prevNum = evalMathExpr(exprVal.replace(/\*1?e\+?$/i, ""));
+          setScreenValue("calcDisp", "calcDispRich", (prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
         } else {
-          var liveNum = computeLivePreview(exprVal);
+          var liveNum = evalMathExpr(exprVal);
           if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
           else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
         }
@@ -1341,7 +1341,7 @@
         sub.innerHTML = formatExpHtml(exprVal);
         if (expMatch[2] === "") setScreenValue("calcDisp", "calcDispRich", expMatch[1], null);
         else {
-          var liveExp = computeLivePreview(exprVal);
+          var liveExp = evalMathExpr(exprVal);
           if (liveExp === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
           else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
         }
@@ -1457,10 +1457,10 @@
       if (expChainMatch && !miniJustEvaluated) {
         sub.innerHTML = formatExpHtml(miniExpr);
         if (expChainMatch[1] === "") {
-          var prevNum = computeLivePreview(miniExpr.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== null && prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
+          var prevNum = evalMathExpr(miniExpr.replace(/\*1?e\+?$/i, ""));
+          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
         } else {
-          var liveNum = computeLivePreview(miniExpr);
+          var liveNum = evalMathExpr(miniExpr);
           if (liveNum === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
           else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
         }
@@ -1471,7 +1471,7 @@
         sub.innerHTML = formatExpHtml(miniExpr);
         if (expMatch[2] === "") setScreenValue("miniCalcDisp", "miniCalcDispRich", expMatch[1], null);
         else {
-          var liveExp = computeLivePreview(miniExpr);
+          var liveExp = evalMathExpr(miniExpr);
           if (liveExp === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
           else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
         }
