@@ -104,9 +104,14 @@
 
     .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 7px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
     .calc-top-expr {
-      font-size: 13px; font-weight: 600; color: #222222; text-align: right;
-      min-height: 17px; line-height: 17px; padding: 0 3px 2px 3px;
+      font-size: 14px; font-weight: 600; color: #222222; text-align: right;
+      min-height: 20px; line-height: 20px; padding: 0 3px 2px 3px;
       font-family: Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .calc-top-expr sup { font-size: 10px; line-height: 0; }
+    .exp-box-slot {
+      display: inline-block; width: 11px; height: 11px; border: 1.5px solid #555555;
+      vertical-align: super; margin-left: 1px; background: #ffffff;
     }
     .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 4px 8px; margin-bottom: 8px; overflow: hidden; }
     .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 27px; font-weight: 600; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -146,6 +151,7 @@
     .calc-history { margin-top: 3px; text-align: right; font-size: 12px; color: #666666; line-height: 1.3; max-height: 44px; overflow-y: auto; padding-right: 2px; }
     .calc-history div { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-history div:hover { color: #003366; text-decoration: underline; }
+    .calc-history sup { font-size: 9px; line-height: 0; }
 
     .sec-heading { display: block; text-align: center; font-size: 24px; font-weight: bold; color: #003366; margin: 18px 0 12px 0; }
 
@@ -297,17 +303,11 @@
     .auth-msg-ok { background: #e4f5e2; color: #1f5e16; border: 1px solid #96cf8e; }
     .auth-msg-err { background: #fde6e7; color: #8f1419; border: 1px solid #e39ca0; }
 
-    .io-result-save-btn { display: inline-flex; align-items: center; gap: 4px; background: #4e8324; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; padding: 2px 7px; font-size: 12px; font-weight: 700; cursor: pointer; margin-left: 8px; }
     .io-saved-section-wrap { margin-top: 18px; border-top: 1px solid #d2deea; padding-top: 14px; }
     .io-acc-empty-note { font-size: 14px; color: #556677; background: #ffffff; border: 1px solid #d5e0ec; border-radius: 4px; padding: 12px; }
     .io-saved-item-row { background: #ffffff; border: 1px solid #c5d5e6; border-radius: 4px; padding: 10px 12px; margin-bottom: 9px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .io-saved-item-summary { font-size: 14px; font-weight: 700; color: #111111; }
     .io-saved-item-meta { font-size: 12px; color: #555555; margin-top: 2px; }
-
-    .tool-runner-card { background: #f8fbfe; border: 1px solid #8ca3bd; border-radius: 4px; padding: 16px; margin: 12px 0 22px 0; }
-    .tool-runner-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (min-width: 560px) { .tool-runner-grid { grid-template-columns: 1fr 1fr; } }
-    .tool-result-box { background: #ffffff; border: 1px solid #8ca3bd; border-left: 4px solid #5a8d2c; border-radius: 3px; padding: 12px 14px; margin-top: 10px; font-size: 16px; }
 
     .site-footer { background: #e6e6e6; margin-top: 8px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
     .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; max-width: 560px; margin: 0 auto; }
@@ -555,6 +555,17 @@
     var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2";
 
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+    function formatExpHtml(raw) {
+      var s = String(raw || "");
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
+        return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
+      });
+      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
+        return base + " × 10<sup>" + expPart + "</sup>";
+      });
+      s = s.replace(/\*/g, "×").replace(/\//g, "÷");
+      return s;
+    }
     function formatPreciseNumber(num) {
       if (typeof num !== "number" || !isFinite(num)) return "Error";
       if (num === 0) return "0";
@@ -698,14 +709,6 @@
     }
     syncAuthHeaderLabels();
 
-    var legalPageMap = {
-      "/about-us.html": "about", "/about.html": "about",
-      "/contact-us.html": "contact", "/contact.html": "contact",
-      "/privacy-policy.html": "privacy", "/privacy.html": "privacy",
-      "/account-policy.html": "account",
-      "/terms.html": "terms", "/terms-of-use.html": "terms"
-    };
-
     var fluffyCatArt = {
       "cat-financial": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#48b878' opacity='0.25'/><ellipse cx='34' cy='50' rx='15' ry='6.5' fill='#e09a12'/><ellipse cx='34' cy='46' rx='15' ry='6.5' fill='#f4b428'/><ellipse cx='48' cy='38' rx='13' ry='5.8' fill='#ffe27a'/></svg>",
       "cat-fitness": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#ff7aa8' opacity='0.25'/><path d='M40 61 C40 61 18 46.5 18 31.5 C18 24.5 23.5 19.5 30 19.5 C34.5 19.5 38.2 22 40 25.5 C41.8 22 45.5 19.5 50 19.5 C56.5 19.5 62 24.5 62 31.5 C62 46.5 40 61 40 61 Z' fill='#ec487d'/></svg>",
@@ -792,14 +795,7 @@
     }
 
     function readSavedCalcsStore() { try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; } }
-    function writeSavedCalcsStore(store) { try { localStorage.setItem(IO_SAVED_CALCS_KEY, JSON.stringify(store)); } catch (e) {} }
     function getUserSavedCalcs(email) { var s = readSavedCalcsStore(); return Array.isArray(s[normalizeGmail(email)]) ? s[normalizeGmail(email)] : []; }
-    function saveUserCalculationRecord(email, rec) {
-      var clean = normalizeGmail(email); if (!clean || !rec) return false;
-      var s = readSavedCalcsStore(), list = Array.isArray(s[clean]) ? s[clean] : [];
-      list.unshift({ id: "calc_" + Date.now().toString(36), categoryId: resolveCategoryIdForCalculatorName(rec.calculatorName, rec.categoryId), calculatorName: rec.calculatorName || "Calculator", calculatorSlug: rec.calculatorSlug || "/", summary: rec.summary || "", inputs: rec.inputs || "", savedAt: rec.savedAt || Date.now() });
-      s[clean] = list.slice(0, 400); writeSavedCalcsStore(s); return true;
-    }
 
     function setCleanUrl(cleanPath) {
       try {
@@ -868,7 +864,7 @@
       var html = "<div class='side-cat-box'><div class='side-cat-header'>" + found.title + "</div><div class='side-cat-cols'>";
       for (var j = 0; j < shortItems.length; j++) {
         var fullName = shortItems[j], label = fullName.replace(" Calculator", "");
-        html += "<a href='" + slugifyName(fullName) + "' onclick='openCalculatorTool(\"" + fullName.replace(/"/g, "&quot;") + "\", \"" + found.id + "\", event)'>" + label + "</a>";
+        html += "<a href='" + slugifyName(fullName) + "'>" + label + "</a>";
       }
       html += "</div><div class='side-cat-more'><a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>More " + found.subSlug + " Calculators</a></div>";
       html += buildSingleLineCategoryFooter(activeFooterCatId || "") + "</div>";
@@ -897,7 +893,7 @@
         html += "<div class='cat-card'><div class='cat-thumb-wrap'><a href='" + catObj.route + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'><span class='cat-thumb-circle'>" + (fluffyCatArt[catObj.id] || fluffyCatArt["cat-other"]) + "</span></a></div><a class='cat-bar' href='" + catObj.route + "' id='" + catObj.id + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'>" + barLabel + "</a><ul class='cat-list'>";
         for (var j = 0; j < Math.min(limitCount, flat.length); j++) {
           var itemName = flat[j];
-          html += "<li><a href='" + slugifyName(itemName) + "' onclick='openCalculatorTool(\"" + itemName.replace(/"/g, "&quot;") + "\", \"" + catObj.id + "\", event)'>" + itemName + "</a></li>";
+          html += "<li><a href='" + slugifyName(itemName) + "'>" + itemName + "</a></li>";
         }
         html += "</ul></div>";
       }
@@ -921,7 +917,7 @@
             h += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + colList[j].heading + "</h2><ul class='subgroup-list'>";
             for (var k = 0; k < colList[j].items.length; k++) {
               var it = colList[j].items[k];
-              h += "<li><a href='" + slugifyName(it) + "' onclick='openCalculatorTool(\"" + it.replace(/"/g, "&quot;") + "\", \"" + found.id + "\", event)'>" + it + "</a></li>";
+              h += "<li><a href='" + slugifyName(it) + "'>" + it + "</a></li>";
             }
             h += "</ul></div>";
           }
@@ -934,7 +930,7 @@
         mHtml += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + sgs[m].heading + "</h2><ul class='subgroup-list'>";
         for (var n = 0; n < sgs[m].items.length; n++) {
           var mItem = sgs[m].items[n];
-          mHtml += "<li><a href='" + slugifyName(mItem) + "' onclick='openCalculatorTool(\"" + mItem.replace(/"/g, "&quot;") + "\", \"" + found.id + "\", event)'>" + mItem + "</a></li>";
+          mHtml += "<li><a href='" + slugifyName(mItem) + "'>" + mItem + "</a></li>";
         }
         mHtml += "</ul></div>";
       }
@@ -966,76 +962,6 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function buildCalculatorToolHtml(calcName, catObj) {
-      var catId = catObj ? catObj.id : "cat-other";
-      var related = catObj ? getFlatCategoryItems(catObj).slice(0, 12) : [];
-      var relHtml = related.map(function(nm) {
-        return "<li><a href='" + slugifyName(nm) + "' onclick='openCalculatorTool(\"" + nm.replace(/"/g, "&quot;") + "\", \"" + catId + "\", event)'>" + escapeHtmlText(nm) + "</a></li>";
-      }).join("");
-      return "" +
-        "<div class='tool-runner-card'>" +
-          "<div class='tool-runner-grid'>" +
-            "<div class='auth-field'><label for='ioToolValA'>Value 1 / Principal / Input A</label><input id='ioToolValA' type='number' step='any' value='1000'/></div>" +
-            "<div class='auth-field'><label for='ioToolValB'>Value 2 / Rate (%) / Input B</label><input id='ioToolValB' type='number' step='any' value='10'/></div>" +
-          "</div>" +
-          "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
-            "<button type='button' class='auth-primary-btn' onclick='runGenericToolCalc(\"" + escapeHtmlText(calcName).replace(/"/g, "&quot;") + "\", \"" + catId + "\")'>Calculate</button>" +
-            "<button type='button' class='auth-secondary-btn' onclick='showHomeView(event)'>Back to Home</button>" +
-          "</div>" +
-          "<div id='ioToolResultBox' class='tool-result-box'>Enter values and click <strong>Calculate</strong>.</div>" +
-        "</div>" +
-        "<h2 class='subgroup-heading'>Related " + (catObj ? escapeHtmlText(catObj.title) : "Calculators") + "</h2>" +
-        "<ul class='subgroup-list'>" + relHtml + "</ul>";
-    }
-
-    function runGenericToolCalc(calcName, catId) {
-      var a = parseFloat(document.getElementById("ioToolValA").value) || 0;
-      var b = parseFloat(document.getElementById("ioToolValB").value) || 0;
-      var res = (a * b) / 100;
-      var box = document.getElementById("ioToolResultBox");
-      if (box) box.innerHTML = "<strong>Result:</strong> " + formatPreciseNumber(res) + " <button type='button' class='io-result-save-btn' onclick='saveGenericToolResult(\"" + escapeHtmlText(calcName).replace(/"/g, "&quot;") + "\", \"" + catId + "\", \"" + res + "\")'>Save</button>";
-    }
-
-    function saveGenericToolResult(calcName, catId, resVal) {
-      var rec = { categoryId: catId, calculatorName: calcName, calculatorSlug: slugifyName(calcName), summary: calcName + ": " + resVal, inputs: "A=" + document.getElementById("ioToolValA").value + ", B=" + document.getElementById("ioToolValB").value, savedAt: Date.now() };
-      var acc = getVerifiedLoggedInAccount();
-      if (!acc) { try { sessionStorage.setItem(IO_PENDING_SAVE_KEY, JSON.stringify(rec)); } catch (e) {} openAccountHub("signin", null, false); return; }
-      saveUserCalculationRecord(acc.email, rec);
-      var box = document.getElementById("ioToolResultBox");
-      if (box) box.insertAdjacentHTML("beforeend", "<div style='color:#1f5e16;font-weight:700;margin-top:6px;'>Saved to your account.</div>");
-    }
-
-    function openCalculatorTool(calcName, catId, e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      var catObj = getCatById(catId) || resolveCategoryObjByName(calcName);
-      currentPageMode = "tool";
-      currentCalcName = calcName;
-      activeCategoryObj = catObj;
-      var cleanRoute = slugifyName(calcName);
-      document.body.classList.add("subpage-desk-view");
-      highlightHeaderTab(catObj ? catObj.id : "", false);
-      if (!skipPush) setCleanUrl(cleanRoute);
-
-      var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
-      var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
-      homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + (catObj ? catObj.route : "/sitemap.html") + "' onclick='openCategoryPage(\"" + (catObj ? catObj.id : "cat-other") + "\", event)'>" + (catObj ? catObj.slug : "other") + "</a> / <a href='" + cleanRoute + "' onclick='refreshCurrentPage(event)'>" + escapeHtmlText(calcName.toLowerCase()) + "</a>";
-      document.getElementById("catPageTitle").textContent = calcName;
-      if (subEl) { subEl.style.display = "block"; subEl.textContent = "Interactive online " + calcName.toLowerCase() + "."; }
-      if (miniCalc) miniCalc.style.display = "none";
-
-      renderSidebarQuickBox(catObj, "tool", catObj ? catObj.id : "");
-      document.getElementById("catSingleContent").innerHTML = buildCalculatorToolHtml(calcName, catObj);
-      singleDiv.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function resolveCategoryObjByName(name) {
-      var cid = resolveCategoryIdForCalculatorName(name, "cat-other");
-      return getCatById(cid) || catsData[3];
-    }
-
     function buildSitemapHtml() {
       var orderIds = ["cat-financial", "cat-fitness", "cat-math", "cat-other", "cat-site"];
       var html = "<div class='sitemap-grouped-wrap'>";
@@ -1045,7 +971,7 @@
         html += "<div class='sitemap-cat-section'><a class='sitemap-cat-bar' href='" + catObj.route + "' onclick='openCategoryPage(\"" + catObj.id + "\", event)'>" + escapeHtmlText(mobBarTitles[catObj.id] || catObj.title) + "</a><ul class='sitemap-calc-list'>";
         for (var i = 0; i < flatItems.length; i++) {
           var nm = flatItems[i];
-          html += "<li><a href='" + slugifyName(nm) + "' onclick='openCalculatorTool(\"" + nm.replace(/"/g, "&quot;") + "\", \"" + catObj.id + "\", event)'>" + escapeHtmlText(nm) + "</a></li>";
+          html += "<li><a href='" + slugifyName(nm) + "'>" + escapeHtmlText(nm) + "</a></li>";
         }
         html += "</ul></div>";
       }
@@ -1257,6 +1183,7 @@
       var s = raw.replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
       s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
+      s = s.replace(/e\+?$/i, "e+0");
       var res = (new Function("return (" + s + ");"))();
       return (typeof res !== "number" || !isFinite(res)) ? "Error" : Number(res.toPrecision(12));
     }
@@ -1268,7 +1195,7 @@
       var openCnt = (balanced.match(/\(/g) || []).length - (balanced.match(/\)/g) || []).length;
       if (openCnt < 0) return null;
       for (var i = 0; i < openCnt; i++) balanced += ")";
-      balanced = balanced.replace(/[\+\-\*\/\^e]+$/i, "");
+      balanced = balanced.replace(/[\+\-\*\/\^]+$/i, "");
       if (!balanced) return null;
       try {
         var r = evalMathExpr(balanced);
@@ -1282,13 +1209,22 @@
       if (!el || !sub) return;
       if (exprVal === "") { sub.textContent = ""; el.value = "0"; return; }
       if (exprVal === "Error") { sub.textContent = ""; el.value = "Error"; return; }
+      var hasExp = /\d+(?:\.\d+)?e[+-]?\d*$/i.test(exprVal);
       var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
-      if (live !== null) { sub.textContent = formatExprDisplay(exprVal); el.value = live; }
-      else { sub.textContent = ""; el.value = formatExprDisplay(exprVal); }
+      if (hasExp) {
+        sub.innerHTML = formatExpHtml(exprVal);
+        el.value = live !== null ? live : exprVal.replace(/e\+?$/i, "");
+      } else if (live !== null) {
+        sub.textContent = formatExprDisplay(exprVal);
+        el.value = live;
+      } else {
+        sub.textContent = "";
+        el.value = formatExprDisplay(exprVal);
+      }
     }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
-      calcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) });
+      calcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
       if (calcHistoryList.length > 4) calcHistoryList.pop();
       box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
@@ -1356,7 +1292,7 @@
       var cleanRes = formatPreciseNumber(res);
       lastAns = res; appendHistory(rawExp, cleanRes); exprVal = cleanRes; mainJustEvaluated = true;
       var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp");
-      if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
+      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
       if (el) el.value = cleanRes;
     }
     function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
@@ -1369,13 +1305,22 @@
       if (!el || !sub) return;
       if (miniExpr === "") { sub.textContent = ""; el.value = "0"; return; }
       if (miniExpr === "Error") { sub.textContent = ""; el.value = "Error"; return; }
+      var hasExp = /\d+(?:\.\d+)?e[+-]?\d*$/i.test(miniExpr);
       var live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
-      if (live !== null) { sub.textContent = formatExprDisplay(miniExpr); el.value = live; }
-      else { sub.textContent = ""; el.value = formatExprDisplay(miniExpr); }
+      if (hasExp) {
+        sub.innerHTML = formatExpHtml(miniExpr);
+        el.value = live !== null ? live : miniExpr.replace(/e\+?$/i, "");
+      } else if (live !== null) {
+        sub.textContent = formatExprDisplay(miniExpr);
+        el.value = live;
+      } else {
+        sub.textContent = "";
+        el.value = formatExprDisplay(miniExpr);
+      }
     }
     function appendMiniHistory(expStr, resStr) {
       var box = document.getElementById("miniCalcHistory"); if (!box) return;
-      miniCalcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) });
+      miniCalcHistoryList.unshift({ exp: formatExpHtml(expStr), res: String(resStr) });
       if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
       box.innerHTML = miniCalcHistoryList.map(function(r){ return "<div onclick='loadMiniHistoryItem(\"" + r.res.replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
     }
@@ -1396,7 +1341,7 @@
       var cleanRes = formatPreciseNumber(res);
       miniLastAns = res; appendMiniHistory(rawExp, cleanRes); miniExpr = cleanRes; miniJustEvaluated = true;
       var sub = document.getElementById("miniSubDisp"), el = document.getElementById("miniCalcDisp");
-      if (sub) sub.textContent = formatExprDisplay(rawExp) + " =";
+      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
       if (el) el.value = cleanRes;
     }
     function updateMiniMrLabel() { var b = document.getElementById("miniMrBtn"); if (b) b.textContent = miniMrShowMC ? "MC" : "MR"; }
@@ -1412,14 +1357,14 @@
       var q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
       var matches = allCalculatorsData.filter(function(it) { return it.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 10);
       if (!matches.length) { drop.innerHTML = "<div class='no-res'>No matching calculator found</div>"; drop.classList.add("show"); return; }
-      drop.innerHTML = matches.map(function(it) { return "<a href='" + slugifyName(it.name) + "' onclick='openCalculatorTool(\"" + it.name.replace(/"/g, "&quot;") + "\", \"" + it.catId + "\", event)'>" + escapeHtmlText(it.name) + "</a>"; }).join("");
+      drop.innerHTML = matches.map(function(it) { return "<a href='" + slugifyName(it.name) + "'>" + escapeHtmlText(it.name) + "</a>"; }).join("");
       drop.classList.add("show");
     }
     function handleSearchSubmit(e, inputId, dropdownId) {
       e.preventDefault();
       var q = (document.getElementById(inputId).value || "").trim().toLowerCase(); if (!q) return;
       var hit = allCalculatorsData.find(function(it) { return it.name.toLowerCase().indexOf(q) !== -1; });
-      if (hit) openCalculatorTool(hit.name, hit.catId, e);
+      if (hit) window.location.href = slugifyName(hit.name);
     }
     document.addEventListener("click", function(ev) {
       [["calcSearchInput", "searchDropdown"], ["deskSearchInput", "deskSearchDropdown"], ["sideSearchInput", "sideSearchDropdown"]].forEach(function(p) {
