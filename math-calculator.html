@@ -13,6 +13,33 @@
     .cat-wrap .subgroup-list a:link,
     .cat-wrap .subgroup-list a:visited { color: #1b4f82 !important; text-decoration: underline !important; }
     .cat-wrap .subgroup-list a:hover { color: #c81e1e !important; text-decoration: underline !important; }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+    .cat-wrap .sidebar-ad-slot:empty { display: none; }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 12px 8px;
+    }
+    .cat-wrap .side-cat-footer a {
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 4px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="subpage-desk-view">
@@ -50,7 +77,7 @@
       </div>
 
       <aside class="cat-page-sidebar" id="catPageSidebar">
-        <div class="sidebar-ad-slot" id="sidebarAdSlot"></div>
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="math-sidebar">Ad Space</div>
         <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
           <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
           <button type="submit">Search</button>
