@@ -2,1577 +2,178 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>IO Calculators</title>
-  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
-  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
-  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
-  <script type="text/javascript">
-    (function cleanUrlEarly() {
-      try {
-        var loc = window.location;
-        var pathAndSearch = (loc.pathname || "/") + (loc.search || "");
-        if (pathAndSearch.indexOf("?m=1") !== -1 || pathAndSearch.indexOf("&m=1") !== -1) {
-          pathAndSearch = pathAndSearch.replace(/([?&])m=1(&|$)/, function(m, sep, end) {
-            if (sep === "?" && end === "&") return "?";
-            if (sep === "?" && end === "") return "";
-            return end === "&" ? "&" : "";
-          });
-        }
-        var cleanHash = (loc.hash || "").indexOf("#time=") === 0 ? "" : (loc.hash || "");
-        var targetUrl = pathAndSearch + cleanHash;
-        if (window.history && window.history.replaceState && (loc.pathname + loc.search + loc.hash) !== targetUrl) {
-          window.history.replaceState({}, document.title, targetUrl);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IO Calculators Sitemap</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; position: relative; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
     a { color: #1b4f82; text-decoration: none; }
     a:hover { text-decoration: underline; color: #c81e1e; }
 
-    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; width: 100%; }
-    .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; z-index: 2; }
-    .menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
-    .brand-title { font-size: 26.5px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0; line-height: 58px; }
-    .brand-title a { color: #ffffff; text-decoration: none; display: inline-flex; align-items: baseline; }
-    .brand-io { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #b8dcff; letter-spacing: 0.3px; margin-right: 3px; }
-    .brand-calc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #ffffff; letter-spacing: 0.1px; }
-
+    .calc-header { background: #003366; color: #fff; height: 58px; padding: 0 12px; display: flex; align-items: center; gap: 14px; }
+    .brand-title { font-size: 26px; font-weight: 700; white-space: nowrap; }
+    .brand-title a { color: #fff; display: inline-flex; align-items: baseline; }
+    .brand-io { font-family: Georgia, serif; font-style: italic; color: #b8dcff; margin-right: 3px; }
+    .brand-calc { font-family: Georgia, serif; font-style: italic; color: #fff; }
     .header-live-clock {
-      display: inline-flex; align-items: center; background: transparent;
-      border-top: 2.5px solid #b8dcff; border-left: 2.5px solid #b8dcff;
-      border-right: 2.5px solid #ffffff; border-bottom: 2.5px solid #ffffff;
-      border-radius: 3px; padding: 0 6px; height: 33px;
-      font-family: Georgia, "Times New Roman", serif; font-style: italic;
-      font-size: 23.5px; font-weight: 700; color: #ffffff; letter-spacing: 0.1px;
-      line-height: 1; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
-    }
-    .header-live-clock .io-colon { display: inline-block; color: #b8dcff; opacity: 1; transition: opacity 0.12s linear; margin: 0 0.5px; }
-    .header-live-clock.colon-off .io-colon { opacity: 0.15; }
-    .header-live-clock .io-cs { color: #b8dcff; }
-
-    @media (max-width: 389px) {
-      .calc-header { padding: 0 6px 0 46px; gap: 8px; }
-      .menu-btn { left: 6px; width: 30px; height: 28px; }
-      .menu-btn span { height: 3.8px; }
-      .brand-title { font-size: 23px; }
-      .header-live-clock { font-size: 20px; height: 29px; padding: 0 5px; border-width: 2px; }
+      margin-left: auto; font-family: Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: 20px; color: #fff; border: 2px solid #b8dcff; border-radius: 3px; padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .desk-top-nav { display: none; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; height: 100%; }
-    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; transition: background 0.18s ease, color 0.18s ease; white-space: nowrap; }
-    .desk-top-nav a:hover { background: rgba(255,255,255,0.16); color: #ffffff; text-decoration: none; }
-    .desk-top-nav a.active-tab { background: #5a8d2c; color: #ffffff; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
+    .breadcrumb { font-size: 14px; margin-bottom: 8px; }
+    .page-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 14px; }
 
-    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 5px 12px; line-height: 1.2; text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease; white-space: nowrap; flex-shrink: 0; }
-    .desk-signin-link:hover { background: rgba(255,255,255,0.24); border-color: #ffffff; text-decoration: none; }
-    .desk-signin-link.active-tab { background: #5a8d2c; border-color: #5a8d2c; }
+    .search-row { display: flex; gap: 8px; max-width: 520px; margin-bottom: 18px; position: relative; }
+    .search-row input { flex: 1; height: 38px; padding: 0 10px; border: 1px solid #336699; border-radius: 2px; font-size: 15px; }
+    .search-row button { height: 38px; padding: 0 16px; background: #336699; color: #fff; border: 0; border-radius: 2px; font-weight: 700; cursor: pointer; }
+    .dropdown { display: none; position: absolute; top: 40px; left: 0; right: 0; background: #fff; border: 1px solid #336699; z-index: 30; max-height: 260px; overflow-y: auto; }
+    .dropdown.show { display: block; }
+    .dropdown a { display: block; padding: 8px 10px; border-bottom: 1px solid #eee; color: #003366; }
+    .dropdown a:hover { background: #e8f1fa; }
 
-    .drawer-backdrop { display: none !important; }
-    @keyframes drawerSlideOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); overflow: visible; }
-    .drawer-nav.open { display: block; animation: drawerSlideOpen 0.2s ease-out forwards; }
-    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; font-weight: 500; line-height: 1.3; }
-    .drawer-nav > a:last-of-type { border-bottom: none; }
+    .cat-section { margin-bottom: 22px; }
+    .cat-bar { display: block; background: #336699; color: #fff; font-size: 19px; font-weight: 800; padding: 9px 12px; border-radius: 2px; margin-bottom: 10px; }
+    .cat-bar:hover { background: #264d73; color: #fff; text-decoration: none; }
+    .calc-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 768px) { .calc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; } }
+    .calc-list li { font-size: 17px; }
+    .calc-list a { text-decoration: underline; }
 
-    .search-wrapper { position: relative; margin-top: 8px; }
-    .drawer-search { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
-    .drawer-search input { flex: 1; height: 38px; padding: 4px 8px; font-size: 15px; border: 1px solid #336699; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
-    .drawer-search button { height: 38px; background: #336699; color: #ffffff; border: 1px solid #264d73; border-radius: 2px; padding: 0 14px; font-size: 15px; font-weight: bold; cursor: pointer; white-space: nowrap; }
-    .drawer-search button:hover { background: #264d73; }
+    .pages-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #ddd; }
+    .pages-list a { text-decoration: underline; font-size: 16px; }
 
-    .search-dropdown { display: none; position: absolute; top: 39px; left: 0; width: 100%; max-height: 260px; overflow-y: auto; background: #ffffff; border: 1px solid #336699; box-shadow: 0 6px 14px rgba(0,0,0,0.45); z-index: 80; }
-    .search-dropdown.show { display: block; }
-    .search-dropdown a { display: block; padding: 9px 10px; font-size: 15px; color: #003366; border-bottom: 1px solid #e6e6e6; background: #ffffff; }
-    .search-dropdown a:hover { background: #e2eef9; text-decoration: none; }
-    .search-dropdown .no-res { padding: 9px 10px; font-size: 14px; color: #555555; }
-
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 10px 14px 0 14px; width: 100%; }
-
-    .top-calc-row { display: block; }
-    .calc-left-col { width: 100%; max-width: 440px; margin: 0 auto; }
-    .desktop-search-col { display: none; }
-    .desktop-search-title { font-size: 26px; font-weight: 800; color: #2b5b8c; margin-bottom: 14px; text-align: center; }
-
-    .mode-tabs { display: flex; gap: 4px; position: relative; z-index: 2; }
-    .tab-btn { padding: 9px 18px; min-width: 105px; font-size: 16.5px; font-weight: bold; border: 1px solid #8f9aa5; border-bottom: none; background: #336699; color: #ffffff; cursor: pointer; border-radius: 3px 3px 0 0; text-align: center; }
-    .tab-btn.active { background: #ebebeb; color: #000000; border-color: #8f9aa5; padding-bottom: 10px; margin-bottom: -1px; }
-
-    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 8px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
-    .calc-top-expr {
-      font-size: 17px; font-weight: 500; color: #111111; text-align: right;
-      min-height: 28px; line-height: 28px; padding: 2px 4px 5px 4px;
-      font-family: Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .calc-top-expr sup { font-size: 12px; line-height: 0; vertical-align: super; }
-    .exp-box-slot {
-      display: inline-block; width: 14px; height: 15px; border: 1.5px solid #666666;
-      vertical-align: super; margin-left: 2px; background: #f7f7f7; border-radius: 1px;
-    }
-    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 5px 10px; margin-bottom: 9px; overflow: hidden; }
-    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .calc-screen-rich { width: 100%; color: #ffffff; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .calc-screen-rich sup { font-size: 18px; line-height: 0; vertical-align: super; }
-
-    .calc-body-unified { display: block; }
-    .sci-panel { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
-    .sci-panel.show { display: grid; }
-    .k-sci { height: 40px; font-size: 14px; font-weight: 700; border: 1px solid #7d91a8; border-radius: 4px; cursor: pointer; background: linear-gradient(to bottom, #d4dfec 0%, #bdcde0 100%); color: #2b5b8c; min-width: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-    .k-sci:hover { background: linear-gradient(to bottom, #c5d3e3 0%, #aec2da 100%); }
-    .k-sci:active { background: #14386b; color: #ffffff; border-color: #0c2447; }
-    .k-sci sup { font-size: 9px; }
-    .deg-rad-box { grid-column: span 2; display: flex; align-items: center; justify-content: space-around; padding: 0 2px; font-size: 13px; font-weight: 700; color: #2b5b8c; min-width: 0; }
-    .deg-rad-box label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
-    .deg-rad-box input[type="radio"] { width: 14px; height: 14px; accent-color: #2b5b8c; cursor: pointer; }
-
-    .keys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-    .k-btn { height: 44px; font-size: 17px; font-weight: 700; border-radius: 4px; cursor: pointer; color: #050505; min-width: 0; line-height: 1; -webkit-tap-highlight-color: transparent; user-select: none; }
-
-    .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
-    .k-num:hover { background: #9ab0ca; }
-    .k-num:active { background: #8c8f94; color: #050505; border-color: #63666a; }
-    .k-op { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
-    .k-op:hover { background: #e8eef5; }
-    .k-op:active { background: #141414; color: #ffffff; border-color: #000000; }
-    .k-fn { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; font-size: 14px; }
-    .k-fn:hover { background: #e8eef5; }
-    .k-fn:active { background: #141414; color: #ffffff; border-color: #000000; }
-    .k-pm { background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 100%); border: 1px solid #8796a6; color: #050505; }
-    .k-pm:hover { background: #e8eef5; }
-    .k-pm:active { background: #141414; color: #ffffff; border-color: #000000; }
-    .k-ac { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
-    .k-ac:hover { background: #9ab0ca; }
-    .k-eq { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
-    .k-eq:hover { background: #9ab0ca; }
-    .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
-
-    .calc-history { margin-top: 6px; text-align: right; font-size: 15px; color: #444444; line-height: 1.4; max-height: 60px; overflow-y: auto; padding-right: 3px; }
-    .calc-history div { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .calc-history div:hover { color: #003366; text-decoration: underline; }
-    .calc-history sup { font-size: 10px; line-height: 0; vertical-align: super; }
-
-    .sec-heading { display: block; text-align: center; font-size: 24px; font-weight: bold; color: #003366; margin: 18px 0 12px 0; }
-
-    .cats-multi-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 6px; }
-    .cat-card { min-width: 0; overflow: hidden; }
-    .cat-thumb-wrap { display: none; text-align: center; margin-bottom: 12px; }
-    .cat-thumb-circle {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 82px; height: 82px; border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f2f7fc 65%, #e1ecf7 100%);
-      border: 2px solid #d5e3f0;
-      box-shadow: 0 7px 16px rgba(24, 58, 96, 0.14), inset 0 3px 6px rgba(255, 255, 255, 0.95);
-      overflow: hidden;
-    }
-    .cat-thumb-circle svg { width: 72px; height: 72px; display: block; }
-
-    .cat-bar { display: block; background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 12px 0 10px 0; border-radius: 2px; cursor: pointer; text-decoration: none; line-height: 1.25; }
-    .cat-bar:hover { background: #264d73; color: #ffffff; text-decoration: none; }
-    .cat-list { list-style: none; padding-left: 2px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .cat-list li { font-size: 18px; line-height: 1.42; }
-    .cat-list li a { color: #1b4f82; display: block; width: 100%; text-decoration: none; }
-    .cat-list li a:hover { text-decoration: underline; color: #c81e1e; }
-
-    .sitemap-grouped-wrap { display: block; margin-bottom: 14px; }
-    .sitemap-cat-section { margin-bottom: 16px; }
-    .sitemap-cat-bar { display: block; background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 12px; margin: 10px 0 10px 0; border-radius: 2px; cursor: pointer; text-decoration: none; line-height: 1.25; }
-    .sitemap-cat-bar:hover { background: #264d73; color: #ffffff; text-decoration: none; }
-    .sitemap-calc-list { list-style: none; padding-left: 2px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .sitemap-calc-list li { font-size: 18px; line-height: 1.45; }
-    .sitemap-calc-list li a { color: #1b4f82; display: inline; text-decoration: underline; }
-    .sitemap-calc-list li a:hover { color: #c81e1e; }
-
-    .sitemap-pages-list { list-style: none; padding-left: 2px; margin: 16px 0 12px 0; display: flex; flex-direction: column; gap: 6px; }
-    .sitemap-pages-list li { font-size: 18px; line-height: 1.38; }
-    .sitemap-pages-list li a { color: #1b4f82; text-decoration: underline; }
-
-    .all-calc-btn-wrap { text-align: center; margin: 24px 0 18px 0; }
-    .all-calc-btn { display: inline-block; background: #5a8d2c; color: #ffffff; font-size: 16px; font-weight: bold; padding: 8px 22px; border-radius: 3px; text-decoration: none; }
-    .all-calc-btn:hover { background: #487322; color: #ffffff; text-decoration: none; }
-    .info-summary-box { background: #e6e6e6; padding: 14px 16px; font-size: 15px; color: #222222; line-height: 1.5; margin-bottom: 20px; }
-
-    .cat-single-view { display: none; padding: 2px 0 0 0; }
-    .cat-single-view.active { display: block; }
-
-    .breadcrumb-bar { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
-    .breadcrumb-bar a { color: #1b4f82; text-decoration: none; cursor: pointer; }
-    .breadcrumb-bar a:hover { text-decoration: underline; }
-
-    .cat-page-title { font-size: 26px; font-weight: 800; color: #003366; margin-bottom: 6px; line-height: 1.2; }
-    .cat-page-sub { font-size: 16px; color: #222222; margin-bottom: 16px; line-height: 1.4; }
-
-    .cat-page-layout { display: block; }
-    .cat-page-main { min-width: 0; }
-    .cat-page-sidebar { margin-top: 12px; margin-bottom: 8px; }
-    .sidebar-ad-slot { width: 100%; min-height: 0; margin-bottom: 14px; background: transparent; }
-
-    .math-intro-top { display: block; margin-bottom: 16px; }
-    .math-mini-calc { width: 100%; max-width: 440px; margin-top: 10px; border-radius: 3px; }
-    .math-below-calc-note { font-size: 18px; color: #111111; line-height: 1.42; margin-top: 12px; margin-bottom: 14px; max-width: 560px; }
-
-    .subgroups-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .cat-col-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-    .subgroup-box { min-width: 0; }
-    .subgroup-heading { font-size: 18px; font-weight: 800; color: #111111; margin: 0 0 8px 0; line-height: 1.25; }
-    .subgroup-list { list-style: none; padding-left: 0; display: block; }
-    .subgroup-list li { margin: 0 0 8px 0; font-size: 18px; line-height: 1.45; }
-    .subgroup-list li a { color: #1b4f82; text-decoration: underline; }
-    .subgroup-list li a:hover { color: #c81e1e; }
-
-    .side-search-form { display: flex; align-items: stretch; gap: 6px; position: relative; margin-bottom: 12px; width: 100%; }
-    .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
-    .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
-    .side-search-form .search-dropdown { top: 35px; }
-
-    .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; width: 100%; }
-    .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; line-height: 1.25; }
-    .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; align-items: start; }
-    .side-cat-cols a { font-size: 15.5px; font-weight: 700; color: #1b4f82; text-decoration: underline; display: block; line-height: 1.38; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-    .side-cat-cols a:hover { color: #c81e1e; }
-    .side-cat-cols a.active-side-link { color: #2b7a1f; font-weight: 800; }
-    .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 17px; line-height: 1.3; }
-    .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 800; }
-
-    .side-cat-footer { background: #e8eef5; border-top: 1px solid #b8c9dc; padding: 18px 8px; min-height: 64px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0; width: 100%; }
-    .side-cat-footer a { font-size: 20px; font-weight: 900; color: #1b4f82; text-decoration: underline; line-height: 1.2; white-space: nowrap; letter-spacing: -0.3px; padding: 8px 4px; flex: 0 1 auto; }
-    .side-cat-footer a:hover { color: #c81e1e; }
-    .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 900; }
-
-    .info-page-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px 0; border-bottom: 2px solid #003366; padding-bottom: 10px; }
-    .info-page-tab-btn { background: #e8eef5; color: #1b4f82; border: 1px solid #8ca3bd; border-radius: 3px; padding: 7px 14px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
-    .info-page-tab-btn.active { background: #5a8d2c; color: #ffffff; border-color: #487322; }
-
-    .info-doc-section { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #d5dde6; }
-    .info-doc-section:last-child { border-bottom: none; }
-    .info-doc-h1 { font-size: 26px; font-weight: 800; color: #003366; margin: 0 0 12px 0; line-height: 1.25; }
-    .info-doc-h2 { font-size: 20px; font-weight: 800; color: #003366; margin: 18px 0 8px 0; line-height: 1.3; }
-    .info-doc-p { font-size: 16px; color: #111111; line-height: 1.55; margin-bottom: 12px; overflow-wrap: break-word; }
-
-    .contact-form-box { max-width: 560px; margin: 12px 0 18px 0; }
-    .contact-field { margin-bottom: 12px; }
-    .contact-field label { display: block; font-size: 16px; font-weight: 700; color: #111111; margin-bottom: 5px; }
-    .contact-field input, .contact-field textarea { width: 100%; border: 1px solid #333333; border-radius: 1px; padding: 8px 10px; font-size: 16px; font-family: Arial, sans-serif; color: #000000; background: #ffffff; outline: none; }
-    .contact-field textarea { min-height: 140px; resize: vertical; }
-    .contact-send-btn { background: #5a8d2c; color: #ffffff; border: none; border-radius: 2px; padding: 9px 28px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .contact-status-msg { margin-top: 10px; font-size: 15px; font-weight: 700; color: #1b4f82; }
-
-    .auth-card { width: 100%; max-width: 820px; background: #f8fbfe; border: 1px solid #8ca3bd; border-radius: 6px; padding: 18px; margin: 10px 0 24px 0; box-shadow: 0 4px 14px rgba(0, 51, 102, 0.06); }
-    .auth-top-header-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #d2deea; padding-bottom: 14px; margin-bottom: 14px; }
-    .auth-tiny-delete-btn { background: transparent; color: #8c2d32; border: 1px solid #d4a5a8; border-radius: 3px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .auth-mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #c8d5e3; padding-bottom: 12px; }
-    .auth-mode-btn { background: #e8eef5; color: #1b4f82; border: 1px solid #8ca3bd; border-radius: 3px; padding: 9px 12px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; }
-    .auth-mode-btn.active { background: #003366; color: #ffffff; border-color: #003366; }
-    .auth-forgot-trigger { margin-top: 10px; display: inline-block; background: transparent; border: none; color: #1b4f82; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 2px 0; }
-    .auth-row-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 520px) { .auth-row-2 { grid-template-columns: 1fr 1fr; } }
-    .auth-field { margin-bottom: 12px; }
-    .auth-field label { display: block; font-size: 15px; font-weight: 700; color: #111111; margin-bottom: 4px; }
-    .auth-field input { width: 100%; height: 38px; padding: 6px 10px; font-size: 15px; border: 1px solid #6f87a1; border-radius: 3px; background: #ffffff; color: #000000; outline: none; }
-    .pw-input-wrap { position: relative; display: flex; align-items: center; }
-    .pw-input-wrap input { padding-right: 68px; }
-    .pw-toggle-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: #e8eef5; color: #003366; border: 1px solid #8ca3bd; border-radius: 3px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .auth-check-row { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 14px 0; font-size: 14px; color: #111111; background: #eef4fa; border: 1px solid #c5d6e8; padding: 9px 11px; border-radius: 4px; }
-    .auth-check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: #003366; cursor: pointer; }
-    .auth-primary-btn { background: #5a8d2c; color: #ffffff; border: none; border-radius: 3px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .auth-secondary-btn { background: #336699; color: #ffffff; border: none; border-radius: 3px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .auth-msg-box { margin-top: 12px; padding: 10px 12px; border-radius: 3px; font-size: 14px; font-weight: 600; display: none; }
-    .auth-msg-box.show { display: block; }
-    .auth-msg-ok { background: #e4f5e2; color: #1f5e16; border: 1px solid #96cf8e; }
-    .auth-msg-err { background: #fde6e7; color: #8f1419; border: 1px solid #e39ca0; }
-
-    .io-saved-section-wrap { margin-top: 18px; border-top: 1px solid #d2deea; padding-top: 14px; }
-    .io-acc-empty-note { font-size: 14px; color: #556677; background: #ffffff; border: 1px solid #d5e0ec; border-radius: 4px; padding: 12px; }
-    .io-saved-item-row { background: #ffffff; border: 1px solid #c5d5e6; border-radius: 4px; padding: 10px 12px; margin-bottom: 9px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .io-saved-item-summary { font-size: 14px; font-weight: 700; color: #111111; }
-    .io-saved-item-meta { font-size: 12px; color: #555555; margin-top: 2px; }
-
-    .site-footer { background: #e6e6e6; margin-top: 8px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
-    .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; max-width: 560px; margin: 0 auto; }
-    .footer-links-row a { color: #1b4f82; text-decoration: underline; font-size: 16px; font-weight: 500; }
-    .footer-links-row .sep { color: #555555; }
-    .footer-copy-line { margin-top: 10px; font-size: 16px; color: #222222; }
-
-    @media (min-width: 768px) {
-      .wrap { max-width: 1280px; padding: 12px 22px 0 22px; }
-      .menu-btn { display: none; }
-      .drawer-nav, .drawer-backdrop { display: none !important; }
-      .calc-header { justify-content: center; padding: 0 28px; height: 58px; gap: 22px; }
-      .brand-title { font-size: 34px; line-height: 58px; }
-      .header-live-clock { font-size: 30px; height: 38px; line-height: 1; letter-spacing: 0.3px; }
-      body.subpage-desk-view .calc-header { justify-content: flex-start; padding: 0 24px 0 36px; gap: 18px; }
-      body.subpage-desk-view .brand-title { font-size: 32px; }
-      body.subpage-desk-view .header-live-clock { font-size: 27px; height: 35px; line-height: 1; }
-      .desk-top-nav { display: none; }
-      body.subpage-desk-view .desk-top-nav { display: flex; }
-      .desk-signin-link { display: inline-block; margin-left: auto; }
-
-      .top-calc-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; margin-bottom: 24px; background: #d4e1ed; padding: 14px 18px; border-radius: 2px; }
-      .calc-left-col { flex: 0 0 565px; max-width: 565px; margin: 0; }
-      .mode-tabs { display: none; }
-      .calc-panel { padding: 6px; border: 1px solid #7d8e9e; border-radius: 2px; }
-      .calc-body-unified { display: grid; grid-template-columns: 1.08fr 1fr; gap: 10px; align-items: start; }
-      .sci-panel { display: grid !important; margin-bottom: 0; gap: 4px; }
-      .keys-grid { gap: 4px; }
-      .k-sci, .k-btn { height: 36px; font-size: 14px; }
-      .k-fn { font-size: 13px; }
-      .calc-screen { font-size: 26px; }
-
-      .desktop-search-col { display: block; flex: 1; min-width: 0; padding-top: 28px; }
-      .desktop-search-title { font-size: 28px; font-weight: 800; color: #2b5b8c; margin-bottom: 14px; text-align: center; }
-      .desktop-search-box { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 440px; margin: 0 auto; position: relative; }
-      .desktop-search-box input { flex: 1; height: 34px; padding: 4px 8px; font-size: 15px; border: 1px solid #5a7fa6; border-radius: 2px; background: #ffffff; color: #000000; outline: none; }
-      .desktop-search-box button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
-      .desktop-search-box .search-dropdown { top: 35px; }
-
-      .sec-heading { display: none; }
-      .cats-multi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
-      .cat-thumb-wrap { display: block; }
-      .cat-bar { background: transparent; color: #1b4f82; font-size: 20px; font-weight: 800; padding: 0 0 6px 0; margin: 12px 0 10px 0; }
-      .cat-bar:hover { background: transparent; color: #c81e1e; text-decoration: underline; }
-      .cat-list { gap: 8px; }
-      .cat-list li { font-size: 17px; line-height: 1.5; }
-
-      .sitemap-cat-section { margin-bottom: 22px; }
-      .sitemap-cat-bar { font-size: 20px; padding: 9px 14px; margin: 14px 0 12px 0; }
-      .sitemap-calc-list { display: block; column-count: 2; column-gap: 40px; margin-bottom: 16px; }
-      .sitemap-calc-list li { font-size: 18px; line-height: 1.55; margin-bottom: 9px; break-inside: avoid; }
-      .sitemap-pages-list { margin: 28px 0 0 0; gap: 4px; }
-
-      .cat-page-layout { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; }
-      .cat-page-main { flex: 1; min-width: 0; }
-      .cat-page-sidebar { flex: 0 0 360px; width: 360px; margin-top: 14px; margin-bottom: 0; }
-      .sidebar-ad-slot { min-height: 0; width: 100%; margin-bottom: 10px; background: transparent; }
-      .cat-page-title { font-size: 30px; }
-      .cat-page-sub { font-size: 18px; }
-
-      .subgroups-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 38px; align-items: start; }
-      .subgroup-heading { font-size: 20px; margin: 0 0 9px 0; }
-      .subgroup-list li { font-size: 18px; line-height: 1.55; margin-bottom: 8px; }
-
-      .site-footer { padding: 20px 16px; font-size: 17px; }
-      .footer-links-row { flex-wrap: wrap; max-width: none; width: 100%; gap: 4px 12px; }
-      .footer-links-row a { font-size: 17px; white-space: nowrap; }
-      .footer-copy-line { font-size: 17px; margin-top: 10px; }
-    }
+    .site-footer { background: #e6e6e6; padding: 18px 14px; text-align: center; font-size: 15px; color: #333; }
+    .site-footer a { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header class="calc-header">
-    <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
-    <div class="brand-title"><a href="/" onclick="showHomeView(event)"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
-    <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
-    <nav class="desk-top-nav" id="deskTopNav">
-      <a data-cat="cat-financial" href="/financial-calculator.html">Financial</a>
-      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
-      <a data-cat="cat-math" href="/math-calculator.html">Math</a>
-      <a data-cat="cat-other" href="/other-calculator.html">Other</a>
-    </nav>
-    <a class="desk-signin-link" href="/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
+    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
+    <div class="header-live-clock" id="liveClock">00:00:00</div>
   </header>
 
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-  <nav class="drawer-nav" id="drawerNav">
-    <a href="/financial-calculator.html">Financial Calculators</a>
-    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
-    <a href="/math-calculator.html">Math Calculators</a>
-    <a href="/other-calculator.html">Other Calculators</a>
-    <a href="/sitemap.html">All Calculators</a>
-    <a href="/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
-    <div class="search-wrapper">
-      <form class="drawer-search" onsubmit='handleSearchSubmit(event, "calcSearchInput", "searchDropdown")'>
-        <input autocomplete="off" id="calcSearchInput" oninput='showSearchDropdown("calcSearchInput", "searchDropdown")' placeholder="Search calculators..." type="text" />
-        <button type="submit">Search</button>
-      </form>
-      <div class="search-dropdown" id="searchDropdown"></div>
-    </div>
-  </nav>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="/">home</a> / <span>sitemap</span></div>
+    <h1 class="page-title">IO Calculators Sitemap</h1>
 
-  <div class="wrap">
-    <div id="homeMainContent">
-      <div class="top-calc-row">
-        <div class="calc-left-col">
-          <div class="mode-tabs">
-            <button class="tab-btn active" id="btnBasic" onclick='setMode("basic")' type="button">Basic</button>
-            <button class="tab-btn" id="btnSci" onclick='setMode("sci")' type="button">Scientific</button>
-          </div>
-          <div class="calc-panel">
-            <div class="calc-top-expr" id="subDisp"></div>
-            <div class="calc-screen-box">
-              <div class="calc-screen-rich" id="calcDispRich" style="display:none;"></div>
-              <input class="calc-screen" id="calcDisp" readonly="readonly" type="text" value="0" />
-            </div>
-            <div class="calc-body-unified">
-              <div class="sci-panel" id="sciPanel">
-                <button class="k-sci" onclick='sciUnary("sin")' type="button">sin</button>
-                <button class="k-sci" onclick='sciUnary("cos")' type="button">cos</button>
-                <button class="k-sci" onclick='sciUnary("tan")' type="button">tan</button>
-                <div class="deg-rad-box">
-                  <label><input checked="checked" name="angleMode" onchange='setAngleMode("deg")' type="radio" value="deg" /> Deg</label>
-                  <label><input name="angleMode" onchange='setAngleMode("rad")' type="radio" value="rad" /> Rad</label>
-                </div>
-                <button class="k-sci" onclick='sciUnary("asin")' type="button">sin<sup>-1</sup></button>
-                <button class="k-sci" onclick='sciUnary("acos")' type="button">cos<sup>-1</sup></button>
-                <button class="k-sci" onclick='sciUnary("atan")' type="button">tan<sup>-1</sup></button>
-                <button class="k-sci" onclick='insertConst("pi")' type="button">π</button>
-                <button class="k-sci" onclick='insertConst("e")' type="button">e</button>
-                <button class="k-sci" onclick='pressBinaryOp("^")' type="button">x<sup>y</sup></button>
-                <button class="k-sci" onclick='sciUnary("cube")' type="button">x<sup>3</sup></button>
-                <button class="k-sci" onclick='sciUnary("sq")' type="button">x<sup>2</sup></button>
-                <button class="k-sci" onclick='sciUnary("exp")' type="button">e<sup>x</sup></button>
-                <button class="k-sci" onclick='sciUnary("pow10")' type="button">10<sup>x</sup></button>
-                <button class="k-sci" onclick='pressBinaryOp("yroot")' type="button"><sup>y</sup>&#8730;x</button>
-                <button class="k-sci" onclick='sciUnary("cbrt")' type="button"><sup>3</sup>&#8730;x</button>
-                <button class="k-sci" onclick='sciUnary("sqrt")' type="button">&#8730;x</button>
-                <button class="k-sci" onclick='sciUnary("ln")' type="button">ln</button>
-                <button class="k-sci" onclick='sciUnary("log")' type="button">log</button>
-                <button class="k-sci" onclick='pressParen("(")' type="button">(</button>
-                <button class="k-sci" onclick='pressParen(")")' type="button">)</button>
-                <button class="k-sci" onclick='sciUnary("inv")' type="button">1/x</button>
-                <button class="k-sci" onclick='sciUnary("pct")' type="button">%</button>
-                <button class="k-sci" onclick='sciUnary("fact")' type="button">n!</button>
-              </div>
-              <div class="keys-grid">
-                <button class="k-btn k-num" onclick='pressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='pressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='pressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='pressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="pressBack()" type="button">Back</button>
-                <button class="k-btn k-num" onclick='pressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='pressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='pressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='pressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="pressAns()" type="button">Ans</button>
-                <button class="k-btn k-num" onclick='pressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='pressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='pressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='pressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="memAdd()" type="button">M+</button>
-                <button class="k-btn k-num" onclick='pressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="pressDot()" type="button">.</button><button class="k-btn k-fn" onclick="pressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='pressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="memSub()" type="button">M-</button>
-                <button class="k-btn k-pm" onclick="pressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="pressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="pressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="pressEq()" type="button">=</button><button class="k-btn k-fn" id="mrBtn" onclick="memMRorMC()" type="button">MR</button>
-              </div>
-            </div>
-            <div class="calc-history" id="calcHistory"></div>
-          </div>
-        </div>
+    <form class="search-row" onsubmit="onSearchSubmit(event)">
+      <input id="qInput" type="text" placeholder="Search calculators..." autocomplete="off" oninput="onSearchInput()" />
+      <button type="submit">Search</button>
+      <div class="dropdown" id="qDrop"></div>
+    </form>
 
-        <div class="desktop-search-col">
-          <div class="desktop-search-title">Free Online Calculators</div>
-          <form class="desktop-search-box" onsubmit='handleSearchSubmit(event, "deskSearchInput", "deskSearchDropdown")'>
-            <input autocomplete="off" id="deskSearchInput" oninput='showSearchDropdown("deskSearchInput", "deskSearchDropdown")' placeholder="Search calculators..." type="text" />
-            <button type="submit">Search</button>
-            <div class="search-dropdown" id="deskSearchDropdown"></div>
-          </form>
-        </div>
-      </div>
+    <div id="sitemapContainer"></div>
 
-      <h1 class="sec-heading">Free Online Calculators</h1>
-      <div id="dynamicCategories"></div>
-
-      <div class="all-calc-btn-wrap">
-        <a class="all-calc-btn" href="/sitemap.html">All Calculators &#9656;</a>
-      </div>
-
-      <div class="info-summary-box">
-        <div>IO Calculators&#39;s sole focus is to provide fast, comprehensive, convenient, free online calculators in a plethora of areas. Currently, we have around 200 calculators to help you &quot;do the math&quot; quickly in areas such as finance, fitness, health, math, and others, and we are still developing more.</div>
-        <div style="margin-top:12px;">We coded and developed each calculator individually and put each one through strict, comprehensive testing. Please inform us if you notice even the slightest error.</div>
-      </div>
-    </div>
-
-    <div class="cat-single-view" id="singleCategoryView">
-      <div class="cat-page-layout">
-        <div class="cat-page-main">
-          <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/" onclick="showHomeView(event)">home</a> / <span id="catCrumbSlug">financial</span></div>
-          <div class="math-intro-top" id="catTopIntroBox">
-            <div>
-              <h1 class="cat-page-title" id="catPageTitle">Financial Calculators</h1>
-              <div class="cat-page-sub" id="catPageSub">The following is a complete list of our financial calculators.</div>
-            </div>
-            <div id="mathMiniCalc">
-              <div class="calc-panel math-mini-calc">
-                <div class="calc-top-expr" id="miniSubDisp"></div>
-                <div class="calc-screen-box">
-                  <div class="calc-screen-rich" id="miniCalcDispRich" style="display:none;"></div>
-                  <input class="calc-screen" id="miniCalcDisp" readonly="readonly" type="text" value="0" />
-                </div>
-                <div class="keys-grid">
-                  <button class="k-btn k-num" onclick='miniPressNum("7")' type="button">7</button><button class="k-btn k-num" onclick='miniPressNum("8")' type="button">8</button><button class="k-btn k-num" onclick='miniPressNum("9")' type="button">9</button><button class="k-btn k-op" onclick='miniPressOp("+")' type="button">+</button><button class="k-btn k-fn" onclick="miniPressBack()" type="button">Back</button>
-                  <button class="k-btn k-num" onclick='miniPressNum("4")' type="button">4</button><button class="k-btn k-num" onclick='miniPressNum("5")' type="button">5</button><button class="k-btn k-num" onclick='miniPressNum("6")' type="button">6</button><button class="k-btn k-op" onclick='miniPressOp("-")' type="button">-</button><button class="k-btn k-fn" onclick="miniPressAns()" type="button">Ans</button>
-                  <button class="k-btn k-num" onclick='miniPressNum("1")' type="button">1</button><button class="k-btn k-num" onclick='miniPressNum("2")' type="button">2</button><button class="k-btn k-num" onclick='miniPressNum("3")' type="button">3</button><button class="k-btn k-op" onclick='miniPressOp("*")' type="button">&#215;</button><button class="k-btn k-fn" onclick="miniMemAdd()" type="button">M+</button>
-                  <button class="k-btn k-num" onclick='miniPressNum("0")' type="button">0</button><button class="k-btn k-num" onclick="miniPressDot()" type="button">.</button><button class="k-btn k-fn" onclick="miniPressExp()" type="button">EXP</button><button class="k-btn k-op" onclick='miniPressOp("/")' type="button">&#247;</button><button class="k-btn k-fn" onclick="miniMemSub()" type="button">M-</button>
-                  <button class="k-btn k-pm" onclick="miniPressSign()" type="button">&#177;</button><button class="k-btn k-fn" onclick="miniPressRnd()" type="button">RND</button><button class="k-btn k-ac" onclick="miniPressAC()" type="button">AC</button><button class="k-btn k-eq" onclick="miniPressEq()" type="button">=</button><button class="k-btn k-fn" id="miniMrBtn" onclick="miniMemMRorMC()" type="button">MR</button>
-                </div>
-                <div class="calc-history" id="miniCalcHistory"></div>
-              </div>
-              <div class="math-below-calc-note">Use the basic math calculator to do simple calculations or use one of the following calculators.</div>
-            </div>
-          </div>
-          <div id="catSingleContent"></div>
-        </div>
-
-        <aside class="cat-page-sidebar" id="catPageSidebar">
-          <div class="sidebar-ad-slot" id="sidebarAdSlot"></div>
-          <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
-            <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
-            <button type="submit">Search</button>
-            <div class="search-dropdown" id="sideSearchDropdown"></div>
-          </form>
-          <div id="sideQuickBox"></div>
-        </aside>
-      </div>
-    </div>
-  </div>
+    <ul class="pages-list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about-us.html">About Us</a></li>
+      <li><a href="/terms.html">Terms of Use</a></li>
+      <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="/account-policy.html">Account Policy</a></li>
+      <li><a href="/sign-in.html">Sign In</a></li>
+    </ul>
+  </main>
 
   <footer class="site-footer">
-    <div class="footer-links-row">
-      <a href="/about-us.html" onclick='openLegalPagesHub("about", event)'>about us</a>
-      <span class="sep">|</span>
-      <a href="/terms.html" onclick='openLegalPagesHub("terms", event)'>terms of use</a>
-      <span class="sep">|</span>
-      <a href="/privacy-policy.html" onclick='openLegalPagesHub("privacy", event)'>privacy policy</a>
-      <span class="sep">|</span>
-      <a href="/account-policy.html" onclick='openLegalPagesHub("account", event)'>account policy</a>
-      <span class="sep">|</span>
-      <a href="/sitemap.html">sitemap</a>
-      <span class="sep">|</span>
-      <a href="/" onclick="showHomeView(event)">iocalculators.com</a>
-    </div>
-    <div class="footer-copy-line">&#169; 2020 - <span id="autoFooterYear">2026</span> <a href="/" onclick="showHomeView(event)">IO Calculators</a></div>
+    © 2020 - 2026 <a href="/">IO Calculators</a>
   </footer>
 
-  <script type="text/javascript">
-    var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], mainJustEvaluated = false;
-    var miniExpr = "", miniLastAns = 0, miniMemVal = 0, miniMrShowMC = false, miniCalcHistoryList = [], miniJustEvaluated = false;
-    var activeCategoryObj = null, currentPageMode = "home", currentCalcName = "", currentLegalTab = "about", currentAuthTab = "signin";
-
-    var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
-    var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2";
-
-    function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
-
-    function formatExpHtml(raw) {
-      var s = String(raw || "");
-      s = s.replace(/<÷sup>/g, "</sup>").replace(/×10<sup>/g, " × 10<sup>");
-      s = s.replace(/\*1?e\+?(-?\d+)/gi, function(_, expPart) {
-        return " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
-      });
-      s = s.replace(/\*1?e\+?$/gi, " × 10<span class='exp-box-slot' aria-hidden='true'></span>");
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
-        return base + " × 10<sup>" + String(expPart).replace(/^\+/, "") + "</sup>";
-      });
-      s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
-        return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
-      });
-      s = s.replace(/\*/g, "×");
-      s = s.replace(/\/(?![^<]*>)/g, "÷");
-      return s;
-    }
-
-    function formatSciScreenHtml(num) {
-      if (typeof num !== "number" || !isFinite(num) || num === 0) return null;
-      var absN = Math.abs(num);
-      if (absN >= 1e15 || absN < 1e-12) {
-        var expStr = num.toExponential(12).split("e");
-        var mant = expStr[0].replace(/\.?0+$/, "");
-        var expN = parseInt(expStr[1], 10);
-        return mant + " ×10<sup>" + expN + "</sup>";
-      }
-      return null;
-    }
-
-    function formatPreciseNumber(num) {
-      if (typeof num !== "number" || !isFinite(num)) return "Error";
-      if (num === 0) return "0";
-      var absN = Math.abs(num);
-      if (absN >= 1e15 || absN < 1e-12) {
-        var expStr = num.toExponential(12).split("e");
-        return expStr[0].replace(/\.?0+$/, "") + "e" + parseInt(expStr[1], 10);
-      }
-      return Number(num.toPrecision(12)).toString();
-    }
-
-    function hasIncompleteOperator(raw) {
-      var s = String(raw || "").trim();
-      if (!s) return true;
-      if (/[+\-*/^]$/.test(s)) return true;
-      if (/yroot\s*$/i.test(s)) return true;
-      if (/e[+-]?$/i.test(s)) return true;
-      return false;
-    }
-
-    function tokenizeMathExpr(exprStr) {
-      var s = String(exprStr || "").replace(/\s+/g, "").replace(/×/g, "*").replace(/÷/g, "/");
-      var tokens = [], i = 0;
-      while (i < s.length) {
-        var ch = s[i];
-        if ((ch >= "0" && ch <= "9") || ch === ".") {
-          var start = i, hasDot = false, hasExp = false;
-          while (i < s.length) {
-            var c = s[i];
-            if (c >= "0" && c <= "9") { i++; }
-            else if (c === "." && !hasDot && !hasExp) { hasDot = true; i++; }
-            else if ((c === "e" || c === "E") && !hasExp) {
-              hasExp = true; i++;
-              if (i < s.length && (s[i] === "+" || s[i] === "-")) i++;
-              if (i >= s.length || !(s[i] >= "0" && s[i] <= "9")) return null;
-            } else break;
-          }
-          var num = Number(s.slice(start, i));
-          if (!isFinite(num)) return null;
-          tokens.push({ type: "num", value: num });
-          continue;
-        }
-        if (s.slice(i, i + 5).toLowerCase() === "yroot") {
-          tokens.push({ type: "op", value: "yroot" });
-          i += 5;
-          continue;
-        }
-        if (ch === "+" || ch === "-" || ch === "*" || ch === "/" || ch === "^") {
-          tokens.push({ type: "op", value: ch });
-          i++;
-          continue;
-        }
-        if (ch === "(" || ch === ")") {
-          tokens.push({ type: "paren", value: ch });
-          i++;
-          continue;
-        }
-        return null;
-      }
-      return tokens;
-    }
-
-    function parseMathExpression(exprStr) {
-      var tokens = tokenizeMathExpr(exprStr);
-      if (!tokens || !tokens.length) return "Error";
-      var pos = 0;
-
-      function parseExpr() {
-        var left = parseTerm();
-        if (left === null) return null;
-        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
-          var op = tokens[pos++].value;
-          var right = parseTerm();
-          if (right === null) return null;
-          left = (op === "+") ? (left + right) : (left - right);
-        }
-        return left;
-      }
-
-      function parseTerm() {
-        var left = parsePower();
-        if (left === null) return null;
-        while (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "*" || tokens[pos].value === "/")) {
-          var op = tokens[pos++].value;
-          var right = parsePower();
-          if (right === null) return null;
-          if (op === "/") {
-            if (right === 0) return null;
-            left = left / right;
-          } else {
-            left = left * right;
-          }
-        }
-        return left;
-      }
-
-      function parsePower() {
-        var base = parseUnary();
-        if (base === null) return null;
-        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "^" || tokens[pos].value === "yroot")) {
-          var op = tokens[pos++].value;
-          var exp = parsePower();
-          if (exp === null) return null;
-          if (op === "^") {
-            base = Math.pow(base, exp);
-          } else {
-            if (exp === 0) return null;
-            base = Math.pow(base, 1 / exp);
-          }
-        }
-        return base;
-      }
-
-      function parseUnary() {
-        if (pos < tokens.length && tokens[pos].type === "op" && (tokens[pos].value === "+" || tokens[pos].value === "-")) {
-          var op = tokens[pos++].value;
-          var v = parseUnary();
-          if (v === null) return null;
-          return (op === "-") ? -v : v;
-        }
-        return parsePrimary();
-      }
-
-      function parsePrimary() {
-        if (pos >= tokens.length) return null;
-        var t = tokens[pos++];
-        if (t.type === "num") return t.value;
-        if (t.type === "paren" && t.value === "(") {
-          var v = parseExpr();
-          if (v === null || pos >= tokens.length || tokens[pos].type !== "paren" || tokens[pos].value !== ")") return null;
-          pos++;
-          return v;
-        }
-        return null;
-      }
-
-      var result = parseExpr();
-      if (result === null || pos !== tokens.length || typeof result !== "number" || !isFinite(result)) return "Error";
-      return result;
-    }
-
-    function evalMathExpr(raw) {
-      if (!raw || !String(raw).trim()) return 0;
-      if (hasIncompleteOperator(raw)) return "Error";
-      return parseMathExpression(raw);
-    }
-
-    function computeLivePreview(raw) {
-      if (!raw || raw === "Error") return null;
-      if (/^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim())) return null;
-      if (hasIncompleteOperator(raw)) return null;
-      var r = evalMathExpr(raw);
-      return (r === "Error") ? "Error" : r;
-    }
-
-    function setScreenValue(inputId, richId, rawVal, richHtml) {
-      var inp = document.getElementById(inputId), rich = document.getElementById(richId);
-      if (richHtml) {
-        if (rich) { rich.innerHTML = richHtml; rich.style.display = "block"; }
-        if (inp) inp.style.display = "none";
-      } else {
-        if (rich) { rich.style.display = "none"; rich.innerHTML = ""; }
-        if (inp) { inp.style.display = "block"; inp.value = rawVal; }
-      }
-    }
-
-    function isHistoryWorthyExpr(rawExp) {
-      var s = String(rawExp || "").trim();
-      if (!s) return false;
-      if (/^[+-]?\d+(\.\d+)?$/.test(s)) return false;
-      return true;
-    }
-
-    function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
-    function getDeviceTimeParts() {
-      var now = new Date();
-      return {
-        hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"),
-        ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
-        hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds()
-      };
-    }
-    function purgeDefaultFavicons() {
-      try {
-        var links = document.head.querySelectorAll("link[rel*='icon']");
-        for (var i = 0; i < links.length; i++) {
-          var l = links[i];
-          if (l.id !== "ioDynamicSvgIcon" && l.id !== "ioDynamicFavicon" && l.id !== "ioDynamicShortcutIcon" && l.parentNode) l.parentNode.removeChild(l);
-        }
-      } catch (e) {}
-    }
-    function updateLiveClockFavicon(tp) {
-      try {
-        purgeDefaultFavicons();
-        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
-        var ctx = ioFaviconCtx; if (!ctx) return;
-        var dark = isSystemDarkMode(), cx = 32, cy = 32, r = 30.8;
-        ctx.clearRect(0, 0, 64, 64);
-        var faceBg = dark ? "#ffffff" : "#141920", rimColor = dark ? "#cbd5e1" : "#384352", dotColor = dark ? "#141920" : "#e2e8f0";
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = faceBg; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = rimColor; ctx.stroke();
-        var svgDots = "";
-        for (var i = 0; i < 12; i++) {
-          var ang = (i * Math.PI) / 6 - Math.PI / 2, dx = cx + Math.cos(ang) * (r - 5.2), dy = cy + Math.sin(ang) * (r - 5.2), dRad = (i % 3 === 0) ? 2.15 : 1.55;
-          ctx.beginPath(); ctx.arc(dx, dy, dRad, 0, Math.PI * 2); ctx.fillStyle = dotColor; ctx.fill();
-          svgDots += "<circle cx='" + dx.toFixed(2) + "' cy='" + dy.toFixed(2) + "' r='" + dRad.toFixed(2) + "' fill='" + dotColor + "'/>";
-        }
-        var smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
-        var ha = smoothHour * Math.PI / 6 - Math.PI / 2, ma = smoothMin * Math.PI / 30 - Math.PI / 2, sa = smoothSec * Math.PI / 30 - Math.PI / 2;
-        function drawHand(a, back, len, w, col) {
-          ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
-          ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke();
-        }
-        drawHand(ha, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
-        drawHand(ma, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
-        drawHand(sa, 6.4, 24.8, 2.0, "#ef4444");
-        var dataUrl = ioFaviconCanvas.toDataURL("image/png");
-        var iconLink = document.getElementById("ioDynamicFavicon"), shortLink = document.getElementById("ioDynamicShortcutIcon"), svgLink = document.getElementById("ioDynamicSvgIcon");
-        if (iconLink) iconLink.href = dataUrl; if (shortLink) shortLink.href = dataUrl;
-        if (svgLink) {
-          var svgStr = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30.8' fill='" + faceBg + "' stroke='" + rimColor + "' stroke-width='1.6'/>" + svgDots + "<line x1='32' y1='32' x2='" + (cx + Math.cos(ha) * 15.8).toFixed(2) + "' y2='" + (cy + Math.sin(ha) * 15.8).toFixed(2) + "' stroke='" + (dark ? "#0f172a" : "#ffffff") + "' stroke-width='4.4' stroke-linecap='round'/><line x1='32' y1='32' x2='" + (cx + Math.cos(ma) * 22).toFixed(2) + "' y2='" + (cy + Math.sin(ma) * 22).toFixed(2) + "' stroke='" + (dark ? "#1e293b" : "#e2e8f0") + "' stroke-width='3.2' stroke-linecap='round'/><line x1='32' y1='32' x2='" + (cx + Math.cos(sa) * 24.8).toFixed(2) + "' y2='" + (cy + Math.sin(sa) * 24.8).toFixed(2) + "' stroke='#ef4444' stroke-width='2' stroke-linecap='round'/></svg>";
-          svgLink.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
-        }
-      } catch (e) {}
-    }
-    function renderHeaderClock24(tp) {
-      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
-      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
-      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
-      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
-      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
-      if (wrap) { if (tp.ms >= 500) wrap.classList.add("colon-off"); else wrap.classList.remove("colon-off"); }
-    }
-    function updateTitleTimeOnly() {
-      var tp = getDeviceTimeParts(); renderHeaderClock24(tp);
-      try { document.title = "Time: " + tp.hh + ":" + tp.mm + ":" + tp.ss; } catch (e) {}
-      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
-    }
-    function runSmoothHeaderClockLoop() {
-      if (document.hidden) { ioRafId = null; return; }
-      var tp = getDeviceTimeParts(); renderHeaderClock24(tp);
-      if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
-      ioRafId = window.requestAnimationFrame(runSmoothHeaderClockLoop);
-    }
-    function startHeaderClockEngine() {
-      updateTitleTimeOnly();
-      if (window.requestAnimationFrame && !document.hidden && !ioRafId) ioRafId = window.requestAnimationFrame(runSmoothHeaderClockLoop);
-    }
-    startHeaderClockEngine();
-    setInterval(updateTitleTimeOnly, 1000);
-
-    var IO_CLOUD_CONFIG = { protectedBrandEmails: ["iocalculators@gmail.com"] };
-    var IO_AUTH_STORAGE_KEY = "io_calc_accounts_v4", IO_ACTIVE_LOCK_KEY = "io_calc_active_device_lock_v1", IO_SESSION_LOCAL_KEY = "io_calc_trusted_session_v4", IO_SESSION_TEMP_KEY = "io_calc_temp_session_v4", IO_DEVICE_ID_KEY = "io_calc_device_id_v2";
-    function getCurrentDeviceId() {
-      try { var id = localStorage.getItem(IO_DEVICE_ID_KEY); if (id && id.length >= 8) return id; id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10); localStorage.setItem(IO_DEVICE_ID_KEY, id); return id; } catch (e) { return "dev_fallback"; }
-    }
-    function normalizeGmail(em) { return String(em || "").trim().toLowerCase(); }
-    function isProtectedBrandEmail(em) { return IO_CLOUD_CONFIG.protectedBrandEmails.indexOf(normalizeGmail(em)) !== -1; }
-    function isValidOfficialGmail(em) {
-      var p = normalizeGmail(em).split("@");
-      return p.length === 2 && p[1] === "gmail.com" && /^[a-z0-9.]{6,30}$/.test(p[0]) && !p[0].startsWith(".") && !p[0].endsWith(".") && p[0].indexOf("..") === -1;
-    }
-    function readAccountsRegistry() {
-      var reg = {};
-      try { var raw = localStorage.getItem(IO_AUTH_STORAGE_KEY); var tmp = raw ? JSON.parse(raw) : {}; if (tmp && typeof tmp === "object") reg = tmp; } catch (e) {}
-      if (!reg["iocalculators@gmail.com"]) reg["iocalculators@gmail.com"] = { firstName: "IO", lastName: "Calculators", email: "iocalculators@gmail.com", password: ["Pak", "0312", "."].join(""), boundDeviceId: "", status: "active", createdAt: 1704067200000 };
-      return reg;
-    }
-    function writeAccountsRegistry(reg) { try { localStorage.setItem(IO_AUTH_STORAGE_KEY, JSON.stringify(reg)); } catch (e) {} }
-    function readGlobalActiveLock() { try { var r = localStorage.getItem(IO_ACTIVE_LOCK_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-    function writeGlobalActiveLock(em, dev) { try { localStorage.setItem(IO_ACTIVE_LOCK_KEY, JSON.stringify({ email: normalizeGmail(em), deviceId: dev, lockedAt: Date.now() })); } catch (e) {} }
-    function clearGlobalActiveLockIfMatch(em, dev) {
-      try { var l = readGlobalActiveLock(); if (l && (!em || l.email === normalizeGmail(em)) && (!dev || l.deviceId === dev)) localStorage.removeItem(IO_ACTIVE_LOCK_KEY); } catch (e) {}
-    }
-    function getActiveSession() {
-      try { var t = sessionStorage.getItem(IO_SESSION_TEMP_KEY); if (t) return JSON.parse(t); var l = localStorage.getItem(IO_SESSION_LOCAL_KEY); if (l) return JSON.parse(l); } catch (e) {}
-      return null;
-    }
-    function setActiveSession(em) {
-      var clean = normalizeGmail(em), dev = getCurrentDeviceId(), reg = readAccountsRegistry();
-      if (!Array.isArray(reg[clean].authorizedDevices)) reg[clean].authorizedDevices = [];
-      if (reg[clean].authorizedDevices.indexOf(dev) === -1) reg[clean].authorizedDevices.push(dev);
-      if (!reg[clean].boundDeviceId) reg[clean].boundDeviceId = dev;
-      writeAccountsRegistry(reg); writeGlobalActiveLock(clean, dev);
-      var pay = JSON.stringify({ email: clean, deviceId: dev, trusted: true, loginAt: Date.now() });
-      try { localStorage.setItem(IO_SESSION_LOCAL_KEY, pay); sessionStorage.setItem(IO_SESSION_TEMP_KEY, pay); } catch (e) {}
-      syncAuthHeaderLabels();
-    }
-    function clearActiveSession() {
-      var s = getActiveSession(), dev = getCurrentDeviceId();
-      try { localStorage.removeItem(IO_SESSION_LOCAL_KEY); sessionStorage.removeItem(IO_SESSION_TEMP_KEY); } catch (e) {}
-      if (s && s.email) clearGlobalActiveLockIfMatch(s.email, dev);
-      syncAuthHeaderLabels();
-    }
-    function getVerifiedLoggedInAccount() {
-      var s = getActiveSession(); if (!s || !s.email) return null;
-      var reg = readAccountsRegistry(), acc = reg[s.email];
-      if (!acc || acc.status !== "active") return null;
-      var lock = readGlobalActiveLock();
-      if (lock && lock.email === s.email && lock.deviceId !== getCurrentDeviceId()) return null;
-      return acc;
-    }
-    function syncAuthHeaderLabels() {
-      var acc = getVerifiedLoggedInAccount(), topLink = document.getElementById("deskAuthTopLink"), drawerLink = document.getElementById("drawerAuthLink");
-      var label = acc ? ("Account (" + (acc.firstName || "IO") + ")") : "Sign In";
-      if (topLink) topLink.textContent = label;
-      if (drawerLink) drawerLink.textContent = label;
-    }
-    syncAuthHeaderLabels();
-
-    var fluffyCatArt = {
-      "cat-financial": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#48b878' opacity='0.25'/><ellipse cx='34' cy='50' rx='15' ry='6.5' fill='#e09a12'/><ellipse cx='34' cy='46' rx='15' ry='6.5' fill='#f4b428'/><ellipse cx='48' cy='38' rx='13' ry='5.8' fill='#ffe27a'/></svg>",
-      "cat-fitness": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#ff7aa8' opacity='0.25'/><path d='M40 61 C40 61 18 46.5 18 31.5 C18 24.5 23.5 19.5 30 19.5 C34.5 19.5 38.2 22 40 25.5 C41.8 22 45.5 19.5 50 19.5 C56.5 19.5 62 24.5 62 31.5 C62 46.5 40 61 40 61 Z' fill='#ec487d'/></svg>",
-      "cat-math": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#6ba4f5' opacity='0.25'/><rect x='20' y='21' width='40' height='40' rx='14' fill='#3d7be0'/><text x='40' y='49' text-anchor='middle' font-family='Arial' font-size='28' font-weight='bold' fill='#ffffff'>&#931;</text></svg>",
-      "cat-other": "<svg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='42' r='26' fill='#9a7cf0' opacity='0.25'/><circle cx='40' cy='41' r='14' fill='none' stroke='#7a57dc' stroke-width='7' stroke-dasharray='6 5'/><circle cx='40' cy='41' r='6' fill='#7a57dc'/></svg>"
-    };
-
-    var mobBarTitles = { "cat-financial": "Financial", "cat-fitness": "Fitness & Health", "cat-math": "Math", "cat-other": "Other", "cat-site": "Calculators for Your Site" };
-    var deskHomeLimit = { "cat-financial": 16, "cat-fitness": 10, "cat-math": 7, "cat-other": 12 };
-    var mobHomeLimit = { "cat-financial": 15, "cat-math": 6, "cat-fitness": 9, "cat-other": 10 };
-    var mobHomeOrder = ["cat-financial", "cat-math", "cat-fitness", "cat-other"];
-
-    var exactPageLinks = {
+  <script>
+    const EXACT_LINKS = {
       "Age Calculator": "/age-calculator.html",
       "Scientific Calculator": "/scientific-calculator.html",
-      "Day Counter": "/day-counter-calculator.html",
-      "Day Counter Calculator": "/day-counter-calculator.html"
+      "Day Counter": "/day-counter-calculator.html"
     };
 
-    var catsData = [
-      { id: "cat-financial", slug: "financial", route: "/financial-calculator.html", subSlug: "financial", title: "Financial Calculators", subgroups: [
-        { heading: "Mortgage and Real Estate", items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Debt-to-Income Ratio Calculator", "Real Estate Calculator", "Refinance Calculator", "Rental Property Calculator", "APR Calculator", "FHA Loan Calculator", "VA Mortgage Calculator", "Home Equity Loan Calculator", "HELOC Calculator", "Down Payment Calculator", "Rent vs. Buy Calculator", "Canadian Mortgage Calculator", "Mortgage Calculator UK", "Mortgage Amortization Calculator"] },
-        { heading: "Retirement", items: ["Retirement Calculator", "401K Calculator", "Pension Calculator", "Social Security Calculator", "Annuity Calculator", "Annuity Payout Calculator", "Roth IRA Calculator", "IRA Calculator", "RMD Calculator"] },
-        { heading: "Tax and Salary", items: ["Income Tax Calculator", "Salary Calculator", "Marriage Tax Calculator", "Estate Tax Calculator", "Take-Home-Paycheck Calculator"] },
-        { heading: "Auto", items: ["Auto Loan Calculator", "Cash Back or Low Interest Calculator", "Auto Lease Calculator"] },
-        { heading: "Investment", items: ["Interest Calculator", "Investment Calculator", "Finance Calculator", "Compound Interest Calculator", "Interest Rate Calculator", "Savings Calculator", "Simple Interest Calculator", "CD Calculator", "Bond Calculator", "Mutual Fund Calculator", "Average Return Calculator", "IRR Calculator", "ROI Calculator", "Payback Period Calculator", "Present Value Calculator", "Future Value Calculator", "Percent Off Calculator"] },
-        { heading: "Other", items: ["Loan Calculator", "Payment Calculator", "Currency Calculator", "Inflation Calculator", "Sales Tax Calculator", "Credit Card Calculator", "Credit Cards Payoff Calculator", "Debt Payoff Calculator", "Debt Consolidation Calculator", "Repayment Calculator", "Student Loan Calculator", "College Cost Calculator", "VAT Calculator", "Depreciation Calculator", "Margin Calculator", "Discount Calculator", "Business Loan Calculator", "Personal Loan Calculator", "Boat Loan Calculator", "Lease Calculator", "Budget Calculator", "Commission Calculator"] }
-      ]},
-      { id: "cat-fitness", slug: "fitness", route: "/fitness-and-health-calculator.html", subSlug: "fitness and health", title: "Fitness and Health Calculators", subgroups: [
-        { heading: "Fitness", items: ["BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Ideal Weight Calculator", "Pace Calculator", "Lean Body Mass Calculator", "Healthy Weight Calculator", "Calories Burned Calculator", "One Rep Max Calculator", "Target Heart Rate Calculator", "Army Body Fat Calculator"] },
-        { heading: "Pregnancy", items: ["Pregnancy Calculator", "Pregnancy Weight Gain Calculator", "Pregnancy Conception Calculator", "Due Date Calculator", "Ovulation Calculator", "Conception Calculator", "Period Calculator"] },
-        { heading: "Other", items: ["Macro Calculator", "Carbohydrate Calculator", "Protein Calculator", "Fat Intake Calculator", "TDEE Calculator", "GFR Calculator", "Body Type Calculator", "Body Surface Area Calculator", "BAC Calculator", "Anorexic BMI Calculator", "Overweight Calculator", "Weight Watcher Points Calculator"] }
-      ]},
-      { id: "cat-math", slug: "math", route: "/math-calculator.html", subSlug: "math", title: "Math Calculators", subgroups: [
-        { heading: "Math", items: ["Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Percent Error Calculator", "Exponent Calculator", "Binary Calculator", "Hex Calculator", "Half-Life Calculator", "Quadratic Formula Calculator", "Log Calculator", "Ratio Calculator", "Root Calculator", "Least Common Multiple Calculator", "Greatest Common Factor Calculator", "Factor Calculator", "Rounding Calculator", "Matrix Calculator", "Scientific Notation Calculator", "Big Number Calculator", "Basic Calculator", "Average Calculator", "Number Sequence Calculator", "Slope Calculator", "Prime Factorization Calculator", "Common Factor Calculator", "Long Division Calculator", "P-value Calculator"] },
-        { heading: "Statistics", items: ["Standard Deviation Calculator", "Number Sequence Calculator", "Sample Size Calculator", "Probability Calculator", "Statistics Calculator", "Mean, Median, Mode, Range Calculator", "Permutation and Combination Calculator", "Z-score Calculator", "Confidence Interval Calculator"] },
-        { heading: "Geometry", items: ["Triangle Calculator", "Volume Calculator", "Slope Calculator", "Area Calculator", "Distance Calculator", "Circle Calculator", "Surface Area Calculator", "Pythagorean Theorem Calculator", "Right Triangle Calculator"] }
-      ]},
-      { id: "cat-other", slug: "other", route: "/other-calculator.html", subSlug: "other", title: "Other Calculators", subgroups: [
-        { heading: "Date and Time", items: ["Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator", "Time Card Calculator", "Time Zone Calculator", "Time Duration Calculator", "Day Counter", "Day of the Week Calculator"] },
-        { heading: "Internet", items: ["IP Subnet Calculator", "Password Generator", "Bandwidth Calculator", "Base64 Encode / Decode", "URL Encode / Decode"] },
-        { heading: "Housing/Building", items: ["Concrete Calculator", "BTU Calculator", "Square Footage Calculator", "Stair Calculator", "Roofing Calculator", "Tile Calculator", "Mulch Calculator", "Gravel Calculator"] },
-        { heading: "Everyday Utility", items: ["GPA Calculator", "Grade Calculator", "Bra Size Calculator", "Shoe Size Conversion", "Tip Calculator", "Golf Handicap Calculator", "Sleep Calculator"] },
-        { heading: "Various Measurements/Units", items: ["Height Calculator", "Conversion Calculator", "GDP Calculator", "Density Calculator", "Mass Calculator", "Weight Calculator", "Speed Calculator", "Molarity Calculator", "Molecular Weight Calculator", "Roman Numeral Converter", "Mileage Calculator"] },
-        { heading: "Weather", items: ["Wind Chill Calculator", "Heat Index Calculator", "Dew Point Calculator"] },
-        { heading: "Transportation", items: ["Fuel Cost Calculator", "Gas Mileage Calculator", "Horsepower Calculator", "Engine Horsepower Calculator", "Mileage Calculator", "Tire Size Calculator"] },
-        { heading: "Electronics/Circuits", items: ["Voltage Drop Calculator", "Resistor Calculator", "Ohms Law Calculator", "Electricity Calculator"] },
-        { heading: "Entertainment/Anecdotes", items: ["Dice Roller", "Love Calculator"] }
-      ]},
-      { id: "cat-site", slug: "site", route: "/site-calculators.html", subSlug: "site", title: "Calculators for Your Site", subgroups: [
-        { heading: "Embeddable Calculators", items: ["Mortgage Calculator for Your Site", "Scientific Calculator for Your Site", "Concrete Calculator for Your Site", "Math Calculator for Your Site", "Love Calculator for Your Site"] }
-      ]}
+    const CATEGORIES = [
+      {
+        title: "Financial Calculators",
+        route: "/financial-calculator.html",
+        items: [
+          "Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator",
+          "Rent Calculator", "Debt-to-Income Ratio Calculator", "Loan Calculator", "Compound Interest Calculator",
+          "Savings Calculator", "ROI Calculator", "Sales Tax Calculator", "Retirement Calculator", "401K Calculator"
+        ]
+      },
+      {
+        title: "Fitness and Health Calculators",
+        route: "/fitness-and-health-calculator.html",
+        items: [
+          "BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Ideal Weight Calculator",
+          "Pace Calculator", "Pregnancy Calculator", "Due Date Calculator", "Ovulation Calculator", "Macro Calculator", "TDEE Calculator"
+        ]
+      },
+      {
+        title: "Math Calculators",
+        route: "/math-calculator.html",
+        items: [
+          "Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator",
+          "Quadratic Formula Calculator", "Exponent Calculator", "Binary Calculator", "Hex Calculator",
+          "Standard Deviation Calculator", "Probability Calculator", "Triangle Calculator", "Volume Calculator", "Area Calculator"
+        ]
+      },
+      {
+        title: "Other Calculators",
+        route: "/other-calculator.html",
+        items: [
+          "Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator", "Time Duration Calculator",
+          "Day Counter", "IP Subnet Calculator", "Password Generator", "Base64 Encode / Decode", "URL Encode / Decode",
+          "Concrete Calculator", "Square Footage Calculator", "GPA Calculator", "Tip Calculator", "Sleep Calculator",
+          "Roman Numeral Converter", "Fuel Cost Calculator", "Dice Roller", "Love Calculator"
+        ]
+      }
     ];
 
-    function escapeHtmlText(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function slugifyName(name) {
-      if (exactPageLinks[name]) return exactPageLinks[name];
-      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
-    }
-    function getCatById(catId) { for (var i = 0; i < catsData.length; i++) if (catsData[i].id === catId) return catsData[i]; return null; }
-    function getFlatCategoryItems(catObj) { var out = []; for (var s = 0; s < catObj.subgroups.length; s++) for (var k = 0; k < catObj.subgroups[s].items.length; k++) out.push(catObj.subgroups[s].items[k]); return out; }
-
-    function readSavedCalcsStore() { try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; } }
-    function getUserSavedCalcs(email) { var s = readSavedCalcsStore(); return Array.isArray(s[normalizeGmail(email)]) ? s[normalizeGmail(email)] : []; }
-
-    function setCleanUrl(cleanPath) {
-      try {
-        if (window.history && window.history.pushState && (window.location.pathname + window.location.search) !== cleanPath) {
-          window.history.pushState({ path: cleanPath }, "", cleanPath);
-        }
-      } catch (e) {}
+    function slugify(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
     }
 
-    function highlightHeaderTab(catId, isAccount) {
-      var tabs = document.querySelectorAll("#deskTopNav a");
-      for (var i = 0; i < tabs.length; i++) {
-        if (catId && tabs[i].getAttribute("data-cat") === catId) tabs[i].classList.add("active-tab");
-        else tabs[i].classList.remove("active-tab");
-      }
-      var accLink = document.getElementById("deskAuthTopLink");
-      if (accLink) {
-        if (isAccount) accLink.classList.add("active-tab");
-        else accLink.classList.remove("active-tab");
-      }
+    const container = document.getElementById("sitemapContainer");
+    container.innerHTML = CATEGORIES.map(cat => `
+      <section class="cat-section">
+        <a class="cat-bar" href="${cat.route}">${cat.title}</a>
+        <ul class="calc-list">
+          ${cat.items.map(name => `<li><a href="${slugify(name)}">${name}</a></li>`).join("")}
+        </ul>
+      </section>
+    `).join("");
+
+    const ALL_ITEMS = CATEGORIES.flatMap(c => c.items);
+    const qInput = document.getElementById("qInput");
+    const qDrop = document.getElementById("qDrop");
+
+    function onSearchInput() {
+      const q = qInput.value.trim().toLowerCase();
+      if (!q) { qDrop.classList.remove("show"); qDrop.innerHTML = ""; return; }
+      const matches = ALL_ITEMS.filter(n => n.toLowerCase().includes(q)).slice(0, 10);
+      qDrop.innerHTML = matches.length
+        ? matches.map(n => `<a href="${slugify(n)}">${n}</a>`).join("")
+        : `<div style="padding:8px 10px;color:#555;">No matching calculator found</div>`;
+      qDrop.classList.add("show");
     }
 
-    function buildSingleLineCategoryFooter(activeCatId) {
-      return "" +
-        "<div class='side-cat-footer'>" +
-          "<a href='/financial-calculator.html' class='" + (activeCatId === "cat-financial" ? "active-side-link" : "") + "'>Financial</a>" +
-          "<a href='/fitness-and-health-calculator.html' class='" + (activeCatId === "cat-fitness" ? "active-side-link" : "") + "'>Fitness and Health</a>" +
-          "<a href='/math-calculator.html' class='" + (activeCatId === "cat-math" ? "active-side-link" : "") + "'>Math</a>" +
-          "<a href='/other-calculator.html' class='" + (activeCatId === "cat-other" ? "active-side-link" : "") + "'>Other</a>" +
-        "</div>";
-    }
-
-    function buildAccountSideBoxHtml(activeTab) {
-      return "" +
-        "<div class='side-cat-box'>" +
-          "<div class='side-cat-header'>Account Options</div>" +
-          "<div class='side-cat-cols'>" +
-            "<a href='/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
-            "<a href='/sign-up.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
-            "<a href='/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
-          "</div>" +
-          buildSingleLineCategoryFooter("") +
-        "</div>";
-    }
-
-    function buildLegalSideBoxHtml(activeTab) {
-      return "" +
-        "<div class='side-cat-box'>" +
-          "<div class='side-cat-header'>Information &amp; Policies</div>" +
-          "<div class='side-cat-cols'>" +
-            "<a href='/about-us.html' onclick='openLegalPagesHub(\"about\", event)' class='" + (activeTab === "about" ? "active-side-link" : "") + "'>About Us</a>" +
-            "<a href='/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)' class='" + (activeTab === "privacy" ? "active-side-link" : "") + "'>Privacy Policy</a>" +
-            "<a href='/account-policy.html' onclick='openLegalPagesHub(\"account\", event)' class='" + (activeTab === "account" ? "active-side-link" : "") + "'>Account Policy</a>" +
-            "<a href='/terms.html' onclick='openLegalPagesHub(\"terms\", event)' class='" + (activeTab === "terms" ? "active-side-link" : "") + "'>Terms of Use</a>" +
-            "<a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)' class='" + (activeTab === "contact" ? "active-side-link" : "") + "'>Contact Us</a>" +
-            "<a href='/sitemap.html'>Sitemap</a>" +
-          "</div>" +
-          buildSingleLineCategoryFooter("") +
-        "</div>";
-    }
-
-    function buildQuickBoxHtml(found, activeFooterCatId) {
-      if (!found) return buildLegalSideBoxHtml("about");
-      var flat = getFlatCategoryItems(found);
-      var shortItems = flat.slice(0, 12);
-      var html = "<div class='side-cat-box'><div class='side-cat-header'>" + found.title + "</div><div class='side-cat-cols'>";
-      for (var j = 0; j < shortItems.length; j++) {
-        var fullName = shortItems[j], label = fullName.replace(" Calculator", "");
-        html += "<a href='" + slugifyName(fullName) + "'>" + label + "</a>";
-      }
-      html += "</div><div class='side-cat-more'><a href='/sitemap.html'>More " + found.subSlug + " Calculators</a></div>";
-      html += buildSingleLineCategoryFooter(activeFooterCatId || "") + "</div>";
-      return html;
-    }
-
-    function renderSidebarQuickBox(found, mode, activeFooterCatId) {
-      var box = document.getElementById("sideQuickBox");
-      if (!box) return;
-      if (mode === "account") box.innerHTML = buildAccountSideBoxHtml(currentAuthTab);
-      else if (mode === "legal") box.innerHTML = buildLegalSideBoxHtml(currentLegalTab);
-      else box.innerHTML = buildQuickBoxHtml(found, activeFooterCatId);
-    }
-
-    function renderCategories() {
-      var box = document.getElementById("dynamicCategories");
-      if (!box) return;
-      var isDesk = window.innerWidth >= 768;
-      var orderIds = isDesk ? ["cat-financial", "cat-fitness", "cat-math", "cat-other"] : mobHomeOrder;
-      var html = "<div class='cats-multi-grid'>";
-      for (var i = 0; i < orderIds.length; i++) {
-        var catObj = getCatById(orderIds[i]); if (!catObj) continue;
-        var flat = getFlatCategoryItems(catObj);
-        var limitCount = isDesk ? (deskHomeLimit[catObj.id] || flat.length) : (mobHomeLimit[catObj.id] || flat.length);
-        var barLabel = isDesk ? catObj.title : (mobBarTitles[catObj.id] || catObj.title);
-        html += "<div class='cat-card'><div class='cat-thumb-wrap'><a href='" + catObj.route + "'><span class='cat-thumb-circle'>" + (fluffyCatArt[catObj.id] || fluffyCatArt["cat-other"]) + "</span></a></div><a class='cat-bar' href='" + catObj.route + "' id='" + catObj.id + "'>" + barLabel + "</a><ul class='cat-list'>";
-        for (var j = 0; j < Math.min(limitCount, flat.length); j++) {
-          var itemName = flat[j];
-          html += "<li><a href='" + slugifyName(itemName) + "'>" + itemName + "</a></li>";
-        }
-        html += "</ul></div>";
-      }
-      html += "</div>";
-      box.innerHTML = html;
-    }
-    renderCategories();
-    window.addEventListener("resize", renderCategories);
-
-    function buildSubgroupsHtml(found) {
-      var isDesk = window.innerWidth >= 768, sgs = found.subgroups;
-      if (isDesk) {
-        var leftArr = [], rightArr = [], leftLoad = 0, rightLoad = 0;
-        for (var i = 0; i < sgs.length; i++) {
-          var w = 2 + sgs[i].items.length;
-          if (leftLoad <= rightLoad) { leftArr.push(sgs[i]); leftLoad += w; } else { rightArr.push(sgs[i]); rightLoad += w; }
-        }
-        var renderCol = function(colList) {
-          var h = "<div class='cat-col-stack'>";
-          for (var j = 0; j < colList.length; j++) {
-            h += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + colList[j].heading + "</h2><ul class='subgroup-list'>";
-            for (var k = 0; k < colList[j].items.length; k++) {
-              var it = colList[j].items[k];
-              h += "<li><a href='" + slugifyName(it) + "'>" + it + "</a></li>";
-            }
-            h += "</ul></div>";
-          }
-          return h + "</div>";
-        };
-        return "<div class='subgroups-grid'>" + renderCol(leftArr) + renderCol(rightArr) + "</div>";
-      }
-      var mHtml = "<div class='subgroups-grid'>";
-      for (var m = 0; m < sgs.length; m++) {
-        mHtml += "<div class='subgroup-box'><h2 class='subgroup-heading'>" + sgs[m].heading + "</h2><ul class='subgroup-list'>";
-        for (var n = 0; n < sgs[m].items.length; n++) {
-          var mItem = sgs[m].items[n];
-          mHtml += "<li><a href='" + slugifyName(mItem) + "'>" + mItem + "</a></li>";
-        }
-        mHtml += "</ul></div>";
-      }
-      return mHtml + "</div>";
-    }
-
-    function openCategoryPage(catId, e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      var found = getCatById(catId); if (!found) return;
-      currentPageMode = "category";
-      activeCategoryObj = found;
-      document.body.classList.add("subpage-desk-view");
-      highlightHeaderTab(catId, false);
-      if (!skipPush) setCleanUrl(found.route);
-
-      var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
-      var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
-      homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + found.route + "' onclick='refreshCurrentPage(event)'>" + found.slug + "</a>";
-      document.getElementById("catPageTitle").textContent = found.title;
-
-      if (catId === "cat-math") { if (subEl) subEl.style.display = "none"; if (miniCalc) miniCalc.style.display = "block"; }
-      else { if (subEl) { subEl.style.display = "block"; subEl.textContent = "The following is a complete list of our " + found.subSlug + " calculators."; } if (miniCalc) miniCalc.style.display = "none"; }
-
-      renderSidebarQuickBox(found, "category", found.id);
-      document.getElementById("catSingleContent").innerHTML = buildSubgroupsHtml(found);
-      singleDiv.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function buildSitemapHtml() {
-      var orderIds = ["cat-financial", "cat-fitness", "cat-math", "cat-other", "cat-site"];
-      var html = "<div class='sitemap-grouped-wrap'>";
-      for (var c = 0; c < orderIds.length; c++) {
-        var catObj = getCatById(orderIds[c]); if (!catObj) continue;
-        var flatItems = getFlatCategoryItems(catObj);
-        html += "<div class='sitemap-cat-section'><a class='sitemap-cat-bar' href='" + catObj.route + "'>" + escapeHtmlText(mobBarTitles[catObj.id] || catObj.title) + "</a><ul class='sitemap-calc-list'>";
-        for (var i = 0; i < flatItems.length; i++) {
-          var nm = flatItems[i];
-          html += "<li><a href='" + slugifyName(nm) + "'>" + escapeHtmlText(nm) + "</a></li>";
-        }
-        html += "</ul></div>";
-      }
-      html += "</div><ul class='sitemap-pages-list'>" +
-        "<li><a href='/' onclick='showHomeView(event)'>Home</a></li>" +
-        "<li><a href='/about-us.html' onclick='openLegalPagesHub(\"about\", event)'>About Us</a></li>" +
-        "<li><a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)'>Contact Us</a></li>" +
-        "<li><a href='/terms.html' onclick='openLegalPagesHub(\"terms\", event)'>Terms of Use</a></li>" +
-        "<li><a href='/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)'>Privacy Policy</a></li>" +
-        "<li><a href='/account-policy.html' onclick='openLegalPagesHub(\"account\", event)'>Account Policy</a></li>" +
-        "</ul>";
-      return html;
-    }
-
-    function openAllCalculatorsPage(e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      currentPageMode = "sitemap";
-      activeCategoryObj = null;
-      document.body.classList.add("subpage-desk-view");
-      highlightHeaderTab("", false);
-      if (!skipPush) setCleanUrl("/sitemap.html");
-      var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
-      var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
-      homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='/sitemap.html' onclick='refreshCurrentPage(event)'>sitemap</a>";
-      document.getElementById("catPageTitle").textContent = "IO Calculators Sitemap";
-      if (subEl) subEl.style.display = "none";
-      if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(catsData[0], "category", "");
-      document.getElementById("catSingleContent").innerHTML = buildSitemapHtml();
-      singleDiv.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function buildSingleLegalHubHtml(activeSection) {
-      var sec = activeSection || "about";
-      return "" +
-        "<div class='info-page-tabs'>" +
-          "<button type='button' id='tabBtn-about' class='info-page-tab-btn" + (sec === "about" ? " active" : "") + "' onclick='scrollToLegalSection(\"sec-about\", \"about\", event)'>About Us</button>" +
-          "<button type='button' id='tabBtn-privacy' class='info-page-tab-btn" + (sec === "privacy" ? " active" : "") + "' onclick='scrollToLegalSection(\"sec-privacy\", \"privacy\", event)'>Privacy Policy</button>" +
-          "<button type='button' id='tabBtn-account' class='info-page-tab-btn" + (sec === "account" ? " active" : "") + "' onclick='scrollToLegalSection(\"sec-account\", \"account\", event)'>Account Policy</button>" +
-          "<button type='button' id='tabBtn-terms' class='info-page-tab-btn" + (sec === "terms" ? " active" : "") + "' onclick='scrollToLegalSection(\"sec-terms\", \"terms\", event)'>Terms of Use</button>" +
-          "<button type='button' id='tabBtn-contact' class='info-page-tab-btn" + (sec === "contact" ? " active" : "") + "' onclick='scrollToLegalSection(\"sec-contact\", \"contact\", event)'>Contact Us</button>" +
-        "</div>" +
-        "<section id='sec-about' class='info-doc-section'><h1 class='info-doc-h1'>About Us</h1><div class='info-doc-p'>IO Calculators provides free financial, fitness &amp; health, math, and utility calculators.</div></section>" +
-        "<section id='sec-privacy' class='info-doc-section'><h2 class='info-doc-h1'>Privacy Policy</h2><div class='info-doc-p'>We respect your privacy and use cookies/local storage only for calculator functionality and optional account saving.</div></section>" +
-        "<section id='sec-account' class='info-doc-section'><h2 class='info-doc-h1'>Account Policy</h2><div class='info-doc-p'>Trusted device verification and active session lock protect your saved calculations.</div></section>" +
-        "<section id='sec-terms' class='info-doc-section'><h2 class='info-doc-h1'>Terms of Use</h2><div class='info-doc-p'>All calculators are provided as-is for informational and educational purposes.</div></section>" +
-        "<section id='sec-contact' class='info-doc-section'><h2 class='info-doc-h1'>Contact Us</h2><form class='contact-form-box' onsubmit='submitLegalContactForm(event)'><div class='contact-field'><label>Your name:</label><input id='legalContactName' type='text' required='required'/></div><div class='contact-field'><label>Your email:</label><input id='legalContactEmail' type='email' required='required'/></div><div class='contact-field'><label>Message:</label><textarea id='legalContactMsg' required='required'></textarea></div><button type='submit' class='contact-send-btn'>Send</button><div id='legalContactStatus' class='contact-status-msg'></div></form></section>";
-    }
-    function scrollToLegalSection(sectionId, tabKey, e) {
-      if (e) e.preventDefault();
-      currentLegalTab = tabKey;
-      ["about", "privacy", "account", "terms", "contact"].forEach(function(k) {
-        var b = document.getElementById("tabBtn-" + k); if (b) b.classList.toggle("active", k === tabKey);
-      });
-      renderSidebarQuickBox(null, "legal", "");
-      var el = document.getElementById(sectionId); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    function submitLegalContactForm(e) {
+    function onSearchSubmit(e) {
       e.preventDefault();
-      var st = document.getElementById("legalContactStatus");
-      if (st) { st.style.color = "#1f7a1f"; st.textContent = "Your message has been submitted."; }
-    }
-    function openLegalPagesHub(sectionKey, e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      currentPageMode = "legal";
-      currentLegalTab = sectionKey || "about";
-      var routeMap = { about: "/about-us.html", privacy: "/privacy-policy.html", account: "/account-policy.html", terms: "/terms.html", contact: "/contact-us.html" };
-      document.body.classList.add("subpage-desk-view");
-      highlightHeaderTab("", false);
-      if (!skipPush) setCleanUrl(routeMap[currentLegalTab] || "/about-us.html");
-      var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
-      var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
-      homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + (routeMap[currentLegalTab] || "/about-us.html") + "' onclick='refreshCurrentPage(event)'>" + currentLegalTab + "</a>";
-      document.getElementById("catPageTitle").textContent = "IO Calculators";
-      if (subEl) subEl.style.display = "none";
-      if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(null, "legal", "");
-      document.getElementById("catSingleContent").innerHTML = buildSingleLegalHubHtml(currentLegalTab);
-      singleDiv.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
+      const q = qInput.value.trim().toLowerCase();
+      if (!q) return;
+      const hit = ALL_ITEMS.find(n => n.toLowerCase().includes(q));
+      if (hit) window.location.href = slugify(hit);
     }
 
-    function buildAccountHubHtml(initialTab) {
-      var tab = initialTab || "signin";
-      var acc = getVerifiedLoggedInAccount();
-      if (acc) {
-        var list = getUserSavedCalcs(acc.email);
-        var rows = list.length ? list.map(function(it) { return "<div class='io-saved-item-row'><div><div class='io-saved-item-summary'>" + escapeHtmlText(it.summary) + "</div><div class='io-saved-item-meta'>" + escapeHtmlText(it.calculatorName) + "</div></div></div>"; }).join("") : "<div class='io-acc-empty-note'>No saved calculations yet.</div>";
-        return "<div class='auth-card'><div class='auth-top-header-bar'><div><h2 class='info-doc-h2' style='margin:0 0 6px 0;'>Account Details</h2><div class='info-doc-p' style='margin:0;'><strong>Name:</strong> " + escapeHtmlText(acc.firstName) + " " + escapeHtmlText(acc.lastName) + "<br/><strong>Gmail:</strong> " + escapeHtmlText(acc.email) + "</div></div><button type='button' class='auth-tiny-delete-btn' onclick='requestAccountDeletion()'>Delete Account</button></div><button type='button' class='auth-secondary-btn' onclick='signOutCurrentAccount()'>Sign Out</button><div id='authFeedbackBox' class='auth-msg-box'></div><div class='io-saved-section-wrap'><h3 class='subgroup-heading'>Saved Calculations (" + list.length + ")</h3>" + rows + "</div></div>";
-      }
-      var showForgot = (tab === "forgot"), activeMain = (tab === "signup") ? "signup" : "signin";
-      return "" +
-        "<div class='auth-card'>" +
-          "<div class='auth-mode-bar'>" +
-            "<button type='button' id='authTab-signin' class='auth-mode-btn" + (activeMain === "signin" && !showForgot ? " active" : "") + "' onclick='switchAuthMode(\"signin\")'>Sign In</button>" +
-            "<button type='button' id='authTab-signup' class='auth-mode-btn" + (activeMain === "signup" && !showForgot ? " active" : "") + "' onclick='switchAuthMode(\"signup\")'>Create Account</button>" +
-          "</div>" +
-          "<div id='authPanel-signin' style='display:" + (activeMain === "signin" && !showForgot ? "block" : "none") + ";'><form onsubmit='handleSignInSubmit(event)'><div class='auth-field'><label>Gmail *:</label><input id='loginEmail' type='email' required='required'/></div><div class='auth-field'><label>Password *:</label><div class='pw-input-wrap'><input id='loginPassword' type='password' required='required'/><button type='button' class='pw-toggle-btn' onclick='togglePasswordVisibility(\"loginPassword\", this)'>Show</button></div></div><div class='auth-check-row'><input id='loginTrustedDevice' type='checkbox' required='required'/><label for='loginTrustedDevice'>I confirm this is my trusted device</label></div><button type='submit' class='auth-primary-btn'>Sign In</button><div><button type='button' class='auth-forgot-trigger' onclick='switchAuthMode(\"forgot\")'>Forgot Password</button></div></form></div>" +
-          "<div id='authPanel-signup' style='display:" + (activeMain === "signup" && !showForgot ? "block" : "none") + ";'><form onsubmit='handleSignUpSubmit(event)'><div class='auth-row-2'><div class='auth-field'><label>First Name *:</label><input id='regFirstName' type='text' required='required'/></div><div class='auth-field'><label>Last Name *:</label><input id='regLastName' type='text' required='required'/></div></div><div class='auth-field'><label>Gmail *:</label><input id='regEmail' type='email' required='required'/></div><div class='auth-field'><label>Password *:</label><div class='pw-input-wrap'><input id='regPassword' type='password' minlength='8' required='required'/><button type='button' class='pw-toggle-btn' onclick='togglePasswordVisibility(\"regPassword\", this)'>Show</button></div></div><div class='auth-check-row'><input id='regTrustedDevice' type='checkbox' required='required'/><label for='regTrustedDevice'>Mark this as a trusted device</label></div><button type='submit' class='auth-primary-btn'>Create Account</button><div><button type='button' class='auth-forgot-trigger' onclick='switchAuthMode(\"forgot\")'>Forgot Password</button></div></form></div>" +
-          "<div id='authPanel-forgot' style='display:" + (showForgot ? "block" : "none") + ";'><form onsubmit='handleForgotResetSubmit(event)'><div class='auth-field'><label>Registered Gmail *:</label><input id='forgotEmail' type='email' required='required'/></div><div class='auth-field'><label>New Password *:</label><div class='pw-input-wrap'><input id='forgotNewPassword' type='password' minlength='8' required='required'/><button type='button' class='pw-toggle-btn' onclick='togglePasswordVisibility(\"forgotNewPassword\", this)'>Show</button></div></div><button type='submit' class='auth-primary-btn'>Reset Password</button></form><div><button type='button' class='auth-forgot-trigger' onclick='switchAuthMode(\"signin\")'>Back to Sign In</button></div></div>" +
-          "<div id='authFeedbackBox' class='auth-msg-box'></div>" +
-        "</div>";
-    }
-
-    function switchAuthMode(mode) {
-      currentAuthTab = mode;
-      document.getElementById("authTab-signin").classList.toggle("active", mode === "signin");
-      document.getElementById("authTab-signup").classList.toggle("active", mode === "signup");
-      document.getElementById("authPanel-signin").style.display = mode === "signin" ? "block" : "none";
-      document.getElementById("authPanel-signup").style.display = mode === "signup" ? "block" : "none";
-      document.getElementById("authPanel-forgot").style.display = mode === "forgot" ? "block" : "none";
-      renderSidebarQuickBox(null, "account", "");
-    }
-    function togglePasswordVisibility(id, btn) { var el = document.getElementById(id); if (!el) return; el.type = el.type === "password" ? "text" : "password"; btn.textContent = el.type === "password" ? "Show" : "Hide"; }
-    function showAuthFeedback(type, txt) { var b = document.getElementById("authFeedbackBox"); if (!b) return; b.className = "auth-msg-box show auth-msg-" + type; b.textContent = txt; }
-    function handleSignInSubmit(e) {
-      e.preventDefault();
-      var em = normalizeGmail(document.getElementById("loginEmail").value), pw = document.getElementById("loginPassword").value, reg = readAccountsRegistry();
-      if (!isValidOfficialGmail(em)) { showAuthFeedback("err", "Enter a valid @gmail.com address."); return; }
-      if (!reg[em] || reg[em].password !== pw) { showAuthFeedback("err", "Invalid Gmail or password."); return; }
-      setActiveSession(em); openAccountHub("signin", null, true);
-    }
-    function handleSignUpSubmit(e) {
-      e.preventDefault();
-      var fn = document.getElementById("regFirstName").value.trim(), ln = document.getElementById("regLastName").value.trim(), em = normalizeGmail(document.getElementById("regEmail").value), pw = document.getElementById("regPassword").value;
-      if (!isValidOfficialGmail(em) || isProtectedBrandEmail(em)) { showAuthFeedback("err", "Enter a valid official Gmail address."); return; }
-      var reg = readAccountsRegistry(); if (reg[em]) { showAuthFeedback("err", "Account already exists."); return; }
-      reg[em] = { firstName: fn, lastName: ln, email: em, password: pw, status: "active", createdAt: Date.now() };
-      writeAccountsRegistry(reg); setActiveSession(em); openAccountHub("signin", null, true);
-    }
-    function handleForgotResetSubmit(e) {
-      e.preventDefault();
-      var em = normalizeGmail(document.getElementById("forgotEmail").value), pw = document.getElementById("forgotNewPassword").value, reg = readAccountsRegistry();
-      if (!reg[em]) { showAuthFeedback("err", "Account not found."); return; }
-      reg[em].password = pw; writeAccountsRegistry(reg); showAuthFeedback("ok", "Password reset successfully."); switchAuthMode("signin");
-    }
-    function signOutCurrentAccount() { clearActiveSession(); openAccountHub("signin", null, true); }
-    function requestAccountDeletion() {
-      var s = getActiveSession(); if (!s) return;
-      var reg = readAccountsRegistry(); if (reg[s.email]) { reg[s.email].status = "deleted"; reg[s.email].deletedAt = Date.now(); writeAccountsRegistry(reg); }
-      clearActiveSession(); openAccountHub("signin", null, true);
-    }
-
-    function openAccountHub(initialTab, e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      currentPageMode = "account";
-      currentAuthTab = initialTab || "signin";
-      var route = currentAuthTab === "signup" ? "/sign-up.html" : (currentAuthTab === "forgot" ? "/forgot-password.html" : "/sign-in.html");
-      document.body.classList.add("subpage-desk-view");
-      highlightHeaderTab("", true);
-      if (!skipPush) setCleanUrl(route);
-      var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
-      var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
-      homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + route + "' onclick='refreshCurrentPage(event)'>account</a>";
-      document.getElementById("catPageTitle").textContent = currentAuthTab === "signup" ? "Create Account" : (currentAuthTab === "forgot" ? "Forgot Password" : "Sign In");
-      if (subEl) subEl.style.display = "none";
-      if (miniCalc) miniCalc.style.display = "none";
-      renderSidebarQuickBox(null, "account", "");
-      document.getElementById("catSingleContent").innerHTML = buildAccountHubHtml(currentAuthTab);
-      singleDiv.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function showHomeView(e, skipPush) {
-      if (e) e.preventDefault();
-      closeDrawer();
-      currentPageMode = "home";
-      activeCategoryObj = null;
-      document.body.classList.remove("subpage-desk-view");
-      highlightHeaderTab("", false);
-      if (!skipPush) setCleanUrl("/");
-      document.getElementById("singleCategoryView").classList.remove("active");
-      document.getElementById("homeMainContent").style.display = "block";
-      renderCategories();
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function refreshCurrentPage(e) { if (e) e.preventDefault(); showHomeView(null, false); }
-    window.addEventListener("popstate", function() {
-      var p = window.location.pathname || "/";
-      if (
-        p === "/financial-calculator.html" ||
-        p === "/fitness-and-health-calculator.html" ||
-        p === "/math-calculator.html" ||
-        p === "/other-calculator.html" ||
-        p === "/sitemap.html"
-      ) {
-        window.location.reload();
-        return;
-      }
-      showHomeView(null, true);
+    document.addEventListener("click", ev => {
+      if (!ev.target.closest(".search-row")) qDrop.classList.remove("show");
     });
-    showHomeView(null, true);
 
-    function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
-    function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
-
-    function setMode(m) {
-      var b1 = document.getElementById("btnBasic"), b2 = document.getElementById("btnSci"), sp = document.getElementById("sciPanel");
-      if (m === "sci") { b2.classList.add("active"); b1.classList.remove("active"); sp.classList.add("show"); }
-      else { b1.classList.add("active"); b2.classList.remove("active"); sp.classList.remove("show"); }
+    function tickClock() {
+      const now = new Date();
+      const p = n => String(n).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
     }
-    function setAngleMode(mode) { angleMode = mode; syncDisp(); }
-
-    function syncDisp() {
-      var sub = document.getElementById("subDisp");
-      if (!sub) return;
-      if (exprVal === "") { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "0", null); return; }
-      if (exprVal === "Error") { sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", "Error", null); return; }
-      var expChainMatch = exprVal.match(/\*1?e\+?(-?\d*)$/i);
-      if (expChainMatch && !mainJustEvaluated) {
-        sub.innerHTML = formatExpHtml(exprVal);
-        if (expChainMatch[1] === "") {
-          var prevNum = evalMathExpr(exprVal.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("calcDisp", "calcDispRich", (prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
-        } else {
-          var liveNum = evalMathExpr(exprVal);
-          if (liveNum === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
-        }
-        return;
-      }
-      var expMatch = exprVal.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
-      if (expMatch && !mainJustEvaluated) {
-        sub.innerHTML = formatExpHtml(exprVal);
-        if (expMatch[2] === "") setScreenValue("calcDisp", "calcDispRich", expMatch[1], null);
-        else {
-          var liveExp = evalMathExpr(exprVal);
-          if (liveExp === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-          else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
-        }
-        return;
-      }
-      var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
-      if (live !== null) {
-        sub.innerHTML = formatExpHtml(exprVal);
-        if (live === "Error") setScreenValue("calcDisp", "calcDispRich", "Error", null);
-        else setScreenValue("calcDisp", "calcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
-      } else {
-        sub.textContent = "";
-        var numCheck = Number(exprVal);
-        var richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(exprVal)) ? formatSciScreenHtml(numCheck) : null;
-        setScreenValue("calcDisp", "calcDispRich", formatExprDisplay(exprVal), richSci);
-      }
-    }
-    function appendHistory(expStr, resStr) {
-      var box = document.getElementById("calcHistory"); if (!box) return;
-      var htmlExp = formatExpHtml(expStr);
-      calcHistoryList.unshift({ exp: htmlExp, res: String(resStr) });
-      if (calcHistoryList.length > 4) calcHistoryList.pop();
-      box.innerHTML = calcHistoryList.map(function(r){ return "<div onclick='loadHistoryItem(\"" + String(r.res).replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
-    }
-    function loadHistoryItem(v) { exprVal = String(v); mainJustEvaluated = false; syncDisp(); }
-    function pressNum(n) { exprVal = (mainJustEvaluated || exprVal === "0" || exprVal === "Error") ? n : exprVal + n; mainJustEvaluated = false; syncDisp(); }
-    function pressDot() {
-      if (mainJustEvaluated || exprVal === "" || exprVal === "Error") { exprVal = "0."; mainJustEvaluated = false; }
-      else { var p = exprVal.split(/[\+\-\*\/\(\)\^]/); if (p[p.length - 1].indexOf(".") === -1) exprVal += "."; }
-      syncDisp();
-    }
-    function pressOp(op) { if (exprVal === "Error" || exprVal === "") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
-    function pressBinaryOp(op) { if (exprVal === "" || exprVal === "Error") exprVal = "0"; mainJustEvaluated = false; exprVal = /[\+\-\*\/\^]$/.test(exprVal) ? exprVal.slice(0,-1) + op : exprVal + op; syncDisp(); }
-    function pressParen(p) { exprVal = (exprVal === "0" || exprVal === "Error" || mainJustEvaluated) ? p : exprVal + p; mainJustEvaluated = false; syncDisp(); }
-    function insertConst(c) { var v = String(c === "pi" ? Math.PI : Math.E); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? v : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + v : exprVal + v); mainJustEvaluated = false; syncDisp(); }
-    function pressExp() {
-      if (exprVal === "" || exprVal === "Error") exprVal = "0";
-      mainJustEvaluated = false;
-      if (/(\*1?e\+?$|e[\+\-]?$)/i.test(exprVal)) return;
-      if (/e[\+\-]?\d+$/i.test(exprVal)) { exprVal += "*1e+"; syncDisp(); return; }
-      exprVal += "e+";
-      syncDisp();
-    }
-    function pressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); exprVal = r || "0"; mainJustEvaluated = true; var sub = document.getElementById("subDisp"); if (sub) sub.textContent = ""; setScreenValue("calcDisp", "calcDispRich", exprVal, null); }
-    function pressBack() { if (mainJustEvaluated || exprVal === "Error") { exprVal = ""; mainJustEvaluated = false; } else exprVal = exprVal.slice(0,-1); syncDisp(); }
-    function pressAC() { exprVal = ""; mainJustEvaluated = false; var s = document.getElementById("subDisp"); if (s) s.textContent = ""; syncDisp(); }
-    function pressAns() { var a = String(lastAns); exprVal = (exprVal === "0" || exprVal === "" || exprVal === "Error" || mainJustEvaluated) ? a : (/[0-9\)\.]$/.test(exprVal) ? exprVal + "*" + a : exprVal + a); mainJustEvaluated = false; syncDisp(); }
-    function pressSign() {
-      if (!exprVal || exprVal === "0" || exprVal === "Error") return;
-      mainJustEvaluated = false;
-      exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
-      syncDisp();
-    }
-    function sciUnary(op) {
-      var baseRaw = exprVal === "" ? "0" : exprVal;
-      var cur = evalMathExpr(baseRaw);
-      if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
-      var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
-      switch (op) {
-        case "sin": out = (angleMode === "deg" && cur % 180 === 0) ? 0 : Math.sin(rad); break;
-        case "cos": out = (angleMode === "deg" && Math.abs(cur) % 180 === 90) ? 0 : Math.cos(rad); break;
-        case "tan": if (angleMode === "deg" && Math.abs(cur) % 180 === 90) { exprVal = "Error"; syncDisp(); return; } out = Math.tan(rad); break;
-        case "asin": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.asin(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
-        case "acos": if (cur < -1 || cur > 1) { exprVal = "Error"; syncDisp(); return; } out = Math.acos(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
-        case "atan": out = Math.atan(cur); if (angleMode === "deg") out = out * 180 / Math.PI; break;
-        case "sq": out = cur * cur; break; case "cube": out = cur * cur * cur; break; case "exp": out = Math.exp(cur); break; case "pow10": out = Math.pow(10, cur); break;
-        case "sqrt": if (cur < 0) { exprVal = "Error"; syncDisp(); return; } out = Math.sqrt(cur); break;
-        case "cbrt": out = Math.cbrt(cur); break;
-        case "ln": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log(cur); break;
-        case "log": if (cur <= 0) { exprVal = "Error"; syncDisp(); return; } out = Math.log10(cur); break;
-        case "inv": if (cur === 0) { exprVal = "Error"; syncDisp(); return; } out = 1 / cur; break;
-        case "pct": out = cur / 100; break;
-        case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
-      }
-      var cleanOut = formatPreciseNumber(out);
-      if (cleanOut === "Error") { exprVal = "Error"; syncDisp(); return; }
-      appendHistory(op + "(" + baseRaw + ")", cleanOut);
-      lastAns = out; exprVal = cleanOut; mainJustEvaluated = true;
-      var sub = document.getElementById("subDisp");
-      if (sub) sub.textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
-      setScreenValue("calcDisp", "calcDispRich", cleanOut, formatSciScreenHtml(out));
-    }
-    function pressEq() {
-      if (!exprVal) return;
-      var rawExp = exprVal, res = evalMathExpr(rawExp);
-      var sub = document.getElementById("subDisp");
-      if (res === "Error") {
-        exprVal = "Error";
-        mainJustEvaluated = true;
-        if (sub) sub.innerHTML = formatExpHtml(rawExp);
-        setScreenValue("calcDisp", "calcDispRich", "Error", null);
-        return;
-      }
-      var cleanRes = formatPreciseNumber(res);
-      lastAns = res;
-      if (isHistoryWorthyExpr(rawExp)) appendHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
-      exprVal = cleanRes;
-      mainJustEvaluated = true;
-      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
-      setScreenValue("calcDisp", "calcDispRich", cleanRes, formatSciScreenHtml(res));
-    }
-    function updateMrBtnLabel() { var b = document.getElementById("mrBtn"); if (b) b.textContent = mrShowMC ? "MC" : "MR"; }
-    function memAdd() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal += v; mrShowMC = false; updateMrBtnLabel(); } }
-    function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; updateMrBtnLabel(); } }
-    function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); mainJustEvaluated = false; syncDisp(); mrShowMC = true; } else { memVal = 0; mrShowMC = false; } updateMrBtnLabel(); }
-
-    function syncMiniDisp() {
-      var sub = document.getElementById("miniSubDisp");
-      if (!sub) return;
-      if (miniExpr === "") { sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", "0", null); return; }
-      if (miniExpr === "Error") { sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null); return; }
-      var expChainMatch = miniExpr.match(/\*1?e\+?(-?\d*)$/i);
-      if (expChainMatch && !miniJustEvaluated) {
-        sub.innerHTML = formatExpHtml(miniExpr);
-        if (expChainMatch[1] === "") {
-          var prevNum = evalMathExpr(miniExpr.replace(/\*1?e\+?$/i, ""));
-          setScreenValue("miniCalcDisp", "miniCalcDispRich", (prevNum !== "Error") ? formatPreciseNumber(prevNum) : "0", formatSciScreenHtml(prevNum));
-        } else {
-          var liveNum = evalMathExpr(miniExpr);
-          if (liveNum === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
-          else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(liveNum), formatSciScreenHtml(liveNum));
-        }
-        return;
-      }
-      var expMatch = miniExpr.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
-      if (expMatch && !miniJustEvaluated) {
-        sub.innerHTML = formatExpHtml(miniExpr);
-        if (expMatch[2] === "") setScreenValue("miniCalcDisp", "miniCalcDispRich", expMatch[1], null);
-        else {
-          var liveExp = evalMathExpr(miniExpr);
-          if (liveExp === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
-          else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(liveExp), formatSciScreenHtml(liveExp));
-        }
-        return;
-      }
-      var live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
-      if (live !== null) {
-        sub.innerHTML = formatExpHtml(miniExpr);
-        if (live === "Error") setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
-        else setScreenValue("miniCalcDisp", "miniCalcDispRich", formatPreciseNumber(live), formatSciScreenHtml(live));
-      } else {
-        sub.textContent = "";
-        var numCheck = Number(miniExpr);
-        var richSci = (!isNaN(numCheck) && isFinite(numCheck) && /[eE]/.test(miniExpr)) ? formatSciScreenHtml(numCheck) : null;
-        setScreenValue("miniCalcDisp", "miniCalcDispRich", formatExprDisplay(miniExpr), richSci);
-      }
-    }
-    function appendMiniHistory(expStr, resStr) {
-      var box = document.getElementById("miniCalcHistory"); if (!box) return;
-      var htmlExp = formatExpHtml(expStr);
-      miniCalcHistoryList.unshift({ exp: htmlExp, res: String(resStr) });
-      if (miniCalcHistoryList.length > 4) miniCalcHistoryList.pop();
-      box.innerHTML = miniCalcHistoryList.map(function(r){ return "<div onclick='loadMiniHistoryItem(\"" + String(r.res).replace(/"/g,"&quot;") + "\")'>" + r.exp + " = " + r.res + "</div>"; }).join("");
-    }
-    function loadMiniHistoryItem(v) { miniExpr = String(v); miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressNum(n) { miniExpr = (miniJustEvaluated || miniExpr === "0" || miniExpr === "Error") ? n : miniExpr + n; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressDot() { if (miniJustEvaluated || miniExpr === "" || miniExpr === "Error") { miniExpr = "0."; miniJustEvaluated = false; } else { var p = miniExpr.split(/[\+\-\*\/]/); if (p[p.length-1].indexOf(".") === -1) miniExpr += "."; } syncMiniDisp(); }
-    function miniPressOp(op) { if (miniExpr === "Error" || miniExpr === "") miniExpr = "0"; miniJustEvaluated = false; miniExpr = /[\+\-\*\/]$/.test(miniExpr) ? miniExpr.slice(0,-1) + op : miniExpr + op; syncMiniDisp(); }
-    function miniPressExp() {
-      if (miniExpr === "" || miniExpr === "Error") miniExpr = "0";
-      miniJustEvaluated = false;
-      if (/(\*1?e\+?$|e[\+\-]?$)/i.test(miniExpr)) return;
-      if (/e[\+\-]?\d+$/i.test(miniExpr)) { miniExpr += "*1e+"; syncMiniDisp(); return; }
-      miniExpr += "e+";
-      syncMiniDisp();
-    }
-    function miniPressRnd() { var r = Math.random().toFixed(16).replace(/0+$/, "").replace(/\.$/, ""); miniExpr = r || "0"; miniJustEvaluated = true; var sub = document.getElementById("miniSubDisp"); if (sub) sub.textContent = ""; setScreenValue("miniCalcDisp", "miniCalcDispRich", miniExpr, null); }
-    function miniPressBack() { if (miniJustEvaluated || miniExpr === "Error") { miniExpr = ""; miniJustEvaluated = false; } else miniExpr = miniExpr.slice(0,-1); syncMiniDisp(); }
-    function miniPressAC() { miniExpr = ""; miniJustEvaluated = false; var s = document.getElementById("miniSubDisp"); if (s) s.textContent = ""; syncMiniDisp(); }
-    function miniPressAns() { var a = String(miniLastAns); miniExpr = (miniExpr === "0" || miniExpr === "" || miniExpr === "Error" || miniJustEvaluated) ? a : miniExpr + a; miniJustEvaluated = false; syncMiniDisp(); }
-    function miniPressSign() { if (!miniExpr || miniExpr === "0" || miniExpr === "Error") return; miniJustEvaluated = false; miniExpr = miniExpr.startsWith("-") ? miniExpr.slice(1) : "-" + miniExpr; syncMiniDisp(); }
-    function miniPressEq() {
-      if (!miniExpr) return;
-      var rawExp = miniExpr, res = evalMathExpr(rawExp);
-      var sub = document.getElementById("miniSubDisp");
-      if (res === "Error") {
-        miniExpr = "Error";
-        miniJustEvaluated = true;
-        if (sub) sub.innerHTML = formatExpHtml(rawExp);
-        setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
-        return;
-      }
-      var cleanRes = formatPreciseNumber(res);
-      miniLastAns = res;
-      if (isHistoryWorthyExpr(rawExp)) appendMiniHistory(rawExp, formatSciScreenHtml(res) || cleanRes);
-      miniExpr = cleanRes;
-      miniJustEvaluated = true;
-      if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
-      setScreenValue("miniCalcDisp", "miniCalcDispRich", cleanRes, formatSciScreenHtml(res));
-    }
-    function updateMiniMrLabel() { var b = document.getElementById("miniMrBtn"); if (b) b.textContent = miniMrShowMC ? "MC" : "MR"; }
-    function miniMemAdd() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal += v; miniMrShowMC = false; updateMiniMrLabel(); } }
-    function miniMemSub() { var v = evalMathExpr(miniExpr || "0"); if (v !== "Error") { miniMemVal -= v; miniMrShowMC = false; updateMiniMrLabel(); } }
-    function miniMemMRorMC() { if (!miniMrShowMC) { miniExpr = String(miniMemVal); miniJustEvaluated = false; syncMiniDisp(); miniMrShowMC = true; } else { miniMemVal = 0; miniMrShowMC = false; } updateMiniMrLabel(); }
-
-    var allCalculatorsData = [];
-    for (var c = 0; c < catsData.length; c++) for (var sg = 0; sg < catsData[c].subgroups.length; sg++) for (var k = 0; k < catsData[c].subgroups[sg].items.length; k++) allCalculatorsData.push({ name: catsData[c].subgroups[sg].items[k], catId: catsData[c].id });
-
-    function showSearchDropdown(inputId, dropdownId) {
-      var inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
-      var q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
-      var matches = allCalculatorsData.filter(function(it) { return it.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 10);
-      if (!matches.length) { drop.innerHTML = "<div class='no-res'>No matching calculator found</div>"; drop.classList.add("show"); return; }
-      drop.innerHTML = matches.map(function(it) { return "<a href='" + slugifyName(it.name) + "'>" + escapeHtmlText(it.name) + "</a>"; }).join("");
-      drop.classList.add("show");
-    }
-    function handleSearchSubmit(e, inputId, dropdownId) {
-      e.preventDefault();
-      var q = (document.getElementById(inputId).value || "").trim().toLowerCase(); if (!q) return;
-      var hit = allCalculatorsData.find(function(it) { return it.name.toLowerCase().indexOf(q) !== -1; });
-      if (hit) window.location.href = slugifyName(hit.name);
-    }
-    document.addEventListener("click", function(ev) {
-      [["calcSearchInput", "searchDropdown"], ["deskSearchInput", "deskSearchDropdown"], ["sideSearchInput", "sideSearchDropdown"]].forEach(function(p) {
-        var inp = document.getElementById(p[0]), drp = document.getElementById(p[1]);
-        if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
-      });
-    });
+    tickClock();
+    setInterval(tickClock, 1000);
   </script>
 </body>
 </html>
