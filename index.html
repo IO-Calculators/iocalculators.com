@@ -577,21 +577,26 @@
       return Number(num.toPrecision(12)).toString();
     }
 
-    function safeEval(exprStr) {
+    function normalizeScientificTokens(exprStr) {
       var s = String(exprStr || "").replace(/\s+/g, "");
-      if (!s) return 0;
+      s = s.replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
-        return "(" + base + "*Math.pow(10," + Number(exp) + "))";
+        return "(" + base + "*(10**(" + parseInt(exp, 10) + ")))";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e[+-]?$/gi, "$1");
       s = s.replace(/\^/g, "**");
+      return s;
+    }
+
+    function safeEval(exprStr) {
+      var s = normalizeScientificTokens(exprStr);
+      if (!s) return 0;
       var open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
       if (open < 0) return "Error";
       for (var i = 0; i < open; i++) s += ")";
       s = s.replace(/[+\-*/]+$/, "");
       if (!s) return 0;
-      var check = s.replace(/Math\.pow/g, "");
-      if (!/^[0-9+\-*/().,eE]+$/.test(check)) return "Error";
+      if (!/^[0-9+\-*/().*eE]+$/.test(s)) return "Error";
       try {
         var res = (new Function("return (" + s + ");"))();
         if (typeof res !== "number" || !isFinite(res)) return "Error";
@@ -605,13 +610,8 @@
       if (!raw || !String(raw).trim()) return 0;
       var s = String(raw).replace(/×/g, "*").replace(/÷/g, "/");
       s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_, a, b) {
-        return "Math.pow(" + a + ",1/(" + b + "))";
+        return "(" + a + "**(1/(" + b + ")))";
       });
-      if (s.indexOf("yroot") === -1 && s.indexOf("Math.pow") !== -1) {
-        s = s.replace(/(\d+(?:\.\d+)?)e([+-]?\d+)/gi, function(_, base, exp) {
-          return "(" + base + "*Math.pow(10," + Number(exp) + "))";
-        });
-      }
       return safeEval(s);
     }
 
@@ -631,6 +631,13 @@
         if (rich) { rich.style.display = "none"; rich.innerHTML = ""; }
         if (inp) { inp.style.display = "block"; inp.value = rawVal; }
       }
+    }
+
+    function isHistoryWorthyExpr(rawExp) {
+      var s = String(rawExp || "").trim();
+      if (!s) return false;
+      if (/^[+-]?\d+(\.\d+)?$/.test(s)) return false;
+      return true;
     }
 
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
@@ -1314,10 +1321,19 @@
     function pressEq() {
       if (!exprVal) return;
       var rawExp = exprVal, res = evalMathExpr(rawExp);
-      if (res === "Error") { exprVal = "Error"; mainJustEvaluated = true; syncDisp(); return; }
-      var cleanRes = formatPreciseNumber(res);
-      lastAns = res; appendHistory(rawExp, cleanRes); exprVal = cleanRes; mainJustEvaluated = true;
       var sub = document.getElementById("subDisp");
+      if (res === "Error") {
+        exprVal = "Error";
+        mainJustEvaluated = true;
+        if (sub) sub.innerHTML = formatExpHtml(rawExp);
+        setScreenValue("calcDisp", "calcDispRich", "Error", null);
+        return;
+      }
+      var cleanRes = formatPreciseNumber(res);
+      lastAns = res;
+      if (isHistoryWorthyExpr(rawExp)) appendHistory(rawExp, cleanRes);
+      exprVal = cleanRes;
+      mainJustEvaluated = true;
       if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
       setScreenValue("calcDisp", "calcDispRich", cleanRes, formatSciScreenHtml(res));
     }
@@ -1392,10 +1408,19 @@
     function miniPressEq() {
       if (!miniExpr) return;
       var rawExp = miniExpr, res = evalMathExpr(rawExp);
-      if (res === "Error") { miniExpr = "Error"; miniJustEvaluated = true; syncMiniDisp(); return; }
-      var cleanRes = formatPreciseNumber(res);
-      miniLastAns = res; appendMiniHistory(rawExp, cleanRes); miniExpr = cleanRes; miniJustEvaluated = true;
       var sub = document.getElementById("miniSubDisp");
+      if (res === "Error") {
+        miniExpr = "Error";
+        miniJustEvaluated = true;
+        if (sub) sub.innerHTML = formatExpHtml(rawExp);
+        setScreenValue("miniCalcDisp", "miniCalcDispRich", "Error", null);
+        return;
+      }
+      var cleanRes = formatPreciseNumber(res);
+      miniLastAns = res;
+      if (isHistoryWorthyExpr(rawExp)) appendMiniHistory(rawExp, cleanRes);
+      miniExpr = cleanRes;
+      miniJustEvaluated = true;
       if (sub) sub.innerHTML = formatExpHtml(rawExp) + " =";
       setScreenValue("miniCalcDisp", "miniCalcDispRich", cleanRes, formatSciScreenHtml(res));
     }
