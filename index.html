@@ -102,19 +102,19 @@
     .tab-btn { padding: 9px 18px; min-width: 105px; font-size: 16.5px; font-weight: bold; border: 1px solid #8f9aa5; border-bottom: none; background: #336699; color: #ffffff; cursor: pointer; border-radius: 3px 3px 0 0; text-align: center; }
     .tab-btn.active { background: #ebebeb; color: #000000; border-color: #8f9aa5; padding-bottom: 10px; margin-bottom: -1px; }
 
-    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 7px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
+    .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 8px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; overflow: hidden; }
     .calc-top-expr {
-      font-size: 14px; font-weight: 600; color: #222222; text-align: right;
-      min-height: 20px; line-height: 20px; padding: 0 3px 2px 3px;
+      font-size: 17px; font-weight: 500; color: #111111; text-align: right;
+      min-height: 28px; line-height: 28px; padding: 2px 4px 5px 4px;
       font-family: Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .calc-top-expr sup { font-size: 10px; line-height: 0; }
+    .calc-top-expr sup { font-size: 12px; line-height: 0; vertical-align: super; }
     .exp-box-slot {
-      display: inline-block; width: 11px; height: 11px; border: 1.5px solid #555555;
-      vertical-align: super; margin-left: 1px; background: #ffffff;
+      display: inline-block; width: 14px; height: 15px; border: 1.5px solid #666666;
+      vertical-align: super; margin-left: 2px; background: #f7f7f7; border-radius: 1px;
     }
-    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 4px 8px; margin-bottom: 8px; overflow: hidden; }
-    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 27px; font-weight: 600; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 5px 10px; margin-bottom: 9px; overflow: hidden; }
+    .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 28px; font-weight: 500; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .calc-body-unified { display: block; }
     .sci-panel { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
@@ -127,8 +127,8 @@
     .deg-rad-box label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
     .deg-rad-box input[type="radio"] { width: 14px; height: 14px; accent-color: #2b5b8c; cursor: pointer; }
 
-    .keys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-    .k-btn { height: 43px; font-size: 17px; font-weight: 800; border-radius: 4px; cursor: pointer; color: #050505; min-width: 0; line-height: 1; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .keys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .k-btn { height: 44px; font-size: 17px; font-weight: 700; border-radius: 4px; cursor: pointer; color: #050505; min-width: 0; line-height: 1; -webkit-tap-highlight-color: transparent; user-select: none; }
 
     .k-num { background: linear-gradient(to bottom, #c3d1e2 0%, #a5b8d0 100%); border: 1px solid #7388a0; color: #050505; }
     .k-num:hover { background: #9ab0ca; }
@@ -148,10 +148,10 @@
     .k-eq:hover { background: #9ab0ca; }
     .k-ac:active, .k-eq:active { background: #e00000; color: #ffffff; border-color: #9e0000; }
 
-    .calc-history { margin-top: 3px; text-align: right; font-size: 12px; color: #666666; line-height: 1.3; max-height: 44px; overflow-y: auto; padding-right: 2px; }
+    .calc-history { margin-top: 6px; text-align: right; font-size: 15px; color: #444444; line-height: 1.4; max-height: 60px; overflow-y: auto; padding-right: 3px; }
     .calc-history div { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-history div:hover { color: #003366; text-decoration: underline; }
-    .calc-history sup { font-size: 9px; line-height: 0; }
+    .calc-history sup { font-size: 10px; line-height: 0; vertical-align: super; }
 
     .sec-heading { display: block; text-align: center; font-size: 24px; font-weight: bold; color: #003366; margin: 18px 0 12px 0; }
 
@@ -235,29 +235,8 @@
     .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 17px; line-height: 1.3; }
     .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 800; }
 
-    .side-cat-footer {
-      background: #e8eef5;
-      border-top: 1px solid #b8c9dc;
-      padding: 18px 8px;
-      min-height: 64px;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0;
-      width: 100%;
-    }
-    .side-cat-footer a {
-      font-size: 20px;
-      font-weight: 900;
-      color: #1b4f82;
-      text-decoration: underline;
-      line-height: 1.2;
-      white-space: nowrap;
-      letter-spacing: -0.3px;
-      padding: 8px 4px;
-      flex: 0 1 auto;
-    }
+    .side-cat-footer { background: #e8eef5; border-top: 1px solid #b8c9dc; padding: 18px 8px; min-height: 64px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0; width: 100%; }
+    .side-cat-footer a { font-size: 20px; font-weight: 900; color: #1b4f82; text-decoration: underline; line-height: 1.2; white-space: nowrap; letter-spacing: -0.3px; padding: 8px 4px; flex: 0 1 auto; }
     .side-cat-footer a:hover { color: #c81e1e; }
     .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 900; }
 
@@ -555,17 +534,20 @@
     var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2";
 
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
+
     function formatExpHtml(raw) {
       var s = String(raw || "");
       s = s.replace(/(\d+(?:\.\d+)?)e\+?$/i, function(_, base) {
         return base + " × 10<span class='exp-box-slot' aria-hidden='true'></span>";
       });
       s = s.replace(/(\d+(?:\.\d+)?)e\+?(-?\d+)/gi, function(_, base, expPart) {
-        return base + " × 10<sup>" + expPart + "</sup>";
+        var cleanExp = String(expPart).replace(/^\+/, "");
+        return base + " × 10<sup>" + cleanExp + "</sup>";
       });
       s = s.replace(/\*/g, "×").replace(/\//g, "÷");
       return s;
     }
+
     function formatPreciseNumber(num) {
       if (typeof num !== "number" || !isFinite(num)) return "Error";
       if (num === 0) return "0";
@@ -573,6 +555,7 @@
       if (absN >= 1e15 || absN < 1e-12) return num.toExponential(9).replace(/\.?0+e/, "e");
       return Number(num.toPrecision(12)).toString();
     }
+
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
     function getDeviceTimeParts() {
       var now = new Date();
@@ -763,23 +746,6 @@
       ]}
     ];
 
-    function buildCalcNameToCategoryMap() {
-      var map = {};
-      for (var c = 0; c < catsData.length; c++) {
-        var cid = catsData[c].id;
-        if (cid !== "cat-financial" && cid !== "cat-fitness" && cid !== "cat-math" && cid !== "cat-other") cid = "cat-other";
-        for (var s = 0; s < catsData[c].subgroups.length; s++) {
-          var items = catsData[c].subgroups[s].items;
-          for (var i = 0; i < items.length; i++) {
-            var k = String(items[i] || "").trim().toLowerCase();
-            if (k && !map[k]) map[k] = cid;
-          }
-        }
-      }
-      return map;
-    }
-    var calcNameToCategoryIdCache = buildCalcNameToCategoryMap();
-
     function escapeHtmlText(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function slugifyName(name) {
       if (exactPageLinks[name]) return exactPageLinks[name];
@@ -787,12 +753,6 @@
     }
     function getCatById(catId) { for (var i = 0; i < catsData.length; i++) if (catsData[i].id === catId) return catsData[i]; return null; }
     function getFlatCategoryItems(catObj) { var out = []; for (var s = 0; s < catObj.subgroups.length; s++) for (var k = 0; k < catObj.subgroups[s].items.length; k++) out.push(catObj.subgroups[s].items[k]); return out; }
-    function resolveCategoryIdForCalculatorName(calcName, fallbackCatId) {
-      var clean = String(calcName || "").trim().toLowerCase();
-      if (clean && calcNameToCategoryIdCache[clean]) return calcNameToCategoryIdCache[clean];
-      if (fallbackCatId === "cat-financial" || fallbackCatId === "cat-fitness" || fallbackCatId === "cat-math" || fallbackCatId === "cat-other") return fallbackCatId;
-      return "cat-other";
-    }
 
     function readSavedCalcsStore() { try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; } }
     function getUserSavedCalcs(email) { var s = readSavedCalcsStore(); return Array.isArray(s[normalizeGmail(email)]) ? s[normalizeGmail(email)] : []; }
@@ -1156,15 +1116,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function refreshCurrentPage(e) {
-      if (e) e.preventDefault();
-      showHomeView(null, false);
-    }
-
-    function routeByPathname(path, skipPush) {
-      showHomeView(null, skipPush);
-    }
-
+    function refreshCurrentPage(e) { if (e) e.preventDefault(); showHomeView(null, false); }
     window.addEventListener("popstate", function() { showHomeView(null, true); });
     showHomeView(null, true);
 
@@ -1209,13 +1161,21 @@
       if (!el || !sub) return;
       if (exprVal === "") { sub.textContent = ""; el.value = "0"; return; }
       if (exprVal === "Error") { sub.textContent = ""; el.value = "Error"; return; }
-      var hasExp = /\d+(?:\.\d+)?e[+-]?\d*$/i.test(exprVal);
-      var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
-      if (hasExp) {
+      var expMatch = exprVal.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
+      if (expMatch && !mainJustEvaluated) {
         sub.innerHTML = formatExpHtml(exprVal);
-        el.value = live !== null ? live : exprVal.replace(/e\+?$/i, "");
-      } else if (live !== null) {
-        sub.textContent = formatExprDisplay(exprVal);
+        var expDigits = expMatch[2];
+        if (expDigits === "") {
+          el.value = "0";
+        } else {
+          var liveExp = computeLivePreview(exprVal);
+          el.value = liveExp !== null ? liveExp : exprVal;
+        }
+        return;
+      }
+      var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
+      if (live !== null) {
+        sub.innerHTML = formatExpHtml(exprVal);
         el.value = live;
       } else {
         sub.textContent = "";
@@ -1305,13 +1265,21 @@
       if (!el || !sub) return;
       if (miniExpr === "") { sub.textContent = ""; el.value = "0"; return; }
       if (miniExpr === "Error") { sub.textContent = ""; el.value = "Error"; return; }
-      var hasExp = /\d+(?:\.\d+)?e[+-]?\d*$/i.test(miniExpr);
-      var live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
-      if (hasExp) {
+      var expMatch = miniExpr.match(/(\d+(?:\.\d+)?)e\+?(-?\d*)$/i);
+      if (expMatch && !miniJustEvaluated) {
         sub.innerHTML = formatExpHtml(miniExpr);
-        el.value = live !== null ? live : miniExpr.replace(/e\+?$/i, "");
-      } else if (live !== null) {
-        sub.textContent = formatExprDisplay(miniExpr);
+        var expDigits = expMatch[2];
+        if (expDigits === "") {
+          el.value = "0";
+        } else {
+          var liveExp = computeLivePreview(miniExpr);
+          el.value = liveExp !== null ? liveExp : miniExpr;
+        }
+        return;
+      }
+      var live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
+      if (live !== null) {
+        sub.innerHTML = formatExpHtml(miniExpr);
         el.value = live;
       } else {
         sub.textContent = "";
