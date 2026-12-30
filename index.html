@@ -87,7 +87,6 @@
     .search-dropdown { display: none; position: absolute; top: 39px; left: 0; width: 100%; max-height: 260px; overflow-y: auto; background: #ffffff; border: 1px solid #336699; box-shadow: 0 6px 14px rgba(0,0,0,0.45); z-index: 80; }
     .search-dropdown.show { display: block; }
     .search-dropdown a { display: block; padding: 9px 10px; font-size: 15px; color: #003366; border-bottom: 1px solid #e6e6e6; background: #ffffff; }
-    .search-dropdown a.cat-match-item { font-weight: bold; background: #f2f7fc; }
     .search-dropdown a:hover { background: #e2eef9; text-decoration: none; }
     .search-dropdown .no-res { padding: 9px 10px; font-size: 14px; color: #555555; }
 
@@ -207,17 +206,37 @@
     .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .side-search-form .search-dropdown { top: 35px; }
 
-    /* Fixed Side Box (matches Screenshots 2-7) */
+    /* Updated Side Box: Big bold links + 3 Account options + Single-line 4-category footer */
     .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; width: 100%; }
-    .side-cat-header { background: #336699; color: #ffffff; font-size: 16px; font-weight: 700; padding: 8px 12px; line-height: 1.25; }
-    .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px; padding: 10px 12px 8px 12px; align-items: start; }
-    .side-cat-cols a { font-size: 13.5px; color: #1b4f82; text-decoration: underline; display: block; line-height: 1.35; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; line-height: 1.25; }
+    .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; align-items: start; }
+    .side-cat-cols a { font-size: 15.5px; font-weight: 700; color: #1b4f82; text-decoration: underline; display: block; line-height: 1.38; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
     .side-cat-cols a:hover { color: #c81e1e; }
-    .side-cat-more { text-align: right; padding: 4px 12px 10px 12px; font-size: 13px; line-height: 1.3; }
-    .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 600; }
-    .side-cat-footer { background: #e8eef5; border-top: 1px solid #c8d5e3; padding: 9px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; align-items: center; }
-    .side-cat-footer a { font-size: 13px; font-weight: 700; color: #1b4f82; text-decoration: underline; line-height: 1.32; display: block; }
-    .side-cat-footer a:nth-child(even) { text-align: right; }
+    .side-cat-cols a.active-side-link { color: #2b7a1f; font-weight: 800; }
+    .side-cat-more { text-align: right; padding: 4px 14px 12px 14px; font-size: 15px; line-height: 1.3; }
+    .side-cat-more a { color: #1b4f82; text-decoration: underline; font-weight: 800; }
+
+    .side-cat-footer {
+      background: #e8eef5;
+      border-top: 1px solid #c8d5e3;
+      padding: 10px 10px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .side-cat-footer a {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1b4f82;
+      text-decoration: underline;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .side-cat-footer a:hover { color: #c81e1e; }
     .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 800; }
 
     .info-page-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px 0; border-bottom: 2px solid #003366; padding-bottom: 10px; }
@@ -229,8 +248,6 @@
     .info-doc-h1 { font-size: 26px; font-weight: 800; color: #003366; margin: 0 0 12px 0; line-height: 1.25; }
     .info-doc-h2 { font-size: 20px; font-weight: 800; color: #003366; margin: 18px 0 8px 0; line-height: 1.3; }
     .info-doc-p { font-size: 16px; color: #111111; line-height: 1.55; margin-bottom: 12px; overflow-wrap: break-word; }
-    .info-doc-list { margin: 8px 0 14px 22px; font-size: 16px; color: #111111; line-height: 1.55; }
-    .doc-bold-blue-link { font-size: 18px; font-weight: 800; color: #0056d6; text-decoration: underline; }
 
     .contact-form-box { max-width: 560px; margin: 12px 0 18px 0; }
     .contact-field { margin-bottom: 12px; }
@@ -255,13 +272,6 @@
     .pw-input-wrap { position: relative; display: flex; align-items: center; }
     .pw-input-wrap input { padding-right: 68px; }
     .pw-toggle-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: #e8eef5; color: #003366; border: 1px solid #8ca3bd; border-radius: 3px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .pw-meter-wrap { margin-top: 6px; background: #e1e8f0; border-radius: 3px; padding: 8px 10px; border: 1px solid #c4d1df; }
-    .pw-meter-bar-bg { height: 7px; background: #d0d9e2; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
-    .pw-meter-bar-fill { height: 100%; width: 0%; transition: width 0.2s ease, background 0.2s ease; }
-    .pw-status-text { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .pw-rules-list { list-style: none; font-size: 12px; color: #333333; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
-    .pw-rule-ok { color: #2b7a1f; font-weight: 700; }
-    .pw-rule-bad { color: #7a2020; }
     .auth-check-row { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 14px 0; font-size: 14px; color: #111111; background: #eef4fa; border: 1px solid #c5d6e8; padding: 9px 11px; border-radius: 4px; }
     .auth-check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: #003366; cursor: pointer; }
     .auth-primary-btn { background: #5a8d2c; color: #ffffff; border: none; border-radius: 3px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -270,40 +280,13 @@
     .auth-msg-box.show { display: block; }
     .auth-msg-ok { background: #e4f5e2; color: #1f5e16; border: 1px solid #96cf8e; }
     .auth-msg-err { background: #fde6e7; color: #8f1419; border: 1px solid #e39ca0; }
-    .auth-msg-info { background: #e3eef9; color: #0f3d6b; border: 1px solid #9ec0e0; }
 
     .io-result-save-btn { display: inline-flex; align-items: center; gap: 4px; background: #4e8324; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; padding: 2px 7px; font-size: 12px; font-weight: 700; cursor: pointer; margin-left: 8px; }
     .io-saved-section-wrap { margin-top: 18px; border-top: 1px solid #d2deea; padding-top: 14px; }
-    .io-saved-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .io-saved-search-input { flex: 1; min-width: 210px; height: 36px; padding: 5px 10px; font-size: 14px; border: 1px solid #6f87a1; border-radius: 3px; }
-    .io-clear-search-btn { height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; background: #e8eef5; color: #003366; border: 1px solid #8ca3bd; border-radius: 3px; cursor: pointer; }
-    .io-acc-cat-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
-    @media (min-width: 560px) { .io-acc-cat-grid { grid-template-columns: 1fr 1fr; } }
-    .io-acc-cat-link-card { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #8ca3bd; border-left: 4px solid #336699; border-radius: 4px; padding: 11px 14px; color: #1b4f82; font-size: 16px; font-weight: 800; cursor: pointer; }
-    .io-acc-cat-count { background: #e8eef5; color: #003366; border: 1px solid #b5c7db; border-radius: 12px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-    .io-acc-nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #e8eef5; border: 1px solid #c5d5e6; border-radius: 4px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: #003366; }
-    .io-acc-back-btn { background: #336699; color: #ffffff; border: none; border-radius: 3px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .io-saved-tool-link-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .io-saved-tool-link-item { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #c5d5e6; border-radius: 4px; padding: 10px 13px; }
-    .io-saved-tool-link { font-size: 16px; font-weight: 700; color: #1b4f82; text-decoration: underline; cursor: pointer; }
     .io-acc-empty-note { font-size: 14px; color: #556677; background: #ffffff; border: 1px solid #d5e0ec; border-radius: 4px; padding: 12px; }
     .io-saved-item-row { background: #ffffff; border: 1px solid #c5d5e6; border-radius: 4px; padding: 10px 12px; margin-bottom: 9px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .io-saved-item-main { flex: 1; min-width: 210px; }
-    .io-saved-tags-line { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-    .io-tag-person { background: #e3eef9; color: #0f3d6b; border: 1px solid #9ec0e0; border-radius: 3px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
-    .io-tag-purpose { background: #edf6e6; color: #265913; border: 1px solid #a8d48c; border-radius: 3px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
     .io-saved-item-summary { font-size: 14px; font-weight: 700; color: #111111; }
     .io-saved-item-meta { font-size: 12px; color: #555555; margin-top: 2px; }
-    .io-saved-item-inputs { font-size: 12px; color: #2b4c6f; margin-top: 3px; }
-    .io-saved-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .io-reload-btn { background: #336699; color: #ffffff; border: 1px solid #23496e; border-radius: 3px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .io-edit-btn { background: #ffffff; color: #1b4f82; border: 1px solid #8ca3bd; border-radius: 3px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .io-mini-del-btn { background: transparent; color: #8f1419; border: 1px solid #d69fa2; border-radius: 3px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .io-inline-edit-box { margin-top: 8px; padding: 8px 10px; background: #eef4fa; border: 1px solid #b8cae0; border-radius: 4px; display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 520px) { .io-inline-edit-box { grid-template-columns: 1fr 1fr; } }
-    .io-inline-edit-box label { display: block; font-size: 12px; font-weight: 700; color: #003366; margin-bottom: 2px; }
-    .io-inline-edit-box input { width: 100%; height: 32px; padding: 4px 8px; font-size: 13px; border: 1px solid #6f87a1; border-radius: 3px; }
-    .io-inline-edit-btns { grid-column: 1 / -1; display: flex; gap: 6px; }
 
     .tool-runner-card { background: #f8fbfe; border: 1px solid #8ca3bd; border-radius: 4px; padding: 16px; margin: 12px 0 22px 0; }
     .tool-runner-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
@@ -548,13 +531,12 @@
   </footer>
 
   <script type="text/javascript">
-    var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], currentMatchedCatId = null, mainJustEvaluated = false;
+    var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], mainJustEvaluated = false;
     var miniExpr = "", miniLastAns = 0, miniMemVal = 0, miniMrShowMC = false, miniCalcHistoryList = [], miniJustEvaluated = false;
     var activeCategoryObj = null, currentPageMode = "home", currentCalcName = "", currentLegalTab = "about", currentAuthTab = "signin";
 
     var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
-    var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2", IO_RELOAD_INPUTS_KEY = "io_calc_reload_inputs_v1";
-    var savedSearchQuery = "", selectedAccountCatId = "", selectedAccountToolName = "", editingSavedRecordId = "";
+    var IO_SAVED_CALCS_KEY = "io_calc_saved_records_v2", IO_PENDING_SAVE_KEY = "io_calc_pending_save_v2";
 
     function formatExprDisplay(raw) { return raw ? String(raw).replace(/\*/g, "×").replace(/\//g, "÷") : ""; }
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
@@ -634,7 +616,7 @@
     startHeaderClockEngine();
     setInterval(updateTitleTimeOnly, 1000);
 
-    var IO_CLOUD_CONFIG = { graceDays: 7, cooldownDays: 7, protectedBrandEmails: ["iocalculators@gmail.com"] };
+    var IO_CLOUD_CONFIG = { protectedBrandEmails: ["iocalculators@gmail.com"] };
     var IO_AUTH_STORAGE_KEY = "io_calc_accounts_v4", IO_ACTIVE_LOCK_KEY = "io_calc_active_device_lock_v1", IO_SESSION_LOCAL_KEY = "io_calc_trusted_session_v4", IO_SESSION_TEMP_KEY = "io_calc_temp_session_v4", IO_DEVICE_ID_KEY = "io_calc_device_id_v2";
     function getCurrentDeviceId() {
       try { var id = localStorage.getItem(IO_DEVICE_ID_KEY); if (id && id.length >= 8) return id; id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10); localStorage.setItem(IO_DEVICE_ID_KEY, id); return id; } catch (e) { return "dev_fallback"; }
@@ -693,9 +675,6 @@
     }
     syncAuthHeaderLabels();
 
-    var ACCOUNT_FOUR_CATS = [{ id: "cat-financial", title: "Financial" }, { id: "cat-fitness", title: "Fitness & Health" }, { id: "cat-math", title: "Math" }, { id: "cat-other", title: "Other" }];
-    var calcNameToCategoryIdCache = null;
-
     var legalPageMap = {
       "/about-us.html": "about", "/about.html": "about",
       "/contact-us.html": "contact", "/contact.html": "contact",
@@ -716,7 +695,6 @@
     var mobHomeLimit = { "cat-financial": 15, "cat-math": 6, "cat-fitness": 9, "cat-other": 10 };
     var mobHomeOrder = ["cat-financial", "cat-math", "cat-fitness", "cat-other"];
 
-    /* Clean routes without /p/ */
     var exactPageLinks = {
       "Age Calculator": "/age-calculator.html",
       "Scientific Calculator": "/scientific-calculator.html",
@@ -726,32 +704,32 @@
 
     var catsData = [
       { id: "cat-financial", slug: "financial", route: "/financial-calculator.html", subSlug: "financial", title: "Financial Calculators", subgroups: [
-        { heading: "Mortgage and Real Estate", items: ["Mortgage Calculator", "House Affordability Calculator", "Rent Calculator", "Real Estate Calculator", "Refinance Calculator", "Rental Property Calculator", "VA Mortgage Calculator", "HELOC Calculator", "Rent vs. Buy Calculator", "Canadian Mortgage Calculator", "Mortgage Payoff Calculator", "Debt-to-Income Ratio Calculator", "FHA Loan Calculator", "Home Equity Loan Calculator", "Down Payment Calculator", "Mortgage Calculator UK", "Mortgage Amortization Calculator"] },
-        { heading: "Retirement", items: ["Social Security Calculator", "Annuity Payout Calculator", "Roth IRA Calculator", "RMD Calculator", "Retirement Calculator", "401K Calculator", "Pension Calculator", "Annuity Calculator", "IRA Calculator"] },
-        { heading: "Tax and Salary", items: ["Income Tax Calculator", "Salary Calculator", "Estate Tax Calculator", "Marriage Tax Calculator", "Take-Home-Paycheck Calculator"] },
+        { heading: "Mortgage and Real Estate", items: ["Mortgage Calculator", "Amortization Calculator", "Mortgage Payoff Calculator", "House Affordability Calculator", "Rent Calculator", "Debt-to-Income Ratio Calculator", "Real Estate Calculator", "Refinance Calculator", "Rental Property Calculator", "APR Calculator", "FHA Loan Calculator", "VA Mortgage Calculator", "Home Equity Loan Calculator", "HELOC Calculator", "Down Payment Calculator", "Rent vs. Buy Calculator", "Canadian Mortgage Calculator", "Mortgage Calculator UK", "Mortgage Amortization Calculator"] },
+        { heading: "Retirement", items: ["Retirement Calculator", "401K Calculator", "Pension Calculator", "Social Security Calculator", "Annuity Calculator", "Annuity Payout Calculator", "Roth IRA Calculator", "IRA Calculator", "RMD Calculator"] },
+        { heading: "Tax and Salary", items: ["Income Tax Calculator", "Salary Calculator", "Marriage Tax Calculator", "Estate Tax Calculator", "Take-Home-Paycheck Calculator"] },
         { heading: "Auto", items: ["Auto Loan Calculator", "Cash Back or Low Interest Calculator", "Auto Lease Calculator"] },
-        { heading: "Investment", items: ["Interest Rate Calculator", "Bond Calculator", "IRR Calculator", "Present Value Calculator", "Percent Off Calculator", "Investment Calculator", "Compound Interest Calculator", "Savings Calculator", "CD Calculator", "Mutual Fund Calculator", "Average Return Calculator", "ROI Calculator", "Payback Period Calculator", "Future Value Calculator"] },
-        { heading: "Other", items: ["Payment Calculator", "Amortization Calculator", "Currency Calculator", "Finance Calculator", "Credit Cards Payoff Calculator", "Debt Consolidation Calculator", "Student Loan Calculator", "Simple Interest Calculator", "Depreciation Calculator", "Margin Calculator", "Business Loan Calculator", "Personal Loan Calculator", "Lease Calculator", "Budget Calculator", "APR Calculator", "Commission Calculator", "Loan Calculator", "Interest Calculator", "Inflation Calculator", "Sales Tax Calculator", "Credit Card Calculator", "Debt Payoff Calculator", "Repayment Calculator", "College Cost Calculator", "VAT Calculator", "Discount Calculator", "Boat Loan Calculator"] }
+        { heading: "Investment", items: ["Interest Calculator", "Investment Calculator", "Finance Calculator", "Compound Interest Calculator", "Interest Rate Calculator", "Savings Calculator", "Simple Interest Calculator", "CD Calculator", "Bond Calculator", "Mutual Fund Calculator", "Average Return Calculator", "IRR Calculator", "ROI Calculator", "Payback Period Calculator", "Present Value Calculator", "Future Value Calculator", "Percent Off Calculator"] },
+        { heading: "Other", items: ["Loan Calculator", "Payment Calculator", "Currency Calculator", "Inflation Calculator", "Sales Tax Calculator", "Credit Card Calculator", "Credit Cards Payoff Calculator", "Debt Payoff Calculator", "Debt Consolidation Calculator", "Repayment Calculator", "Student Loan Calculator", "College Cost Calculator", "VAT Calculator", "Depreciation Calculator", "Margin Calculator", "Discount Calculator", "Business Loan Calculator", "Personal Loan Calculator", "Boat Loan Calculator", "Lease Calculator", "Budget Calculator", "Commission Calculator"] }
       ]},
       { id: "cat-fitness", slug: "fitness", route: "/fitness-and-health-calculator.html", subSlug: "fitness and health", title: "Fitness and Health Calculators", subgroups: [
-        { heading: "Fitness", items: ["BMI Calculator", "Body Fat Calculator", "Pace Calculator", "Healthy Weight Calculator", "One Rep Max Calculator", "Calorie Calculator", "BMR Calculator", "Ideal Weight Calculator", "Army Body Fat Calculator", "Lean Body Mass Calculator", "Calories Burned Calculator", "Target Heart Rate Calculator"] },
-        { heading: "Pregnancy", items: ["Pregnancy Calculator", "Pregnancy Conception Calculator", "Conception Calculator", "Pregnancy Weight Gain Calculator", "Due Date Calculator", "Ovulation Calculator", "Period Calculator"] },
-        { heading: "Other", items: ["Macro Calculator", "Carbohydrate Calculator", "Protein Calculator", "TDEE Calculator", "GFR Calculator", "Body Surface Area Calculator", "Anorexic BMI Calculator", "Overweight Calculator", "Fat Intake Calculator", "Body Type Calculator", "BAC Calculator", "Weight Watcher Points Calculator"] }
+        { heading: "Fitness", items: ["BMI Calculator", "Calorie Calculator", "Body Fat Calculator", "BMR Calculator", "Ideal Weight Calculator", "Pace Calculator", "Lean Body Mass Calculator", "Healthy Weight Calculator", "Calories Burned Calculator", "One Rep Max Calculator", "Target Heart Rate Calculator", "Army Body Fat Calculator"] },
+        { heading: "Pregnancy", items: ["Pregnancy Calculator", "Pregnancy Weight Gain Calculator", "Pregnancy Conception Calculator", "Due Date Calculator", "Ovulation Calculator", "Conception Calculator", "Period Calculator"] },
+        { heading: "Other", items: ["Macro Calculator", "Carbohydrate Calculator", "Protein Calculator", "Fat Intake Calculator", "TDEE Calculator", "GFR Calculator", "Body Type Calculator", "Body Surface Area Calculator", "BAC Calculator", "Anorexic BMI Calculator", "Overweight Calculator", "Weight Watcher Points Calculator"] }
       ]},
       { id: "cat-math", slug: "math", route: "/math-calculator.html", subSlug: "math", title: "Math Calculators", subgroups: [
-        { heading: "Math", items: ["Scientific Calculator", "Percentage Calculator", "Random Number Generator", "Percent Error Calculator", "Binary Calculator", "Half-Life Calculator", "Slope Calculator", "Ratio Calculator", "Greatest Common Factor Calculator", "Rounding Calculator", "Scientific Notation Calculator", "Prime Factorization Calculator", "Basic Calculator", "Average Calculator", "Fraction Calculator", "Number Sequence Calculator", "Exponent Calculator", "Hex Calculator", "Quadratic Formula Calculator", "Log Calculator", "Least Common Multiple Calculator", "Factor Calculator", "Matrix Calculator", "Big Number Calculator", "Common Factor Calculator", "Long Division Calculator", "P-value Calculator"] },
-        { heading: "Statistics", items: ["Probability Calculator", "Mean, Median, Mode, Range Calculator", "Z-score Calculator", "Standard Deviation Calculator", "Sample Size Calculator", "Statistics Calculator", "Permutation and Combination Calculator", "Confidence Interval Calculator"] },
-        { heading: "Geometry", items: ["Volume Calculator", "Area Calculator", "Circle Calculator", "Pythagorean Theorem Calculator", "Root Calculator", "Triangle Calculator", "Distance Calculator", "Surface Area Calculator", "Right Triangle Calculator"] }
+        { heading: "Math", items: ["Scientific Calculator", "Fraction Calculator", "Percentage Calculator", "Random Number Generator", "Percent Error Calculator", "Exponent Calculator", "Binary Calculator", "Hex Calculator", "Half-Life Calculator", "Quadratic Formula Calculator", "Log Calculator", "Ratio Calculator", "Root Calculator", "Least Common Multiple Calculator", "Greatest Common Factor Calculator", "Factor Calculator", "Rounding Calculator", "Matrix Calculator", "Scientific Notation Calculator", "Big Number Calculator", "Basic Calculator", "Average Calculator", "Number Sequence Calculator", "Slope Calculator", "Prime Factorization Calculator", "Common Factor Calculator", "Long Division Calculator", "P-value Calculator"] },
+        { heading: "Statistics", items: ["Standard Deviation Calculator", "Number Sequence Calculator", "Sample Size Calculator", "Probability Calculator", "Statistics Calculator", "Mean, Median, Mode, Range Calculator", "Permutation and Combination Calculator", "Z-score Calculator", "Confidence Interval Calculator"] },
+        { heading: "Geometry", items: ["Triangle Calculator", "Volume Calculator", "Slope Calculator", "Area Calculator", "Distance Calculator", "Circle Calculator", "Surface Area Calculator", "Pythagorean Theorem Calculator", "Right Triangle Calculator"] }
       ]},
       { id: "cat-other", slug: "other", route: "/other-calculator.html", subSlug: "other", title: "Other Calculators", subgroups: [
-        { heading: "Date and Time", items: ["Age Calculator", "Time Calculator", "Time Zone Calculator", "Day Counter", "Date Calculator", "Hours Calculator", "Time Card Calculator", "Time Duration Calculator", "Day of the Week Calculator"] },
-        { heading: "Internet", items: ["IP Subnet Calculator", "Password Generator", "Bandwidth Calculator", "URL Encode / Decode", "Base64 Encode / Decode"] },
-        { heading: "Housing/Building", items: ["Square Footage Calculator", "Stair Calculator", "Tile Calculator", "Gravel Calculator", "Concrete Calculator", "BTU Calculator", "Roofing Calculator", "Mulch Calculator"] },
-        { heading: "Everyday Utility", items: ["GPA Calculator", "Shoe Size Conversion", "Golf Handicap Calculator", "Grade Calculator", "Bra Size Calculator", "Tip Calculator", "Sleep Calculator"] },
-        { heading: "Various Measurements/Units", items: ["Height Calculator", "Conversion Calculator", "GDP Calculator", "Mileage Calculator", "Mass Calculator", "Speed Calculator", "Molecular Weight Calculator", "Density Calculator", "Weight Calculator", "Molarity Calculator", "Roman Numeral Converter"] },
-        { heading: "Weather", items: ["Heat Index Calculator", "Wind Chill Calculator", "Dew Point Calculator"] },
-        { heading: "Transportation", items: ["Horsepower Calculator", "Tire Size Calculator", "Fuel Cost Calculator", "Gas Mileage Calculator", "Engine Horsepower Calculator"] },
-        { heading: "Electronics/Circuits", items: ["Voltage Drop Calculator", "Ohms Law Calculator", "Resistor Calculator", "Electricity Calculator"] },
+        { heading: "Date and Time", items: ["Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator", "Time Card Calculator", "Time Zone Calculator", "Time Duration Calculator", "Day Counter", "Day of the Week Calculator"] },
+        { heading: "Internet", items: ["IP Subnet Calculator", "Password Generator", "Bandwidth Calculator", "Base64 Encode / Decode", "URL Encode / Decode"] },
+        { heading: "Housing/Building", items: ["Concrete Calculator", "BTU Calculator", "Square Footage Calculator", "Stair Calculator", "Roofing Calculator", "Tile Calculator", "Mulch Calculator", "Gravel Calculator"] },
+        { heading: "Everyday Utility", items: ["GPA Calculator", "Grade Calculator", "Bra Size Calculator", "Shoe Size Conversion", "Tip Calculator", "Golf Handicap Calculator", "Sleep Calculator"] },
+        { heading: "Various Measurements/Units", items: ["Height Calculator", "Conversion Calculator", "GDP Calculator", "Density Calculator", "Mass Calculator", "Weight Calculator", "Speed Calculator", "Molarity Calculator", "Molecular Weight Calculator", "Roman Numeral Converter", "Mileage Calculator"] },
+        { heading: "Weather", items: ["Wind Chill Calculator", "Heat Index Calculator", "Dew Point Calculator"] },
+        { heading: "Transportation", items: ["Fuel Cost Calculator", "Gas Mileage Calculator", "Horsepower Calculator", "Engine Horsepower Calculator", "Mileage Calculator", "Tire Size Calculator"] },
+        { heading: "Electronics/Circuits", items: ["Voltage Drop Calculator", "Resistor Calculator", "Ohms Law Calculator", "Electricity Calculator"] },
         { heading: "Entertainment/Anecdotes", items: ["Dice Roller", "Love Calculator"] }
       ]},
       { id: "cat-site", slug: "site", route: "/site-calculators.html", subSlug: "site", title: "Calculators for Your Site", subgroups: [
@@ -774,7 +752,7 @@
       }
       return map;
     }
-    calcNameToCategoryIdCache = buildCalcNameToCategoryMap();
+    var calcNameToCategoryIdCache = buildCalcNameToCategoryMap();
 
     function escapeHtmlText(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function slugifyName(name) {
@@ -790,25 +768,13 @@
       return "cat-other";
     }
 
-    function readSavedCalcsStore() {
-      try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; }
-    }
+    function readSavedCalcsStore() { try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; } }
     function writeSavedCalcsStore(store) { try { localStorage.setItem(IO_SAVED_CALCS_KEY, JSON.stringify(store)); } catch (e) {} }
     function getUserSavedCalcs(email) { var s = readSavedCalcsStore(); return Array.isArray(s[normalizeGmail(email)]) ? s[normalizeGmail(email)] : []; }
     function saveUserCalculationRecord(email, rec) {
       var clean = normalizeGmail(email); if (!clean || !rec) return false;
       var s = readSavedCalcsStore(), list = Array.isArray(s[clean]) ? s[clean] : [];
-      list.unshift({
-        id: "calc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
-        categoryId: resolveCategoryIdForCalculatorName(rec.calculatorName, rec.categoryId),
-        calculatorName: rec.calculatorName || "Calculator",
-        calculatorSlug: rec.calculatorSlug || "/",
-        personName: rec.personName || "",
-        purposeNote: rec.purposeNote || "",
-        summary: rec.summary || "",
-        inputs: rec.inputs || "",
-        savedAt: rec.savedAt || Date.now()
-      });
+      list.unshift({ id: "calc_" + Date.now().toString(36), categoryId: resolveCategoryIdForCalculatorName(rec.calculatorName, rec.categoryId), calculatorName: rec.calculatorName || "Calculator", calculatorSlug: rec.calculatorSlug || "/", summary: rec.summary || "", inputs: rec.inputs || "", savedAt: rec.savedAt || Date.now() });
       s[clean] = list.slice(0, 400); writeSavedCalcsStore(s); return true;
     }
 
@@ -833,9 +799,18 @@
       }
     }
 
+    function buildSingleLineCategoryFooter(activeCatId) {
+      return "" +
+        "<div class='side-cat-footer'>" +
+          "<a href='/financial-calculator.html' onclick='openCategoryPage(\"cat-financial\", event)' class='" + (activeCatId === "cat-financial" ? "active-side-link" : "") + "'>Financial</a>" +
+          "<a href='/fitness-and-health-calculator.html' onclick='openCategoryPage(\"cat-fitness\", event)' class='" + (activeCatId === "cat-fitness" ? "active-side-link" : "") + "'>Fitness and Health</a>" +
+          "<a href='/math-calculator.html' onclick='openCategoryPage(\"cat-math\", event)' class='" + (activeCatId === "cat-math" ? "active-side-link" : "") + "'>Math</a>" +
+          "<a href='/other-calculator.html' onclick='openCategoryPage(\"cat-other\", event)' class='" + (activeCatId === "cat-other" ? "active-side-link" : "") + "'>Other</a>" +
+        "</div>";
+    }
+
+    /* Account Options: strictly 3 links (Sign In, Create Account, Forgot Password) */
     function buildAccountSideBoxHtml(activeTab) {
-      var acc = getVerifiedLoggedInAccount();
-      var savedCount = acc ? getUserSavedCalcs(acc.email).length : 0;
       return "" +
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>Account Options</div>" +
@@ -843,14 +818,8 @@
             "<a href='/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
             "<a href='/sign-up.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
             "<a href='/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
-            "<a href='/sign-in.html#saved' onclick='openAccountHub(\"signin\", event)'>Saved (" + savedCount + ")</a>" +
           "</div>" +
-          "<div class='side-cat-footer'>" +
-            "<a href='/financial-calculator.html' onclick='openCategoryPage(\"cat-financial\", event)'>Financial</a>" +
-            "<a href='/fitness-and-health-calculator.html' onclick='openCategoryPage(\"cat-fitness\", event)'>Fitness and Health</a>" +
-            "<a href='/math-calculator.html' onclick='openCategoryPage(\"cat-math\", event)'>Math</a>" +
-            "<a href='/other-calculator.html' onclick='openCategoryPage(\"cat-other\", event)'>Other</a>" +
-          "</div>" +
+          buildSingleLineCategoryFooter("") +
         "</div>";
     }
 
@@ -866,12 +835,7 @@
             "<a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)' class='" + (activeTab === "contact" ? "active-side-link" : "") + "'>Contact Us</a>" +
             "<a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>Sitemap</a>" +
           "</div>" +
-          "<div class='side-cat-footer'>" +
-            "<a href='/financial-calculator.html' onclick='openCategoryPage(\"cat-financial\", event)'>Financial</a>" +
-            "<a href='/fitness-and-health-calculator.html' onclick='openCategoryPage(\"cat-fitness\", event)'>Fitness and Health</a>" +
-            "<a href='/math-calculator.html' onclick='openCategoryPage(\"cat-math\", event)'>Math</a>" +
-            "<a href='/other-calculator.html' onclick='openCategoryPage(\"cat-other\", event)'>Other</a>" +
-          "</div>" +
+          buildSingleLineCategoryFooter("") +
         "</div>";
     }
 
@@ -884,12 +848,8 @@
         var fullName = shortItems[j], label = fullName.replace(" Calculator", "");
         html += "<a href='" + slugifyName(fullName) + "' onclick='openCalculatorTool(\"" + fullName.replace(/"/g, "&quot;") + "\", \"" + found.id + "\", event)'>" + label + "</a>";
       }
-      html += "</div><div class='side-cat-more'><a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>More " + found.subSlug + " Calculators</a></div><div class='side-cat-footer'>";
-      html += "<a href='/financial-calculator.html' onclick='openCategoryPage(\"cat-financial\", event)' class='" + (found.id === "cat-financial" ? "active-side-link" : "") + "'>Financial</a>";
-      html += "<a href='/fitness-and-health-calculator.html' onclick='openCategoryPage(\"cat-fitness\", event)' class='" + (found.id === "cat-fitness" ? "active-side-link" : "") + "'>Fitness and Health</a>";
-      html += "<a href='/math-calculator.html' onclick='openCategoryPage(\"cat-math\", event)' class='" + (found.id === "cat-math" ? "active-side-link" : "") + "'>Math</a>";
-      html += "<a href='/other-calculator.html' onclick='openCategoryPage(\"cat-other\", event)' class='" + (found.id === "cat-other" ? "active-side-link" : "") + "'>Other</a>";
-      html += "</div></div>";
+      html += "</div><div class='side-cat-more'><a href='/sitemap.html' onclick='openAllCalculatorsPage(event)'>More " + found.subSlug + " Calculators</a></div>";
+      html += buildSingleLineCategoryFooter(found.id) + "</div>";
       return html;
     }
 
@@ -1156,7 +1116,7 @@
       var acc = getVerifiedLoggedInAccount();
       if (acc) {
         var list = getUserSavedCalcs(acc.email);
-        var rows = list.length ? list.map(function(it) { return "<div class='io-saved-item-row'><div class='io-saved-item-main'><div class='io-saved-item-summary'>" + escapeHtmlText(it.summary) + "</div><div class='io-saved-item-meta'>" + escapeHtmlText(it.calculatorName) + "</div></div></div>"; }).join("") : "<div class='io-acc-empty-note'>No saved calculations yet.</div>";
+        var rows = list.length ? list.map(function(it) { return "<div class='io-saved-item-row'><div><div class='io-saved-item-summary'>" + escapeHtmlText(it.summary) + "</div><div class='io-saved-item-meta'>" + escapeHtmlText(it.calculatorName) + "</div></div></div>"; }).join("") : "<div class='io-acc-empty-note'>No saved calculations yet.</div>";
         return "<div class='auth-card'><div class='auth-top-header-bar'><div><h2 class='info-doc-h2' style='margin:0 0 6px 0;'>Account Details</h2><div class='info-doc-p' style='margin:0;'><strong>Name:</strong> " + escapeHtmlText(acc.firstName) + " " + escapeHtmlText(acc.lastName) + "<br/><strong>Gmail:</strong> " + escapeHtmlText(acc.email) + "</div></div><button type='button' class='auth-tiny-delete-btn' onclick='requestAccountDeletion()'>Delete Account</button></div><button type='button' class='auth-secondary-btn' onclick='signOutCurrentAccount()'>Sign Out</button><div id='authFeedbackBox' class='auth-msg-box'></div><div class='io-saved-section-wrap'><h3 class='subgroup-heading'>Saved Calculations (" + list.length + ")</h3>" + rows + "</div></div>";
       }
       var showForgot = (tab === "forgot"), activeMain = (tab === "signup") ? "signup" : "signin";
