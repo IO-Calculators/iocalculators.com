@@ -102,7 +102,7 @@
     .tab-btn.active { background: #ebebeb; color: #000000; border-color: #8f9aa5; padding-bottom: 10px; margin-bottom: -1px; }
 
     .calc-panel { background: #ebebeb; border: 1px solid #7f8fa0; padding: 7px; width: 100%; position: relative; z-index: 1; border-radius: 0 3px 3px 3px; }
-    .calc-top-expr { font-size: 11px; color: #222222; text-align: right; min-height: 12px; line-height: 12px; padding-right: 3px; font-family: Arial, sans-serif; }
+    .calc-top-expr { font-size: 13px; font-weight: 600; color: #222222; text-align: right; min-height: 16px; line-height: 16px; padding: 0 3px 2px 3px; font-family: Arial, sans-serif; }
     .calc-screen-box { background: #336699; border: 1px solid #224466; padding: 4px 8px; margin-bottom: 8px; }
     .calc-screen { width: 100%; background: transparent; color: #ffffff; border: none; font-size: 27px; font-weight: 600; text-align: right; font-family: Arial, sans-serif; outline: none; line-height: 1.25; }
 
@@ -227,23 +227,24 @@
     .side-cat-footer {
       background: #e8eef5;
       border-top: 1px solid #c8d5e3;
-      padding: 10px 6px;
+      padding: 12px 4px;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 2px;
+      gap: 0;
       width: 100%;
     }
     .side-cat-footer a {
-      font-size: 14.5px;
+      font-size: 18px;
       font-weight: 800;
       color: #1b4f82;
       text-decoration: underline;
-      line-height: 1.15;
+      line-height: 1.1;
       white-space: nowrap;
-      letter-spacing: -0.35px;
+      letter-spacing: -0.4px;
       padding: 0 2px;
+      flex: 0 1 auto;
     }
     .side-cat-footer a:hover { color: #c81e1e; }
     .side-cat-footer a.active-side-link { color: #2b7a1f; font-weight: 800; }
@@ -1256,11 +1257,54 @@
       if (m === "sci") { b2.classList.add("active"); b1.classList.remove("active"); sp.classList.add("show"); }
       else { b1.classList.add("active"); b2.classList.remove("active"); sp.classList.remove("show"); }
     }
-    function setAngleMode(mode) { angleMode = mode; }
+    function setAngleMode(mode) { angleMode = mode; syncDisp(); }
+
+    function evalMathExpr(raw) {
+      if (!raw || !raw.trim()) return 0;
+      var s = raw.replace(/×/g, "*").replace(/÷/g, "/");
+      s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
+      s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
+      var res = (new Function("return (" + s + ");"))();
+      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Math.round(res * 1e12) / 1e12;
+    }
+
+    function computeLivePreview(raw) {
+      if (!raw || raw === "Error") return null;
+      if (/^[+-]?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(raw.trim())) return null;
+      var balanced = raw;
+      var openCnt = (balanced.match(/\(/g) || []).length - (balanced.match(/\)/g) || []).length;
+      if (openCnt < 0) return null;
+      for (var i = 0; i < openCnt; i++) balanced += ")";
+      balanced = balanced.replace(/[\+\-\*\/\^e]+$/i, "");
+      if (!balanced) return null;
+      try {
+        var r = evalMathExpr(balanced);
+        if (r === "Error" || typeof r !== "number" || !isFinite(r)) return null;
+        return String(r);
+      } catch (e) { return null; }
+    }
+
     function syncDisp() {
       var el = document.getElementById("calcDisp"), sub = document.getElementById("subDisp");
-      if (el) el.value = exprVal === "" ? "0" : formatExprDisplay(exprVal);
-      if (sub) sub.textContent = formatExprDisplay(exprVal);
+      if (!el || !sub) return;
+      if (exprVal === "") {
+        sub.textContent = "";
+        el.value = "0";
+        return;
+      }
+      if (exprVal === "Error") {
+        sub.textContent = "";
+        el.value = "Error";
+        return;
+      }
+      var live = !mainJustEvaluated ? computeLivePreview(exprVal) : null;
+      if (live !== null) {
+        sub.textContent = formatExprDisplay(exprVal);
+        el.value = live;
+      } else {
+        sub.textContent = "";
+        el.value = formatExprDisplay(exprVal);
+      }
     }
     function appendHistory(expStr, resStr) {
       var box = document.getElementById("calcHistory"); if (!box) return;
@@ -1296,16 +1340,9 @@
       } else exprVal = exprVal.startsWith("-") ? exprVal.slice(1) : "-" + exprVal;
       syncDisp();
     }
-    function evalMathExpr(raw) {
-      if (!raw || !raw.trim()) return 0;
-      var s = raw.replace(/×/g, "*").replace(/÷/g, "/");
-      s = s.replace(/([0-9\.\)]+)\s*yroot\s*([0-9\.\(]+)/g, function(_,a,b){ return "Math.pow(" + a + ",1/(" + b + "))"; });
-      s = s.replace(/([0-9\.\)]+)\s*\^\s*([0-9\.\-\(]+)/g, function(_,a,b){ return "Math.pow(" + a + "," + b + ")"; });
-      var res = (new Function("return (" + s + ");"))();
-      return (typeof res !== "number" || !isFinite(res)) ? "Error" : Math.round(res * 1e12) / 1e12;
-    }
     function sciUnary(op) {
-      var cur = evalMathExpr(exprVal === "" ? "0" : exprVal);
+      var baseRaw = exprVal === "" ? "0" : exprVal;
+      var cur = evalMathExpr(baseRaw);
       if (cur === "Error") { exprVal = "Error"; syncDisp(); return; }
       var rad = angleMode === "deg" ? cur * Math.PI / 180 : cur, out = 0;
       switch (op) {
@@ -1323,8 +1360,11 @@
         case "fact": if (cur < 0 || !Number.isInteger(cur) || cur > 170) { exprVal = "Error"; syncDisp(); return; } out = 1; for (var i = 2; i <= cur; i++) out *= i; break;
       }
       var cleanOut = Math.round(out * 1e12) / 1e12;
-      appendHistory(op + "(" + (exprVal || "0") + ")", cleanOut);
-      lastAns = cleanOut; exprVal = String(cleanOut); mainJustEvaluated = true; syncDisp();
+      appendHistory(op + "(" + baseRaw + ")", cleanOut);
+      lastAns = cleanOut; exprVal = String(cleanOut); mainJustEvaluated = true;
+      var sub = document.getElementById("subDisp"), el = document.getElementById("calcDisp");
+      if (sub) sub.textContent = op + "(" + formatExprDisplay(baseRaw) + ") =";
+      if (el) el.value = String(cleanOut);
     }
     function pressEq() {
       if (!exprVal) return;
@@ -1340,7 +1380,15 @@
     function memSub() { var v = evalMathExpr(exprVal || "0"); if (v !== "Error") { memVal -= v; mrShowMC = false; updateMrBtnLabel(); } }
     function memMRorMC() { if (!mrShowMC) { exprVal = String(memVal); mainJustEvaluated = false; syncDisp(); mrShowMC = true; } else { memVal = 0; mrShowMC = false; } updateMrBtnLabel(); }
 
-    function syncMiniDisp() { var el = document.getElementById("miniCalcDisp"), sub = document.getElementById("miniSubDisp"); if (el) el.value = miniExpr === "" ? "0" : formatExprDisplay(miniExpr); if (sub) sub.textContent = formatExprDisplay(miniExpr); }
+    function syncMiniDisp() {
+      var el = document.getElementById("miniCalcDisp"), sub = document.getElementById("miniSubDisp");
+      if (!el || !sub) return;
+      if (miniExpr === "") { sub.textContent = ""; el.value = "0"; return; }
+      if (miniExpr === "Error") { sub.textContent = ""; el.value = "Error"; return; }
+      var live = !miniJustEvaluated ? computeLivePreview(miniExpr) : null;
+      if (live !== null) { sub.textContent = formatExprDisplay(miniExpr); el.value = live; }
+      else { sub.textContent = ""; el.value = formatExprDisplay(miniExpr); }
+    }
     function appendMiniHistory(expStr, resStr) {
       var box = document.getElementById("miniCalcHistory"); if (!box) return;
       miniCalcHistoryList.unshift({ exp: formatExprDisplay(expStr), res: String(resStr) });
