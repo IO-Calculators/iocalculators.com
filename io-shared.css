@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; }
+a { color: #1b4f82; text-decoration: none; }
+a:hover { text-decoration: underline; color: #c81e1e; }
+
+.calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 10px 0 54px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; position: relative; z-index: 60; }
+.menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; }
+.menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
+.brand-title { font-size: 26.5px; font-weight: 700; white-space: nowrap; }
+.brand-title a { color: #ffffff; display: inline-flex; align-items: baseline; }
+.brand-io { font-family: Georgia, serif; font-style: italic; color: #b8dcff; margin-right: 3px; }
+.brand-calc { font-family: Georgia, serif; font-style: italic; color: #ffffff; }
+.header-live-clock {
+  margin-left: auto; display: inline-flex; align-items: center;
+  border-top: 2px solid #b8dcff; border-left: 2px solid #b8dcff;
+  border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+  border-radius: 3px; padding: 0 6px; height: 31px;
+  font-family: Georgia, serif; font-style: italic; font-size: 20px; font-weight: 700;
+  color: #ffffff; font-variant-numeric: tabular-nums;
+}
+
+.drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; background: rgba(14,14,14,0.97); padding: 8px 12px 14px; z-index: 55; }
+.drawer-nav.open { display: block; }
+.drawer-nav a { display: block; color: #ffffff; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; }
+.drawer-nav a:last-child { border-bottom: none; }
+
+.io-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 28px; }
+.io-breadcrumb { font-size: 14px; color: #1b4f82; margin-bottom: 6px; }
+.io-title { font-size: 28px; font-weight: 800; color: #003366; margin-bottom: 14px; }
+
+.cat-section { margin-bottom: 20px; }
+.cat-bar { display: block; background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 12px; border-radius: 2px; margin-bottom: 10px; }
+.cat-bar:hover { background: #264d73; color: #ffffff; text-decoration: none; }
+.calc-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 768px) {
+  .calc-header { padding: 0 28px; gap: 18px; }
+  .menu-btn { display: none; }
+  .drawer-nav { display: none !important; }
+  .calc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 38px; }
+}
+.calc-list a { font-size: 17px; text-decoration: underline; }
+
+.site-footer { background: #e6e6e6; padding: 18px 14px; text-align: center; font-size: 15px; color: #333333; line-height: 1.7; }
+.footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.footer-links-row a { color: #1b4f82; text-decoration: underline; }
+.footer-copy-line { margin-top: 8px; color: #222222; }
