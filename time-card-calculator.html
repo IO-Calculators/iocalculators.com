@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Time Card Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Time Card Calculator Styles */
+    #io-timecard-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    #io-timecard-wrapper * {
+      box-sizing: border-box;
+    }
+
+    /* Clear, Easy-to-Read Article Headings & Paragraphs */
+    #io-timecard-wrapper h2 {
+      color: #003366;
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin: 26px 0 10px 0;
+    }
+    #io-timecard-wrapper h3 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+    }
+    #io-timecard-wrapper p.io-desc {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.55;
+      margin: 0 0 14px 0;
+    }
+    #io-timecard-wrapper p.io-art-p {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.7;
+      margin: 0 0 16px 0;
+      text-align: justify;
+    }
+
+    /* Red Validation Errors */
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Result Box Styling */
+    .io-res-container {
+      display: none;
+      margin-bottom: 18px;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 14px 4px 12px 4px;
+      background-color: #ffffff;
+      color: #111111;
+      border: 1px solid #dddddd;
+      border-top: none;
+    }
+    .io-rep-header-text {
+      font-size: 19px;
+      font-weight: bold;
+      color: #111111;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .io-rep-table {
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 14px;
+      border: 1px solid #cccccc;
+    }
+    .io-rep-table th {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 7px 6px;
+      text-align: left;
+      border: 1px solid #2c5aa0;
+    }
+    .io-rep-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #e0e0e0;
+      color: #111111;
+      vertical-align: top;
+    }
+    .io-rep-table tr.io-rep-even td {
+      background-color: #f3f3f3;
+    }
+    .io-rep-table tr.io-rep-odd td {
+      background-color: #ffffff;
+    }
+    .io-rep-total-row td {
+      background-color: #ffffff !important;
+      border-top: 1px solid #bbbbbb;
+      border-bottom: 1px solid #bbbbbb;
+      font-weight: normal;
+      padding: 7px 6px;
+    }
+    .io-pay-summary-table {
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 15px;
+      border: 1px solid #cccccc;
+      border-top: none;
+    }
+    .io-pay-summary-table td {
+      padding: 6px 8px;
+      border: 1px solid #d4d4d4;
+      color: #111111;
+    }
+    .io-pay-summary-table tr:nth-child(odd) td {
+      background-color: #f3f3f3;
+    }
+    .io-pay-summary-table tr:nth-child(even) td {
+      background-color: #ffffff;
+    }
+    .io-pay-label {
+      font-weight: bold;
+      width: 38%;
+    }
+    .io-rep-notes-box {
+      max-width: 470px;
+      margin: 10px auto 0 auto;
+      font-size: 15px;
+      color: #222222;
+      line-height: 1.5;
+    }
+    .io-print-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .io-print-link {
+      color: #004499;
+      font-size: 18px;
+      text-decoration: underline;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    /* Main Time Card Box */
+    .io-tc-box {
+      border: 1px solid #bbbbbb;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Top Green Weekly Grid Section */
+    .io-tc-green {
+      background-color: #cdeca3;
+      padding: 12px 8px 10px 8px;
+    }
+    .io-tc-grid-head {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr 1fr 24px;
+      gap: 5px;
+      align-items: end;
+      font-size: 14px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .io-tc-grid-head div:first-child {
+      text-align: left;
+    }
+    .io-tc-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr 1fr 24px;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .io-tc-day-lbl {
+      font-size: 15px;
+      color: #111111;
+      text-align: left;
+    }
+    .io-tc-inp {
+      width: 100%;
+      min-width: 0;
+      height: 36px;
+      border: 1px solid #5b7a96;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 5px;
+      color: #000000;
+    }
+    .io-tc-del-btn {
+      width: 22px;
+      height: 22px;
+      background-color: #e53935;
+      color: #ffffff;
+      border: none;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .io-tc-del-btn:hover {
+      background-color: #c62828;
+    }
+    .io-tc-grid-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+    .io-tc-link {
+      color: #004499;
+      text-decoration: underline;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Middle Light-Blue Settings Section */
+    .io-tc-blue {
+      background-color: #b7d7f4;
+      padding: 12px 10px 14px 10px;
+      border-top: 1px solid #a3c5e6;
+    }
+    .io-tc-field-grp {
+      margin-bottom: 12px;
+    }
+    .io-tc-field-lbl {
+      display: block;
+      font-size: 15px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+    .io-tc-full-select,
+    .io-tc-full-input {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 8px;
+      color: #000000;
+    }
+    .io-tc-chk-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 10px 0;
+      font-size: 15px;
+      color: #111111;
+      cursor: pointer;
+    }
+    .io-tc-chk-row input[type="checkbox"],
+    .io-tc-radio-row input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #2c5aa0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Payment Sub-Section */
+    .io-tc-pay-box {
+      display: none;
+      margin: 8px 0 12px 0;
+      padding-top: 2px;
+    }
+    .io-tc-rate-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #111111;
+    }
+    .io-tc-dollar-box {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      width: 102px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      padding: 0 6px;
+    }
+    .io-tc-dollar-box span {
+      font-size: 15px;
+      color: #111111;
+      margin-right: 3px;
+    }
+    .io-tc-dollar-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 15px;
+      color: #000000;
+      background: transparent;
+    }
+    .io-tc-ot-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+    .io-tc-radio-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #111111;
+      cursor: pointer;
+    }
+    .io-tc-mini-num {
+      width: 46px;
+      height: 34px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      text-align: center;
+      padding: 0 4px;
+      color: #000000;
+    }
+    .io-tc-ot-mult {
+      width: 66px;
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 6px;
+      color: #000000;
+    }
+
+    /* Bottom Gray Button Bar */
+    .io-tc-footer {
+      background-color: #eeeeee;
+      border-top: 1px solid #bbbbbb;
+      padding: 12px 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover {
+      background-color: #416a23;
+    }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background-color: #a3a3a3;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .io-btn-clear:hover {
+      background-color: #8f8f8f;
+    }
+
+    /* SEO Article Lists */
+    .io-art-ol {
+      margin: 10px 0 18px 0;
+      padding-left: 26px;
+      font-size: 17px;
+      line-height: 1.68;
+      color: #111111;
+    }
+    .io-art-ol li {
+      margin-bottom: 8px;
+    }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444444;
+    }
+
+    @media (max-width: 400px) {
+      .io-tc-grid-head,
+      .io-tc-row {
+        grid-template-columns: 38px 1fr 1fr 1fr 22px;
+        gap: 4px;
+      }
+      .io-tc-inp {
+        font-size: 13px;
+        padding: 0 3px;
+      }
+      .io-rep-table {
+        font-size: 12.5px;
+      }
+      .io-rep-table th,
+      .io-rep-table td {
+        padding: 5px 4px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/time-card-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">time card calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Time Card Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Generate printable weekly time reports with break deductions, rounding, and overtime pay.</div>
+        </div>
+
+        <div id="io-timecard-wrapper">
+          <!-- ==================== INTRO ==================== -->
+          <p class="io-desc">This time card calculator generates easily printable weekly time reports based on work hours and rates. The calculator accepts most time formats, such as 8:00AM, 8.30, 15:30, etc. The values entered can be saved in the browser for future use.</p>
+
+          <!-- ==================== VALIDATION ERRORS ==================== -->
+          <div id="io-err-tc" class="io-error-list"></div>
+
+          <!-- ==================== RESULT REPORT ==================== -->
+          <div id="io-res-tc" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-tc-body" class="io-res-body"></div>
+          </div>
+
+          <!-- ==================== TIME CARD CALCULATOR BOX ==================== -->
+          <div class="io-tc-box">
+            <!-- Top Green Grid -->
+            <div class="io-tc-green">
+              <div class="io-tc-grid-head">
+                <div>Date</div>
+                <div>From</div>
+                <div>To</div>
+                <div>Break<br>Deduction</div>
+                <div></div>
+              </div>
+
+              <div id="io-tc-rows"></div>
+
+              <div class="io-tc-grid-links">
+                <button type="button" class="io-tc-link" onclick="ioTcCopyFirstDown()">Copy first row's data down</button>
+                <button type="button" class="io-tc-link" onclick="ioTcClearAllRows()">Clear all</button>
+              </div>
+            </div>
+
+            <!-- Middle Blue Settings -->
+            <div class="io-tc-blue">
+              <div class="io-tc-field-grp">
+                <label class="io-tc-field-lbl" for="tc-round">Round Time:</label>
+                <select id="tc-round" class="io-tc-full-select" onchange="ioTcAutoSave()">
+                  <option value="0" selected>No Round</option>
+                  <option value="5">Round to the nearest 5 minutes</option>
+                  <option value="10">Round to the nearest 10 minutes</option>
+                  <option value="15">Round to the nearest 15 minutes</option>
+                  <option value="30">Round to the nearest 30 minutes</option>
+                  <option value="60">Round to the nearest hour</option>
+                </select>
+              </div>
+
+              <div class="io-tc-field-grp">
+                <label class="io-tc-field-lbl" for="tc-header">Report Header:</label>
+                <input type="text" id="tc-header" class="io-tc-full-input" oninput="ioTcAutoSave()">
+              </div>
+
+              <div class="io-tc-field-grp">
+                <label class="io-tc-field-lbl" for="tc-notes">Report Notes:</label>
+                <input type="text" id="tc-notes" class="io-tc-full-input" oninput="ioTcAutoSave()">
+              </div>
+
+              <label class="io-tc-chk-row">
+                <input type="checkbox" id="tc-inc-pay" onchange="ioTcTogglePayBox(); ioTcAutoSave();">
+                <span>Include payment information</span>
+              </label>
+
+              <!-- Payment & Overtime Sub-Panel -->
+              <div id="io-tc-pay-panel" class="io-tc-pay-box">
+                <div class="io-tc-field-lbl">Base Pay Rate:</div>
+                <div class="io-tc-rate-row">
+                  <div class="io-tc-dollar-box">
+                    <span>$</span>
+                    <input type="number" id="tc-base-rate" value="35" min="0" step="any" oninput="ioTcAutoSave()">
+                  </div>
+                  <span>per hour</span>
+                </div>
+
+                <div class="io-tc-ot-title">Overtime Pay:</div>
+
+                <label class="io-tc-radio-row">
+                  <input type="radio" name="tc-ot-mode" value="base_all" onchange="ioTcAutoSave()">
+                  <span>No overtime rate, pay base rate for overtime worked</span>
+                </label>
+
+                <label class="io-tc-radio-row">
+                  <input type="radio" name="tc-ot-mode" value="cap_day" onchange="ioTcAutoSave()">
+                  <span>No overtime pay, pay max</span>
+                  <input type="number" id="tc-cap-day-hrs" class="io-tc-mini-num" value="8" min="0" step="any" oninput="ioTcAutoSave()">
+                  <span>hrs / day</span>
+                </label>
+
+                <label class="io-tc-radio-row">
+                  <input type="radio" name="tc-ot-mode" value="cap_week" onchange="ioTcAutoSave()">
+                  <span>No overtime pay, pay max</span>
+                  <input type="number" id="tc-cap-week-hrs" class="io-tc-mini-num" value="40" min="0" step="any" oninput="ioTcAutoSave()">
+                  <span>hrs / week</span>
+                </label>
+
+                <div style="height:6px;"></div>
+
+                <label class="io-tc-radio-row">
+                  <input type="radio" name="tc-ot-mode" value="ot_day" onchange="ioTcAutoSave()">
+                  <span>Overtime pay after</span>
+                  <input type="number" id="tc-ot-day-hrs" class="io-tc-mini-num" value="8" min="0" step="any" oninput="ioTcAutoSave()">
+                  <span>hrs / day</span>
+                </label>
+
+                <label class="io-tc-radio-row">
+                  <input type="radio" name="tc-ot-mode" value="ot_week" checked onchange="ioTcAutoSave()">
+                  <span>Overtime pay after</span>
+                  <input type="number" id="tc-ot-week-hrs" class="io-tc-mini-num" value="40" min="0" step="any" oninput="ioTcAutoSave()">
+                  <span>hrs / week</span>
+                </label>
+
+                <div class="io-tc-field-lbl" style="margin-top:10px;">Overtime Rate:</div>
+                <div class="io-tc-rate-row">
+                  <input type="number" id="tc-ot-mult" class="io-tc-ot-mult" value="1.5" min="0" step="any" oninput="ioTcAutoSave()">
+                  <span>times base rate</span>
+                </div>
+              </div>
+
+              <label class="io-tc-chk-row">
+                <input type="checkbox" id="tc-show-blank" checked onchange="ioTcAutoSave()">
+                <span>Show blank days in report</span>
+              </label>
+
+              <label class="io-tc-chk-row">
+                <input type="checkbox" id="tc-save-browser" onchange="ioTcHandleSaveToggle()">
+                <span>Save values to this browser</span>
+              </label>
+            </div>
+
+            <!-- Bottom Gray Action Buttons -->
+            <div class="io-tc-footer">
+              <button type="button" class="io-btn-calc" onclick="calcTimeCard()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioTcResetForm()">Clear</button>
+            </div>
+          </div>
+
+          <!-- ==================== SEO OPTIMISED ARTICLE ==================== -->
+          <div id="io-tc-article">
+            <h2>Wages and Overtime</h2>
+            <p class="io-art-p">
+              &ndash; Under the Fair Labor Standards Act (FLSA), the federal minimum wage is $7.25 per hour as of January 2026. Whenever a state sets its own higher minimum wage, covered employees are legally entitled to receive the higher rate, and most U.S. states enforce a minimum wage above $7.25. Non-exempt workers covered under the FLSA must also receive overtime compensation of at least 1.5 times their regular hourly pay for any hours worked beyond 40 in a single workweek (defined as a fixed, recurring 168-hour period).
+            </p>
+            <p class="io-art-p">
+              Federal labor regulations also define what qualifies as compensable work time, establish employer recordkeeping standards, and set rules governing child labor.
+            </p>
+
+            <h2>Exempt vs. non-exempt employees</h2>
+            <p class="io-art-p">
+              Most employees fall into either the exempt or non-exempt classification, each governed by distinct rules under the Fair Labor Standards Act (FLSA) alongside state wage and hour statutes. Understanding these classifications helps both employers and workers ensure accurate payroll compliance.
+            </p>
+            <p class="io-art-p">
+              <strong>Non-exempt employees</strong> are covered by FLSA minimum wage and overtime protections. Employers must pay them an overtime rate of 1.5 times their standard hourly wage whenever they exceed 40 hours in a workweek. If earned overtime goes unpaid, a non-exempt worker can file a wage claim with the U.S. Department of Labor. Most hourly-paid employees belong to this category.
+            </p>
+            <p class="io-art-p">
+              <strong>Exempt employees</strong> are excluded from FLSA overtime protections and do not receive mandatory overtime pay. Certain occupations—such as commissioned outside sales representatives, computer specialists, agricultural workers, drivers, and executive, administrative, or professional personnel—may qualify for exemption under U.S. Department of Labor guidelines. For most standard roles, an employee is considered exempt if they satisfy all three criteria below:
+            </p>
+
+            <ol class="io-art-ol">
+              <li>The employee earns at least $35,568 annually ($684 per week).</li>
+              <li>The employee is compensated on a fixed salary basis rather than by the hour.</li>
+              <li>The employee's primary responsibilities meet the exempt job duty tests outlined below.</li>
+            </ol>
+
+            <p class="io-art-p">
+              Exempt duties are grouped primarily into executive, professional, and administrative categories. While full criteria are published by the U.S. Department of Labor, the core requirements for each category are summarized below.
+            </p>
+
+            <h3>Executive exemption:</h3>
+            <p class="io-art-p">
+              In addition to earning at least $684 per week on a salary basis, an executive-exempt employee must have a primary duty of managing the organization or a recognized department or subdivision. They must also regularly direct the work of at least two full-time employees (or equivalent) and possess genuine authority or meaningful input regarding hiring, firing, or status changes of other staff.
+            </p>
+
+            <h3>Administrative exemption:</h3>
+            <p class="io-art-p">
+              Like executive and professional roles, administrative exemption requires a minimum salary of $684 per week. The employee's main responsibility must involve office or non-manual work directly tied to management policies or general business operations, including fields such as human resources, accounting, payroll, and public relations.
+            </p>
+
+            <h3>Professional exemption:</h3>
+            <p class="io-art-p">
+              This classification covers both "learned professionals" and "creative professionals," both subject to the $684 weekly salary threshold. Learned professionals perform predominantly intellectual work requiring advanced specialized knowledge in science or higher learning, whereas creative professionals perform work demanding invention, imagination, originality, or artistic talent. Common examples include physicians, attorneys, teachers, architects, registered nurses, writers, journalists, actors, and musicians.
+            </p>
+
+            <h3>Other exemptions:</h3>
+            <p class="io-art-p">
+              Additional statutory exemptions apply to specific fields such as computer systems analysts, programmers, and software engineers (who must earn at least $684 per week on salary or $27.63 per hour), as well as outside sales employees whose primary duty is securing sales or contracts away from the employer's place of business.
+            </p>
+
+            <h3>Professions that are NOT exempt:</h3>
+            <p class="io-art-p">
+              The white-collar exemptions described above do not apply to "blue-collar" workers who perform manual labor or repetitive physical tasks requiring physical skill and exertion. Regardless of how high their hourly or weekly earnings are, non-management personnel in construction, maintenance, and production—including carpenters, electricians, mechanics, plumbers, ironworkers, and craftsmen—remain entitled to minimum wage and overtime pay.
+            </p>
+            <p class="io-art-p">
+              First responders and public safety personnel—such as police officers, firefighters, paramedics, correctional officers, park rangers, and investigators—are similarly non-exempt and remain protected by FLSA overtime regulations.
+            </p>
+
+            <h2>Brief history of time cards/clocks</h2>
+            <p class="io-art-p">
+              Physical time cards date back to the late 19th century, when factories adopted printed rectangular clock cards displaying days of the week and work hours to keep reliable attendance records as industrial workforces expanded.
+            </p>
+            <p class="io-art-p">
+              In 1894, Daniel M. Cooper patented the Rochester Time Recorder, the first mechanical time clock designed to stamp individual employee cards upon insertion at shift start and end, allowing timekeepers to total weekly hours accurately. Even earlier, in 1888, William Bundy invented the Bundy Key Recorder—which stamped an employee's key number and timestamp onto paper tape—while Dr. Alexander Dey introduced the Dey Dial Recorder, which printed timestamps onto an internal sheet when workers rotated a numbered dial pointer.
+            </p>
+            <p class="io-art-p">
+              Demand for automated attendance tracking surged in the early 20th century, prompting International Business Machines (IBM), led by Thomas J. Watson, to establish a dedicated Time Recorder Division that introduced innovations such as red-ink stamps for late arrivals. Although traditional punch cards are still used in some workplaces, modern organizations increasingly rely on RFID badges, magnetic stripe cards, and biometric time clocks.
+            </p>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Accurate online time card, payroll, overtime, and work-hours calculators.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="time-card-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Time Card Calculator Engine
+    (function() {
+      const STORAGE_KEY = "io_timecard_saved_v1";
+      const dayShorts = ["Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Sat.", "Sun."];
+
+      function buildWeeklyRows() {
+        const container = document.getElementById("io-tc-rows");
+        container.innerHTML = "";
+        dayShorts.forEach((lbl, idx) => {
+          const row = document.createElement("div");
+          row.className = "io-tc-row";
+          row.innerHTML = `
+            <div class="io-tc-day-lbl">${lbl}</div>
+            <input type="text" id="tc-from-${idx}" class="io-tc-inp" aria-label="${lbl} From" oninput="ioTcAutoSave()">
+            <input type="text" id="tc-to-${idx}" class="io-tc-inp" aria-label="${lbl} To" oninput="ioTcAutoSave()">
+            <input type="text" id="tc-brk-${idx}" class="io-tc-inp" aria-label="${lbl} Break Deduction" oninput="ioTcAutoSave()">
+            <button type="button" class="io-tc-del-btn" onclick="ioTcClearRow(${idx})" title="Clear ${lbl}">X</button>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      window.ioTcClearRow = function(idx) {
+        document.getElementById(`tc-from-${idx}`).value = "";
+        document.getElementById(`tc-to-${idx}`).value = "";
+        document.getElementById(`tc-brk-${idx}`).value = "";
+        ioTcAutoSave();
+      };
+
+      window.ioTcCopyFirstDown = function() {
+        const f0 = document.getElementById("tc-from-0").value;
+        const t0 = document.getElementById("tc-to-0").value;
+        const b0 = document.getElementById("tc-brk-0").value;
+        for (let i = 1; i < 7; i++) {
+          document.getElementById(`tc-from-${i}`).value = f0;
+          document.getElementById(`tc-to-${i}`).value = t0;
+          document.getElementById(`tc-brk-${i}`).value = b0;
+        }
+        ioTcAutoSave();
+      };
+
+      window.ioTcClearAllRows = function() {
+        for (let i = 0; i < 7; i++) {
+          document.getElementById(`tc-from-${i}`).value = "";
+          document.getElementById(`tc-to-${i}`).value = "";
+          document.getElementById(`tc-brk-${i}`).value = "";
+        }
+        ioTcAutoSave();
+      };
+
+      window.ioTcTogglePayBox = function() {
+        const show = document.getElementById("tc-inc-pay").checked;
+        document.getElementById("io-tc-pay-panel").style.display = show ? "block" : "none";
+      };
+
+      window.ioTcResetForm = function() {
+        ioTcClearAllRows();
+        document.getElementById("tc-round").value = "0";
+        document.getElementById("tc-header").value = "";
+        document.getElementById("tc-notes").value = "";
+        document.getElementById("tc-inc-pay").checked = false;
+        ioTcTogglePayBox();
+        document.getElementById("tc-base-rate").value = "35";
+        document.querySelector('input[name="tc-ot-mode"][value="ot_week"]').checked = true;
+        document.getElementById("tc-cap-day-hrs").value = "8";
+        document.getElementById("tc-cap-week-hrs").value = "40";
+        document.getElementById("tc-ot-day-hrs").value = "8";
+        document.getElementById("tc-ot-week-hrs").value = "40";
+        document.getElementById("tc-ot-mult").value = "1.5";
+        document.getElementById("tc-show-blank").checked = true;
+        document.getElementById("io-err-tc").style.display = "none";
+        document.getElementById("io-res-tc").style.display = "none";
+        ioTcAutoSave();
+      };
+
+      function collectState() {
+        const rows = [];
+        for (let i = 0; i < 7; i++) {
+          rows.push({
+            f: document.getElementById(`tc-from-${i}`).value,
+            t: document.getElementById(`tc-to-${i}`).value,
+            b: document.getElementById(`tc-brk-${i}`).value
+          });
+        }
+        const otRadio = document.querySelector('input[name="tc-ot-mode"]:checked');
+        return {
+          rows,
+          round: document.getElementById("tc-round").value,
+          header: document.getElementById("tc-header").value,
+          notes: document.getElementById("tc-notes").value,
+          incPay: document.getElementById("tc-inc-pay").checked,
+          baseRate: document.getElementById("tc-base-rate").value,
+          otMode: otRadio ? otRadio.value : "ot_week",
+          capDayHrs: document.getElementById("tc-cap-day-hrs").value,
+          capWeekHrs: document.getElementById("tc-cap-week-hrs").value,
+          otDayHrs: document.getElementById("tc-ot-day-hrs").value,
+          otWeekHrs: document.getElementById("tc-ot-week-hrs").value,
+          otMult: document.getElementById("tc-ot-mult").value,
+          showBlank: document.getElementById("tc-show-blank").checked
+        };
+      }
+
+      window.ioTcAutoSave = function() {
+        const chk = document.getElementById("tc-save-browser");
+        if (!chk || !chk.checked) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
+        } catch (e) {}
+      };
+
+      window.ioTcHandleSaveToggle = function() {
+        const chk = document.getElementById("tc-save-browser");
+        if (chk.checked) {
+          ioTcAutoSave();
+        } else {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+        }
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            document.getElementById("tc-from-0").value = "8:30AM";
+            document.getElementById("tc-to-0").value = "5:00PM";
+            document.getElementById("tc-brk-0").value = "0:30";
+            return;
+          }
+          const data = JSON.parse(raw);
+          document.getElementById("tc-save-browser").checked = true;
+          if (Array.isArray(data.rows)) {
+            for (let i = 0; i < 7; i++) {
+              if (data.rows[i]) {
+                document.getElementById(`tc-from-${i}`).value = data.rows[i].f || "";
+                document.getElementById(`tc-to-${i}`).value = data.rows[i].t || "";
+                document.getElementById(`tc-brk-${i}`).value = data.rows[i].b || "";
+              }
+            }
+          }
+          if (data.round !== undefined) document.getElementById("tc-round").value = data.round;
+          if (data.header !== undefined) document.getElementById("tc-header").value = data.header;
+          if (data.notes !== undefined) document.getElementById("tc-notes").value = data.notes;
+          document.getElementById("tc-inc-pay").checked = !!data.incPay;
+          ioTcTogglePayBox();
+          if (data.baseRate !== undefined) document.getElementById("tc-base-rate").value = data.baseRate;
+          if (data.otMode) {
+            const r = document.querySelector(`input[name="tc-ot-mode"][value="${data.otMode}"]`);
+            if (r) r.checked = true;
+          }
+          if (data.capDayHrs !== undefined) document.getElementById("tc-cap-day-hrs").value = data.capDayHrs;
+          if (data.capWeekHrs !== undefined) document.getElementById("tc-cap-week-hrs").value = data.capWeekHrs;
+          if (data.otDayHrs !== undefined) document.getElementById("tc-ot-day-hrs").value = data.otDayHrs;
+          if (data.otWeekHrs !== undefined) document.getElementById("tc-ot-week-hrs").value = data.otWeekHrs;
+          if (data.otMult !== undefined) document.getElementById("tc-ot-mult").value = data.otMult;
+          if (typeof data.showBlank === "boolean") document.getElementById("tc-show-blank").checked = data.showBlank;
+        } catch (e) {}
+      }
+
+      function parseClockTime(str) {
+        const s = (str || "").trim();
+        if (!s) return null;
+
+        const m = s.match(/^(\d{1,4})(?:[:.](\d{1,2}))?\s*(am|pm|a|p)?$/i);
+        if (!m) return NaN;
+
+        let hPart = m[1];
+        let minPart = m[2];
+        const mer = m[3] ? m[3].toLowerCase() : null;
+
+        let hrs = 0;
+        let mins = 0;
+
+        if (minPart === undefined && hPart.length >= 3) {
+          mins = parseInt(hPart.slice(-2), 10);
+          hrs = parseInt(hPart.slice(0, -2), 10);
+        } else {
+          hrs = parseInt(hPart, 10);
+          mins = minPart !== undefined ? parseInt(minPart, 10) : 0;
+        }
+
+        if (isNaN(hrs) || isNaN(mins) || mins < 0 || mins > 59) return NaN;
+
+        if (mer) {
+          if (hrs < 1 || hrs > 12) return NaN;
+          const isPm = mer.startsWith("p");
+          if (isPm && hrs !== 12) hrs += 12;
+          if (!isPm && hrs === 12) hrs = 0;
+        } else {
+          if (hrs < 0 || hrs > 24) return NaN;
+          if (hrs === 24 && mins > 0) return NaN;
+        }
+
+        return hrs * 60 + mins;
+      }
+
+      function parseBreakMinutes(str) {
+        const s = (str || "").trim();
+        if (!s) return 0;
+
+        if (s.includes(":")) {
+          const parts = s.split(":");
+          if (parts.length !== 2) return NaN;
+          const h = parts[0] === "" ? 0 : parseInt(parts[0], 10);
+          const m = parseInt(parts[1], 10);
+          if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || m > 59) return NaN;
+          return h * 60 + m;
+        }
+
+        if (s.includes(".")) {
+          const decHrs = parseFloat(s);
+          if (isNaN(decHrs) || decHrs < 0) return NaN;
+          return Math.round(decHrs * 60);
+        }
+
+        const num = parseInt(s, 10);
+        if (isNaN(num) || num < 0) return NaN;
+        return num;
+      }
+
+      function roundMinutes(mins, step) {
+        if (!step || step <= 0) return mins;
+        return Math.round(mins / step) * step;
+      }
+
+      function formatDurationLabel(totalMins) {
+        if (totalMins <= 0) return "0";
+        const h = Math.floor(totalMins / 60);
+        const m = Math.round(totalMins % 60);
+        if (m === 0) return `${h}h`;
+        if (h === 0) return `${m}m`;
+        return `${h}h ${m}m`;
+      }
+
+      function formatHoursDecimalOrClean(hoursVal) {
+        if (Math.abs(hoursVal - Math.round(hoursVal)) < 1e-9) {
+          return `${Math.round(hoursVal)}h`;
+        }
+        return `${parseFloat(hoursVal.toFixed(2))}h`;
+      }
+
+      function formatMoney(num) {
+        return "$" + num.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.calcTimeCard = function() {
+        const errEl = document.getElementById("io-err-tc");
+        const resEl = document.getElementById("io-res-tc");
+        const roundStep = parseInt(document.getElementById("tc-round").value, 10) || 0;
+        const showBlank = document.getElementById("tc-show-blank").checked;
+        const incPay = document.getElementById("tc-inc-pay").checked;
+
+        const errs = [];
+        const dayResults = [];
+
+        for (let i = 0; i < 7; i++) {
+          const rawFrom = document.getElementById(`tc-from-${i}`).value.trim();
+          const rawTo = document.getElementById(`tc-to-${i}`).value.trim();
+          const rawBrk = document.getElementById(`tc-brk-${i}`).value.trim();
+
+          if (!rawFrom && !rawTo && !rawBrk) {
+            dayResults.push({ day: dayShorts[i], blank: true, mins: 0, summaryHtml: "" });
+            continue;
+          }
+
+          if (!rawFrom || !rawTo) {
+            errs.push(`Please enter both From and To times for ${dayShorts[i]}`);
+            continue;
+          }
+
+          const startMinsRaw = parseClockTime(rawFrom);
+          const endMinsRaw = parseClockTime(rawTo);
+          const brkMins = parseBreakMinutes(rawBrk);
+
+          if (isNaN(startMinsRaw)) {
+            errs.push(`Invalid start time ("${rawFrom}") for ${dayShorts[i]}`);
+            continue;
+          }
+          if (isNaN(endMinsRaw)) {
+            errs.push(`Invalid end time ("${rawTo}") for ${dayShorts[i]}`);
+            continue;
+          }
+          if (isNaN(brkMins)) {
+            errs.push(`Invalid break deduction ("${rawBrk}") for ${dayShorts[i]}`);
+            continue;
+          }
+
+          const startMins = roundMinutes(startMinsRaw, roundStep);
+          const endMins = roundMinutes(endMinsRaw, roundStep);
+
+          let span = endMins - startMins;
+          if (span < 0) {
+            span += 24 * 60;
+          }
+
+          let netMins = span - brkMins;
+          if (netMins < 0) {
+            errs.push(`Break deduction exceeds worked time on ${dayShorts[i]}`);
+            continue;
+          }
+
+          let sumLines = `${escapeHtml(rawFrom)}-${escapeHtml(rawTo)}`;
+          if (brkMins > 0) {
+            sumLines += `<br>${brkMins} minutes break`;
+          }
+
+          dayResults.push({
+            day: dayShorts[i],
+            blank: false,
+            mins: netMins,
+            summaryHtml: sumLines
+          });
+        }
+
+        if (incPay) {
+          const baseRate = parseFloat(document.getElementById("tc-base-rate").value);
+          if (isNaN(baseRate) || baseRate < 0) {
+            errs.push("Please provide a valid non-negative Base Pay Rate.");
+          }
+        }
+
+        if (errs.length > 0) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.join("<br>");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+
+        const baseRate = incPay ? (parseFloat(document.getElementById("tc-base-rate").value) || 0) : 0;
+        const otMode = incPay ? document.querySelector('input[name="tc-ot-mode"]:checked').value : "ot_week";
+        const otMult = incPay ? (parseFloat(document.getElementById("tc-ot-mult").value) || 0) : 1.5;
+
+        let regHours = 0;
+        let otHours = 0;
+        let totalWeekMins = 0;
+        dayResults.forEach(d => { totalWeekMins += d.mins; });
+        const totalWeekHours = totalWeekMins / 60;
+
+        const dayPaidHours = dayResults.map(d => d.mins / 60);
+
+        if (incPay) {
+          if (otMode === "base_all") {
+            regHours = totalWeekHours;
+            otHours = 0;
+          } else if (otMode === "cap_day") {
+            const maxDay = Math.max(0, parseFloat(document.getElementById("tc-cap-day-hrs").value) || 0);
+            dayResults.forEach((d, idx) => {
+              const capped = Math.min(d.mins / 60, maxDay);
+              dayPaidHours[idx] = capped;
+              regHours += capped;
+            });
+            otHours = 0;
+          } else if (otMode === "cap_week") {
+            const maxWeek = Math.max(0, parseFloat(document.getElementById("tc-cap-week-hrs").value) || 0);
+            let remCap = maxWeek;
+            dayResults.forEach((d, idx) => {
+              const dh = d.mins / 60;
+              const paid = Math.max(0, Math.min(dh, remCap));
+              dayPaidHours[idx] = paid;
+              remCap -= paid;
+              regHours += paid;
+            });
+            otHours = 0;
+          } else if (otMode === "ot_day") {
+            const otAfterDay = Math.max(0, parseFloat(document.getElementById("tc-ot-day-hrs").value) || 0);
+            dayResults.forEach((d, idx) => {
+              const dh = d.mins / 60;
+              if (dh > otAfterDay) {
+                dayPaidHours[idx] = otAfterDay;
+                regHours += otAfterDay;
+                otHours += (dh - otAfterDay);
+              } else {
+                dayPaidHours[idx] = dh;
+                regHours += dh;
+              }
+            });
+          } else {
+            const otAfterWeek = Math.max(0, parseFloat(document.getElementById("tc-ot-week-hrs").value) || 0);
+            let remReg = otAfterWeek;
+            dayResults.forEach((d, idx) => {
+              const dh = d.mins / 60;
+              const regPart = Math.max(0, Math.min(dh, remReg));
+              const otPart = Math.max(0, dh - regPart);
+              dayPaidHours[idx] = regPart;
+              remReg -= regPart;
+              regHours += regPart;
+              otHours += otPart;
+            });
+          }
+        }
+
+        const basePay = regHours * baseRate;
+        const otRate = baseRate * otMult;
+        const otPay = otHours * otRate;
+        const totalPay = basePay + otPay;
+
+        let rowsHtml = "";
+        let visibleIdx = 0;
+
+        dayResults.forEach((item, idx) => {
+          if (item.blank && !showBlank) return;
+
+          const stripeClass = (visibleIdx % 2 === 0) ? "io-rep-odd" : "io-rep-even";
+          visibleIdx++;
+
+          const hrsCell = item.blank ? "0" : formatDurationLabel(item.mins);
+          let basePayCell = "";
+          if (incPay) {
+            const rowAmt = dayPaidHours[idx] * baseRate;
+            if (item.blank || Math.abs(rowAmt) < 1e-9) {
+              basePayCell = `<td>$0</td>`;
+            } else {
+              basePayCell = `<td>${formatHoursDecimalOrClean(dayPaidHours[idx])}&times;$${parseFloat(baseRate.toFixed(4))}=${formatMoney(rowAmt)}</td>`;
+            }
+          }
+
+          rowsHtml += `
+            <tr class="${stripeClass}">
+              <td>${item.day}</td>
+              <td>${item.summaryHtml}</td>
+              <td>${hrsCell}</td>
+              ${basePayCell}
+            </tr>
+          `;
+        });
+
+        const totalHoursLabel = formatDurationLabel(totalWeekMins);
+        const totalBaseColHtml = incPay ? `<td>${formatMoney(basePay)}</td>` : "";
+        const basePayThHtml = incPay ? `<th style="width:32%;">Base Pay</th>` : "";
+        const sumColWidth = incPay ? "32%" : "55%";
+        const hrsColWidth = incPay ? "16%" : "25%";
+
+        let payTableHtml = "";
+        if (incPay) {
+          const otPayFormula = otHours > 0
+            ? `${formatHoursDecimalOrClean(otHours)} &times; $${parseFloat(otRate.toFixed(4))} = ${formatMoney(otPay)}`
+            : "0";
+
+          payTableHtml = `
+            <table class="io-pay-summary-table">
+              <tr>
+                <td class="io-pay-label">Base Pay:</td>
+                <td>${formatMoney(basePay)}</td>
+              </tr>
+              <tr>
+                <td class="io-pay-label">Overtime Pay:</td>
+                <td>${otPayFormula}</td>
+              </tr>
+              <tr>
+                <td class="io-pay-label">Total Pay:</td>
+                <td>${formatMoney(totalPay)}</td>
+              </tr>
+            </table>
+          `;
+        }
+
+        const headerVal = document.getElementById("tc-header").value.trim();
+        const notesVal = document.getElementById("tc-notes").value.trim();
+
+        const headerHtml = headerVal ? `<div class="io-rep-header-text">${escapeHtml(headerVal)}</div>` : "";
+        const notesHtml = notesVal ? `<div class="io-rep-notes-box"><strong>Notes:</strong> ${escapeHtml(notesVal)}</div>` : "";
+
+        const resBody = document.getElementById("io-res-tc-body");
+        resBody.innerHTML = `
+          <div id="io-tc-printable">
+            ${headerHtml}
+            <table class="io-rep-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">Date</th>
+                  <th style="width:${sumColWidth};">Summary</th>
+                  <th style="width:${hrsColWidth};">Hours</th>
+                  ${basePayThHtml}
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr class="io-rep-total-row">
+                  <td></td>
+                  <td style="text-align:right; font-weight:bold;">Total:</td>
+                  <td>${totalHoursLabel}</td>
+                  ${totalBaseColHtml}
+                </tr>
+              </tbody>
+            </table>
+            ${payTableHtml}
+            ${notesHtml}
+            <div class="io-print-brand-foot" style="max-width:470px; margin:6px auto 0 auto; font-size:13px; color:#222222;">
+              By IO Calculators
+            </div>
+          </div>
+          <div class="io-print-wrap">
+            <button type="button" class="io-print-link" onclick="ioTcPrintReport()">Print</button>
+          </div>
+        `;
+
+        resEl.style.display = "block";
+        ioTcAutoSave();
+        scrollToEl(resEl);
+      };
+
+      window.ioTcPrintReport = function() {
+        const printable = document.getElementById("io-tc-printable");
+        if (!printable) return;
+        const win = window.open("", "_blank", "width=650,height=700");
+        if (!win) {
+          window.print();
+          return;
+        }
+        win.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Time Card Report - IO Calculators</title>
+            <style>
+              @page { margin: 18mm; }
+              body { font-family: Arial, Helvetica, sans-serif; color: #000; margin: 0; padding: 12px; }
+              .io-rep-header-text { font-size: 18px; font-weight: bold; text-align: left; margin-bottom: 10px; }
+              table { width: 100%; max-width: 440px; border-collapse: collapse; font-size: 13px; border: 1px solid #999; }
+              th { background: #ffffff; color: #000; font-weight: bold; padding: 5px 6px; text-align: left; border: 1px solid #999; }
+              td { padding: 4px 6px; border: 1px solid #999; vertical-align: top; color: #000; }
+              tr:nth-child(even) td { background: #f7f7f7; }
+              .io-rep-total-row td { background: #fff !important; font-weight: bold; }
+              .io-pay-summary-table { border-top: none; }
+              .io-pay-label { font-weight: bold; width: 38%; }
+              .io-rep-notes-box { max-width: 440px; margin-top: 10px; font-size: 13px; }
+              .io-print-brand-foot { max-width: 440px; margin-top: 5px; font-size: 12px; color: #111; }
+            </style>
+          </head>
+          <body>
+            ${printable.innerHTML}
+            <script>window.onload = function() { window.print(); };<\/script>
+          </body>
+          </html>
+        `);
+        win.document.close();
+      };
+
+      buildWeeklyRows();
+      loadSavedState();
+    })();
+  </script>
+</body>
+</html>
