@@ -116,9 +116,11 @@
     .auth-field { margin-bottom: 12px; }
     .auth-field label { display: block; font-size: 15px; font-weight: 700; color: #111111; margin-bottom: 4px; }
     .auth-field input { width: 100%; height: 38px; padding: 6px 10px; font-size: 15px; border: 1px solid #6f87a1; border-radius: 3px; background: #ffffff; color: #000000; outline: none; }
+    .auth-field input:disabled { background: #e9eef4; color: #6b7280; border-color: #cbd5e1; cursor: not-allowed; }
     .pw-input-wrap { position: relative; display: flex; align-items: center; }
     .pw-input-wrap input { padding-right: 68px; }
     .pw-toggle-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: #e8eef5; color: #003366; border: 1px solid #8ca3bd; border-radius: 3px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pw-toggle-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .pw-strength-box {
       background: #eef2f6; border: 1px solid #c6d0db; border-radius: 4px;
@@ -126,6 +128,7 @@
     }
     .pw-strength-title { font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
     .pw-strength-badge { display: inline-block; font-weight: 800; }
+    .pw-strength-idle { color: #475569; }
     .pw-strength-weak { color: #b91c1c; }
     .pw-strength-normal { color: #b45309; }
     .pw-strength-strong { color: #15803d; }
@@ -136,7 +139,7 @@
     }
     .pw-meter-fill {
       height: 100%; width: 0%; border-radius: 99px;
-      background: #dc2626; transition: width 0.25s ease, background-color 0.25s ease;
+      background: transparent; transition: width 0.25s ease, background-color 0.25s ease;
     }
     .pw-meter-fill.weak { background: #dc2626; }
     .pw-meter-fill.normal { background: #eab308; }
@@ -147,6 +150,7 @@
     .pw-req-item.ok { color: #15803d; font-weight: 700; }
     .pw-req-item.bad { color: #9b1c1c; }
     .pw-match-note { margin-top: 8px; font-size: 13.5px; font-weight: 700; transition: color 0.18s ease; }
+    .pw-match-locked { color: #475569; }
     .pw-match-ok { color: #15803d; }
     .pw-match-bad { color: #9b1c1c; }
 
@@ -277,15 +281,15 @@
             <div class="auth-field">
               <label for="regConfirmPassword">Confirm Password *:</label>
               <div class="pw-input-wrap">
-                <input id="regConfirmPassword" minlength="8" oninput="updatePasswordMeter()" required type="password" placeholder="Re-enter password" />
-                <button class="pw-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)" type="button">Show</button>
+                <input id="regConfirmPassword" minlength="8" oninput="updatePasswordMeter()" required disabled type="password" placeholder="Complete password rules first" />
+                <button class="pw-toggle-btn" id="regConfirmToggleBtn" onclick="togglePasswordVisibility('regConfirmPassword', this)" disabled type="button">Show</button>
               </div>
             </div>
 
             <div class="pw-strength-box">
-              <div class="pw-strength-title" id="pwStrengthLabel">Password Strength: <span class="pw-strength-badge pw-strength-weak">Weak</span> — Must be at least 8 characters with lowercase, uppercase, 0-9, and a symbol.</div>
+              <div class="pw-strength-title" id="pwStrengthLabel">Password Strength: <span class="pw-strength-badge pw-strength-idle">None</span> — Start typing your password (min 8 chars, a-z, A-Z, 0-9, and a symbol).</div>
               <div class="pw-meter-track" aria-hidden="true">
-                <div class="pw-meter-fill weak" id="pwMeterFill" style="width:0%;"></div>
+                <div class="pw-meter-fill" id="pwMeterFill" style="width:0%;"></div>
               </div>
               <div class="pw-req-grid">
                 <div class="pw-req-item bad" id="reqLower">&#215; Lowercase (a-z)</div>
@@ -294,7 +298,7 @@
                 <div class="pw-req-item bad" id="reqSym">&#215; Symbol (!@#$%)</div>
                 <div class="pw-req-item bad" id="reqLen">&#215; At least 8 characters</div>
               </div>
-              <div class="pw-match-note pw-match-bad" id="pwMatchNote">&#215; Confirm password to match</div>
+              <div class="pw-match-note pw-match-locked" id="pwMatchNote">&#128274; Complete all password requirements above to unlock Confirm Password</div>
             </div>
 
             <div class="auth-check-row">
@@ -415,7 +419,7 @@
 
     function togglePasswordVisibility(id, btn) {
       var el = document.getElementById(id);
-      if (!el) return;
+      if (!el || el.disabled) return;
       el.type = el.type === "password" ? "text" : "password";
       btn.textContent = el.type === "password" ? "Show" : "Hide";
     }
@@ -446,10 +450,27 @@
     }
 
     function updatePasswordMeter() {
-      var pw = (document.getElementById("regPassword") || {}).value || "";
-      var cpw = (document.getElementById("regConfirmPassword") || {}).value || "";
+      var pwInput = document.getElementById("regPassword");
+      var cpwInput = document.getElementById("regConfirmPassword");
+      var cpwToggle = document.getElementById("regConfirmToggleBtn");
+      var pw = (pwInput || {}).value || "";
       var c = checkPwCriteria(pw);
+      var allRulesMet = !!(c.lower && c.upper && c.num && c.sym && c.len);
       var score = (c.lower ? 1 : 0) + (c.upper ? 1 : 0) + (c.num ? 1 : 0) + (c.sym ? 1 : 0) + (c.len ? 1 : 0);
+
+      if (cpwInput) {
+        cpwInput.disabled = !allRulesMet;
+        if (!allRulesMet) {
+          cpwInput.value = "";
+          cpwInput.type = "password";
+          cpwInput.placeholder = "Complete password rules first";
+          if (cpwToggle) { cpwToggle.disabled = true; cpwToggle.textContent = "Show"; }
+        } else {
+          cpwInput.placeholder = "Re-enter password";
+          if (cpwToggle) cpwToggle.disabled = false;
+        }
+      }
+      var cpw = (cpwInput || {}).value || "";
 
       function setReq(id, ok, text) {
         var el = document.getElementById(id);
@@ -470,34 +491,38 @@
       if (!c.num) missing.push("a number");
       if (!c.sym) missing.push("a symbol");
 
-      var level = "Weak", levelCls = "weak", pct = (score / 5) * 100;
-      var suggestion = "Must be at least 8 characters with lowercase, uppercase, 0-9, and a symbol.";
-      if (score === 5) {
-        level = "Strong";
-        levelCls = "strong";
-        suggestion = "Strong password! All security rules met.";
-      } else if (score >= 3) {
-        level = "Normal";
-        levelCls = "normal";
-        suggestion = "Add " + missing.join(", ") + " to make it strong.";
-      } else if (pw.length > 0) {
-        suggestion = "Too weak — add " + missing.join(", ") + ".";
-      }
-
       var fill = document.getElementById("pwMeterFill");
-      if (fill) {
-        fill.style.width = (pw.length === 0 ? 0 : Math.max(20, pct)) + "%";
-        fill.className = "pw-meter-fill " + levelCls;
-      }
-
       var lbl = document.getElementById("pwStrengthLabel");
-      if (lbl) {
-        lbl.innerHTML = "Password Strength: <span class='pw-strength-badge pw-strength-" + levelCls + "'>" + level + "</span> — " + suggestion;
+
+      if (pw.length === 0) {
+        if (fill) { fill.style.width = "0%"; fill.className = "pw-meter-fill"; }
+        if (lbl) {
+          lbl.innerHTML = "Password Strength: <span class='pw-strength-badge pw-strength-idle'>None</span> — Start typing your password (min 8 chars, a-z, A-Z, 0-9, and a symbol).";
+        }
+      } else {
+        var level = "Weak", levelCls = "weak", pct = (score / 5) * 100;
+        var suggestion = "Too weak — add " + missing.join(", ") + ".";
+        if (score === 5) {
+          level = "Strong";
+          levelCls = "strong";
+          suggestion = "Strong password! Confirm password is now unlocked.";
+        } else if (score >= 3) {
+          level = "Normal";
+          levelCls = "normal";
+          suggestion = "Add " + missing.join(", ") + " to unlock Confirm Password.";
+        }
+        if (fill) { fill.style.width = Math.max(20, pct) + "%"; fill.className = "pw-meter-fill " + levelCls; }
+        if (lbl) {
+          lbl.innerHTML = "Password Strength: <span class='pw-strength-badge pw-strength-" + levelCls + "'>" + level + "</span> — " + suggestion;
+        }
       }
 
       var matchEl = document.getElementById("pwMatchNote");
       if (matchEl) {
-        if (!cpw) {
+        if (!allRulesMet) {
+          matchEl.className = "pw-match-note pw-match-locked";
+          matchEl.innerHTML = "&#128274; Complete all password requirements above to unlock Confirm Password";
+        } else if (!cpw) {
           matchEl.className = "pw-match-note pw-match-bad";
           matchEl.innerHTML = "&#215; Confirm password to match";
         } else if (pw === cpw) {
