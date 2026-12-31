@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Day of the Week Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Day of the Week Calculator Styles */
+    #io-dow-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    #io-dow-wrapper * {
+      box-sizing: border-box;
+    }
+    #io-dow-wrapper h2 {
+      color: #003366;
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin: 26px 0 10px 0;
+    }
+    #io-dow-wrapper h3 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+    }
+    #io-dow-wrapper p.io-desc {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.55;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-dow-wrapper p.io-art-p {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.7;
+      margin: 0 0 16px 0;
+      text-align: justify;
+    }
+
+    /* Blue Top Instruction Banner */
+    .io-blue-bar {
+      background-color: #336699;
+      color: #ffffff;
+      font-size: 16px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .io-down-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .io-down-tri {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #336699;
+      margin-top: 2px;
+    }
+
+    /* Red Validation Errors */
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 8px 0 10px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Result Box Styling */
+    .io-res-container {
+      display: none;
+      margin-bottom: 16px;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 12px 8px 10px 8px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+      color: #111111;
+    }
+    .io-res-main-line {
+      font-size: 22px;
+      font-weight: normal;
+      color: #111111;
+      line-height: 1.35;
+      margin: 0 0 10px 0;
+    }
+    .io-res-fact {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.48;
+      margin: 0 0 8px 0;
+    }
+    .io-res-cal-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #222222;
+      margin: 16px 0 10px 0;
+    }
+
+    /* Result Month Calendar */
+    .io-res-cal-box {
+      width: 224px;
+      max-width: 100%;
+      border: 1px solid #cccccc;
+      background: #eeeeee;
+      margin-bottom: 8px;
+    }
+    .io-res-cal-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 14px;
+    }
+    .io-res-cal-tbl th {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 5px 0;
+      border: 1px solid #3d6cb3;
+      width: 14.28%;
+    }
+    .io-res-cal-tbl td {
+      padding: 4px 0;
+      color: #222222;
+      background-color: #f3f3f3;
+      border: 1px solid #dcdcdc;
+    }
+    .io-res-cal-tbl td.io-rc-empty {
+      background-color: #eeeeee;
+    }
+    .io-res-cal-tbl td.io-rc-hi {
+      background-color: #ffff00 !important;
+      color: #000000 !important;
+      font-weight: bold;
+    }
+
+    /* Gray Calculator Box */
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 14px 10px 16px 10px;
+      position: relative;
+      scroll-margin-top: 75px;
+    }
+
+    /* Date Input Row */
+    .io-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .io-row-label {
+      font-size: 16px;
+      color: #111111;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .io-select {
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 5px;
+      color: #000000;
+    }
+    .io-year-input {
+      width: 96px;
+      min-width: 66px;
+      flex: 0 1 96px;
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 7px;
+      color: #000000;
+    }
+    .io-cal-trigger {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+    }
+    .io-cal-trigger svg {
+      width: 27px;
+      height: 25px;
+    }
+
+    /* Popup Calendar */
+    .io-cal-popup {
+      display: none;
+      position: absolute;
+      top: 40px;
+      right: 12px;
+      width: 222px;
+      background: #ffffff;
+      border: 1px solid #666666;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      z-index: 9999;
+      padding: 4px;
+      user-select: none;
+    }
+    .io-cal-head {
+      background: #e6e6e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111111;
+      border-bottom: 1px solid #cccccc;
+    }
+    .io-cal-nav {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 0 4px;
+      color: #000000;
+      background: transparent;
+      border: none;
+    }
+    .io-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .io-cal-table th {
+      font-weight: bold;
+      padding: 3px 0;
+      color: #000000;
+    }
+    .io-cal-table td {
+      padding: 3px 0;
+      cursor: pointer;
+      color: #000000;
+    }
+    .io-cal-table td:hover:not(.io-cal-empty) {
+      background-color: #e6eef7;
+    }
+    .io-cal-today {
+      border: 1px solid #b33333;
+      background-color: #f3e6e6;
+      color: #555555 !important;
+      font-weight: bold;
+    }
+    .io-cal-selected {
+      background-color: #666666 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+    .io-cal-empty {
+      cursor: default !important;
+    }
+
+    /* Calculate Button */
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover {
+      background-color: #416a23;
+    }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+
+    /* Related Calculators Box & Buttons */
+    .io-related-wrap {
+      margin: 24px 0;
+    }
+    .io-related-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      padding: 5px 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000000;
+      position: relative;
+      top: 1px;
+    }
+    .io-related-box {
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      padding: 12px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .io-rel-btn {
+      display: inline-block;
+      background-color: #08437b;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 15px;
+      padding: 7px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .io-rel-btn:hover {
+      background-color: #0a569e;
+      color: #ffffff !important;
+    }
+    .io-rel-btn:active,
+    .io-rel-btn.io-rel-pressed {
+      background-color: #c66838 !important;
+      color: #ffffff !important;
+    }
+    .io-rel-btn.io-rel-visited-flash {
+      background-color: #9e9e9e !important;
+      color: #d6d6d6 !important;
+    }
+
+    /* Trivia Lists */
+    .io-trivia-list {
+      margin: 6px 0 18px 0;
+      padding-left: 24px;
+      font-size: 17px;
+      line-height: 1.68;
+      color: #111111;
+    }
+    .io-trivia-list li {
+      margin-bottom: 8px;
+    }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/day-of-the-week-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">day of the week calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Day of the Week Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Find the exact day of the week for any past, present, or future date.</div>
+        </div>
+
+        <div id="io-dow-wrapper">
+          <!-- ==================== INTRO ==================== -->
+          <p class="io-desc">Use the calculator below to find the day of the week of any date. It also gives out a few facts as well as the calendar of the month.</p>
+
+          <!-- ==================== RESULT SECTION ==================== -->
+          <div id="io-res-dow" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-dow-body" class="io-res-body"></div>
+          </div>
+
+          <!-- ==================== BLUE BAR & VALIDATION ==================== -->
+          <div id="io-dow-banner" class="io-blue-bar">
+            <span class="io-down-badge"><span class="io-down-tri"></span></span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div id="io-err-dow" class="io-error-list"></div>
+
+          <!-- ==================== CALCULATOR PANEL ==================== -->
+          <div id="io-panel-dow" class="io-calc-panel">
+            <div class="io-date-row">
+              <span class="io-row-label">Date</span>
+              <select id="dow-month" class="io-select" onchange="syncDowPopup()"></select>
+              <select id="dow-day" class="io-select" onchange="syncDowPopup()"></select>
+              <input type="number" id="dow-year" class="io-year-input" min="1" max="9999" onchange="syncDowPopup()">
+              <button type="button" class="io-cal-trigger" onclick="toggleDowPopup(event)" aria-label="Select Date">
+                <svg width="27" height="25" viewBox="0 0 26 24">
+                  <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                  <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                  <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                  <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                </svg>
+              </button>
+              <div id="io-pop-dow" class="io-cal-popup" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="calcDayOfWeek()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== RELATED CALCULATORS ==================== -->
+          <div class="io-related-wrap">
+            <div class="io-related-tab">Related</div>
+            <div class="io-related-box">
+              <a href="https://www.iocalculators.com/date-calculator.html" class="io-rel-btn" onclick="ioDowRelClick(event, this)">Date Calculator</a>
+              <a href="https://www.iocalculators.com/age-calculator.html" class="io-rel-btn" onclick="ioDowRelClick(event, this)">Age Calculator</a>
+            </div>
+          </div>
+
+          <!-- ==================== SEO OPTIMISED ARTICLE ==================== -->
+          <div id="io-dow-article">
+            <h2>ISO 8601</h2>
+            <p class="io-art-p">
+              The International Organization for Standardization (ISO) maintains ISO 8601, the global standard for representing and exchanging date and time information. While most industrialized nations follow this framework, adoption varies across different regions. Under ISO 8601 rules, determining which weekday corresponds to a given month and year relies on Zeller's congruence, a formula developed by mathematician Christian Zeller, and Monday is designated as the official first day of the week.
+            </p>
+
+            <h2>Gregorian Calendar</h2>
+            <p class="io-art-p">
+              Introduced under Pope Gregory XIII, the Gregorian Calendar aligns civil dates with astronomical cycles: roughly one lunar orbit around Earth for a month and one full revolution of Earth around the Sun for a year. Because the Moon and Sun were easily observed throughout history, early societies depended on them to organize seasons and track dates, gradually refining those observations into the modern Gregorian system used today.
+            </p>
+
+            <h2>Where do Their Names Come From?</h2>
+            <p class="io-art-p">
+              English weekday names trace their roots back to Roman deities—and the celestial bodies named in their honor—during the Hellenistic era between Alexander the Great's death in 323 BC and the rise of the Roman Empire in 31 BC. In the Roman system, Sunday honored Sol (the Sun god), while Saturday was named after Saturnus, the Roman deity associated with wealth and liberation.
+            </p>
+            <p class="io-art-p">
+              The remaining days have slightly less obvious connections: Monday comes from Luna (the Moon), Tuesday from Mars, Wednesday from Mercurius (Mercury), Thursday from Jove (Jupiter), and Friday from Venus. Those Latin naming conventions spread across European languages such as French and German, and similar planetary associations also appear in Asian traditions.
+            </p>
+            <p class="io-art-p">
+              In Japanese, for example, Friday is called "kinsei-yobi," combining "kinsei" (Venus) with "yobi" (day), while Tuesday is "ka-yobi," literally meaning "fire day" after Mars. Likewise, in many Indian languages, Thursday is known as "Guruvara," named for Brihaspati ("Guru"), the preceptor of the gods associated with the planet Jupiter.
+            </p>
+
+            <h2>Trivia About Each Day</h2>
+
+            <h3>Monday</h3>
+            <ul class="io-trivia-list">
+              <li>Historically, statistical data shows the U.S. stock market rises more frequently on Mondays than it falls.</li>
+              <li>Monday is the only weekday whose letters can be rearranged to form a single common English word: <strong>Dynamo</strong>.</li>
+              <li>A 2011 survey reported that people complain for an average of 34 minutes on Mondays, compared with 22 minutes on other days of the week.</li>
+              <li>Studies on weekly weight fluctuations show people tend to weigh the most on Mondays.</li>
+              <li>Because statistical rates peak at the start of the workweek, Monday is sometimes grimly referred to as "suicide day."</li>
+            </ul>
+
+            <h3>Tuesday</h3>
+            <ul class="io-trivia-list">
+              <li>Workplace productivity surveys frequently rank Tuesday as the single most productive day of the workweek.</li>
+              <li>Hiring data indicates that Tuesday is also the most popular day for submitting job applications.</li>
+              <li>One of history's most infamous Tuesdays is Black Tuesday (October 29, 1929), when the U.S. stock market crashed and triggered the Great Depression.</li>
+            </ul>
+
+            <h3>Wednesday</h3>
+            <ul class="io-trivia-list">
+              <li>In the United States, Wednesday is widely nicknamed "Hump Day" because getting past the middle of the workweek feels like cresting a hill on the way toward Friday.</li>
+              <li>While Ash Wednesday is best known as the Christian holy day of prayer and fasting, the name also refers to the devastating 1983 Ash Wednesday bushfires in southeastern Australia, which claimed 75 lives and caused over $300 million in damage.</li>
+            </ul>
+
+            <h3>Thursday</h3>
+            <ul class="io-trivia-list">
+              <li>In Christian observance, Maundy Thursday (or Holy Thursday) falls on the Thursday before Easter and commemorates the Last Supper.</li>
+              <li>Among university students and young professionals, "Thirsty Thursday" is a popular nickname for kicking off weekend socializing a night early.</li>
+            </ul>
+
+            <h3>Friday</h3>
+            <ul class="io-trivia-list">
+              <li>When the 13th of a month lands on a Friday, Western superstition treats it as unlucky, though several other cultures regard Friday the 13th as fortunate.</li>
+              <li>In the United States, Black Friday—the day after Thanksgiving—marks the traditional opening of the holiday shopping season with heavy retail discounts; in 2008, a store worker was tragically trampled to death in New York when crowds surged through the doors.</li>
+              <li>Good Friday, observed on the Friday prior to Easter Sunday, commemorates the crucifixion of Jesus.</li>
+            </ul>
+
+            <h3>Saturday</h3>
+            <ul class="io-trivia-list">
+              <li>In Israel, Saturday (Shabbat) is the official weekly day of rest, when most shops and public transit services close.</li>
+              <li>Both Australia and New Zealand hold their national elections on Saturdays by law.</li>
+              <li>In Sweden, the tradition of "l&ouml;rdagsgodis" means many children eat sweets exclusively on Saturdays.</li>
+              <li>According to old European folklore, Saturdays were the only safe day to hunt vampires because the creatures were believed to remain confined inside their coffins.</li>
+            </ul>
+
+            <h3>Sunday</h3>
+            <ul class="io-trivia-list">
+              <li>In several Middle Eastern countries, Sunday serves as the first day of the standard workweek rather than Monday.</li>
+              <li>Within Christianity, Sunday is observed as a day of worship and rest, often referred to as the Sabbath or the Lord's Day.</li>
+              <li>Across most of the world, banks and financial institutions remain closed on Sundays.</li>
+              <li>Whenever a calendar month starts on a Sunday, that month will always include a Friday the 13th.</li>
+              <li>Super Bowl Sunday—the championship game of the National Football League (NFL)—ranks among the biggest annual sporting events worldwide.</li>
+            </ul>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, accurate online tools for finding weekdays, counting days, calculating ages, and checking dates.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="day-of-the-week-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Day of the Week Calculator Engine
+    (function() {
+      const monthNamesFull = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dayNamesFull = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      const today = new Date();
+      let popupView = {
+        year: today.getFullYear(),
+        month: today.getMonth()
+      };
+
+      function getDaysInMonth(y, m) {
+        return new Date(y, m + 1, 0).getDate();
+      }
+
+      function isLeapYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      function getArticleWord(weekdayName) {
+        return "a";
+      }
+
+      function fillDateDropdowns() {
+        const mSel = document.getElementById("dow-month");
+        const dSel = document.getElementById("dow-day");
+        const yInp = document.getElementById("dow-year");
+
+        mSel.innerHTML = "";
+        monthNamesShort.forEach((m, i) => {
+          const opt = document.createElement("option");
+          opt.value = i;
+          opt.textContent = m;
+          mSel.appendChild(opt);
+        });
+
+        dSel.innerHTML = "";
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          dSel.appendChild(opt);
+        }
+
+        mSel.value = today.getMonth();
+        dSel.value = today.getDate();
+        yInp.value = today.getFullYear();
+      }
+
+      function renderDowPopup() {
+        const pop = document.getElementById("io-pop-dow");
+        const vy = popupView.year;
+        const vm = popupView.month;
+
+        const selM = parseInt(document.getElementById("dow-month").value, 10);
+        const selD = parseInt(document.getElementById("dow-day").value, 10);
+        const selY = parseInt(document.getElementById("dow-year").value, 10);
+
+        const firstDay = new Date(vy, vm, 1).getDay();
+        const totalDays = getDaysInMonth(vy, vm);
+
+        let rows = "<tr>";
+        for (let i = 0; i < firstDay; i++) {
+          rows += '<td class="io-cal-empty"></td>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) rows += "</tr><tr>";
+          const cls = [];
+          if (vy === today.getFullYear() && vm === today.getMonth() && d === today.getDate()) {
+            cls.push("io-cal-today");
+          }
+          if (vy === selY && vm === selM && d === selD) {
+            cls.push("io-cal-selected");
+          }
+          rows += `<td class="${cls.join(" ")}" data-d="${d}">${d}</td>`;
+        }
+        rows += "</tr>";
+
+        pop.innerHTML = `
+          <div class="io-cal-head">
+            <button type="button" class="io-cal-nav" data-dir="-1">&#9664;</button>
+            <span>${monthNamesFull[vm]} ${vy}</span>
+            <button type="button" class="io-cal-nav" data-dir="1">&#9654;</button>
+          </div>
+          <table class="io-cal-table">
+            <thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        pop.querySelectorAll(".io-cal-nav").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dir = parseInt(btn.getAttribute("data-dir"), 10);
+            popupView.month += dir;
+            if (popupView.month < 0) {
+              popupView.month = 11;
+              popupView.year--;
+            } else if (popupView.month > 11) {
+              popupView.month = 0;
+              popupView.year++;
+            }
+            renderDowPopup();
+          });
+        });
+
+        pop.querySelectorAll("td[data-d]").forEach(td => {
+          td.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const picked = parseInt(td.getAttribute("data-d"), 10);
+            document.getElementById("dow-year").value = vy;
+            document.getElementById("dow-month").value = vm;
+            document.getElementById("dow-day").value = picked;
+            pop.style.display = "none";
+          });
+        });
+      }
+
+      window.syncDowPopup = function() {
+        const y = parseInt(document.getElementById("dow-year").value, 10);
+        const m = parseInt(document.getElementById("dow-month").value, 10);
+        if (!isNaN(y) && y > 0) popupView.year = y;
+        if (!isNaN(m)) popupView.month = m;
+        renderDowPopup();
+      };
+
+      window.toggleDowPopup = function(e) {
+        e.stopPropagation();
+        const pop = document.getElementById("io-pop-dow");
+        const isOpen = pop.style.display === "block";
+        if (!isOpen) {
+          syncDowPopup();
+          pop.style.display = "block";
+        } else {
+          pop.style.display = "none";
+        }
+      };
+
+      document.addEventListener("click", () => {
+        const pop = document.getElementById("io-pop-dow");
+        if (pop) pop.style.display = "none";
+      });
+
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      function buildMonthCalendarHtml(year, month, highlightDay) {
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = getDaysInMonth(year, month);
+        let cells = "<tr>";
+        for (let i = 0; i < firstDay; i++) {
+          cells += '<td class="io-rc-empty"></td>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) cells += "</tr><tr>";
+          const hiClass = (d === highlightDay) ? "io-rc-hi" : "";
+          cells += `<td class="${hiClass}">${d}</td>`;
+        }
+        const trailing = (7 - ((firstDay + totalDays) % 7)) % 7;
+        for (let t = 0; t < trailing; t++) {
+          cells += '<td class="io-rc-empty"></td>';
+        }
+        cells += "</tr>";
+
+        return `
+          <div class="io-res-cal-box">
+            <table class="io-res-cal-tbl">
+              <thead>
+                <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+              </thead>
+              <tbody>${cells}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      window.calcDayOfWeek = function() {
+        const m = parseInt(document.getElementById("dow-month").value, 10);
+        const d = parseInt(document.getElementById("dow-day").value, 10);
+        const yRaw = document.getElementById("dow-year").value.trim();
+        const y = parseInt(yRaw, 10);
+
+        const errEl = document.getElementById("io-err-dow");
+        const resEl = document.getElementById("io-res-dow");
+        const bannerEl = document.getElementById("io-dow-banner");
+
+        const errs = [];
+        if (!yRaw || isNaN(y) || y < 1 || y > 9999) {
+          errs.push("Please provide a valid year between 1 and 9999.");
+        } else {
+          const maxD = getDaysInMonth(y, m);
+          if (d > maxD) {
+            errs.push(`There are only ${maxD} days in ${monthNamesFull[m]} ${y}.`);
+          }
+        }
+
+        if (errs.length > 0) {
+          resEl.style.display = "none";
+          bannerEl.style.display = "flex";
+          errEl.innerHTML = errs.join("<br>");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+        bannerEl.style.display = "none";
+
+        // Exact full-year date handling (including years 1-99 without 1900 offset)
+        const targetDt = new Date(y, m, d);
+        targetDt.setFullYear(y);
+
+        const weekdayIdx = targetDt.getDay();
+        const weekdayName = dayNamesFull[weekdayIdx];
+        const totalDaysInYear = isLeapYear(y) ? 366 : 365;
+
+        // Day of year (#1 to #365/366)
+        let dayOfYear = d;
+        for (let prevM = 0; prevM < m; prevM++) {
+          dayOfYear += getDaysInMonth(y, prevM);
+        }
+        const daysLeftInYear = totalDaysInYear - dayOfYear;
+
+        // Nth occurrence of this weekday in the year & total occurrences in the year
+        const nthWeekdayInYear = Math.floor((dayOfYear - 1) / 7) + 1;
+
+        const jan1 = new Date(y, 0, 1);
+        jan1.setFullYear(y);
+        const jan1Dow = jan1.getDay();
+        const firstOccurrenceDayOfYear = 1 + ((weekdayIdx - jan1Dow + 7) % 7);
+        const totalWeekdaysInYear = Math.floor((totalDaysInYear - firstOccurrenceDayOfYear) / 7) + 1;
+        const weekdaysLeftInYear = totalWeekdaysInYear - nthWeekdayInYear;
+
+        const dayWordLeft = daysLeftInYear === 1 ? "day" : "days";
+        const weekdayPlural = `${weekdayName}s`;
+
+        const calHtml = buildMonthCalendarHtml(y, m, d);
+
+        const resBody = document.getElementById("io-res-dow-body");
+        resBody.innerHTML = `
+          <div class="io-res-main-line">
+            ${monthNamesFull[m]} ${d}, ${y} is ${getArticleWord(weekdayName)} ${weekdayName}
+          </div>
+          <div class="io-res-fact">
+            It is the #${dayOfYear} day out of a total of ${totalDaysInYear} days in ${y}. There are ${daysLeftInYear} ${dayWordLeft} left in ${y}.
+          </div>
+          <div class="io-res-fact">
+            It is the #${nthWeekdayInYear} ${weekdayName} out of a total of ${totalWeekdaysInYear} ${weekdayPlural} in ${y}. There are ${weekdaysLeftInYear} ${weekdayPlural} left in ${y}.
+          </div>
+          <div class="io-res-cal-title">Calendar of ${monthNamesFull[m]} ${y}</div>
+          ${calHtml}
+        `;
+
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioDowRelClick = function(e, el) {
+        e.preventDefault();
+        const url = el.getAttribute("href");
+        el.classList.add("io-rel-pressed");
+        setTimeout(() => {
+          el.classList.remove("io-rel-pressed");
+          el.classList.add("io-rel-visited-flash");
+          setTimeout(() => {
+            el.classList.remove("io-rel-visited-flash");
+            window.location.href = url;
+          }, 180);
+        }, 160);
+      };
+
+      // Initialize
+      fillDateDropdowns();
+      renderDowPopup();
+    })();
+  </script>
+</body>
+</html>
