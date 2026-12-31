@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Date Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Date Calculator Styles */
+    #io-date-calc-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      line-height: 1.55;
+    }
+    #io-date-calc-wrapper * {
+      box-sizing: border-box;
+    }
+    #io-date-calc-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 26px 0 8px 0;
+    }
+    #io-date-calc-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0 7px 0;
+    }
+    #io-date-calc-wrapper p.io-desc,
+    #io-date-calc-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-date-calc-wrapper a.io-link {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* Red Validation Errors */
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Result Box Styling */
+    .io-res-container {
+      display: none;
+      margin-bottom: 16px;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 12px 8px;
+      font-size: 17px;
+      color: #000000;
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+    }
+    .io-res-main-line {
+      font-size: 18px;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+    .io-res-sub {
+      font-size: 16px;
+      color: #111111;
+      line-height: 1.6;
+    }
+
+    /* Result Mini Calendar Table */
+    .io-res-calendars {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 14px auto 6px auto;
+    }
+    .io-res-cal-wrap {
+      margin: 0 auto;
+      width: 230px;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      text-align: center;
+    }
+    .io-res-cal-title {
+      background-color: #eeeeee;
+      color: #111111;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 5px 6px;
+      border-bottom: 1px solid #cccccc;
+    }
+    .io-res-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: center;
+    }
+    .io-res-cal-table th {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 5px 2px;
+    }
+    .io-res-cal-table td {
+      padding: 5px 2px;
+      color: #111111;
+    }
+    .io-res-cal-highlight {
+      background-color: #ffff00;
+      font-weight: bold;
+      color: #000000;
+    }
+    .io-res-cal-dots {
+      font-size: 13px;
+      color: #444444;
+      line-height: 1;
+      padding: 2px 0;
+    }
+
+    /* Gray Calculator Box */
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 15px 12px 17px 12px;
+      position: relative;
+      scroll-margin-top: 75px;
+    }
+
+    .io-date-field-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 5px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .io-row-prefix {
+      width: 40px;
+      flex-shrink: 0;
+      font-size: 15px;
+      color: #111111;
+    }
+    .io-select {
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 4px;
+      color: #000000;
+    }
+    .io-year-input {
+      width: 82px;
+      min-width: 60px;
+      flex: 0 1 82px;
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 6px;
+      color: #000000;
+    }
+    .io-cal-trigger {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px;
+      margin-left: 1px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+    }
+    .io-cal-trigger svg {
+      width: 28px;
+      height: 26px;
+    }
+
+    .io-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 10px 0 14px 0;
+      font-size: 15px;
+      color: #111111;
+      cursor: pointer;
+      user-select: none;
+    }
+    .io-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #2c5aa0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Buttons Row */
+    .io-btn-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .io-btn-row-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover {
+      background-color: #416a23;
+    }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-settings-link {
+      color: #004499;
+      font-size: 16px;
+      text-decoration: underline;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    /* Popup Calendar */
+    .io-cal-popup {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      width: 222px;
+      background: #ffffff;
+      border: 1px solid #666666;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      z-index: 9999;
+      padding: 4px;
+      user-select: none;
+    }
+    .io-cal-head {
+      background: #e6e6e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111111;
+      border-bottom: 1px solid #cccccc;
+    }
+    .io-cal-nav {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 0 4px;
+      color: #000000;
+      background: transparent;
+      border: none;
+    }
+    .io-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .io-cal-table th {
+      font-weight: bold;
+      padding: 3px 0;
+      color: #000000;
+    }
+    .io-cal-table td {
+      padding: 3px 0;
+      cursor: pointer;
+      color: #000000;
+    }
+    .io-cal-table td:hover:not(.io-cal-empty) {
+      background-color: #e6eef7;
+    }
+    .io-cal-today {
+      border: 1px solid #b33333;
+      background-color: #f3e6e6;
+      color: #555555 !important;
+      font-weight: bold;
+    }
+    .io-cal-selected {
+      background-color: #666666 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+    .io-cal-empty {
+      cursor: default !important;
+    }
+
+    /* Settings Box */
+    .io-settings-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      padding: 12px 12px 14px 12px;
+      margin-top: 14px;
+      position: relative;
+    }
+    .io-settings-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+    .io-close-x {
+      background: #d93025;
+      color: #ffffff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .io-radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .io-holiday-list {
+      margin: 8px 0 12px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .io-holiday-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .io-holiday-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2c5aa0;
+      cursor: pointer;
+    }
+    .io-custom-hol-title {
+      font-size: 15px;
+      color: #111111;
+      margin: 10px 0 6px 0;
+    }
+    .io-custom-cols {
+      display: grid;
+      grid-template-columns: 1fr 74px 66px;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .io-custom-row {
+      display: grid;
+      grid-template-columns: 1fr 74px 66px;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .io-custom-input {
+      height: 32px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-size: 14px;
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+    }
+    .io-custom-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+    .io-small-link {
+      color: #004499;
+      text-decoration: underline;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    /* Add / Subtract Date Inputs */
+    .io-addsub-grid {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .io-op-select {
+      width: 52px;
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      color: #000000;
+    }
+    .io-unit-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .io-unit-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+    .io-unit-num {
+      width: 92px;
+      height: 34px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background: #ffffff;
+      font-size: 15px;
+      padding: 2px 7px;
+      color: #000000;
+    }
+
+    /* Related Calculators Box & Buttons */
+    .io-related-wrap {
+      margin: 22px 0;
+    }
+    .io-related-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      padding: 5px 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000000;
+      position: relative;
+      top: 1px;
+    }
+    .io-related-box {
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      padding: 12px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .io-rel-btn {
+      display: inline-block;
+      background-color: #08437b;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 15px;
+      padding: 7px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .io-rel-btn:hover {
+      background-color: #0a569e;
+      color: #ffffff !important;
+    }
+    .io-rel-btn:active,
+    .io-rel-btn.io-rel-pressed {
+      background-color: #c66838 !important;
+      color: #ffffff !important;
+    }
+    .io-rel-btn.io-rel-visited-flash {
+      background-color: #9e9e9e !important;
+      color: #d6d6d6 !important;
+    }
+
+    /* SEO Article & Holiday Tables */
+    .io-holiday-table {
+      width: 100%;
+      max-width: 440px;
+      border-collapse: collapse;
+      margin: 10px 0 20px 0;
+      font-size: 15px;
+      border: 1px solid #cccccc;
+    }
+    .io-holiday-table td {
+      padding: 6px 10px;
+      border: 1px solid #dddddd;
+      color: #111111;
+    }
+    .io-holiday-table tr:nth-child(odd) td {
+      background-color: #f5f5f5;
+    }
+    .io-holiday-table tr:nth-child(even) td {
+      background-color: #ffffff;
+    }
+    .io-art-footer-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #dddddd;
+      font-size: 14px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/date-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">date calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Date Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Find years, months, and days between two dates, or add to and subtract from a date with business days and holiday options.</div>
+        </div>
+
+        <div id="io-date-calc-wrapper">
+          <!-- ==================== 1. DAYS BETWEEN TWO DATES ==================== -->
+          <h2>Days Between Two Dates</h2>
+          <p class="io-desc">Find years, months, and days between two dates. Click "Settings" to define holidays.</p>
+
+          <div id="io-err-d1" class="io-error-list"></div>
+
+          <div id="io-res-d1" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-d1-body" class="io-res-body"></div>
+          </div>
+
+          <div id="io-panel-d1" class="io-calc-panel">
+            <div class="io-date-field-row">
+              <span class="io-row-prefix">Start</span>
+              <select id="d1-s-month" class="io-select" onchange="syncDatePopup('d1s')"></select>
+              <select id="d1-s-day" class="io-select" onchange="syncDatePopup('d1s')"></select>
+              <input type="number" id="d1-s-year" class="io-year-input" min="1" max="9999" onchange="syncDatePopup('d1s')">
+              <button type="button" class="io-cal-trigger" onclick="toggleDatePopup(event, 'd1s')" aria-label="Select Start Date">
+                <svg width="28" height="26" viewBox="0 0 26 24">
+                  <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                  <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                  <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                  <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                </svg>
+              </button>
+              <div id="io-pop-d1s" class="io-cal-popup" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <div class="io-date-field-row">
+              <span class="io-row-prefix">End</span>
+              <select id="d1-e-month" class="io-select" onchange="syncDatePopup('d1e')"></select>
+              <select id="d1-e-day" class="io-select" onchange="syncDatePopup('d1e')"></select>
+              <input type="number" id="d1-e-year" class="io-year-input" min="1" max="9999" onchange="syncDatePopup('d1e')">
+              <button type="button" class="io-cal-trigger" onclick="toggleDatePopup(event, 'd1e')" aria-label="Select End Date">
+                <svg width="28" height="26" viewBox="0 0 26 24">
+                  <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                  <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                  <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                  <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                </svg>
+              </button>
+              <div id="io-pop-d1e" class="io-cal-popup" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <label class="io-check-row">
+              <input type="checkbox" id="d1-include-end">
+              <span>include end day (add 1 day)</span>
+            </label>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="calcDaysBetween()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-settings-link" onclick="toggleHolidaySettings()">Settings</button>
+            </div>
+
+            <!-- Holiday Settings Drawer -->
+            <div id="io-holiday-settings" class="io-settings-box" onclick="event.stopPropagation()">
+              <div class="io-settings-head">
+                <span>Holiday Settings</span>
+                <button type="button" class="io-close-x" onclick="toggleHolidaySettings(false)" aria-label="Close Holiday Settings">&times;</button>
+              </div>
+
+              <label class="io-radio-opt">
+                <input type="radio" name="d1-hol-mode" value="no" onchange="toggleHolidayListVisibility()">
+                <span>Do not count holidays</span>
+              </label>
+              <label class="io-radio-opt">
+                <input type="radio" name="d1-hol-mode" value="yes" checked onchange="toggleHolidayListVisibility()">
+                <span>Count holidays</span>
+              </label>
+
+              <div id="io-d1-holiday-body">
+                <div class="io-custom-hol-title">Check or define holidays below</div>
+                <div id="io-d1-holiday-checks" class="io-holiday-list"></div>
+
+                <div class="io-custom-hol-title">If not in the list above, define the holidays:</div>
+                <div class="io-custom-cols">
+                  <div>Holiday Name</div>
+                  <div>Month</div>
+                  <div>Day</div>
+                </div>
+                <div id="io-d1-custom-rows"></div>
+
+                <div class="io-custom-actions">
+                  <button type="button" class="io-small-link" onclick="addCustomHolidayRow('d1')">+ Add more inputs</button>
+                  <button type="button" class="io-small-link" onclick="clearCustomHolidayRows('d1')">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 2. ADD TO OR SUBTRACT FROM A DATE ==================== -->
+          <h2>Add to or Subtract from a Date</h2>
+
+          <div id="io-err-d2" class="io-error-list"></div>
+
+          <div id="io-res-d2" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-d2-body" class="io-res-body"></div>
+          </div>
+
+          <div id="io-panel-d2" class="io-calc-panel">
+            <div class="io-date-field-row">
+              <select id="d2-month" class="io-select" onchange="syncDatePopup('d2')"></select>
+              <select id="d2-day" class="io-select" onchange="syncDatePopup('d2')"></select>
+              <input type="number" id="d2-year" class="io-year-input" min="1" max="9999" onchange="syncDatePopup('d2')">
+              <button type="button" class="io-cal-trigger" onclick="toggleDatePopup(event, 'd2')" aria-label="Select Base Date">
+                <svg width="28" height="26" viewBox="0 0 26 24">
+                  <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                  <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                  <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                  <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                </svg>
+              </button>
+              <div id="io-pop-d2" class="io-cal-popup" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <div class="io-addsub-grid">
+              <select id="d2-op" class="io-op-select" aria-label="Add or Subtract">
+                <option value="add" selected>+</option>
+                <option value="sub">-</option>
+              </select>
+
+              <div id="io-d2-normal-units" class="io-unit-rows">
+                <div class="io-unit-line">
+                  <input type="number" id="d2-years" class="io-unit-num" value="0" step="any">
+                  <span>years</span>
+                </div>
+                <div class="io-unit-line">
+                  <input type="number" id="d2-months" class="io-unit-num" value="0" step="any">
+                  <span>months</span>
+                </div>
+                <div class="io-unit-line">
+                  <input type="number" id="d2-weeks" class="io-unit-num" value="0" step="any">
+                  <span>weeks</span>
+                </div>
+                <div class="io-unit-line">
+                  <input type="number" id="d2-days" class="io-unit-num" value="0" step="any">
+                  <span>days</span>
+                </div>
+              </div>
+
+              <div id="io-d2-biz-unit" class="io-unit-line" style="display:none;">
+                <input type="number" id="d2-biz-days" class="io-unit-num" value="0" step="1">
+                <span>business days</span>
+              </div>
+            </div>
+
+            <label class="io-check-row">
+              <input type="checkbox" id="d2-biz-check" onchange="toggleBusinessDaysMode()">
+              <span>calculate in business days</span>
+            </label>
+
+            <div id="io-biz-settings" class="io-settings-box" onclick="event.stopPropagation()">
+              <div class="io-settings-head">
+                <span>Business Days Settings</span>
+              </div>
+
+              <label class="io-radio-opt">
+                <input type="radio" name="d2-biz-mode" value="weekend_only" onchange="toggleBizHolidayList()">
+                <span>Exclude weekend only</span>
+              </label>
+              <label class="io-radio-opt">
+                <input type="radio" name="d2-biz-mode" value="weekend_holidays" checked onchange="toggleBizHolidayList()">
+                <span>Exclude weekend and holidays below</span>
+              </label>
+
+              <div id="io-d2-holiday-body">
+                <div id="io-d2-holiday-checks" class="io-holiday-list"></div>
+
+                <div class="io-custom-hol-title">If not in the list above, define the holidays:</div>
+                <div class="io-custom-cols">
+                  <div>Holiday Name</div>
+                  <div>Month</div>
+                  <div>Day</div>
+                </div>
+                <div id="io-d2-custom-rows"></div>
+
+                <div class="io-custom-actions">
+                  <button type="button" class="io-small-link" onclick="addCustomHolidayRow('d2')">+ Add more inputs</button>
+                  <button type="button" class="io-small-link" onclick="clearCustomHolidayRows('d2')">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="io-btn-row-center">
+              <button type="button" class="io-btn-calc" onclick="calcAddSubDate()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== RELATED CALCULATORS ==================== -->
+          <div class="io-related-wrap">
+            <div class="io-related-tab">Related</div>
+            <div class="io-related-box">
+              <a href="https://www.iocalculators.com/time-calculator.html" class="io-rel-btn" onclick="ioDateRelClick(event, this)">Time Calculator</a>
+              <a href="https://www.iocalculators.com/age-calculator.html" class="io-rel-btn" onclick="ioDateRelClick(event, this)">Age Calculator</a>
+            </div>
+          </div>
+
+          <!-- ==================== FULL SEO OPTIMISED ARTICLE (2026 & 2027 U.S. HOLIDAYS) ==================== -->
+          <div id="io-date-article">
+            <h2>History of the Gregorian Calendar</h2>
+            <p class="io-art-p">
+              The Gregorian calendar is the most prevalently used calendar system around the world today. A regular year in this calendar contains 365 days, while a leap year adds an extra day—February 29—to keep calendar dates aligned with Earth's solar cycle. April, June, September, and November each have 30 days, February has 28 days in a standard year (29 in a leap year), and the remaining seven months have 31 days.
+            </p>
+            <p class="io-art-p">
+              The Gregorian calendar is a reformed version of the Julian calendar, which itself evolved from earlier Roman timekeeping. Early Roman tradition held an observational lunar calendar based on lunar phases, followed by a 10-month calendar of 304 days that left winter days unorganized and caused seasonal drift. Later Roman calendars referenced lunar cycles and added intercalary adjustments, yet still required ongoing correction to stay aligned with the solar year.
+            </p>
+            <p class="io-art-p">
+              In 46 BC, Julius Caesar reformed the Roman calendar by introducing a solar-based algorithm that no longer depended on observing the new moon. Caesar added days to transition the calendar and established a 365-day year with a leap day every fourth year. Even so, the Julian year ran slightly longer than the mean solar year—drifting by roughly 11 minutes per year relative to equinoxes and solstices. By 1582, this drift created a gap of about 10 days.
+            </p>
+            <p class="io-art-p">
+              Pope Gregory XIII introduced the Gregorian reform in 1582 to fix that drift. The reform skipped 10 calendar days so that the day after October 4, 1582 became October 15, 1582, and refined the leap-year rule so century years not divisible by 400 are not leap years. That adjustment improved accuracy from roughly 1 day of drift in 128 years to about 1 day in 3,030 years relative to the mean solar year. Although adoption took place gradually across countries over centuries, the Gregorian calendar remains the global standard today.
+            </p>
+
+            <h2>Holidays &amp; 2026 / 2027 U.S. Federal Holidays</h2>
+            <p class="io-art-p">
+              A holiday is a day set aside by custom or law when regular routines such as work, school, or government services are suspended or reduced. Meanings and terms also vary by region: in the United States, paid time off taken by choice is typically called "vacation," whereas public, cultural, religious, or national days off are called "holidays," while in the United Kingdom and several other regions, "holiday" is also commonly used for paid leave.
+            </p>
+            <p class="io-art-p">
+              Holidays honor events, figures, or traditions of cultural, civic, or religious importance. While a few holidays such as New Year's Day and Christmas are celebrated broadly around the world, every country has its own holiday schedule, and local observance varies between full closures, partial days, or normal retail and service operations.
+            </p>
+            <p class="io-art-p">
+              <strong>IO Calculators</strong> provides this Date Calculator with U.S. holiday defaults and lets you include or exclude holidays or add custom dates for any region. In the United States, federal holidays are designated by federal law: non-essential federal government offices close and eligible federal employees receive paid time off, whereas private companies choose which holidays to observe and whether employees working on a holiday receive holiday pay.
+            </p>
+            <p class="io-art-p">
+              Some holidays are fixed-date holidays that fall on the same date every year (such as New Year's Day on January 1), while others follow floating weekday rules—such as Martin Luther King Jr. Day on the third Monday of January or Thanksgiving on the fourth Thursday of November—meaning their exact calendar dates shift each year. Below are complete reference tables for U.S. federal holidays in 2026 and 2027.
+            </p>
+
+            <h3>2026 U.S. Federal Holidays</h3>
+            <table class="io-holiday-table">
+              <tbody>
+                <tr><td>New Year's Day</td><td>Jan. 1, 2026</td></tr>
+                <tr><td>Martin Luther King Jr. Day</td><td>Jan. 19, 2026</td></tr>
+                <tr><td>President's Day</td><td>Feb. 16, 2026</td></tr>
+                <tr><td>Memorial Day</td><td>May 25, 2026</td></tr>
+                <tr><td>Juneteenth Day</td><td>Jun. 19, 2026</td></tr>
+                <tr><td>Independence Day</td><td>Jul. 4, 2026</td></tr>
+                <tr><td>Labor Day</td><td>Sep. 7, 2026</td></tr>
+                <tr><td>Columbus Day</td><td>Oct. 12, 2026</td></tr>
+                <tr><td>Veteran's Day</td><td>Nov. 11, 2026</td></tr>
+                <tr><td>Thanksgiving</td><td>Nov. 26, 2026</td></tr>
+                <tr><td>Christmas</td><td>Dec. 25, 2026</td></tr>
+              </tbody>
+            </table>
+
+            <h3>2027 U.S. Federal Holidays</h3>
+            <table class="io-holiday-table">
+              <tbody>
+                <tr><td>New Year's Day</td><td>Jan. 1, 2027</td></tr>
+                <tr><td>Martin Luther King Jr. Day</td><td>Jan. 18, 2027</td></tr>
+                <tr><td>President's Day</td><td>Feb. 15, 2027</td></tr>
+                <tr><td>Memorial Day</td><td>May 31, 2027</td></tr>
+                <tr><td>Juneteenth Day</td><td>Jun. 19, 2027</td></tr>
+                <tr><td>Independence Day</td><td>Jul. 4, 2027</td></tr>
+                <tr><td>Labor Day</td><td>Sep. 6, 2027</td></tr>
+                <tr><td>Columbus Day</td><td>Oct. 11, 2027</td></tr>
+                <tr><td>Veteran's Day</td><td>Nov. 11, 2027</td></tr>
+                <tr><td>Thanksgiving</td><td>Nov. 25, 2027</td></tr>
+                <tr><td>Christmas</td><td>Dec. 25, 2027</td></tr>
+              </tbody>
+            </table>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, accurate online date, time, duration, and age calculators.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="date-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Date Calculator Engine
+    (function() {
+      const monthNamesFull = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dayNamesFull = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      const defaultHolidays = [
+        { id: "newyear", label: "New Year's Day", checked: true },
+        { id: "mlk", label: "M. L. King Day (US)", checked: true },
+        { id: "presidents", label: "President's Day (US)", checked: true },
+        { id: "memorial", label: "Memorial Day (US)", checked: true },
+        { id: "juneteenth", label: "Juneteenth Day (US)", checked: true },
+        { id: "independence", label: "Independence Day (US)", checked: true },
+        { id: "labor", label: "Labor Day (US)", checked: true },
+        { id: "columbus", label: "Columbus Day (US)", checked: true },
+        { id: "veterans", label: "Veteran's Day (US)", checked: true },
+        { id: "thanksgiving", label: "Thanksgiving (US)", checked: true },
+        { id: "blackfriday", label: "Black Friday (US)", checked: false },
+        { id: "xmas_eve", label: "Christmas Eve", checked: false },
+        { id: "christmas", label: "Christmas", checked: true },
+        { id: "ny_eve", label: "New Year's Eve", checked: false }
+      ];
+
+      const today = new Date();
+      let popupView = {
+        d1s: { year: today.getFullYear(), month: today.getMonth() },
+        d1e: { year: today.getFullYear(), month: today.getMonth() },
+        d2:  { year: today.getFullYear(), month: today.getMonth() }
+      };
+
+      function getDaysInMonth(y, m) {
+        return new Date(y, m + 1, 0).getDate();
+      }
+
+      function fillDateInputs(mId, dId, yId, dt) {
+        const mSel = document.getElementById(mId);
+        const dSel = document.getElementById(dId);
+        const yInp = document.getElementById(yId);
+
+        mSel.innerHTML = "";
+        monthNamesShort.forEach((name, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = name;
+          mSel.appendChild(opt);
+        });
+
+        dSel.innerHTML = "";
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          dSel.appendChild(opt);
+        }
+
+        mSel.value = dt.getMonth();
+        dSel.value = dt.getDate();
+        yInp.value = dt.getFullYear();
+      }
+
+      function readDateInputs(mId, dId, yId) {
+        const m = parseInt(document.getElementById(mId).value, 10);
+        const d = parseInt(document.getElementById(dId).value, 10);
+        const y = parseInt(document.getElementById(yId).value, 10);
+        if (isNaN(y) || y < 1) return null;
+        const maxD = getDaysInMonth(y, m);
+        return new Date(y, m, Math.min(d, maxD));
+      }
+
+      const popupMap = {
+        d1s: { popId: "io-pop-d1s", mId: "d1-s-month", dId: "d1-s-day", yId: "d1-s-year" },
+        d1e: { popId: "io-pop-d1e", mId: "d1-e-month", dId: "d1-e-day", yId: "d1-e-year" },
+        d2:  { popId: "io-pop-d2",  mId: "d2-month",   dId: "d2-day",   yId: "d2-year" }
+      };
+
+      function renderDatePopup(key) {
+        const cfg = popupMap[key];
+        const pop = document.getElementById(cfg.popId);
+        const vy = popupView[key].year;
+        const vm = popupView[key].month;
+        const selDt = readDateInputs(cfg.mId, cfg.dId, cfg.yId) || today;
+
+        const firstDay = new Date(vy, vm, 1).getDay();
+        const totalDays = getDaysInMonth(vy, vm);
+
+        let rows = "<tr>";
+        for (let i = 0; i < firstDay; i++) rows += '<td class="io-cal-empty"></td>';
+        for (let d = 1; d <= totalDays; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) rows += "</tr><tr>";
+          const cls = [];
+          if (vy === today.getFullYear() && vm === today.getMonth() && d === today.getDate()) cls.push("io-cal-today");
+          if (vy === selDt.getFullYear() && vm === selDt.getMonth() && d === selDt.getDate()) cls.push("io-cal-selected");
+          rows += `<td class="${cls.join(" ")}" data-d="${d}">${d}</td>`;
+        }
+        rows += "</tr>";
+
+        pop.innerHTML = `
+          <div class="io-cal-head">
+            <button type="button" class="io-cal-nav" data-dir="-1">&#9664;</button>
+            <span>${monthNamesFull[vm]} ${vy}</span>
+            <button type="button" class="io-cal-nav" data-dir="1">&#9654;</button>
+          </div>
+          <table class="io-cal-table">
+            <thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        pop.querySelectorAll(".io-cal-nav").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dir = parseInt(btn.getAttribute("data-dir"), 10);
+            popupView[key].month += dir;
+            if (popupView[key].month < 0) { popupView[key].month = 11; popupView[key].year--; }
+            else if (popupView[key].month > 11) { popupView[key].month = 0; popupView[key].year++; }
+            renderDatePopup(key);
+          });
+        });
+
+        pop.querySelectorAll("td[data-d]").forEach(td => {
+          td.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const picked = parseInt(td.getAttribute("data-d"), 10);
+            document.getElementById(cfg.yId).value = vy;
+            document.getElementById(cfg.mId).value = vm;
+            document.getElementById(cfg.dId).value = picked;
+            pop.style.display = "none";
+          });
+        });
+      }
+
+      window.syncDatePopup = function(key) {
+        const cfg = popupMap[key];
+        const y = parseInt(document.getElementById(cfg.yId).value, 10);
+        const m = parseInt(document.getElementById(cfg.mId).value, 10);
+        if (!isNaN(y) && y > 0) popupView[key].year = y;
+        if (!isNaN(m)) popupView[key].month = m;
+        renderDatePopup(key);
+      };
+
+      window.toggleDatePopup = function(e, key) {
+        e.stopPropagation();
+        const cfg = popupMap[key];
+        const pop = document.getElementById(cfg.popId);
+        const isOpen = pop.style.display === "block";
+        Object.values(popupMap).forEach(item => {
+          document.getElementById(item.popId).style.display = "none";
+        });
+        if (!isOpen) {
+          const dt = readDateInputs(cfg.mId, cfg.dId, cfg.yId) || today;
+          popupView[key].year = dt.getFullYear();
+          popupView[key].month = dt.getMonth();
+          renderDatePopup(key);
+          pop.style.display = "block";
+        }
+      };
+
+      document.addEventListener("click", () => {
+        Object.values(popupMap).forEach(item => {
+          document.getElementById(item.popId).style.display = "none";
+        });
+      });
+
+      function renderHolidayChecks(containerId, prefix) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = "";
+        defaultHolidays.forEach(h => {
+          const lbl = document.createElement("label");
+          lbl.className = "io-holiday-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = prefix + "-hol-" + h.id;
+          cb.checked = h.checked;
+          const span = document.createElement("span");
+          span.textContent = h.label;
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          wrap.appendChild(lbl);
+        });
+      }
+
+      function makeCustomRowHtml() {
+        let mOpts = '<option value="">--</option>';
+        monthNamesShort.forEach((m, i) => { mOpts += `<option value="${i}">${m}</option>`; });
+        let dOpts = '<option value="">--</option>';
+        for (let d = 1; d <= 31; d++) dOpts += `<option value="${d}">${d}</option>`;
+        return `
+          <div class="io-custom-row">
+            <input type="text" class="io-custom-input io-ch-name" placeholder="">
+            <select class="io-custom-input io-ch-month">${mOpts}</select>
+            <select class="io-custom-input io-ch-day">${dOpts}</select>
+          </div>
+        `;
+      }
+
+      function initCustomRows(containerId, count) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = "";
+        for (let i = 0; i < count; i++) {
+          wrap.insertAdjacentHTML("beforeend", makeCustomRowHtml());
+        }
+      }
+
+      window.addCustomHolidayRow = function(prefix) {
+        const wrap = document.getElementById("io-" + prefix + "-custom-rows");
+        wrap.insertAdjacentHTML("beforeend", makeCustomRowHtml());
+      };
+
+      window.clearCustomHolidayRows = function(prefix) {
+        const wrap = document.getElementById("io-" + prefix + "-custom-rows");
+        wrap.querySelectorAll(".io-ch-name").forEach(el => el.value = "");
+        wrap.querySelectorAll(".io-ch-month").forEach(el => el.value = "");
+        wrap.querySelectorAll(".io-ch-day").forEach(el => el.value = "");
+      };
+
+      window.toggleHolidaySettings = function(forceState) {
+        const box = document.getElementById("io-holiday-settings");
+        if (typeof forceState === "boolean") {
+          box.style.display = forceState ? "block" : "none";
+        } else {
+          box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+      };
+
+      window.toggleHolidayListVisibility = function() {
+        const mode = document.querySelector('input[name="d1-hol-mode"]:checked').value;
+        document.getElementById("io-d1-holiday-body").style.display = mode === "yes" ? "block" : "none";
+      };
+
+      window.toggleBusinessDaysMode = function() {
+        const isBiz = document.getElementById("d2-biz-check").checked;
+        document.getElementById("io-d2-normal-units").style.display = isBiz ? "none" : "flex";
+        document.getElementById("io-d2-biz-unit").style.display = isBiz ? "flex" : "none";
+        document.getElementById("io-biz-settings").style.display = isBiz ? "block" : "none";
+      };
+
+      window.toggleBizHolidayList = function() {
+        const mode = document.querySelector('input[name="d2-biz-mode"]:checked').value;
+        document.getElementById("io-d2-holiday-body").style.display = mode === "weekend_holidays" ? "block" : "none";
+      };
+
+      function nthWeekdayOfMonth(year, month, weekday, nth) {
+        const first = new Date(year, month, 1).getDay();
+        const day = 1 + ((weekday - first + 7) % 7) + (nth - 1) * 7;
+        return new Date(year, month, day);
+      }
+
+      function lastWeekdayOfMonth(year, month, weekday) {
+        const lastDay = getDaysInMonth(year, month);
+        const lastWk = new Date(year, month, lastDay).getDay();
+        const day = lastDay - ((lastWk - weekday + 7) % 7);
+        return new Date(year, month, day);
+      }
+
+      function getHolidayDateForYear(id, year) {
+        switch (id) {
+          case "newyear": return new Date(year, 0, 1);
+          case "mlk": return nthWeekdayOfMonth(year, 0, 1, 3);
+          case "presidents": return nthWeekdayOfMonth(year, 1, 1, 3);
+          case "memorial": return lastWeekdayOfMonth(year, 4, 1);
+          case "juneteenth": return new Date(year, 5, 19);
+          case "independence": return new Date(year, 6, 4);
+          case "labor": return nthWeekdayOfMonth(year, 8, 1, 1);
+          case "columbus": return nthWeekdayOfMonth(year, 9, 1, 2);
+          case "veterans": return new Date(year, 10, 11);
+          case "thanksgiving": return nthWeekdayOfMonth(year, 10, 4, 4);
+          case "blackfriday": {
+            const tg = nthWeekdayOfMonth(year, 10, 4, 4);
+            return new Date(year, 10, tg.getDate() + 1);
+          }
+          case "xmas_eve": return new Date(year, 11, 24);
+          case "christmas": return new Date(year, 11, 25);
+          case "ny_eve": return new Date(year, 11, 31);
+          default: return null;
+        }
+      }
+
+      function collectActiveHolidayKeys(prefix, startYear, endYear) {
+        const set = new Set();
+        const minY = Math.min(startYear, endYear) - 1;
+        const maxY = Math.max(startYear, endYear) + 1;
+
+        defaultHolidays.forEach(h => {
+          const cb = document.getElementById(prefix + "-hol-" + h.id);
+          if (cb && cb.checked) {
+            for (let y = minY; y <= maxY; y++) {
+              const dt = getHolidayDateForYear(h.id, y);
+              if (dt) {
+                set.add(`${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`);
+              }
+            }
+          }
+        });
+
+        const rows = document.querySelectorAll("#io-" + prefix + "-custom-rows .io-custom-row");
+        rows.forEach(r => {
+          const mVal = r.querySelector(".io-ch-month").value;
+          const dVal = r.querySelector(".io-ch-day").value;
+          if (mVal !== "" && dVal !== "") {
+            const mNum = parseInt(mVal, 10);
+            const dNum = parseInt(dVal, 10);
+            for (let y = minY; y <= maxY; y++) {
+              set.add(`${y}-${mNum}-${dNum}`);
+            }
+          }
+        });
+
+        return set;
+      }
+
+      function buildResultMiniCalendar(y, m, targetDay) {
+        const firstDay = new Date(y, m, 1).getDay();
+        const totalDays = getDaysInMonth(y, m);
+        let rowsHtml = "<tr>";
+        for (let i = 0; i < firstDay; i++) rowsHtml += "<td></td>";
+        for (let d = 1; d <= totalDays; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) rowsHtml += "</tr><tr>";
+          const cls = d === targetDay ? ' class="io-res-cal-highlight"' : "";
+          rowsHtml += `<td${cls}>${d}</td>`;
+        }
+        const trailing = (firstDay + totalDays) % 7;
+        if (trailing !== 0) {
+          for (let j = trailing; j < 7; j++) rowsHtml += "<td></td>";
+        }
+        rowsHtml += "</tr>";
+
+        return `
+          <div class="io-res-cal-wrap">
+            <div class="io-res-cal-title">${monthNamesFull[m]} ${y}</div>
+            <table class="io-res-cal-table">
+              <thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.calcDaysBetween = function() {
+        const errEl = document.getElementById("io-err-d1");
+        const resBox = document.getElementById("io-res-d1");
+        const resBody = document.getElementById("io-res-d1-body");
+
+        const sDt = readDateInputs("d1-s-month", "d1-s-day", "d1-s-year");
+        const eDt = readDateInputs("d1-e-month", "d1-e-day", "d1-e-year");
+        if (!sDt || !eDt) {
+          errEl.textContent = "Please enter valid start and end dates.";
+          errEl.style.display = "block";
+          return;
+        }
+        errEl.style.display = "none";
+
+        const incEnd = document.getElementById("d1-include-end").checked;
+        let adjEnd = new Date(eDt.getFullYear(), eDt.getMonth(), eDt.getDate() + (incEnd ? 1 : 0));
+
+        let neg = false;
+        let a = new Date(sDt.getFullYear(), sDt.getMonth(), sDt.getDate());
+        let b = new Date(adjEnd.getFullYear(), adjEnd.getMonth(), adjEnd.getDate());
+        if (a > b) {
+          neg = true;
+          const tmp = a; a = b; b = tmp;
+        }
+
+        let years = b.getFullYear() - a.getFullYear();
+        let months = b.getMonth() - a.getMonth();
+        let days = b.getDate() - a.getDate();
+        if (days < 0) {
+          months -= 1;
+          const pm = b.getMonth() === 0 ? 11 : b.getMonth() - 1;
+          const py = b.getMonth() === 0 ? b.getFullYear() - 1 : b.getFullYear();
+          days += getDaysInMonth(py, pm);
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+        const totalDays = Math.floor((utcB - utcA) / 86400000);
+        const weeks = Math.floor(totalDays / 7);
+        const remDays = totalDays % 7;
+
+        const holMode = document.querySelector('input[name="d1-hol-mode"]:checked').value;
+        let holCount = 0;
+        if (holMode === "yes") {
+          const holSet = collectActiveHolidayKeys("d1", a.getFullYear(), b.getFullYear());
+          for (let t = utcA; t < utcB; t += 86400000) {
+            const cur = new Date(t);
+            const key = `${cur.getUTCFullYear()}-${cur.getUTCMonth()}-${cur.getUTCDate()}`;
+            if (holSet.has(key)) holCount++;
+          }
+        }
+
+        const signStr = neg ? "-" : "";
+        let extraLines = "";
+        if (holMode === "yes") {
+          extraLines += `<div>Holidays counted in span: <b>${holCount}</b></div>`;
+        }
+
+        const sameMY = sDt.getFullYear() === eDt.getFullYear() && sDt.getMonth() === eDt.getMonth();
+        let calsHtml = '<div class="io-res-calendars">';
+        if (sameMY) {
+          calsHtml += buildResultMiniCalendar(sDt.getFullYear(), sDt.getMonth(), sDt.getDate());
+        } else {
+          calsHtml += buildResultMiniCalendar(sDt.getFullYear(), sDt.getMonth(), sDt.getDate());
+          calsHtml += '<div class="io-res-cal-dots">...</div>';
+          calsHtml += buildResultMiniCalendar(eDt.getFullYear(), eDt.getMonth(), eDt.getDate());
+        }
+        calsHtml += "</div>";
+
+        resBody.innerHTML = `
+          <div class="io-res-main-line">${signStr}${years} years ${months} months ${days} days</div>
+          <div class="io-res-sub">
+            or ${signStr}${weeks.toLocaleString()} weeks ${remDays} days<br>
+            or ${signStr}${totalDays.toLocaleString()} days
+            ${extraLines}
+          </div>
+          ${calsHtml}
+        `;
+        resBox.style.display = "block";
+        scrollToEl(resBox);
+      };
+
+      window.calcAddSubDate = function() {
+        const errEl = document.getElementById("io-err-d2");
+        const resBox = document.getElementById("io-res-d2");
+        const resBody = document.getElementById("io-res-d2-body");
+
+        const baseDt = readDateInputs("d2-month", "d2-day", "d2-year");
+        if (!baseDt) {
+          errEl.textContent = "Please enter a valid starting date.";
+          errEl.style.display = "block";
+          return;
+        }
+        errEl.style.display = "none";
+
+        const op = document.getElementById("d2-op").value;
+        const dir = op === "add" ? 1 : -1;
+        const isBiz = document.getElementById("d2-biz-check").checked;
+
+        let resultDt;
+        if (!isBiz) {
+          const yrs = (parseFloat(document.getElementById("d2-years").value) || 0) * dir;
+          const mos = (parseFloat(document.getElementById("d2-months").value) || 0) * dir;
+          const wks = (parseFloat(document.getElementById("d2-weeks").value) || 0) * dir;
+          const dys = (parseFloat(document.getElementById("d2-days").value) || 0) * dir;
+
+          let temp = new Date(baseDt.getFullYear() + Math.trunc(yrs), baseDt.getMonth() + Math.trunc(mos), baseDt.getDate());
+          const remYrs = yrs - Math.trunc(yrs);
+          const remMos = mos - Math.trunc(mos);
+          const extraDays = Math.round(remYrs * 365.2425 + remMos * 30.4375 + wks * 7 + dys);
+          temp = new Date(temp.getFullYear(), temp.getMonth(), temp.getDate() + extraDays);
+          resultDt = temp;
+        } else {
+          const bizSteps = parseInt(document.getElementById("d2-biz-days").value, 10) || 0;
+          const bizMode = document.querySelector('input[name="d2-biz-mode"]:checked').value;
+          const holSet = bizMode === "weekend_holidays"
+            ? collectActiveHolidayKeys("d2", baseDt.getFullYear(), baseDt.getFullYear() + Math.ceil(Math.abs(bizSteps) / 180) + 2)
+            : new Set();
+
+          let cur = new Date(baseDt.getFullYear(), baseDt.getMonth(), baseDt.getDate());
+          let remaining = Math.abs(bizSteps);
+          const stepDay = bizSteps >= 0 ? dir : -dir;
+          let guard = 0;
+          while (remaining > 0 && guard < 200000) {
+            cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + stepDay);
+            const wk = cur.getDay();
+            const isWeekend = wk === 0 || wk === 6;
+            const key = `${cur.getFullYear()}-${cur.getMonth()}-${cur.getDate()}`;
+            const isHol = bizMode === "weekend_holidays" && holSet.has(key);
+            if (!isWeekend && !isHol) {
+              remaining--;
+            }
+            guard++;
+          }
+          resultDt = cur;
+        }
+
+        const formatted = `${monthNamesFull[resultDt.getMonth()]} ${resultDt.getDate()}, ${resultDt.getFullYear()} (${dayNamesFull[resultDt.getDay()]})`;
+        resBody.innerHTML = `
+          <div class="io-res-main-line">${formatted}</div>
+          ${buildResultMiniCalendar(resultDt.getFullYear(), resultDt.getMonth(), resultDt.getDate())}
+        `;
+        resBox.style.display = "block";
+        scrollToEl(resBox);
+      };
+
+      window.ioDateRelClick = function(e, el) {
+        e.preventDefault();
+        const url = el.getAttribute("href");
+        el.classList.add("io-rel-pressed");
+        setTimeout(() => {
+          el.classList.remove("io-rel-pressed");
+          el.classList.add("io-rel-visited-flash");
+          setTimeout(() => {
+            el.classList.remove("io-rel-visited-flash");
+            window.location.href = url;
+          }, 180);
+        }, 160);
+      };
+
+      fillDateInputs("d1-s-month", "d1-s-day", "d1-s-year", today);
+      fillDateInputs("d1-e-month", "d1-e-day", "d1-e-year", today);
+      fillDateInputs("d2-month", "d2-day", "d2-year", today);
+
+      renderHolidayChecks("io-d1-holiday-checks", "d1");
+      renderHolidayChecks("io-d2-holiday-checks", "d2");
+      initCustomRows("io-d1-custom-rows", 5);
+      initCustomRows("io-d2-custom-rows", 5);
+    })();
+  </script>
+</body>
+</html>
