@@ -365,13 +365,27 @@
     function readAccountsRegistry() {
       try { var raw = localStorage.getItem(IO_AUTH_STORAGE_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; }
     }
+    function fingerprintPassword(pw) {
+      var str = "io_pw_v1::" + String(pw || "");
+      var h1 = 0x811c9dc5;
+      var h2 = 0x01000193;
+      for (var i = 0; i < str.length; i++) {
+        var ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ ch, 0x85ebca6b);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+    }
     function handleSignInSubmit(e) {
       e.preventDefault();
       var em = normalizeGmail(document.getElementById("loginEmail").value);
       var pw = document.getElementById("loginPassword").value;
       var reg = readAccountsRegistry();
-      if (reg[em] && reg[em].password === pw && reg[em].status === "active") {
-        showAuthFeedback("ok", "Signed in as " + (reg[em].firstName || em) + ".");
+      var acc = reg[em];
+      var pwFp = "fp:" + fingerprintPassword(pw);
+      if (acc && acc.status === "active" && (acc.password === pw || acc.password === pwFp)) {
+        showAuthFeedback("ok", "Signed in as " + (acc.firstName || em) + ".");
         return;
       }
       showAuthFeedback("err", "Invalid Gmail or password.");
