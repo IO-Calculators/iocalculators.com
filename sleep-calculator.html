@@ -52,6 +52,17 @@
       letter-spacing: -0.2px;
     }
 
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
     /* Sleep Calculator Styles */
     #io-sleep-calc-wrapper {
       font-family: Arial, Helvetica, sans-serif;
@@ -157,7 +168,7 @@
   <div class="wrap cat-wrap">
     <div class="cat-page-layout">
       <div class="cat-page-main">
-        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/fitness-and-health-calculator.html">fitness and health</a> / sleep calculator</div>
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / sleep calculator</div>
         <div id="catTopIntroBox">
           <h1 class="cat-page-title" id="catPageTitle">Sleep Calculator</h1>
           <div class="cat-page-sub" id="catPageSub">Find the best bedtime or wake-up time aligned with natural sleep cycles so you can wake up feeling refreshed.</div>
@@ -349,20 +360,37 @@
       "Hours Calculator": "/hours-calculator.html",
       "Sleep Calculator": "/sleep-calculator.html",
       "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
       "Scientific Calculator": "/scientific-calculator.html",
       "Day Counter": "/day-counter-calculator.html",
       "Day Counter Calculator": "/day-counter-calculator.html"
     };
     const FALLBACK_CAT = {
-      id: "cat-health",
-      slug: "health",
-      route: "/fitness-and-health-calculator.html",
-      subSlug: "health",
-      title: "Fitness and Health",
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
       subgroups: [
         {
-          heading: "Popular Health Calculators",
-          items: ["Sleep Calculator", "BMI Calculator", "BMR Calculator", "Calorie Calculator", "Body Fat Calculator"]
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
         }
       ]
     };
@@ -381,11 +409,11 @@
       const box = document.getElementById("sideQuickBox"); if (!box) return;
       const flat = [];
       for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
-      const selfRoute = (catObj && catObj.route) || "/fitness-and-health-calculator.html";
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
       box.innerHTML =
-        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Fitness and Health") + "</div>" +
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
         "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
-        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "health") + " Calculators</a></div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
         "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
     }
 
@@ -450,11 +478,11 @@
       if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
       if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
       if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
-      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-health"));
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
       if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
         rebuildSearchIndex(bundle.catsRaw);
-        const cat = bundle.catsRaw.find(c => c.id === "cat-health" || c.slug === "health");
-        if (cat) renderIndexQuickBox(cat);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
       }
       startLiveClock();
     }
