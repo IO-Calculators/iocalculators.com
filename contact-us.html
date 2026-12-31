@@ -133,43 +133,88 @@
     .contact-form-box { display: grid; gap: 6px; margin-top: 8px; max-width: 560px; }
     .contact-field-label {
       font-size: 19px; font-weight: 700; color: #111111;
-      margin-top: 10px; margin-bottom: 2px; line-height: 1.25;
+      margin-top: 12px; margin-bottom: 4px; line-height: 1.25;
     }
+
+    /* Bold 3D raised texture boxes */
     .contact-form-box input, .contact-form-box textarea {
-      width: 100%; padding: 9px 10px; font-size: 16px; font-family: Arial, Helvetica, sans-serif;
-      border: 1.5px solid #4a5568; border-radius: 3px; background: #ffffff; color: #000000;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); outline: none;
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 85%, #eef2f6 100%);
+      border-top: 2px solid #94a3b8;
+      border-left: 2px solid #64748b;
+      border-right: 2px solid #475569;
+      border-bottom: 4px solid #334155;
+      border-radius: 6px;
+      box-shadow:
+        0 5px 10px rgba(15, 23, 42, 0.16),
+        0 2px 0 rgba(255, 255, 255, 0.95) inset,
+        0 -2px 4px rgba(15, 23, 42, 0.08) inset;
+      outline: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .contact-form-box input:focus, .contact-form-box textarea:focus {
+      transform: translateY(-1px);
+      border-top-color: #3b82f6;
+      border-left-color: #1d4ed8;
+      border-right-color: #1e40af;
+      border-bottom-color: #003366;
+      box-shadow:
+        0 8px 16px rgba(0, 51, 102, 0.22),
+        0 0 0 3px rgba(59, 130, 246, 0.18),
+        0 2px 0 rgba(255, 255, 255, 1) inset;
     }
     .contact-form-box input.invalid-field {
-      border-color: #b91c1c;
-      background: #fef2f2;
+      border-top-color: #ef4444;
+      border-left-color: #dc2626;
+      border-right-color: #b91c1c;
+      border-bottom-color: #7f1d1d;
+      background: linear-gradient(180deg, #fff5f5 0%, #fee2e2 100%);
     }
-    .contact-form-box input { height: 44px; }
-    .contact-form-box textarea { min-height: 220px; resize: vertical; }
-    .contact-field-hint {
-      font-size: 13.5px;
-      color: #475569;
-      margin-top: 1px;
-    }
+    .contact-form-box input { height: 48px; }
+    .contact-form-box textarea { min-height: 224px; resize: vertical; }
+
     .contact-submit-btn {
-      width: 100%; margin-top: 14px; height: 44px;
-      background: #4e7a27; color: #ffffff; border: none;
-      border-radius: 2px; padding: 10px 18px; font-size: 18px; font-weight: 700; cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+      height: 48px;
+      background: linear-gradient(180deg, #659c35 0%, #4e7a27 75%, #3f651f 100%);
+      color: #ffffff;
+      border-top: 2px solid #96c963;
+      border-left: 1px solid #4e7a27;
+      border-right: 1px solid #355619;
+      border-bottom: 4px solid #2a4513;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(42, 69, 19, 0.28), 0 1px 0 rgba(255,255,255,0.35) inset;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .contact-submit-btn:hover { background: #3f651f; }
+    .contact-submit-btn:hover { background: linear-gradient(180deg, #70ab3c 0%, #55852b 75%, #446c22 100%); }
+    .contact-submit-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 0 2px 5px rgba(42, 69, 19, 0.25);
+    }
     .contact-submit-btn:disabled { opacity: 0.75; cursor: default; }
 
     .contact-status {
       display: none;
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 3px;
+      border-radius: 6px;
       border: 1px solid #4e7a27;
       background: #eef6e8;
       color: #1f4d12;
       font-size: 16px;
       font-weight: 700;
       line-height: 1.4;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
     }
     .contact-status.error {
       border-color: #b91c1c;
@@ -293,11 +338,8 @@
               id="contactEmail"
               inputmode="email"
               autocomplete="email"
-              placeholder="name@gmail.com or name@icloud.com"
-              title="Use a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved Google Workspace address."
               required
             />
-            <div class="contact-field-hint">Allowed: @gmail.com, Apple (@icloud.com, @me.com, @mac.com), and approved Google Workspace domains (e.g. iocalculators.com).</div>
 
             <label class="contact-field-label" for="contactMessage">Your message to us:</label>
             <textarea id="contactMessage" required></textarea>
@@ -388,13 +430,6 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
-    var ALLOWED_EMAIL_DOMAINS = [
-      "gmail.com",
-      "icloud.com",
-      "me.com",
-      "mac.com",
-      "iocalculators.com"
-    ];
     var BLOCKED_EMAIL_DOMAINS = [
       "mailinator.com",
       "tempmail.com",
@@ -403,8 +438,26 @@
       "sharklasers.com",
       "throwawaymail.com",
       "yopmail.com",
-      "fakeinbox.com"
+      "fakeinbox.com",
+      "trashmail.com",
+      "getnada.com",
+      "dispostable.com",
+      "maildrop.cc",
+      "example.com",
+      "example.org",
+      "example.net",
+      "test.com",
+      "invalid.com"
     ];
+    var COMMON_DOMAIN_TYPOS = {
+      "gmial.com": "gmail.com",
+      "gamil.com": "gmail.com",
+      "gmai.com": "gmail.com",
+      "gnail.com": "gmail.com",
+      "hotmale.com": "hotmail.com",
+      "yaho.com": "yahoo.com",
+      "icloud.con": "icloud.com"
+    };
 
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
     function getDeviceTimeParts() {
@@ -459,19 +512,34 @@
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
     function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
 
-    function isAllowedEmailAddress(rawEmail) {
+    function checkEmailStatus(rawEmail) {
       var email = String(rawEmail || "").trim().toLowerCase();
-      if (!email) return false;
+      if (!email) return { ok: false, reason: "Please enter a valid email address." };
       var parts = email.split("@");
-      if (parts.length !== 2) return false;
+      if (parts.length !== 2) return { ok: false, reason: "Please enter a valid email address." };
       var local = parts[0];
       var domain = parts[1];
-      if (BLOCKED_EMAIL_DOMAINS.indexOf(domain) !== -1) return false;
-      if (ALLOWED_EMAIL_DOMAINS.indexOf(domain) === -1) return false;
-      var minLocal = domain === "gmail.com" ? 6 : 2;
-      if (local.length < minLocal || local.length > 64) return false;
-      if (local.indexOf("..") !== -1) return false;
-      return /^[a-z0-9](?:[a-z0-9._%+-]*[a-z0-9])?$/.test(local);
+
+      if (local.length < 2 || local.length > 64 || local.indexOf("..") !== -1) {
+        return { ok: false, reason: "Please enter a valid email address." };
+      }
+      if (!/^[a-z0-9](?:[a-z0-9._%+-]*[a-z0-9])?$/.test(local)) {
+        return { ok: false, reason: "Please enter a valid email address." };
+      }
+      if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(domain)) {
+        return { ok: false, reason: "Please enter a valid email domain." };
+      }
+      var tld = domain.split(".").pop();
+      if (!tld || tld.length < 2 || !/^[a-z]+$/.test(tld)) {
+        return { ok: false, reason: "Please enter a valid email domain." };
+      }
+      if (BLOCKED_EMAIL_DOMAINS.indexOf(domain) !== -1) {
+        return { ok: false, reason: "Temporary or fake email addresses are not allowed." };
+      }
+      if (COMMON_DOMAIN_TYPOS[domain]) {
+        return { ok: false, reason: "Did you mean @" + COMMON_DOMAIN_TYPOS[domain] + "?" };
+      }
+      return { ok: true, reason: "" };
     }
 
     function validateEmailInput(showMessage) {
@@ -482,17 +550,17 @@
 
       if (!val) {
         input.classList.remove("invalid-field");
-        input.setCustomValidity("Please enter a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved business address.");
+        input.setCustomValidity("Please enter a valid email address.");
         return false;
       }
 
-      if (!isAllowedEmailAddress(val)) {
-        var msg = "Please enter a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved business address.";
+      var check = checkEmailStatus(val);
+      if (!check.ok) {
         input.classList.add("invalid-field");
-        input.setCustomValidity(msg);
+        input.setCustomValidity(check.reason);
         if (showMessage && st) {
           st.className = "contact-status error show";
-          st.textContent = msg;
+          st.textContent = check.reason;
         }
         return false;
       }
@@ -535,7 +603,7 @@
       if (!nameVal || !msgVal) {
         if (st) {
           st.className = "contact-status error show";
-          st.textContent = "Please fill out your name, approved email address, and message.";
+          st.textContent = "Please fill out your name, email address, and message.";
         }
         return;
       }
