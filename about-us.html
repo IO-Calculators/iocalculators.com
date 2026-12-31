@@ -100,18 +100,25 @@
     .sidebar-ad-slot { width: 100%; min-height: 250px; border: 1px solid #cbd5e1; background: #f8fafc; margin-bottom: 12px; }
 
     .info-tabs-bar {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding-bottom: 14px; margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
       border-bottom: 2px solid #003366;
     }
     .info-tab-btn {
       background: #e8eef5; color: #003366; border: 1px solid #8ca3bd;
-      border-radius: 3px; padding: 9px 14px; font-size: 15px; font-weight: 700;
+      border-radius: 3px; padding: 9px 8px; font-size: 14.5px; font-weight: 700;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-      white-space: nowrap;
+      white-space: nowrap; text-align: center;
     }
     .info-tab-btn:hover { background: #dbe6f2; color: #003366; text-decoration: none; }
     .info-tab-btn.active { background: #5a8d2c; color: #ffffff; border-color: #5a8d2c; text-decoration: none; }
+
+    @media (max-width: 379px) {
+      .info-tab-btn { font-size: 12.5px; padding: 8px 4px; }
+    }
 
     .info-section { padding: 6px 0 22px 0; border-bottom: 1px solid #d5dde6; margin-bottom: 18px; }
     .info-section:last-child { border-bottom: none; margin-bottom: 10px; }
@@ -159,7 +166,8 @@
       .desk-signin-link { display: inline-block; margin-left: auto; }
       .cat-page-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) 340px; gap: 32px; align-items: start; }
       .cat-page-sidebar { width: 340px; margin-top: 0; }
-      .side-cat-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .info-tabs-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .side-cat-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
       .side-cat-cols a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .site-footer { padding: 20px 16px; font-size: 17px; }
       .footer-links-row { flex-wrap: wrap; max-width: none; width: 100%; gap: 4px 12px; }
@@ -188,7 +196,7 @@
     <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
     <a href="/math-calculator.html">Math Calculators</a>
     <a href="/other-calculator.html">Other Calculators</a>
-    <a href="/sitemap.html">All Calculators</a>
+    <a href="https://www.iocalculators.com/sitemap">All Calculators</a>
     <a href="https://www.iocalculators.com/my-account/sign-in.html">Sign In</a>
     <div class="search-wrapper">
       <form class="drawer-search" onsubmit='handleSearchSubmit(event, "drawerSearchInput", "drawerSearchDropdown")'>
@@ -209,8 +217,9 @@
           <a class="info-tab-btn active" href="https://www.iocalculators.com/about-us.html">About Us</a>
           <a class="info-tab-btn" href="https://www.iocalculators.com/privacy-policy.html">Privacy Policy</a>
           <a class="info-tab-btn" href="https://www.iocalculators.com/account-policy.html">Account Policy</a>
-          <a class="info-tab-btn" href="https://www.iocalculators.com/terms.html">Terms of Use</a>
+          <a class="info-tab-btn" href="https://www.iocalculators.com/terms-of-use.html">Terms of Use</a>
           <a class="info-tab-btn" href="https://www.iocalculators.com/contact-us.html">Contact Us</a>
+          <a class="info-tab-btn" href="https://www.iocalculators.com/sitemap">Sitemap</a>
         </div>
 
         <section class="info-section" id="about-us">
@@ -248,7 +257,9 @@
             <a class="active-side-link" href="https://www.iocalculators.com/about-us.html">About Us</a>
             <a href="https://www.iocalculators.com/privacy-policy.html">Privacy Policy</a>
             <a href="https://www.iocalculators.com/account-policy.html">Account Policy</a>
-            <a href="https://www.iocalculators.com/terms.html">Terms of Use</a>
+            <a href="https://www.iocalculators.com/terms-of-use.html">Terms of Use</a>
+            <a href="https://www.iocalculators.com/contact-us.html">Contact Us</a>
+            <a href="https://www.iocalculators.com/sitemap">Sitemap</a>
           </div>
           <div class="side-cat-footer">
             <a href="/financial-calculator.html">Financial</a>
@@ -263,15 +274,15 @@
 
   <footer class="site-footer">
     <div class="footer-links-row">
-      <a href="/about-us.html">about us</a>
+      <a href="https://www.iocalculators.com/about-us.html">about us</a>
       <span class="sep">|</span>
-      <a href="/terms.html">terms of use</a>
+      <a href="https://www.iocalculators.com/terms-of-use.html">terms of use</a>
       <span class="sep">|</span>
-      <a href="/privacy-policy.html">privacy policy</a>
+      <a href="https://www.iocalculators.com/privacy-policy.html">privacy policy</a>
       <span class="sep">|</span>
-      <a href="/account-policy.html">account policy</a>
+      <a href="https://www.iocalculators.com/account-policy.html">account policy</a>
       <span class="sep">|</span>
-      <a href="/sitemap.html">sitemap</a>
+      <a href="https://www.iocalculators.com/sitemap">sitemap</a>
       <span class="sep">|</span>
       <a href="/">iocalculators.com</a>
     </div>
