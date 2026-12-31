@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="IO Calculators offers around 200 free online calculators for finance, fitness, health, math, and everyday utility with no registration required." />
   <title>IO Calculators</title>
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
@@ -193,7 +194,7 @@
     .all-calc-btn-wrap { text-align: center; margin: 24px 0 18px 0; }
     .all-calc-btn { display: inline-block; background: #5a8d2c; color: #ffffff; font-size: 16px; font-weight: bold; padding: 8px 22px; border-radius: 3px; text-decoration: none; }
     .all-calc-btn:hover { background: #487322; color: #ffffff; text-decoration: none; }
-    .info-summary-box { background: #e6e6e6; padding: 14px 16px; font-size: 15px; color: #222222; line-height: 1.5; margin-bottom: 20px; }
+    .info-summary-box { background: #e6e6e6; padding: 14px 16px; font-size: 15px; color: #222222; line-height: 1.55; margin-bottom: 20px; }
 
     .cat-single-view { display: none; padding: 2px 0 0 0; }
     .cat-single-view.active { display: block; }
@@ -465,8 +466,8 @@
       </div>
 
       <div class="info-summary-box">
-        <div>IO Calculators&#39;s sole focus is to provide fast, comprehensive, convenient, free online calculators in a plethora of areas. Currently, we have around 200 calculators to help you &quot;do the math&quot; quickly in areas such as finance, fitness, health, math, and others, and we are still developing more.</div>
-        <div style="margin-top:12px;">We coded and developed each calculator individually and put each one through strict, comprehensive testing. Please inform us if you notice even the slightest error.</div>
+        <p>IO Calculators is built to deliver instant, dependable, and easy-to-use online calculators across finance, fitness, health, mathematics, and daily utilities. With roughly 200 calculators already live—and new tools added regularly—our aim is to be a reliable everyday hub for quick answers. Every calculator is open to everyone at zero cost, with no sign-up or account required to run calculations.</p>
+        <p style="margin-top:12px;">Each tool on this site is engineered independently and reviewed through thorough checks for accuracy, yet formulas and edge cases can evolve—so please let us know right away if you spot any discrepancy or bug. While the majority of our calculators work globally for any visitor, a small set is tailored to specific regions; for instance, the <em>Income Tax Calculator</em> applies specifically to United States residents.</p>
       </div>
     </div>
 
@@ -532,6 +533,14 @@
   </footer>
 
   <script type="text/javascript">
+    (function syncFooterYear() {
+      var yrEl = document.getElementById("autoFooterYear");
+      if (yrEl) {
+        var curYear = new Date().getFullYear();
+        yrEl.textContent = String(curYear > 2020 ? curYear : 2026);
+      }
+    })();
+
     var exprVal = "", lastAns = 0, memVal = 0, mrShowMC = false, angleMode = "deg", calcHistoryList = [], mainJustEvaluated = false;
     var miniExpr = "", miniLastAns = 0, miniMemVal = 0, miniMrShowMC = false, miniCalcHistoryList = [], miniJustEvaluated = false;
     var activeCategoryObj = null, currentPageMode = "home", currentCalcName = "", currentLegalTab = "about", currentAuthTab = "signin";
