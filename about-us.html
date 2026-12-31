@@ -123,17 +123,39 @@
       .info-tab-btn { font-size: 12.5px; padding: 8px 4px; }
     }
 
-    .info-section { padding: 6px 0 22px 0; border-bottom: 1px solid #d5dde6; margin-bottom: 18px; }
-    .info-section:last-child { border-bottom: none; margin-bottom: 10px; }
+    .info-section { padding: 6px 0 22px 0; margin-bottom: 10px; }
     .info-section h2 { font-size: 24px; font-weight: 800; color: #003366; margin-bottom: 12px; line-height: 1.25; }
-    .info-section h3 { font-size: 20px; font-weight: 800; color: #003366; margin: 18px 0 8px 0; line-height: 1.3; }
-    .info-section p { font-size: 17px; color: #111111; line-height: 1.62; margin-bottom: 12px; }
+    .info-section h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #003366;
+      margin: 20px 0 8px 0;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.3;
+    }
+    .info-section p { font-size: 17px; color: #111111; line-height: 1.68; margin-bottom: 12px; }
     .info-section p:last-child { margin-bottom: 0; }
-    .info-section a.inline-bold-link { font-weight: 700; color: #1b4f82; text-decoration: underline; }
-    .info-section a.inline-bold-link:hover { color: #c81e1e; }
     .faq-item { margin-bottom: 14px; }
     .faq-q { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
-    .faq-a { font-size: 17px; color: #111111; line-height: 1.58; }
+    .faq-a { font-size: 17px; color: #111111; line-height: 1.62; }
+
+    .vip-link {
+      font-weight: 700;
+      color: #0f4c81;
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(15, 76, 129, 0.45);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .vip-link:hover {
+      color: #b91c1c;
+      border-bottom-color: #b91c1c;
+      background: rgba(15, 76, 129, 0.06);
+      text-decoration: none;
+      border-radius: 2px;
+    }
 
     .side-search-form { display: flex; align-items: stretch; gap: 6px; position: relative; margin-bottom: 12px; width: 100%; }
     .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
@@ -222,7 +244,7 @@
     <div class="cat-page-layout">
       <div class="cat-page-main">
         <div class="breadcrumb-bar"><a href="/">home</a> / <a href="https://www.iocalculators.com/about-us.html">about</a></div>
-        <h1 class="cat-page-title"><a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a></h1>
+        <h1 class="cat-page-title"><a class="vip-link" href="https://www.iocalculators.com">IO Calculators</a></h1>
 
         <div class="info-tabs-bar">
           <a class="info-tab-btn active" href="https://www.iocalculators.com/about-us.html">About Us</a>
@@ -237,71 +259,56 @@
           <h2>About Us</h2>
 
           <p>
-            <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> is an independent online utility platform built to offer fast, clean, and accessible calculation tools for everyday decision-making. What began as an initial concept in 2020 has grown through continuous engineering and refinement into an active multi-year build heading toward 2027, without relying on legacy migrations or external handoffs.
+            <a class="vip-link" href="https://www.iocalculators.com">IO Calculators</a> is an independent online utility platform built to provide fast, clean, and accessible calculation tools for everyday planning. What began as an initial concept in 2020 has grown through continuous engineering into an active build heading into 2027, without relying on legacy migrations or external handoffs.
           </p>
 
           <p>
-            Our tools are organized across four core categories: <a class="inline-bold-link" href="https://www.iocalculators.com/financial-calculator"><strong>financial</strong></a>, <a class="inline-bold-link" href="https://www.iocalculators.com/fitness-and-health-calculator"><strong>fitness &amp; health</strong></a>, <a class="inline-bold-link" href="https://www.iocalculators.com/math-calculator"><strong>math</strong></a>, and <a class="inline-bold-link" href="https://www.iocalculators.com/other-calculator"><strong>other</strong></a>. Each tool is designed to keep interfaces lightweight, readable on mobile and desktop screens, and focused on practical results.
+            Our tools are grouped across four core sections: <a class="vip-link" href="https://www.iocalculators.com/financial-calculator">financial</a>, <a class="vip-link" href="https://www.iocalculators.com/fitness-and-health-calculator">fitness &amp; health</a>, <a class="vip-link" href="https://www.iocalculators.com/math-calculator">math</a>, and <a class="vip-link" href="https://www.iocalculators.com/other-calculator">other</a>. Each tool is crafted for clear typography, responsive mobile and desktop layouts, and practical output.
           </p>
 
           <p>
-            Most calculators on <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> are implemented in-house using standard mathematical formulas, established academic equations, and carefully structured client-side logic. Where a topic involves competing methodologies or evolving conventions—such as body metrics or planning estimates—we aim to present transparent assumptions rather than a single rigid claim. Novel or entertainment-oriented utilities rely on clearly stated internal models and should never be treated as certified advice.
+            Most calculators on <a class="vip-link" href="https://www.iocalculators.com">IO Calculators</a> are developed in-house using established mathematical formulas, standard textbook equations, and structured client-side logic. Where formulas or conventions vary—such as body-metric estimates or planning models—we aim to state assumptions transparently rather than present a single rigid claim. Entertainment or novelty utilities use clearly noted internal models and are not certified advice.
           </p>
 
           <p>
-            Supporting guides, explanations, and reference notes are written to clarify how inputs interact with outputs. Whenever external public-domain concepts or open standards inform our documentation, we summarize them in our own words and keep attribution clear.
+            Descriptive guides and notes are written to clarify inputs and calculations. Whenever public-domain concepts or open references inform our explanations, we summarize them in our own words with clear context.
           </p>
 
           <p>
-            <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> is independently owned and operated by its sole Owner and CEO, who oversees product direction, interface design, formula testing, and ongoing expansion.
+            <a class="vip-link" href="https://www.iocalculators.com">IO Calculators</a> is owned and operated independently by its sole Owner and CEO, who leads product direction, interface engineering, formula verification, and ongoing expansion.
           </p>
 
           <h3>Frequently Asked Questions</h3>
 
           <div class="faq-item">
-            <div class="faq-q">Q: Can I link to calculators on IO Calculators from my site or article?</div>
-            <div class="faq-a">A: Yes. You are welcome to link directly to any calculator or category page on <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a>, provided you do not frame or misrepresent our pages as your own.</div>
+            <div class="faq-q">Q: Can I link to calculators on IO Calculators from my website?</div>
+            <div class="faq-a">A: Yes. You are welcome to link directly to any page on <a class="vip-link" href="https://www.iocalculators.com">IO Calculators</a>, as long as you do not frame or misrepresent our pages as your own.</div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-q">Q: How can I request support, share an idea, or submit a calculator concept?</div>
-            <div class="faq-a">A: You can reach us anytime through our <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> page for technical support, new feature suggestions, or sharing your own calculator ideas. If your note relates to a specific tool, include the page URL and sample inputs so we can reproduce it accurately.</div>
+            <div class="faq-q">Q: How can I request support, share an idea, or submit a calculator?</div>
+            <div class="faq-a">A: You can contact us anytime through <a class="vip-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> for technical support, feature suggestions, or sharing a calculator you built. Include the tool URL and sample inputs if your message concerns a specific calculator.</div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-q">Q: Do you offer a public developer API?</div>
-            <div class="faq-a">A: A public API is not currently available for general external integration while core calculators and interface modules continue evolving.</div>
+            <div class="faq-q">Q: Do you provide a public API?</div>
+            <div class="faq-a">A: A public developer API is not currently available while core calculators and interface modules continue evolving.</div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-q">Q: How are advertising and sponsorships handled?</div>
-            <div class="faq-a">A: Advertising placements follow standard ad-network guidelines and keep sponsored mentions separate from calculation logic. For general inquiries, use the <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> form.</div>
+            <div class="faq-q">Q: How can I advertise or inquire about placements?</div>
+            <div class="faq-a">A: Standard advertising follows ad-network guidelines and remains separate from calculation logic. For general inquiries, reach out via <a class="vip-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a>.</div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-q">Q: How can I manage or delete my saved account data?</div>
-            <div class="faq-a">A: Account-related preferences and removal requests are governed by our <a class="inline-bold-link" href="https://www.iocalculators.com/account-policy.html">Account Policy</a> and <a class="inline-bold-link" href="https://www.iocalculators.com/privacy-policy.html">Privacy Policy</a>. You can also submit a deletion or verification request via <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a>.</div>
+            <div class="faq-q">Q: How can I request account data removal?</div>
+            <div class="faq-a">A: Review our <a class="vip-link" href="https://www.iocalculators.com/account-policy.html">Account Policy</a> and <a class="vip-link" href="https://www.iocalculators.com/privacy-policy.html">Privacy Policy</a>, or submit a verification and removal request through <a class="vip-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a>.</div>
           </div>
 
           <h3>Contact Us</h3>
           <p>
-            Need help, want to pitch a new tool, or want to share a calculator you built? Reach out via our <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> page. We normally respond within 2 business days.
+            Need support, have a new calculator idea, or want to share your own calculator? Reach out through our <a class="vip-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> page. We normally respond within 2 business days.
           </p>
-        </section>
-
-        <section class="info-section" id="privacy-policy">
-          <h2>Privacy Policy</h2>
-          <p>We respect your privacy and use cookies/local storage only for calculator functionality and optional account saving.</p>
-        </section>
-
-        <section class="info-section" id="account-policy">
-          <h2>Account Policy</h2>
-          <p>Trusted device verification and active account records help protect saved preferences and password reset history.</p>
-        </section>
-
-        <section class="info-section" id="terms-of-use">
-          <h2>Terms of Use</h2>
-          <p>All calculators and estimates are provided for informational purposes without warranty of accuracy.</p>
         </section>
       </div>
 
