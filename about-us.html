@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>About Us - IO Calculators</title>
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
@@ -358,12 +361,25 @@
         el.innerHTML = "";
         el.classList.remove("show");
       });
+      ioLastSecTick = -1;
+      renderHeaderClock24(getDeviceTimeParts());
       window.scrollTo(0, 0);
     }
 
-    window.addEventListener("pageshow", function(event) {
+    window.addEventListener("pageshow", function() {
       resetPageOnRefresh();
-      if (event.persisted) window.location.reload();
+      startLiveClock();
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) {
+        ioLastSecTick = -1;
+        renderHeaderClock24(getDeviceTimeParts());
+        startLiveClock();
+      }
+    });
+    window.addEventListener("focus", function() {
+      ioLastSecTick = -1;
+      renderHeaderClock24(getDeviceTimeParts());
     });
     resetPageOnRefresh();
 
