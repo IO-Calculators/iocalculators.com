@@ -371,7 +371,7 @@
       <a data-cat="cat-math" href="/math-calculator.html">Math</a>
       <a data-cat="cat-other" href="/other-calculator.html">Other</a>
     </nav>
-    <a class="desk-signin-link" href="https://www.iocalculators.com/my-account/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
+    <a class="desk-signin-link" href="/my-account/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
@@ -381,7 +381,7 @@
     <a href="/math-calculator.html">Math Calculators</a>
     <a href="/other-calculator.html">Other Calculators</a>
     <a href="/sitemap.html">All Calculators</a>
-    <a href="https://www.iocalculators.com/my-account/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
+    <a href="/my-account/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
     <div class="search-wrapper">
       <form class="drawer-search" onsubmit='handleSearchSubmit(event, "calcSearchInput", "searchDropdown")'>
         <input autocomplete="off" id="calcSearchInput" oninput='showSearchDropdown("calcSearchInput", "searchDropdown")' placeholder="Search calculators..." type="text" />
@@ -516,15 +516,15 @@
 
   <footer class="site-footer">
     <div class="footer-links-row">
-      <a href="https://www.iocalculators.com/about-us.html" onclick='openLegalPagesHub("about", event)'>about us</a>
+      <a href="/about-us.html" onclick='openLegalPagesHub("about", event)'>about us</a>
       <span class="sep">|</span>
-      <a href="https://www.iocalculators.com/terms-of-use.html" onclick='openLegalPagesHub("terms", event)'>terms of use</a>
+      <a href="/terms-of-use.html" onclick='openLegalPagesHub("terms", event)'>terms of use</a>
       <span class="sep">|</span>
-      <a href="https://www.iocalculators.com/privacy-policy.html" onclick='openLegalPagesHub("privacy", event)'>privacy policy</a>
+      <a href="/privacy-policy.html" onclick='openLegalPagesHub("privacy", event)'>privacy policy</a>
       <span class="sep">|</span>
-      <a href="https://www.iocalculators.com/account-policy.html" onclick='openLegalPagesHub("account", event)'>account policy</a>
+      <a href="/account-policy.html" onclick='openLegalPagesHub("account", event)'>account policy</a>
       <span class="sep">|</span>
-      <a href="https://www.iocalculators.com/sitemap">sitemap</a>
+      <a href="/sitemap.html">sitemap</a>
       <span class="sep">|</span>
       <a href="/" onclick="showHomeView(event)">iocalculators.com</a>
     </div>
@@ -929,7 +929,7 @@
         { heading: "Electronics/Circuits", items: ["Voltage Drop Calculator", "Resistor Calculator", "Ohms Law Calculator", "Electricity Calculator"] },
         { heading: "Entertainment/Anecdotes", items: ["Dice Roller", "Love Calculator"] }
       ]},
-      { id: "cat-site", slug: "site", route: "/calculators-for-your-site", subSlug: "site", title: "Calculators for Your Site", subgroups: [
+      { id: "cat-site", slug: "site", route: "/calculators-for-your-site.html", subSlug: "site", title: "Calculators for Your Site", subgroups: [
         { heading: "Embeddable Calculators", items: ["Mortgage Calculator for Your Site", "Scientific Calculator for Your Site", "Concrete Calculator for Your Site", "Math Calculator for Your Site", "Love Calculator for Your Site"] }
       ]}
     ];
@@ -945,10 +945,22 @@
     function readSavedCalcsStore() { try { var raw = localStorage.getItem(IO_SAVED_CALCS_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; } }
     function getUserSavedCalcs(email) { var s = readSavedCalcsStore(); return Array.isArray(s[normalizeGmail(email)]) ? s[normalizeGmail(email)] : []; }
 
-    function setCleanUrl(cleanPath) {
+    function toRelativePath(pathOrUrl) {
+      var raw = String(pathOrUrl || "/");
       try {
-        if (window.history && window.history.pushState && (window.location.pathname + window.location.search) !== cleanPath) {
-          window.history.pushState({ path: cleanPath }, "", cleanPath);
+        if (raw.indexOf("http://") === 0 || raw.indexOf("https://") === 0) {
+          var u = new URL(raw);
+          return (u.pathname || "/") + (u.search || "") + (u.hash || "");
+        }
+      } catch (e) {}
+      return raw.charAt(0) === "/" ? raw : ("/" + raw);
+    }
+
+    function setCleanUrl(cleanPath) {
+      var rel = toRelativePath(cleanPath);
+      try {
+        if (window.history && window.history.pushState && (window.location.pathname + window.location.search) !== rel) {
+          window.history.pushState({ path: rel }, "", rel);
         }
       } catch (e) {}
     }
@@ -981,9 +993,9 @@
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>Account Options</div>" +
           "<div class='side-cat-cols'>" +
-            "<a href='https://www.iocalculators.com/my-account/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
-            "<a href='https://www.iocalculators.com/my-account/create-account.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
-            "<a href='https://www.iocalculators.com/my-account/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
+            "<a href='/my-account/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
+            "<a href='/my-account/create-account.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
+            "<a href='/my-account/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
           "</div>" +
           buildSingleLineCategoryFooter("") +
         "</div>";
@@ -994,12 +1006,12 @@
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>Information &amp; Policies</div>" +
           "<div class='side-cat-cols'>" +
-            "<a href='https://www.iocalculators.com/about-us.html' onclick='openLegalPagesHub(\"about\", event)' class='" + (activeTab === "about" ? "active-side-link" : "") + "'>About Us</a>" +
-            "<a href='https://www.iocalculators.com/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)' class='" + (activeTab === "privacy" ? "active-side-link" : "") + "'>Privacy Policy</a>" +
-            "<a href='https://www.iocalculators.com/account-policy.html' onclick='openLegalPagesHub(\"account\", event)' class='" + (activeTab === "account" ? "active-side-link" : "") + "'>Account Policy</a>" +
-            "<a href='https://www.iocalculators.com/terms-of-use.html' onclick='openLegalPagesHub(\"terms\", event)' class='" + (activeTab === "terms" ? "active-side-link" : "") + "'>Terms of Use</a>" +
-            "<a href='https://www.iocalculators.com/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)' class='" + (activeTab === "contact" ? "active-side-link" : "") + "'>Contact Us</a>" +
-            "<a href='https://www.iocalculators.com/sitemap'>Sitemap</a>" +
+            "<a href='/about-us.html' onclick='openLegalPagesHub(\"about\", event)' class='" + (activeTab === "about" ? "active-side-link" : "") + "'>About Us</a>" +
+            "<a href='/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)' class='" + (activeTab === "privacy" ? "active-side-link" : "") + "'>Privacy Policy</a>" +
+            "<a href='/account-policy.html' onclick='openLegalPagesHub(\"account\", event)' class='" + (activeTab === "account" ? "active-side-link" : "") + "'>Account Policy</a>" +
+            "<a href='/terms-of-use.html' onclick='openLegalPagesHub(\"terms\", event)' class='" + (activeTab === "terms" ? "active-side-link" : "") + "'>Terms of Use</a>" +
+            "<a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)' class='" + (activeTab === "contact" ? "active-side-link" : "") + "'>Contact Us</a>" +
+            "<a href='/sitemap.html'>Sitemap</a>" +
           "</div>" +
           buildSingleLineCategoryFooter("") +
         "</div>";
@@ -1014,7 +1026,7 @@
         var fullName = shortItems[j], label = fullName.replace(" Calculator", "");
         html += "<a href='" + slugifyName(fullName) + "'>" + label + "</a>";
       }
-      html += "</div><div class='side-cat-more'><a href='https://www.iocalculators.com/sitemap'>More " + found.subSlug + " Calculators</a></div>";
+      html += "</div><div class='side-cat-more'><a href='/sitemap.html'>More " + found.subSlug + " Calculators</a></div>";
       html += buildSingleLineCategoryFooter(activeFooterCatId || "") + "</div>";
       return html;
     }
@@ -1125,11 +1137,11 @@
       }
       html += "</div><ul class='sitemap-pages-list'>" +
         "<li><a href='/' onclick='showHomeView(event)'>Home</a></li>" +
-        "<li><a href='https://www.iocalculators.com/about-us.html' onclick='openLegalPagesHub(\"about\", event)'>About Us</a></li>" +
-        "<li><a href='https://www.iocalculators.com/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)'>Contact Us</a></li>" +
-        "<li><a href='https://www.iocalculators.com/terms-of-use.html' onclick='openLegalPagesHub(\"terms\", event)'>Terms of Use</a></li>" +
-        "<li><a href='https://www.iocalculators.com/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)'>Privacy Policy</a></li>" +
-        "<li><a href='https://www.iocalculators.com/account-policy.html' onclick='openLegalPagesHub(\"account\", event)'>Account Policy</a></li>" +
+        "<li><a href='/about-us.html' onclick='openLegalPagesHub(\"about\", event)'>About Us</a></li>" +
+        "<li><a href='/contact-us.html' onclick='openLegalPagesHub(\"contact\", event)'>Contact Us</a></li>" +
+        "<li><a href='/terms-of-use.html' onclick='openLegalPagesHub(\"terms\", event)'>Terms of Use</a></li>" +
+        "<li><a href='/privacy-policy.html' onclick='openLegalPagesHub(\"privacy\", event)'>Privacy Policy</a></li>" +
+        "<li><a href='/account-policy.html' onclick='openLegalPagesHub(\"account\", event)'>Account Policy</a></li>" +
         "</ul>";
       return html;
     }
@@ -1145,7 +1157,7 @@
       var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
       var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
       homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='https://www.iocalculators.com/sitemap' onclick='refreshCurrentPage(event)'>sitemap</a>";
+      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='/sitemap.html' onclick='refreshCurrentPage(event)'>sitemap</a>";
       document.getElementById("catPageTitle").textContent = "IO Calculators Sitemap";
       if (subEl) subEl.style.display = "none";
       if (miniCalc) miniCalc.style.display = "none";
@@ -1191,19 +1203,19 @@
       currentPageMode = "legal";
       currentLegalTab = sectionKey || "about";
       var routeMap = {
-        about: "https://www.iocalculators.com/about-us.html",
-        privacy: "https://www.iocalculators.com/privacy-policy.html",
-        account: "https://www.iocalculators.com/account-policy.html",
-        terms: "https://www.iocalculators.com/terms-of-use.html",
-        contact: "https://www.iocalculators.com/contact-us.html"
+        about: "/about-us.html",
+        privacy: "/privacy-policy.html",
+        account: "/account-policy.html",
+        terms: "/terms-of-use.html",
+        contact: "/contact-us.html"
       };
       document.body.classList.add("subpage-desk-view");
       highlightHeaderTab("", false);
-      if (!skipPush) setCleanUrl(routeMap[currentLegalTab] || "https://www.iocalculators.com/about-us.html");
+      if (!skipPush) setCleanUrl(routeMap[currentLegalTab] || "/about-us.html");
       var homeDiv = document.getElementById("homeMainContent"), singleDiv = document.getElementById("singleCategoryView");
       var subEl = document.getElementById("catPageSub"), miniCalc = document.getElementById("mathMiniCalc"), crumb = document.getElementById("catBreadcrumbBar");
       homeDiv.style.display = "none";
-      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + (routeMap[currentLegalTab] || "https://www.iocalculators.com/about-us.html") + "' onclick='refreshCurrentPage(event)'>" + currentLegalTab + "</a>";
+      if (crumb) crumb.innerHTML = "<a href='/' onclick='showHomeView(event)'>home</a> / <a href='" + (routeMap[currentLegalTab] || "/about-us.html") + "' onclick='refreshCurrentPage(event)'>" + currentLegalTab + "</a>";
       document.getElementById("catPageTitle").textContent = "IO Calculators";
       if (subEl) subEl.style.display = "none";
       if (miniCalc) miniCalc.style.display = "none";
@@ -1279,7 +1291,7 @@
       closeDrawer();
       currentPageMode = "account";
       currentAuthTab = initialTab || "signin";
-      var route = currentAuthTab === "signup" ? "https://www.iocalculators.com/my-account/create-account.html" : (currentAuthTab === "forgot" ? "https://www.iocalculators.com/my-account/forgot-password.html" : "https://www.iocalculators.com/my-account/sign-in.html");
+      var route = currentAuthTab === "signup" ? "/my-account/create-account.html" : (currentAuthTab === "forgot" ? "/my-account/forgot-password.html" : "/my-account/sign-in.html");
       document.body.classList.add("subpage-desk-view");
       highlightHeaderTab("", true);
       if (!skipPush) setCleanUrl(route);
