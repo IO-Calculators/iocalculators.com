@@ -2,16 +2,18 @@
   const CACHE_KEY = "io_index_sync_v2";
   const CAT_META = {
     financial: { id: "cat-financial", slug: "financial", label: "financial", route: "/financial-calculator.html", title: "Financial Calculators" },
-    fitness:   { id: "cat-health",    slug: "health",    label: "fitness and health", route: "/fitness-and-health-calculator.html", title: "Fitness and Health" },
+    fitness:   { id: "cat-health",    slug: "health",    label: "fitness & health", route: "/fitness-and-health-calculator.html", title: "Fitness and Health" },
     math:      { id: "cat-math",      slug: "math",      label: "math", route: "/math-calculator.html", title: "Math Calculators" },
-    other:     { id: "cat-other",     slug: "other",     label: "other", route: "/other-calculator.html", title: "Other Calculators" }
+    other:     { id: "cat-other",     slug: "other",     label: "other", route: "/other-calculator.html", title: "Other Calculators" },
+    site:      { id: "cat-site",      slug: "site",      label: "calculators for your site", route: "/site-calculators.html", title: "Calculators for Your Site" }
   };
 
   const FALLBACK_LISTS = {
     other: ["Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator", "GPA Calculator", "Grade Calculator", "Height Calculator", "Concrete Calculator", "IP Subnet Calculator", "Bra Size Calculator", "Password Generator", "Dice Roller", "Conversion", "Sleep Calculator"],
     financial: ["Mortgage Calculator", "Loan Calculator", "Compound Interest Calculator", "ROI Calculator"],
     fitness: ["BMI Calculator", "BMR Calculator", "Calorie Calculator", "Body Fat Calculator", "Sleep Calculator"],
-    math: ["Scientific Calculator", "Percentage Calculator", "Fraction Calculator", "Random Number Generator"]
+    math: ["Scientific Calculator", "Percentage Calculator", "Fraction Calculator", "Random Number Generator"],
+    site: ["Mortgage Calculator for Your Site", "Scientific Calculator for Your Site", "Concrete Calculator for Your Site", "Math Calculator for Your Site", "Love Calculator for Your Site"]
   };
 
   let allSearchItems = [];
@@ -25,7 +27,7 @@
     return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
   }
 
-  function injectShellStyles(catKey) {
+  function injectShellStyles() {
     if (document.getElementById("ioShellStyle")) return;
     const style = document.createElement("style");
     style.id = "ioShellStyle";
@@ -52,6 +54,10 @@
     const mount = document.getElementById("ioCalcMount");
     if (!mount) return;
 
+    if (cfg.name && (!document.title || document.title === "IO Calculators")) {
+      document.title = cfg.name + " - IO Calculators";
+    }
+
     const toolHtml = mount.innerHTML;
     mount.innerHTML = `
       <div id="ioHeaderSlot"></div>
@@ -61,7 +67,7 @@
           <div class="cat-page-main">
             <div class="breadcrumb-bar" id="catBreadcrumbBar">
               <a href="/">home</a> /
-              <a href="${meta.route}">${meta.label}</a> /
+              <a href="${meta.route}">${escapeHtml(meta.label)}</a> /
               <a href="/${cfg.slug}.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">${escapeHtml(cfg.name.toLowerCase())}</a>
             </div>
             <div id="catTopIntroBox">
@@ -245,7 +251,7 @@
   window.IOInitCalcPage = function (cfg) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
-    injectShellStyles(cfg.category);
+    injectShellStyles();
     mountLayout(cfg);
   };
 })();
