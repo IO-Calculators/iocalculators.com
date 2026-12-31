@@ -1,21 +1,81 @@
-<div id="io-age-calc-wrap">
-  <style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Age Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Age Calculator Styles */
     #io-age-calc-wrap {
       font-family: Arial, Helvetica, sans-serif;
       color: #000000;
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 6px 0;
       box-sizing: border-box;
       line-height: 1.55;
     }
     #io-age-calc-wrap * {
       box-sizing: border-box;
-    }
-    #io-age-calc-wrap p.io-intro {
-      font-size: 16px;
-      color: #111111;
-      margin: 0 0 14px 0;
     }
 
     /* Result Box */
@@ -39,6 +99,8 @@
       font-size: 17px;
       color: #000000;
       background: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
     }
     #io-age-calc-wrap .io-age-heading {
       font-size: 18px;
@@ -361,103 +423,316 @@
       font-size: 16px;
       color: #111111;
       margin: 0 0 14px 0;
+      text-align: justify;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
     }
   </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
 
-  <p class="io-intro">
-    The Age Calculator can determine the age or interval between two dates. The calculated age will be displayed in years, months, weeks, days, hours, minutes, and seconds.
-  </p>
-
-  <div id="io-res-age" class="io-res-container">
-    <div class="io-res-header">
-      <span>Result</span>
-    </div>
-    <div id="io-res-age-body" class="io-res-body"></div>
-  </div>
-
-  <div class="io-panel-bar">
-    <span class="io-panel-icon">&#9660;</span>
-    <span>Modify values and click Calculate to use</span>
-  </div>
-
-  <div class="io-form-box">
-    <div class="io-form-inner">
-      <div class="io-row">
-        <label class="io-label" for="io-dob-month">Date of Birth</label>
-        <div class="io-date-controls">
-          <select id="io-dob-month" class="io-select io-month" aria-label="Birth Month"></select>
-          <select id="io-dob-day" class="io-select io-day" aria-label="Birth Day"></select>
-          <input type="number" id="io-dob-year" class="io-year-input" min="1" max="9999" aria-label="Birth Year" />
-          <button type="button" class="io-cal-btn" id="io-dob-cal-btn" aria-label="Open Date of Birth Calendar">
-            <svg width="28" height="26" viewBox="0 0 26 24">
-              <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
-              <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
-              <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
-              <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
-              <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
-              <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
-            </svg>
-          </button>
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/age-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">age calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Age Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">The Age Calculator can determine the age or interval between two dates. The calculated age will be displayed in years, months, weeks, days, hours, minutes, and seconds.</div>
         </div>
-        <div class="io-cal-popup" id="io-dob-popup"></div>
-      </div>
 
-      <div class="io-row">
-        <label class="io-label" for="io-target-month">Age at the Date of</label>
-        <div class="io-date-controls">
-          <select id="io-target-month" class="io-select io-month" aria-label="Target Month"></select>
-          <select id="io-target-day" class="io-select io-day" aria-label="Target Day"></select>
-          <input type="number" id="io-target-year" class="io-year-input" min="1" max="9999" aria-label="Target Year" />
-          <button type="button" class="io-cal-btn" id="io-target-cal-btn" aria-label="Open Target Date Calendar">
-            <svg width="28" height="26" viewBox="0 0 26 24">
-              <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
-              <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
-              <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
-              <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
-              <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
-              <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
-              <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
-            </svg>
-          </button>
+        <div id="io-age-calc-wrap">
+          <div id="io-res-age" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-age-body" class="io-res-body"></div>
+          </div>
+
+          <div class="io-panel-bar">
+            <span class="io-panel-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div class="io-form-box">
+            <div class="io-form-inner">
+              <div class="io-row">
+                <label class="io-label" for="io-dob-month">Date of Birth</label>
+                <div class="io-date-controls">
+                  <select id="io-dob-month" class="io-select io-month" aria-label="Birth Month"></select>
+                  <select id="io-dob-day" class="io-select io-day" aria-label="Birth Day"></select>
+                  <input type="number" id="io-dob-year" class="io-year-input" min="1" max="9999" aria-label="Birth Year" />
+                  <button type="button" class="io-cal-btn" id="io-dob-cal-btn" aria-label="Open Date of Birth Calendar">
+                    <svg width="28" height="26" viewBox="0 0 26 24">
+                      <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                      <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                      <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                      <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                      <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                      <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="io-cal-popup" id="io-dob-popup"></div>
+              </div>
+
+              <div class="io-row">
+                <label class="io-label" for="io-target-month">Age at the Date of</label>
+                <div class="io-date-controls">
+                  <select id="io-target-month" class="io-select io-month" aria-label="Target Month"></select>
+                  <select id="io-target-day" class="io-select io-day" aria-label="Target Day"></select>
+                  <input type="number" id="io-target-year" class="io-year-input" min="1" max="9999" aria-label="Target Year" />
+                  <button type="button" class="io-cal-btn" id="io-target-cal-btn" aria-label="Open Target Date Calendar">
+                    <svg width="28" height="26" viewBox="0 0 26 24">
+                      <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                      <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                      <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                      <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                      <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                      <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                      <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="io-cal-popup" id="io-target-popup"></div>
+              </div>
+
+              <div class="io-submit-wrap">
+                <button type="button" class="io-btn-calc" id="io-calculate-btn">
+                  Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+                </button>
+                <div class="io-error-msg" id="io-error-msg"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="io-related-wrap">
+            <div class="io-related-tab">Related</div>
+            <div class="io-related-box">
+              <a href="https://www.iocalculators.com/date-calculator.html" class="io-rel-btn">Date Calculator</a>
+              <a href="https://www.iocalculators.com/time-calculator.html" class="io-rel-btn">Time Calculator</a>
+            </div>
+          </div>
+
+          <div class="io-article">
+            <p>
+              Human age is measured differently across cultures around the world. This tool follows the standard international convention where a person's age advances on their annual birthday. Under this method, an individual who has lived for 3 years and 11 months is still considered 3 years old, and their age becomes 4 once their birthday arrives a month later. Most Western nations follow this standard approach.
+            </p>
+            <p>
+              In several cultural traditions, age is reckoned by either counting or excluding the current year of life. For instance, a person who is twenty years old is in their twenty-first year of living. In one traditional Chinese age system, newborns begin at age 1 at birth, and everyone's age increases together at the Traditional Chinese New Year rather than on individual birthdays. As a result, a baby born a single day before the Traditional Chinese New Year reaches age 2 just two days later, despite having lived only two days.
+            </p>
+            <p>
+              Calculating exact months and days can sometimes appear tricky when the starting date falls at the end of a month. While moving from February 20 to March 20 clearly equals one full month, measuring from February 28, 2022 to March 31, 2022 can be viewed in two ways. Counting February 28 to March 28 as one month leaves 3 extra days, yielding a result of 1 month and 3 days. Alternatively, treating both February 28 and March 31 as month-end dates produces a result of exactly 1 month. Both interpretations make logical sense, and similar cases happen with spans like April 30 to May 31 or May 30 to June 30 because calendar months vary in length. This calculator applies the first method by matching exact day numbers across months.
+            </p>
+          </div>
         </div>
-        <div class="io-cal-popup" id="io-target-popup"></div>
       </div>
 
-      <div class="io-submit-wrap">
-        <button type="button" class="io-btn-calc" id="io-calculate-btn">
-          Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
-        </button>
-        <div class="io-error-msg" id="io-error-msg"></div>
-      </div>
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="age-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
     </div>
   </div>
 
-  <div class="io-related-wrap">
-    <div class="io-related-tab">Related</div>
-    <div class="io-related-box">
-      <a href="https://www.iocalculators.com/date-calculator.html" class="io-rel-btn">Date Calculator</a>
-      <a href="https://www.iocalculators.com/time-calculator.html" class="io-rel-btn">Time Calculator</a>
-    </div>
-  </div>
-
-  <div class="io-article">
-    <p>
-      Human age is measured differently across cultures around the world. This tool follows the standard international convention where a person's age advances on their annual birthday. Under this method, an individual who has lived for 3 years and 11 months is still considered 3 years old, and their age becomes 4 once their birthday arrives a month later. Most Western nations follow this standard approach.
-    </p>
-    <p>
-      In several cultural traditions, age is reckoned by either counting or excluding the current year of life. For instance, a person who is twenty years old is in their twenty-first year of living. In one traditional Chinese age system, newborns begin at age 1 at birth, and everyone's age increases together at the Traditional Chinese New Year rather than on individual birthdays. As a result, a baby born a single day before the Traditional Chinese New Year reaches age 2 just two days later, despite having lived only two days.
-    </p>
-    <p>
-      Calculating exact months and days can sometimes appear tricky when the starting date falls at the end of a month. While moving from February 20 to March 20 clearly equals one full month, measuring from February 28, 2022 to March 31, 2022 can be viewed in two ways. Counting February 28 to March 28 as one month leaves 3 extra days, yielding a result of 1 month and 3 days. Alternatively, treating both February 28 and March 31 as month-end dates produces a result of exactly 1 month. Both interpretations make logical sense, and similar cases happen with spans like April 30 to May 31 or May 30 to June 30 because calendar months vary in length. This calculator applies the first method by matching exact day numbers across months.
-    </p>
-  </div>
+  <div id="ioFooterSlot"></div>
 
   <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Age Calculator Engine
     (function () {
       const monthNamesFull = [
         "January", "February", "March", "April", "May", "June",
@@ -754,4 +1029,5 @@
       });
     })();
   </script>
-</div>
+</body>
+</html>
