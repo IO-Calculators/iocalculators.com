@@ -293,12 +293,11 @@
               id="contactEmail"
               inputmode="email"
               autocomplete="email"
-              placeholder="yourname@gmail.com"
-              pattern="^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{4,62})[A-Za-z0-9]@gmail\.com$"
-              title="Only valid @gmail.com email addresses are allowed (6 to 64 characters before @gmail.com)."
+              placeholder="name@gmail.com or name@icloud.com"
+              title="Use a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved Google Workspace address."
               required
             />
-            <div class="contact-field-hint">Only valid @gmail.com addresses are accepted (Yahoo, Hotmail, and other domains are not allowed).</div>
+            <div class="contact-field-hint">Allowed: @gmail.com, Apple (@icloud.com, @me.com, @mac.com), and approved Google Workspace domains (e.g. iocalculators.com).</div>
 
             <label class="contact-field-label" for="contactMessage">Your message to us:</label>
             <textarea id="contactMessage" required></textarea>
@@ -389,6 +388,23 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    var ALLOWED_EMAIL_DOMAINS = [
+      "gmail.com",
+      "icloud.com",
+      "me.com",
+      "mac.com",
+      "iocalculators.com"
+    ];
+    var BLOCKED_EMAIL_DOMAINS = [
+      "mailinator.com",
+      "tempmail.com",
+      "10minutemail.com",
+      "guerrillamail.com",
+      "sharklasers.com",
+      "throwawaymail.com",
+      "yopmail.com",
+      "fakeinbox.com"
+    ];
 
     function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
     function getDeviceTimeParts() {
@@ -443,17 +459,19 @@
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
     function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
 
-    function isValidGmailAddress(rawEmail) {
+    function isAllowedEmailAddress(rawEmail) {
       var email = String(rawEmail || "").trim().toLowerCase();
       if (!email) return false;
       var parts = email.split("@");
       if (parts.length !== 2) return false;
       var local = parts[0];
       var domain = parts[1];
-      if (domain !== "gmail.com") return false;
-      if (local.length < 6 || local.length > 64) return false;
+      if (BLOCKED_EMAIL_DOMAINS.indexOf(domain) !== -1) return false;
+      if (ALLOWED_EMAIL_DOMAINS.indexOf(domain) === -1) return false;
+      var minLocal = domain === "gmail.com" ? 6 : 2;
+      if (local.length < minLocal || local.length > 64) return false;
       if (local.indexOf("..") !== -1) return false;
-      return /^[a-z0-9](?:[a-z0-9._%+-]*[a-z0-9])$/.test(local);
+      return /^[a-z0-9](?:[a-z0-9._%+-]*[a-z0-9])?$/.test(local);
     }
 
     function validateEmailInput(showMessage) {
@@ -464,12 +482,12 @@
 
       if (!val) {
         input.classList.remove("invalid-field");
-        input.setCustomValidity("Please enter your @gmail.com email address.");
+        input.setCustomValidity("Please enter a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved business address.");
         return false;
       }
 
-      if (!isValidGmailAddress(val)) {
-        var msg = "Please enter a valid @gmail.com email address (Yahoo, Hotmail, and other domains are not allowed).";
+      if (!isAllowedEmailAddress(val)) {
+        var msg = "Please enter a valid @gmail.com, Apple (@icloud.com, @me.com, @mac.com), or approved business address.";
         input.classList.add("invalid-field");
         input.setCustomValidity(msg);
         if (showMessage && st) {
@@ -488,7 +506,7 @@
       return true;
     }
 
-    (function bindGmailValidation() {
+    (function bindEmailValidation() {
       var emailInput = document.getElementById("contactEmail");
       if (!emailInput) return;
       emailInput.addEventListener("input", function() {
@@ -517,7 +535,7 @@
       if (!nameVal || !msgVal) {
         if (st) {
           st.className = "contact-status error show";
-          st.textContent = "Please fill out your name, valid @gmail.com address, and message.";
+          st.textContent = "Please fill out your name, approved email address, and message.";
         }
         return;
       }
