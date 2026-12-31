@@ -129,18 +129,31 @@
     .info-section p { font-size: 17px; color: #111111; line-height: 1.55; margin-bottom: 10px; }
     .info-section p:last-child { margin-bottom: 0; }
 
-    .contact-form-box { display: grid; gap: 10px; margin-top: 12px; max-width: 560px; }
+    /* Screenshot 1 style Contact Us form & Mailing Address */
+    .contact-lead { font-size: 19px; color: #111111; line-height: 1.42; margin-bottom: 18px; max-width: 560px; }
+    .contact-form-box { display: grid; gap: 6px; margin-top: 8px; max-width: 560px; }
+    .contact-field-label {
+      font-size: 19px; font-weight: 700; color: #111111;
+      margin-top: 10px; margin-bottom: 2px; line-height: 1.25;
+    }
     .contact-form-box input, .contact-form-box textarea {
-      width: 100%; padding: 9px 10px; font-size: 15px; font-family: Arial, Helvetica, sans-serif;
-      border: 1px solid #8ca3bd; border-radius: 3px; background: #ffffff; color: #000000;
+      width: 100%; padding: 9px 10px; font-size: 16px; font-family: Arial, Helvetica, sans-serif;
+      border: 1.5px solid #4a5568; border-radius: 3px; background: #ffffff; color: #000000;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); outline: none;
     }
-    .contact-form-box textarea { min-height: 110px; resize: vertical; }
+    .contact-form-box input { height: 44px; }
+    .contact-form-box textarea { min-height: 220px; resize: vertical; }
     .contact-submit-btn {
-      width: fit-content; background: #003366; color: #ffffff; border: none;
-      border-radius: 3px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
+      width: 100%; margin-top: 14px; height: 44px;
+      background: #4e7a27; color: #ffffff; border: none;
+      border-radius: 2px; padding: 10px 18px; font-size: 18px; font-weight: 700; cursor: pointer;
     }
-    .contact-submit-btn:hover { background: #1b4f82; }
-    .contact-status { font-size: 15px; font-weight: 700; color: #2b7a1f; min-height: 20px; }
+    .contact-submit-btn:hover { background: #3f651f; }
+    .contact-status { font-size: 15px; font-weight: 700; color: #2b7a1f; min-height: 20px; margin-top: 6px; }
+
+    .mailing-address-block { margin-top: 34px; max-width: 560px; }
+    .mailing-address-title { font-size: 21px; font-weight: 700; color: #111111; margin-bottom: 14px; line-height: 1.25; }
+    .mailing-address-lines { font-size: 19px; font-weight: 400; color: #111111; line-height: 1.38; }
 
     .side-search-form { display: flex; align-items: stretch; gap: 6px; position: relative; margin-bottom: 12px; width: 100%; }
     .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
@@ -242,14 +255,30 @@
 
         <section class="info-section" id="contact-us">
           <h2>Contact Us</h2>
-          <p>Have feedback, a bug report, or a calculator request for IO Calculators? Send a message below or email <a href="mailto:support@iocalculators.com">support@iocalculators.com</a>.</p>
+          <p class="contact-lead">We can be reached via the following form. Normally, we will respond within 2 business days.</p>
           <form class="contact-form-box" id="contactForm" onsubmit="handleContactSubmit(event)">
-            <input type="text" id="contactName" placeholder="Your name" required />
-            <input type="email" id="contactEmail" placeholder="Your email" required />
-            <textarea id="contactMessage" placeholder="Write your message..." required></textarea>
-            <button type="submit" class="contact-submit-btn">Send Message</button>
+            <label class="contact-field-label" for="contactName">Your name:</label>
+            <input type="text" id="contactName" required />
+
+            <label class="contact-field-label" for="contactEmail">Your email:</label>
+            <input type="email" id="contactEmail" required />
+
+            <label class="contact-field-label" for="contactMessage">Your message to us:</label>
+            <textarea id="contactMessage" required></textarea>
+
+            <button type="submit" class="contact-submit-btn">Send</button>
             <div class="contact-status" id="contactStatus" aria-live="polite"></div>
           </form>
+
+          <div class="mailing-address-block">
+            <div class="mailing-address-title">Mailing Address:</div>
+            <div class="mailing-address-lines">
+              IO Calculators<br />
+              MA. Jinnah Road<br />
+              QUETTA, GPO-87300<br />
+              ISLAMIC REPUBLIC
+            </div>
+          </div>
         </section>
 
         <section class="info-section" id="about-us">
