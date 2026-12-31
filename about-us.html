@@ -125,8 +125,15 @@
 
     .info-section { padding: 6px 0 22px 0; border-bottom: 1px solid #d5dde6; margin-bottom: 18px; }
     .info-section:last-child { border-bottom: none; margin-bottom: 10px; }
-    .info-section h2 { font-size: 24px; font-weight: 800; color: #003366; margin-bottom: 10px; line-height: 1.25; }
-    .info-section p { font-size: 17px; color: #111111; line-height: 1.55; }
+    .info-section h2 { font-size: 24px; font-weight: 800; color: #003366; margin-bottom: 12px; line-height: 1.25; }
+    .info-section h3 { font-size: 20px; font-weight: 800; color: #003366; margin: 18px 0 8px 0; line-height: 1.3; }
+    .info-section p { font-size: 17px; color: #111111; line-height: 1.62; margin-bottom: 12px; }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section a.inline-bold-link { font-weight: 700; color: #1b4f82; text-decoration: underline; }
+    .info-section a.inline-bold-link:hover { color: #c81e1e; }
+    .faq-item { margin-bottom: 14px; }
+    .faq-q { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .faq-a { font-size: 17px; color: #111111; line-height: 1.58; }
 
     .side-search-form { display: flex; align-items: stretch; gap: 6px; position: relative; margin-bottom: 12px; width: 100%; }
     .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
@@ -215,7 +222,7 @@
     <div class="cat-page-layout">
       <div class="cat-page-main">
         <div class="breadcrumb-bar"><a href="/">home</a> / <a href="https://www.iocalculators.com/about-us.html">about</a></div>
-        <h1 class="cat-page-title">IO Calculators</h1>
+        <h1 class="cat-page-title"><a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a></h1>
 
         <div class="info-tabs-bar">
           <a class="info-tab-btn active" href="https://www.iocalculators.com/about-us.html">About Us</a>
@@ -228,7 +235,58 @@
 
         <section class="info-section" id="about-us">
           <h2>About Us</h2>
-          <p>IO Calculators provides free financial, fitness &amp; health, math, and utility calculators.</p>
+
+          <p>
+            <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> is an independent online utility platform built to offer fast, clean, and accessible calculation tools for everyday decision-making. What began as an initial concept in 2020 has grown through continuous engineering and refinement into an active multi-year build heading toward 2027, without relying on legacy migrations or external handoffs.
+          </p>
+
+          <p>
+            Our tools are organized across four core categories: <a class="inline-bold-link" href="https://www.iocalculators.com/financial-calculator"><strong>financial</strong></a>, <a class="inline-bold-link" href="https://www.iocalculators.com/fitness-and-health-calculator"><strong>fitness &amp; health</strong></a>, <a class="inline-bold-link" href="https://www.iocalculators.com/math-calculator"><strong>math</strong></a>, and <a class="inline-bold-link" href="https://www.iocalculators.com/other-calculator"><strong>other</strong></a>. Each tool is designed to keep interfaces lightweight, readable on mobile and desktop screens, and focused on practical results.
+          </p>
+
+          <p>
+            Most calculators on <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> are implemented in-house using standard mathematical formulas, established academic equations, and carefully structured client-side logic. Where a topic involves competing methodologies or evolving conventions—such as body metrics or planning estimates—we aim to present transparent assumptions rather than a single rigid claim. Novel or entertainment-oriented utilities rely on clearly stated internal models and should never be treated as certified advice.
+          </p>
+
+          <p>
+            Supporting guides, explanations, and reference notes are written to clarify how inputs interact with outputs. Whenever external public-domain concepts or open standards inform our documentation, we summarize them in our own words and keep attribution clear.
+          </p>
+
+          <p>
+            <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a> is independently owned and operated by its sole Owner and CEO, who oversees product direction, interface design, formula testing, and ongoing expansion.
+          </p>
+
+          <h3>Frequently Asked Questions</h3>
+
+          <div class="faq-item">
+            <div class="faq-q">Q: Can I link to calculators on IO Calculators from my site or article?</div>
+            <div class="faq-a">A: Yes. You are welcome to link directly to any calculator or category page on <a class="inline-bold-link" href="https://www.iocalculators.com">IO Calculators</a>, provided you do not frame or misrepresent our pages as your own.</div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q: How can I request support, share an idea, or submit a calculator concept?</div>
+            <div class="faq-a">A: You can reach us anytime through our <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> page for technical support, new feature suggestions, or sharing your own calculator ideas. If your note relates to a specific tool, include the page URL and sample inputs so we can reproduce it accurately.</div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q: Do you offer a public developer API?</div>
+            <div class="faq-a">A: A public API is not currently available for general external integration while core calculators and interface modules continue evolving.</div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q: How are advertising and sponsorships handled?</div>
+            <div class="faq-a">A: Advertising placements follow standard ad-network guidelines and keep sponsored mentions separate from calculation logic. For general inquiries, use the <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> form.</div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q: How can I manage or delete my saved account data?</div>
+            <div class="faq-a">A: Account-related preferences and removal requests are governed by our <a class="inline-bold-link" href="https://www.iocalculators.com/account-policy.html">Account Policy</a> and <a class="inline-bold-link" href="https://www.iocalculators.com/privacy-policy.html">Privacy Policy</a>. You can also submit a deletion or verification request via <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a>.</div>
+          </div>
+
+          <h3>Contact Us</h3>
+          <p>
+            Need help, want to pitch a new tool, or want to share a calculator you built? Reach out via our <a class="inline-bold-link" href="https://www.iocalculators.com/contact-us.html">Contact Us</a> page. We normally respond within 2 business days.
+          </p>
         </section>
 
         <section class="info-section" id="privacy-policy">
