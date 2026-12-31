@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Create Account - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <script type="text/javascript">
+    (function cleanUrlEarly() {
+      try {
+        var loc = window.location;
+        var pathAndSearch = (loc.pathname || "/") + (loc.search || "");
+        if (pathAndSearch.indexOf("?m=1") !== -1 || pathAndSearch.indexOf("&m=1") !== -1) {
+          pathAndSearch = pathAndSearch.replace(/([?&])m=1(&|$)/, function(m, sep, end) {
+            if (sep === "?" && end === "&") return "?";
+            if (sep === "?" && end === "") return "";
+            return end === "&" ? "&" : "";
+          });
+        }
+        var cleanHash = (loc.hash || "").indexOf("#time=") === 0 ? "" : (loc.hash || "");
+        var targetUrl = pathAndSearch + cleanHash;
+        if (window.history && window.history.replaceState && (loc.pathname + loc.search + loc.hash) !== targetUrl) {
+          window.history.replaceState({}, document.title, targetUrl);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; line-height: 1.45; position: relative; }
+    a { color: #1b4f82; text-decoration: none; }
+    a:hover { text-decoration: underline; color: #c81e1e; }
+
+    .calc-header { background: #003366; color: #ffffff; height: 58px; padding: 0 8px 0 54px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; z-index: 60; width: 100%; }
+    .menu-btn { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; width: 34px; height: 30px; z-index: 2; }
+    .menu-btn span { display: block; width: 100%; height: 4.2px; background: #ffffff; border-radius: 1px; }
+    .brand-title { font-size: 26.5px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0; line-height: 58px; }
+    .brand-title a { color: #ffffff; text-decoration: none; display: inline-flex; align-items: baseline; }
+    .brand-io { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #b8dcff; letter-spacing: 0.3px; margin-right: 3px; }
+    .brand-calc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; color: #ffffff; letter-spacing: 0.1px; }
+
+    .header-live-clock {
+      display: inline-flex; align-items: center; background: transparent;
+      border-top: 2.5px solid #b8dcff; border-left: 2.5px solid #b8dcff;
+      border-right: 2.5px solid #ffffff; border-bottom: 2.5px solid #ffffff;
+      border-radius: 3px; padding: 0 6px; height: 33px;
+      font-family: Georgia, "Times New Roman", serif; font-style: italic;
+      font-size: 23.5px; font-weight: 700; color: #ffffff; letter-spacing: 0.1px;
+      line-height: 1; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .header-live-clock .io-colon { display: inline-block; color: #b8dcff; opacity: 1; transition: opacity 0.12s linear; margin: 0 0.5px; }
+    .header-live-clock.colon-off .io-colon { opacity: 0.15; }
+    .header-live-clock .io-cs { color: #b8dcff; }
+
+    @media (max-width: 389px) {
+      .calc-header { padding: 0 6px 0 46px; gap: 8px; }
+      .menu-btn { left: 6px; width: 30px; height: 28px; }
+      .menu-btn span { height: 3.8px; }
+      .brand-title { font-size: 23px; }
+      .header-live-clock { font-size: 20px; height: 29px; padding: 0 5px; border-width: 2px; }
+    }
+
+    .desk-top-nav { display: none; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; height: 100%; }
+    .desk-top-nav a { color: #ffffff; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 10px; display: inline-flex; align-items: center; height: 38px; margin-top: 20px; text-decoration: none; border-radius: 6px 6px 0 0; transition: background 0.18s ease, color 0.18s ease; white-space: nowrap; }
+    .desk-top-nav a:hover { background: rgba(255,255,255,0.16); color: #ffffff; text-decoration: none; }
+    .desk-top-nav a.active-tab { background: #5a8d2c; color: #ffffff; }
+
+    .desk-signin-link { display: none; font-size: 13px; font-weight: 700; color: #ffffff; background: #5a8d2c; border: 1px solid #5a8d2c; border-radius: 4px; padding: 5px 12px; line-height: 1.2; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .desk-signin-link:hover { background: #4b7824; text-decoration: none; }
+
+    .drawer-backdrop { display: none !important; }
+    @keyframes drawerSlideOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .drawer-nav { display: none; position: absolute; top: 58px; left: 0; right: 0; width: 100%; background: rgba(14, 14, 14, 0.97); padding: 4px 12px 14px 12px; z-index: 55; box-shadow: 0 8px 22px rgba(0,0,0,0.45); overflow: visible; }
+    .drawer-nav.open { display: block; animation: drawerSlideOpen 0.2s ease-out forwards; }
+    .drawer-nav > a { display: block; color: #ffffff; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 17px; font-weight: 500; line-height: 1.3; }
+    .drawer-nav > a:last-of-type { border-bottom: none; }
+
+    .search-wrapper { position: relative; margin-top: 8px; }
+    .drawer-search { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    .drawer-search input { flex: 1; height: 38px; padding: 4px 8px; font-size: 15px; border: 1px solid #336699; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
+    .drawer-search button { height: 38px; background: #336699; color: #ffffff; border: 1px solid #264d73; border-radius: 2px; padding: 0 14px; font-size: 15px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .search-dropdown { display: none; position: absolute; top: 39px; left: 0; width: 100%; max-height: 260px; overflow-y: auto; background: #ffffff; border: 1px solid #336699; box-shadow: 0 6px 14px rgba(0,0,0,0.45); z-index: 80; }
+    .search-dropdown.show { display: block; }
+    .search-dropdown a { display: block; padding: 9px 10px; font-size: 15px; color: #003366; border-bottom: 1px solid #e6e6e6; background: #ffffff; }
+    .search-dropdown a:hover { background: #e2eef9; text-decoration: none; }
+    .search-dropdown .no-res { padding: 9px 10px; font-size: 14px; color: #555555; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 12px 14px 0 14px; width: 100%; }
+    .breadcrumb-bar { font-size: 14.5px; color: #1b4f82; margin-bottom: 6px; }
+    .breadcrumb-bar a { color: #1b4f82; text-decoration: none; }
+    .breadcrumb-bar a:hover { text-decoration: underline; }
+    .cat-page-title { font-size: 30px; font-weight: 800; color: #003366; margin-bottom: 12px; line-height: 1.2; }
+
+    .cat-page-layout { display: block; }
+    .cat-page-main { min-width: 0; }
+    .cat-page-sidebar { margin-top: 14px; margin-bottom: 8px; }
+    .sidebar-ad-slot { width: 100%; min-height: 250px; border: 1px solid #cbd5e1; background: #f8fafc; margin-bottom: 12px; }
+
+    .auth-card {
+      width: 100%; max-width: 560px; background: #f8fbfe;
+      border: 1px solid #8ca3bd; border-radius: 6px; padding: 18px;
+      margin: 10px 0 20px 0; box-shadow: 0 4px 14px rgba(0, 51, 102, 0.06);
+    }
+    .auth-mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #c8d5e3; padding-bottom: 12px; }
+    .auth-mode-btn {
+      background: #e8eef5; color: #1b4f82; border: 1px solid #8ca3bd;
+      border-radius: 3px; padding: 9px 12px; font-size: 15px; font-weight: 700;
+      cursor: pointer; text-align: center; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none;
+    }
+    .auth-mode-btn.active { background: #003366; color: #ffffff; border-color: #003366; text-decoration: none; }
+
+    .auth-field { margin-bottom: 12px; }
+    .auth-field label { display: block; font-size: 15px; font-weight: 700; color: #111111; margin-bottom: 4px; }
+    .auth-field input { width: 100%; height: 38px; padding: 6px 10px; font-size: 15px; border: 1px solid #6f87a1; border-radius: 3px; background: #ffffff; color: #000000; outline: none; }
+    .pw-input-wrap { position: relative; display: flex; align-items: center; }
+    .pw-input-wrap input { padding-right: 68px; }
+    .pw-toggle-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: #e8eef5; color: #003366; border: 1px solid #8ca3bd; border-radius: 3px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .pw-strength-box {
+      background: #eef2f6; border: 1px solid #c6d0db; border-radius: 3px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 14px; color: #111111;
+    }
+    .pw-strength-title { font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+    .pw-req-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 13.5px; }
+    .pw-req-item.ok { color: #1f6b18; font-weight: 700; }
+    .pw-req-item.bad { color: #9b1c1c; }
+    .pw-match-note { margin-top: 6px; font-size: 13.5px; font-weight: 700; }
+    .pw-match-ok { color: #1f6b18; }
+    .pw-match-bad { color: #9b1c1c; }
+
+    .auth-check-row { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 14px 0; font-size: 14px; color: #111111; background: #eef4fa; border: 1px solid #c5d6e8; padding: 9px 11px; border-radius: 4px; }
+    .auth-check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: #003366; cursor: pointer; }
+    .auth-primary-btn { background: #5a8d2c; color: #ffffff; border: none; border-radius: 3px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .auth-primary-btn:hover { background: #4b7824; }
+    .auth-forgot-link { margin-top: 10px; display: inline-block; color: #1b4f82; font-size: 15px; font-weight: 700; text-decoration: underline; padding: 2px 0; }
+    .auth-forgot-link:hover { color: #c81e1e; }
+    .auth-msg-box { margin-top: 12px; padding: 10px 12px; border-radius: 3px; font-size: 14px; font-weight: 600; display: none; }
+    .auth-msg-box.show { display: block; }
+    .auth-msg-ok { background: #e4f5e2; color: #1f5e16; border: 1px solid #96cf8e; }
+    .auth-msg-err { background: #fde6e7; color: #8f1419; border: 1px solid #e39ca0; }
+
+    .side-search-form { display: flex; align-items: stretch; gap: 6px; position: relative; margin-bottom: 12px; width: 100%; }
+    .side-search-form input { flex: 1; height: 34px; padding: 4px 8px; font-size: 14px; border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #000000; outline: none; min-width: 0; }
+    .side-search-form button { height: 34px; background: linear-gradient(to bottom, #4b79a8 0%, #2d5885 100%); color: #ffffff; border: 1px solid #1e3e61; border-radius: 2px; padding: 0 14px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .side-search-form .search-dropdown { top: 35px; }
+
+    .side-cat-box { border: 1px solid #8ca3bd; border-radius: 2px; background: #ffffff; overflow: hidden; width: 100%; }
+    .side-cat-header { background: #336699; color: #ffffff; font-size: 19px; font-weight: 800; padding: 9px 14px; line-height: 1.25; }
+    .side-cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px 14px 10px 14px; align-items: start; }
+    .side-cat-cols a { font-size: 17px; font-weight: 700; color: #1b4f82; text-decoration: underline; display: block; line-height: 1.38; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .side-cat-cols a:hover { color: #c81e1e; }
+    .side-cat-cols a.active-side-link { color: #2b7a1f; font-weight: 800; }
+
+    .side-cat-footer {
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+      gap: 4px; min-height: 58px; padding: 13px 10px;
+      background: #e9eef3; border-top: 1px solid #cbd5e1; width: 100%;
+    }
+    .side-cat-footer a {
+      display: inline-flex; align-items: center; font-size: 17px; font-weight: 700;
+      color: #1b4f82; text-decoration: underline; padding: 6px 2px; line-height: 1.2;
+      white-space: nowrap; flex-shrink: 0; letter-spacing: -0.2px;
+    }
+    .side-cat-footer a:hover { color: #c81e1e; }
+
+    .site-footer { background: #e6e6e6; margin-top: 24px; padding: 18px 14px; text-align: center; font-size: 16px; color: #333333; line-height: 1.65; }
+    .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; max-width: 560px; margin: 0 auto; }
+    .footer-links-row a { color: #1b4f82; text-decoration: underline; font-size: 16px; font-weight: 500; }
+    .footer-links-row .sep { color: #555555; }
+    .footer-copy-line { margin-top: 10px; font-size: 16px; color: #222222; }
+
+    @media (min-width: 768px) {
+      .wrap { max-width: 1280px; padding: 14px 22px 0 22px; }
+      .menu-btn { display: none; }
+      .drawer-nav, .drawer-backdrop { display: none !important; }
+      .calc-header { justify-content: flex-start; padding: 0 24px 0 36px; gap: 18px; }
+      .brand-title { font-size: 32px; line-height: 58px; }
+      .header-live-clock { font-size: 27px; height: 35px; line-height: 1; }
+      .desk-top-nav { display: flex; }
+      .desk-signin-link { display: inline-block; margin-left: auto; }
+      .cat-page-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) 340px; gap: 32px; align-items: start; }
+      .cat-page-sidebar { width: 340px; margin-top: 0; }
+      .side-cat-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .side-cat-cols a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .site-footer { padding: 20px 16px; font-size: 17px; }
+      .footer-links-row { flex-wrap: wrap; max-width: none; width: 100%; gap: 4px 12px; }
+      .footer-links-row a { font-size: 17px; white-space: nowrap; }
+      .footer-copy-line { font-size: 17px; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <header class="calc-header">
+    <button aria-label="Menu" class="menu-btn" onclick="toggleDrawer()" type="button"><span></span><span></span><span></span></button>
+    <div class="brand-title"><a href="/"><span class="brand-io">IO</span><span class="brand-calc">Calculators</span></a></div>
+    <div aria-label="Live 24-hour clock" class="header-live-clock" id="headerLiveClock"><span id="ioClkHH">00</span><span class="io-colon">:</span><span id="ioClkMM">00</span><span class="io-colon">:</span><span id="ioClkSS">00</span><span class="io-colon">:</span><span class="io-cs" id="ioClkCS">00</span></div>
+    <nav class="desk-top-nav" id="deskTopNav">
+      <a data-cat="cat-financial" href="/financial-calculator.html">Financial</a>
+      <a data-cat="cat-fitness" href="/fitness-and-health-calculator.html">Fitness &amp; Health</a>
+      <a data-cat="cat-math" href="/math-calculator.html">Math</a>
+      <a data-cat="cat-other" href="/other-calculator.html">Other</a>
+    </nav>
+    <a class="desk-signin-link" href="https://www.iocalculators.com/my-account/sign-in.html">Sign In</a>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <nav class="drawer-nav" id="drawerNav">
+    <a href="/financial-calculator.html">Financial Calculators</a>
+    <a href="/fitness-and-health-calculator.html">Fitness &amp; Health Calculators</a>
+    <a href="/math-calculator.html">Math Calculators</a>
+    <a href="/other-calculator.html">Other Calculators</a>
+    <a href="/sitemap.html">All Calculators</a>
+    <a href="https://www.iocalculators.com/my-account/sign-in.html">Sign In</a>
+    <div class="search-wrapper">
+      <form class="drawer-search" onsubmit='handleSearchSubmit(event, "drawerSearchInput", "drawerSearchDropdown")'>
+        <input autocomplete="off" id="drawerSearchInput" oninput='showSearchDropdown("drawerSearchInput", "drawerSearchDropdown")' placeholder="Search calculators..." type="text" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="search-dropdown" id="drawerSearchDropdown"></div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar"><a href="/">home</a> / <a href="https://www.iocalculators.com/my-account/sign-in.html">sign in</a></div>
+        <h1 class="cat-page-title">Create Account</h1>
+
+        <div class="auth-card">
+          <div class="auth-mode-bar">
+            <a class="auth-mode-btn" href="https://www.iocalculators.com/my-account/sign-in.html">Sign In</a>
+            <a class="auth-mode-btn active" href="https://www.iocalculators.com/my-account/create-account.html">Create Account</a>
+          </div>
+
+          <form id="createAccountForm" onsubmit="handleSignUpSubmit(event)">
+            <div class="auth-field">
+              <label for="regFirstName">First Name *:</label>
+              <input id="regFirstName" required type="text" placeholder="Enter first name" />
+            </div>
+            <div class="auth-field">
+              <label for="regLastName">Last Name *:</label>
+              <input id="regLastName" required type="text" placeholder="Enter last name" />
+            </div>
+            <div class="auth-field">
+              <label for="regEmail">Gmail *:</label>
+              <input id="regEmail" required type="email" placeholder="name@gmail.com" />
+            </div>
+            <div class="auth-field">
+              <label for="regPassword">Password (Min 8 chars) *:</label>
+              <div class="pw-input-wrap">
+                <input id="regPassword" minlength="8" oninput="updatePasswordMeter()" required type="password" placeholder="Enter password" />
+                <button class="pw-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)" type="button">Show</button>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="regConfirmPassword">Confirm Password *:</label>
+              <div class="pw-input-wrap">
+                <input id="regConfirmPassword" minlength="8" oninput="updatePasswordMeter()" required type="password" placeholder="Re-enter password" />
+                <button class="pw-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)" type="button">Show</button>
+              </div>
+            </div>
+
+            <div class="pw-strength-box">
+              <div class="pw-strength-title" id="pwStrengthLabel">Password Strength: Weak — Must be at least 8 characters with lowercase, uppercase, 0-9, and a symbol.</div>
+              <div class="pw-req-grid">
+                <div class="pw-req-item bad" id="reqLower">&#215; Lowercase (a-z)</div>
+                <div class="pw-req-item bad" id="reqUpper">&#215; Uppercase (A-Z)</div>
+                <div class="pw-req-item bad" id="reqNum">&#215; Number (0-9)</div>
+                <div class="pw-req-item bad" id="reqSym">&#215; Symbol (!@#$%)</div>
+                <div class="pw-req-item bad" id="reqLen">&#215; At least 8 characters</div>
+              </div>
+              <div class="pw-match-note pw-match-bad" id="pwMatchNote">&#215; Passwords do not match</div>
+            </div>
+
+            <div class="auth-check-row">
+              <input id="regTrustedDevice" required type="checkbox" />
+              <label for="regTrustedDevice">Mark this as a trusted device (Required to Create Account)</label>
+            </div>
+            <button class="auth-primary-btn" type="submit">Create Account</button>
+            <div>
+              <a class="auth-forgot-link" href="https://www.iocalculators.com/my-account/forgot-password.html">Forgot Password</a>
+            </div>
+          </form>
+
+          <div class="auth-msg-box" id="authFeedbackBox"></div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="account-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+
+        <div class="side-cat-box">
+          <div class="side-cat-header">Account Options</div>
+          <div class="side-cat-cols">
+            <a href="https://www.iocalculators.com/my-account/sign-in.html">Sign In</a>
+            <a class="active-side-link" href="https://www.iocalculators.com/my-account/create-account.html">Create Account</a>
+            <a href="https://www.iocalculators.com/my-account/forgot-password.html">Forgot Password</a>
+          </div>
+          <div class="side-cat-footer">
+            <a href="/financial-calculator.html">Financial</a>
+            <a href="/fitness-and-health-calculator.html">Fitness and Health</a>
+            <a href="/math-calculator.html">Math</a>
+            <a href="/other-calculator.html">Other</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links-row">
+      <a href="/about-us.html">about us</a>
+      <span class="sep">|</span>
+      <a href="/terms.html">terms of use</a>
+      <span class="sep">|</span>
+      <a href="/privacy-policy.html">privacy policy</a>
+      <span class="sep">|</span>
+      <a href="/account-policy.html">account policy</a>
+      <span class="sep">|</span>
+      <a href="/sitemap.html">sitemap</a>
+      <span class="sep">|</span>
+      <a href="/">iocalculators.com</a>
+    </div>
+    <div class="footer-copy-line">&#169; 2020 - <span id="autoFooterYear">2026</span> <a href="/">IO Calculators</a></div>
+  </footer>
+
+  <script type="text/javascript">
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    var ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    var IO_AUTH_STORAGE_KEY = "io_calc_accounts_v4";
+
+    function isSystemDarkMode() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
+    function getDeviceTimeParts() {
+      var now = new Date();
+      return {
+        hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"),
+        ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"),
+        hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds()
+      };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        var ctx = ioFaviconCtx; if (!ctx) return;
+        var dark = isSystemDarkMode(), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        var smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        function drawHand(ang, back, len, w, col) {
+          var a = ang - Math.PI / 2;
+          ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back);
+          ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+          ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke();
+        }
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        var url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(function(id) { var el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      var hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      var step = function() {
+        var tp = getDeviceTimeParts();
+        renderHeaderClock24(tp);
+        if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); }
+        ioRafId = window.requestAnimationFrame(step);
+      };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    startLiveClock();
+
+    function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+    function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
+
+    function togglePasswordVisibility(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.type = el.type === "password" ? "text" : "password";
+      btn.textContent = el.type === "password" ? "Show" : "Hide";
+    }
+    function showAuthFeedback(type, txt) {
+      var b = document.getElementById("authFeedbackBox");
+      if (!b) return;
+      b.className = "auth-msg-box show auth-msg-" + type;
+      b.textContent = txt;
+    }
+    function normalizeGmail(em) { return String(em || "").trim().toLowerCase(); }
+    function isValidOfficialGmail(em) {
+      var p = normalizeGmail(em).split("@");
+      return p.length === 2 && p[1] === "gmail.com" && /^[a-z0-9.]{6,30}$/.test(p[0]) && !p[0].startsWith(".") && !p[0].endsWith(".") && p[0].indexOf("..") === -1;
+    }
+    function readAccountsRegistry() {
+      try { var raw = localStorage.getItem(IO_AUTH_STORAGE_KEY); var obj = raw ? JSON.parse(raw) : {}; return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; }
+    }
+    function writeAccountsRegistry(reg) { try { localStorage.setItem(IO_AUTH_STORAGE_KEY, JSON.stringify(reg)); } catch (e) {} }
+
+    function checkPwCriteria(pw) {
+      return {
+        lower: /[a-z]/.test(pw),
+        upper: /[A-Z]/.test(pw),
+        num: /[0-9]/.test(pw),
+        sym: /[^A-Za-z0-9]/.test(pw),
+        len: pw.length >= 8
+      };
+    }
+
+    function updatePasswordMeter() {
+      var pw = (document.getElementById("regPassword") || {}).value || "";
+      var cpw = (document.getElementById("regConfirmPassword") || {}).value || "";
+      var c = checkPwCriteria(pw);
+      var score = (c.lower ? 1 : 0) + (c.upper ? 1 : 0) + (c.num ? 1 : 0) + (c.sym ? 1 : 0) + (c.len ? 1 : 0);
+
+      function setReq(id, ok, text) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.className = "pw-req-item " + (ok ? "ok" : "bad");
+        el.innerHTML = (ok ? "&#10003; " : "&#215; ") + text;
+      }
+      setReq("reqLower", c.lower, "Lowercase (a-z)");
+      setReq("reqUpper", c.upper, "Uppercase (A-Z)");
+      setReq("reqNum", c.num, "Number (0-9)");
+      setReq("reqSym", c.sym, "Symbol (!@#$%)");
+      setReq("reqLen", c.len, "At least 8 characters");
+
+      var lbl = document.getElementById("pwStrengthLabel");
+      if (lbl) {
+        var level = score <= 2 ? "Weak" : (score <= 4 ? "Medium" : "Strong");
+        lbl.textContent = "Password Strength: " + level + " — Must be at least 8 characters with lowercase, uppercase, 0-9, and a symbol.";
+      }
+
+      var matchEl = document.getElementById("pwMatchNote");
+      if (matchEl) {
+        if (!cpw) {
+          matchEl.className = "pw-match-note pw-match-bad";
+          matchEl.innerHTML = "&#215; Confirm password to match";
+        } else if (pw === cpw) {
+          matchEl.className = "pw-match-note pw-match-ok";
+          matchEl.innerHTML = "&#10003; Passwords match";
+        } else {
+          matchEl.className = "pw-match-note pw-match-bad";
+          matchEl.innerHTML = "&#215; Passwords do not match";
+        }
+      }
+    }
+
+    function handleSignUpSubmit(e) {
+      e.preventDefault();
+      var fn = (document.getElementById("regFirstName").value || "").trim();
+      var ln = (document.getElementById("regLastName").value || "").trim();
+      var em = normalizeGmail(document.getElementById("regEmail").value);
+      var pw = document.getElementById("regPassword").value || "";
+      var cpw = document.getElementById("regConfirmPassword").value || "";
+      var trusted = !!(document.getElementById("regTrustedDevice") || {}).checked;
+
+      if (!isValidOfficialGmail(em) || em === "iocalculators@gmail.com") {
+        showAuthFeedback("err", "Enter a valid official @gmail.com address.");
+        return;
+      }
+      var c = checkPwCriteria(pw);
+      if (!(c.lower && c.upper && c.num && c.sym && c.len)) {
+        showAuthFeedback("err", "Password must be at least 8 characters with lowercase, uppercase, 0-9, and a symbol.");
+        return;
+      }
+      if (pw !== cpw) {
+        showAuthFeedback("err", "Password and Confirm Password do not match.");
+        return;
+      }
+      if (!trusted) {
+        showAuthFeedback("err", "Please mark this as a trusted device.");
+        return;
+      }
+      var reg = readAccountsRegistry();
+      if (reg[em] && reg[em].status === "active") {
+        showAuthFeedback("err", "An account with this Gmail already exists.");
+        return;
+      }
+      reg[em] = { firstName: fn, lastName: ln, email: em, password: pw, status: "active", createdAt: Date.now() };
+      writeAccountsRegistry(reg);
+      showAuthFeedback("ok", "Account created successfully for " + em + ".");
+    }
+
+    function resetPageOnRefresh() {
+      var form = document.getElementById("createAccountForm");
+      if (form && typeof form.reset === "function") form.reset();
+      ["regPassword", "regConfirmPassword"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.type = "password";
+      });
+      document.querySelectorAll(".pw-toggle-btn").forEach(function(btn) { btn.textContent = "Show"; });
+      var fb = document.getElementById("authFeedbackBox");
+      if (fb) { fb.className = "auth-msg-box"; fb.textContent = ""; }
+      updatePasswordMeter();
+      closeDrawer();
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("pageshow", function(event) {
+      resetPageOnRefresh();
+      if (event.persisted) window.location.reload();
+    });
+    resetPageOnRefresh();
+
+    var searchList = [
+      ["Mortgage Calculator", "/mortgage-calculator.html"],
+      ["Scientific Calculator", "/scientific-calculator.html"],
+      ["Basic Calculator", "/basic-calculator.html"],
+      ["BMI Calculator", "/bmi-calculator.html"],
+      ["Age Calculator", "/age-calculator.html"],
+      ["Sleep Calculator", "/sleep-calculator.html"],
+      ["Day Counter", "/day-counter-calculator.html"]
+    ];
+    function showSearchDropdown(inputId, dropdownId) {
+      var inp = document.getElementById(inputId), drop = document.getElementById(dropdownId);
+      if (!inp || !drop) return;
+      var q = inp.value.trim().toLowerCase();
+      if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      var matches = searchList.filter(function(it) { return it[0].toLowerCase().indexOf(q) !== -1; });
+      drop.innerHTML = matches.length ? matches.map(function(it) { return "<a href='" + it[1] + "'>" + it[0] + "</a>"; }).join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      var q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      var hit = searchList.find(function(it) { return it[0].toLowerCase().indexOf(q) !== -1; });
+      if (hit) window.location.href = hit[1];
+    }
+    document.addEventListener("click", function(ev) {
+      [["drawerSearchInput", "drawerSearchDropdown"], ["sideSearchInput", "sideSearchDropdown"]].forEach(function(p) {
+        var inp = document.getElementById(p[0]), drp = document.getElementById(p[1]);
+        if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+      });
+    });
+  </script>
+</body>
+</html>
