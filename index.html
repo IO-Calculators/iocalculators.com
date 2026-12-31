@@ -371,7 +371,7 @@
       <a data-cat="cat-math" href="/math-calculator.html">Math</a>
       <a data-cat="cat-other" href="/other-calculator.html">Other</a>
     </nav>
-    <a class="desk-signin-link" href="/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
+    <a class="desk-signin-link" href="https://www.iocalculators.com/my-account/sign-in.html" id="deskAuthTopLink" onclick='openAccountHub("signin", event)'>Sign In</a>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
@@ -381,7 +381,7 @@
     <a href="/math-calculator.html">Math Calculators</a>
     <a href="/other-calculator.html">Other Calculators</a>
     <a href="/sitemap.html">All Calculators</a>
-    <a href="/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
+    <a href="https://www.iocalculators.com/my-account/sign-in.html" id="drawerAuthLink" onclick='openAccountHub("signin", event)'>Sign In</a>
     <div class="search-wrapper">
       <form class="drawer-search" onsubmit='handleSearchSubmit(event, "calcSearchInput", "searchDropdown")'>
         <input autocomplete="off" id="calcSearchInput" oninput='showSearchDropdown("calcSearchInput", "searchDropdown")' placeholder="Search calculators..." type="text" />
@@ -981,9 +981,9 @@
         "<div class='side-cat-box'>" +
           "<div class='side-cat-header'>Account Options</div>" +
           "<div class='side-cat-cols'>" +
-            "<a href='/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
-            "<a href='/sign-up.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
-            "<a href='/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
+            "<a href='https://www.iocalculators.com/my-account/sign-in.html' onclick='openAccountHub(\"signin\", event)' class='" + (activeTab === "signin" ? "active-side-link" : "") + "'>Sign In</a>" +
+            "<a href='https://www.iocalculators.com/my-account/create-account.html' onclick='openAccountHub(\"signup\", event)' class='" + (activeTab === "signup" ? "active-side-link" : "") + "'>Create Account</a>" +
+            "<a href='https://www.iocalculators.com/my-account/forgot-password.html' onclick='openAccountHub(\"forgot\", event)' class='" + (activeTab === "forgot" ? "active-side-link" : "") + "'>Forgot Password</a>" +
           "</div>" +
           buildSingleLineCategoryFooter("") +
         "</div>";
@@ -1273,7 +1273,7 @@
       closeDrawer();
       currentPageMode = "account";
       currentAuthTab = initialTab || "signin";
-      var route = currentAuthTab === "signup" ? "/sign-up.html" : (currentAuthTab === "forgot" ? "/forgot-password.html" : "/sign-in.html");
+      var route = currentAuthTab === "signup" ? "https://www.iocalculators.com/my-account/create-account.html" : (currentAuthTab === "forgot" ? "https://www.iocalculators.com/my-account/forgot-password.html" : "https://www.iocalculators.com/my-account/sign-in.html");
       document.body.classList.add("subpage-desk-view");
       highlightHeaderTab("", true);
       if (!skipPush) setCleanUrl(route);
