@@ -1310,6 +1310,20 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
+    if ("scrollRestoration" in history) {
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+    }
+
+    function scrollBackToTopSmooth() {
+      try {
+        window.requestAnimationFrame(function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
     function refreshCurrentPage(e) { if (e) e.preventDefault(); showHomeView(null, false); }
     window.addEventListener("popstate", function() {
       var p = window.location.pathname || "/";
@@ -1324,6 +1338,12 @@
         return;
       }
       showHomeView(null, true);
+      setTimeout(scrollBackToTopSmooth, 40);
+    });
+    window.addEventListener("pageshow", function(ev) {
+      if (ev && ev.persisted) {
+        setTimeout(scrollBackToTopSmooth, 40);
+      }
     });
     showHomeView(null, true);
 
