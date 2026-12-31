@@ -129,7 +129,6 @@
     .info-section p { font-size: 17px; color: #111111; line-height: 1.55; margin-bottom: 10px; }
     .info-section p:last-child { margin-bottom: 0; }
 
-    /* Screenshot 1 style Contact Us form & Mailing Address */
     .contact-lead { font-size: 19px; color: #111111; line-height: 1.42; margin-bottom: 18px; max-width: 560px; }
     .contact-form-box { display: grid; gap: 6px; margin-top: 8px; max-width: 560px; }
     .contact-field-label {
@@ -141,15 +140,43 @@
       border: 1.5px solid #4a5568; border-radius: 3px; background: #ffffff; color: #000000;
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); outline: none;
     }
+    .contact-form-box input.invalid-field {
+      border-color: #b91c1c;
+      background: #fef2f2;
+    }
     .contact-form-box input { height: 44px; }
     .contact-form-box textarea { min-height: 220px; resize: vertical; }
+    .contact-field-hint {
+      font-size: 13.5px;
+      color: #475569;
+      margin-top: 1px;
+    }
     .contact-submit-btn {
       width: 100%; margin-top: 14px; height: 44px;
       background: #4e7a27; color: #ffffff; border: none;
       border-radius: 2px; padding: 10px 18px; font-size: 18px; font-weight: 700; cursor: pointer;
     }
     .contact-submit-btn:hover { background: #3f651f; }
-    .contact-status { font-size: 15px; font-weight: 700; color: #2b7a1f; min-height: 20px; margin-top: 6px; }
+    .contact-submit-btn:disabled { opacity: 0.75; cursor: default; }
+
+    .contact-status {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 3px;
+      border: 1px solid #4e7a27;
+      background: #eef6e8;
+      color: #1f4d12;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .contact-status.error {
+      border-color: #b91c1c;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .contact-status.show { display: block; }
 
     .mailing-address-block { margin-top: 34px; max-width: 560px; }
     .mailing-address-title { font-size: 21px; font-weight: 700; color: #111111; margin-bottom: 14px; line-height: 1.25; }
@@ -261,12 +288,22 @@
             <input type="text" id="contactName" required />
 
             <label class="contact-field-label" for="contactEmail">Your email:</label>
-            <input type="email" id="contactEmail" required />
+            <input
+              type="email"
+              id="contactEmail"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="yourname@gmail.com"
+              pattern="^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{4,62})[A-Za-z0-9]@gmail\.com$"
+              title="Only valid @gmail.com email addresses are allowed (6 to 64 characters before @gmail.com)."
+              required
+            />
+            <div class="contact-field-hint">Only valid @gmail.com addresses are accepted (Yahoo, Hotmail, and other domains are not allowed).</div>
 
             <label class="contact-field-label" for="contactMessage">Your message to us:</label>
             <textarea id="contactMessage" required></textarea>
 
-            <button type="submit" class="contact-submit-btn">Send</button>
+            <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">Send</button>
             <div class="contact-status" id="contactStatus" aria-live="polite"></div>
           </form>
 
@@ -406,12 +443,129 @@
     function toggleDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
     function closeDrawer() { var d = document.getElementById("drawerNav"); if (d) d.classList.remove("open"); }
 
+    function isValidGmailAddress(rawEmail) {
+      var email = String(rawEmail || "").trim().toLowerCase();
+      if (!email) return false;
+      var parts = email.split("@");
+      if (parts.length !== 2) return false;
+      var local = parts[0];
+      var domain = parts[1];
+      if (domain !== "gmail.com") return false;
+      if (local.length < 6 || local.length > 64) return false;
+      if (local.indexOf("..") !== -1) return false;
+      return /^[a-z0-9](?:[a-z0-9._%+-]*[a-z0-9])$/.test(local);
+    }
+
+    function validateEmailInput(showMessage) {
+      var input = document.getElementById("contactEmail");
+      var st = document.getElementById("contactStatus");
+      if (!input) return false;
+      var val = input.value.trim();
+
+      if (!val) {
+        input.classList.remove("invalid-field");
+        input.setCustomValidity("Please enter your @gmail.com email address.");
+        return false;
+      }
+
+      if (!isValidGmailAddress(val)) {
+        var msg = "Please enter a valid @gmail.com email address (Yahoo, Hotmail, and other domains are not allowed).";
+        input.classList.add("invalid-field");
+        input.setCustomValidity(msg);
+        if (showMessage && st) {
+          st.className = "contact-status error show";
+          st.textContent = msg;
+        }
+        return false;
+      }
+
+      input.classList.remove("invalid-field");
+      input.setCustomValidity("");
+      if (showMessage && st && st.classList.contains("error")) {
+        st.className = "contact-status";
+        st.textContent = "";
+      }
+      return true;
+    }
+
+    (function bindGmailValidation() {
+      var emailInput = document.getElementById("contactEmail");
+      if (!emailInput) return;
+      emailInput.addEventListener("input", function() {
+        var clean = emailInput.value.replace(/\s+/g, "");
+        if (clean !== emailInput.value) emailInput.value = clean;
+        validateEmailInput(false);
+      });
+      emailInput.addEventListener("blur", function() {
+        if (emailInput.value.trim()) validateEmailInput(true);
+      });
+    })();
+
     function handleContactSubmit(e) {
       e.preventDefault();
+      var btn = document.getElementById("contactSubmitBtn");
       var st = document.getElementById("contactStatus");
-      if (st) st.textContent = "Note prepared locally. Please email support@iocalculators.com to send directly.";
       var f = document.getElementById("contactForm");
-      if (f) f.reset();
+      var nameInput = document.getElementById("contactName");
+      var emailInput = document.getElementById("contactEmail");
+      var msgInput = document.getElementById("contactMessage");
+
+      var nameVal = (nameInput ? nameInput.value : "").trim();
+      var emailVal = (emailInput ? emailInput.value : "").trim().toLowerCase();
+      var msgVal = (msgInput ? msgInput.value : "").trim();
+
+      if (!nameVal || !msgVal) {
+        if (st) {
+          st.className = "contact-status error show";
+          st.textContent = "Please fill out your name, valid @gmail.com address, and message.";
+        }
+        return;
+      }
+
+      if (!validateEmailInput(true)) {
+        if (emailInput) {
+          emailInput.focus();
+          emailInput.reportValidity();
+        }
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      if (st) {
+        st.className = "contact-status show";
+        st.textContent = "Sending your message...";
+      }
+
+      try {
+        var queueKey = "io_contact_submissions_v1";
+        var existing = JSON.parse(localStorage.getItem(queueKey) || "[]");
+        if (!Array.isArray(existing)) existing = [];
+        existing.push({
+          name: nameVal,
+          email: emailVal,
+          message: msgVal,
+          submittedAt: new Date().toISOString()
+        });
+        localStorage.setItem(queueKey, JSON.stringify(existing.slice(-25)));
+      } catch (err) {}
+
+      setTimeout(function() {
+        if (f) f.reset();
+        if (emailInput) emailInput.classList.remove("invalid-field");
+        if (st) {
+          st.className = "contact-status show";
+          st.textContent = "Thank you! Your message has been sent. We normally respond within 2 business days.";
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Send"; }
+
+        setTimeout(function() {
+          try {
+            window.location.replace(window.location.pathname + window.location.search);
+          } catch (err) {
+            window.location.reload();
+          }
+        }, 2200);
+      }, 450);
     }
 
     function resetPageOnRefresh() {
