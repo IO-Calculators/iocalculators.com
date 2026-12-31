@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Time Duration Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Time Duration Calculator Styles */
+    #io-duration-calc-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    #io-duration-calc-wrapper * {
+      box-sizing: border-box;
+    }
+    #io-duration-calc-wrapper h2 {
+      color: #003366;
+      font-size: 23px;
+      font-weight: bold;
+      margin: 28px 0 8px 0;
+    }
+    #io-duration-calc-wrapper h3 {
+      color: #003366;
+      font-size: 19px;
+      font-weight: bold;
+      margin: 22px 0 7px 0;
+    }
+    #io-duration-calc-wrapper p.io-desc,
+    #io-duration-calc-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-duration-calc-wrapper a.io-link {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* Red Validation Errors */
+    .io-error-list {
+      color: #cc0000;
+      font-size: 16px;
+      margin: 0 0 12px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+    .io-error-item {
+      margin-bottom: 3px;
+    }
+
+    /* Result Box Styling */
+    .io-res-container {
+      display: none;
+      margin-bottom: 16px;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 12px 8px;
+      font-size: 17px;
+      color: #000000;
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+    }
+    .io-res-summary {
+      font-size: 17px;
+      line-height: 1.55;
+      color: #111111;
+      margin-bottom: 8px;
+    }
+    .io-res-lines {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #111111;
+    }
+
+    /* Gray Calculator Box */
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 14px 10px 16px 10px;
+      position: relative;
+      width: 100%;
+      scroll-margin-top: 75px;
+    }
+
+    /* Time-Only Duration Grid - Fits Mobile Without Side Scroll */
+    .io-dur-time-wrap {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .io-dur-cols-header {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 64px 34px;
+      gap: 5px;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .io-col-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: #000000;
+      white-space: nowrap;
+    }
+    .io-dur-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 64px 34px;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .io-row-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #111111;
+      line-height: 1.25;
+    }
+    .io-dur-input {
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 4px 6px;
+      color: #000000;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .io-dur-input:focus {
+      outline: none;
+      border-color: #1c5b96;
+    }
+    .io-ampm-select {
+      height: 40px;
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 0 2px;
+      color: #000000;
+    }
+    .io-now-link {
+      color: #004499;
+      text-decoration: underline;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+    }
+    .io-swap-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 64px 34px;
+      gap: 5px;
+      align-items: center;
+      margin: 3px 0 5px 0;
+    }
+    .io-swap-btn {
+      color: #000000;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      line-height: 1;
+    }
+    .io-swap-btn:hover {
+      color: #004499;
+    }
+
+    /* Buttons Row */
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover {
+      background-color: #416a23;
+    }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255,255,255,0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background-color: #ababab;
+      color: #ffffff;
+      border: 1px solid #999999;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .io-btn-clear:hover {
+      background-color: #969696;
+    }
+
+    /* Calculator 2: Date & Time Between Two Dates */
+    .io-date-block {
+      max-width: 340px;
+      margin: 0 auto 14px auto;
+      position: relative;
+    }
+    .io-start-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+    .io-date-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .io-select {
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 5px;
+      color: #000000;
+    }
+    .io-year-input {
+      width: 84px;
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      padding: 0 7px;
+      color: #000000;
+    }
+    .io-cal-trigger {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      margin-left: 3px;
+    }
+    .io-time-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .io-time-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .io-time-col span {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 3px;
+      text-align: center;
+    }
+    .io-time-box {
+      width: 52px;
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 0 7px;
+      color: #000000;
+    }
+    .io-colon {
+      font-weight: bold;
+      font-size: 16px;
+      padding-bottom: 9px;
+    }
+    .io-ampm-fixed {
+      height: 38px;
+      width: 72px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 0 4px;
+      color: #000000;
+    }
+    .io-now-inline {
+      color: #004499;
+      text-decoration: underline;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      padding-bottom: 9px;
+      margin-left: 5px;
+    }
+
+    /* Large Popup Calendar with Black Arrows */
+    .io-cal-popup {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 20px;
+      width: 222px;
+      background: #ffffff;
+      border: 1px solid #666666;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      z-index: 9999;
+      padding: 4px;
+      user-select: none;
+    }
+    .io-cal-head {
+      background: #e6e6e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111111;
+      border-bottom: 1px solid #cccccc;
+    }
+    .io-cal-nav {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 0 4px;
+      color: #000000;
+    }
+    .io-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .io-cal-table th {
+      font-weight: bold;
+      padding: 3px 0;
+      color: #000000;
+    }
+    .io-cal-table td {
+      padding: 3px 0;
+      cursor: pointer;
+      color: #000000;
+    }
+    .io-cal-table td:hover:not(.io-cal-empty) {
+      background-color: #e6eef7;
+    }
+    .io-cal-today {
+      border: 1px solid #b33;
+      background-color: #f3e6e6;
+      color: #555 !important;
+      font-weight: bold;
+    }
+    .io-cal-selected {
+      background-color: #666666 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+    .io-cal-empty {
+      cursor: default !important;
+    }
+
+    /* Related Calculators Box & Buttons */
+    .io-related-wrap {
+      margin-top: 22px;
+    }
+    .io-related-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      padding: 5px 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000000;
+      position: relative;
+      top: 1px;
+    }
+    .io-related-box {
+      background-color: #eeeeee;
+      border: 1px solid #dddddd;
+      padding: 12px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .io-rel-btn {
+      display: inline-block;
+      background-color: #08437b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 7px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .io-rel-btn:hover {
+      background-color: #0a569e;
+      color: #ffffff;
+    }
+    .io-rel-btn:active,
+    .io-rel-btn.io-rel-pressed {
+      background-color: #c66838 !important;
+      color: #ffffff !important;
+    }
+    .io-rel-btn.io-rel-visited-flash {
+      background-color: #9e9e9e !important;
+      color: #d6d6d6 !important;
+    }
+
+    /* SEO Article & High-Contrast Bold Formulas */
+    .io-article-section {
+      margin-top: 28px;
+    }
+    .io-step-list {
+      margin: 10px 0 18px 20px;
+      padding: 0;
+      font-size: 16px;
+      color: #111111;
+    }
+    .io-step-list li {
+      margin-bottom: 12px;
+    }
+    .io-sub-list {
+      list-style-type: circle;
+      margin: 8px 0 10px 18px;
+      padding: 0;
+    }
+    .io-sub-list li {
+      margin-bottom: 10px;
+    }
+    .io-math-example {
+      font-family: "Courier New", Courier, monospace;
+      background-color: #eef3fa;
+      border: 1px solid #9ab3d6;
+      border-left: 5px solid #003366;
+      padding: 10px 12px;
+      margin: 8px 0 12px 0;
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #000000;
+    }
+    .io-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px 0;
+      font-size: 15px;
+      border: 1px solid #cccccc;
+    }
+    .io-info-table th {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 16px;
+      border: 1px solid #2c5aa0;
+    }
+    .io-info-table td {
+      padding: 7px 10px;
+      border: 1px solid #dddddd;
+      vertical-align: top;
+      color: #111111;
+    }
+    .io-info-table tr:nth-child(even) td {
+      background-color: #f5f5f5;
+    }
+    .io-info-table tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+    .io-art-footer-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #dddddd;
+      font-size: 14px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/time-duration-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">time duration calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Time Duration Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Calculate the exact hours, minutes, and seconds between two times or across two dates.</div>
+        </div>
+
+        <div id="io-duration-calc-wrapper">
+          <!-- ==================== 1. TIME DURATION CALCULATOR ==================== -->
+          <p class="io-desc">Use the calculator below to find the hours, minutes, and seconds between two times.</p>
+
+          <div id="io-err-dur1" class="io-error-list"></div>
+
+          <div id="io-res-dur1" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-dur1-body" class="io-res-body"></div>
+          </div>
+
+          <div id="io-panel-dur1" class="io-calc-panel">
+            <div class="io-dur-time-wrap">
+              <div class="io-dur-cols-header">
+                <div></div>
+                <div class="io-col-label">Hour</div>
+                <div class="io-col-label">Min.</div>
+                <div class="io-col-label">Sec.</div>
+                <div></div>
+                <div></div>
+              </div>
+
+              <!-- Start Time Row -->
+              <div class="io-dur-row">
+                <div class="io-row-label">Start Time</div>
+                <input type="number" id="td1-sh" class="io-dur-input" value="8" min="1" max="12">
+                <input type="number" id="td1-sm" class="io-dur-input" value="30" min="0" max="59">
+                <input type="number" id="td1-ss" class="io-dur-input" value="0" min="0" max="59">
+                <select id="td1-sap" class="io-ampm-select">
+                  <option value="AM" selected>AM</option>
+                  <option value="PM">PM</option>
+                </select>
+                <span class="io-now-link" onclick="setTd1Now('start')">Now</span>
+              </div>
+
+              <!-- Swap Button Row -->
+              <div class="io-swap-row">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <span class="io-swap-btn" onclick="swapTd1Times()" title="Swap Start and End Time">&#8645;</span>
+              </div>
+
+              <!-- End Time Row -->
+              <div class="io-dur-row">
+                <div class="io-row-label">End Time</div>
+                <input type="number" id="td1-eh" class="io-dur-input" value="5" min="1" max="12">
+                <input type="number" id="td1-em" class="io-dur-input" value="30" min="0" max="59">
+                <input type="number" id="td1-es" class="io-dur-input" value="0" min="0" max="59">
+                <select id="td1-eap" class="io-ampm-select">
+                  <option value="AM">AM</option>
+                  <option value="PM" selected>PM</option>
+                </select>
+                <span class="io-now-link" onclick="setTd1Now('end')">Now</span>
+              </div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="calcDuration1()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="clearDuration1()">Clear</button>
+            </div>
+          </div>
+
+          <!-- ==================== 2. TIME BETWEEN TWO DATES ==================== -->
+          <h2>Time Between Two Dates</h2>
+          <p class="io-desc">Use this time and date duration calculator to find out the number of days, hours, minutes, and seconds between the times on two different dates. To add or subtract time from a date, use the <a href="https://www.iocalculators.com/time-calculator.html" class="io-link">Time Calculator</a>.</p>
+
+          <div id="io-err-dur2" class="io-error-list"></div>
+
+          <div id="io-res-dur2" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+            </div>
+            <div id="io-res-dur2-body" class="io-res-body"></div>
+          </div>
+
+          <div id="io-panel-dur2" class="io-calc-panel">
+            <!-- Start Date & Time -->
+            <div class="io-date-block">
+              <div class="io-start-label">Start Time:</div>
+              <div class="io-date-row">
+                <select id="td2-s-month" class="io-select" onchange="syncDurCalFromInputs('start')">
+                  <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option>
+                  <option value="3">Apr</option><option value="4">May</option><option value="5">Jun</option>
+                  <option value="6">Jul</option><option value="7">Aug</option><option value="8">Sep</option>
+                  <option value="9">Oct</option><option value="10">Nov</option><option value="11" selected>Dec</option>
+                </select>
+                <select id="td2-s-day" class="io-select" onchange="syncDurCalFromInputs('start')"></select>
+                <input type="number" id="td2-s-year" class="io-year-input" value="2026" onchange="syncDurCalFromInputs('start')">
+
+                <span class="io-cal-trigger" onclick="toggleDurCalendar(event, 'start')" title="Select Start Date">
+                  <svg width="28" height="26" viewBox="0 0 26 24">
+                    <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                    <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                    <line x1="1" y1="10" x2="25" y2="10" stroke="#888" stroke-width="1"/>
+                    <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888" stroke-width="1"/>
+                    <line x1="1" y1="19" x2="25" y2="19" stroke="#888" stroke-width="1"/>
+                    <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Popup Calendar for Start Date -->
+              <div id="io-cal-popup-start" class="io-cal-popup" onclick="event.stopPropagation()">
+                <div class="io-cal-head">
+                  <span class="io-cal-nav" onclick="changeDurCalMonth('start', -1)">&#9664;</span>
+                  <span id="io-cal-title-start">December 2026</span>
+                  <span class="io-cal-nav" onclick="changeDurCalMonth('start', 1)">&#9654;</span>
+                </div>
+                <table class="io-cal-table">
+                  <thead>
+                    <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+                  </thead>
+                  <tbody id="io-cal-grid-start"></tbody>
+                </table>
+              </div>
+
+              <div class="io-time-row">
+                <div class="io-time-col">
+                  <span>Hour</span>
+                  <input type="number" id="td2-s-hr" class="io-time-box" value="8" min="1" max="12">
+                </div>
+                <span class="io-colon">:</span>
+                <div class="io-time-col">
+                  <span>Min.</span>
+                  <input type="number" id="td2-s-min" class="io-time-box" value="30" min="0" max="59">
+                </div>
+                <span class="io-colon">:</span>
+                <div class="io-time-col">
+                  <span>Sec.</span>
+                  <input type="number" id="td2-s-sec" class="io-time-box" value="0" min="0" max="59">
+                </div>
+                <select id="td2-s-ampm" class="io-ampm-fixed">
+                  <option value="AM" selected>AM</option>
+                  <option value="PM">PM</option>
+                </select>
+                <span class="io-now-inline" onclick="setTd2Now('start')">Now</span>
+              </div>
+            </div>
+
+            <!-- End Date & Time -->
+            <div class="io-date-block">
+              <div class="io-start-label">End Time:</div>
+              <div class="io-date-row">
+                <select id="td2-e-month" class="io-select" onchange="syncDurCalFromInputs('end')">
+                  <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option>
+                  <option value="3">Apr</option><option value="4">May</option><option value="5">Jun</option>
+                  <option value="6">Jul</option><option value="7">Aug</option><option value="8">Sep</option>
+                  <option value="9">Oct</option><option value="10">Nov</option><option value="11" selected>Dec</option>
+                </select>
+                <select id="td2-e-day" class="io-select" onchange="syncDurCalFromInputs('end')"></select>
+                <input type="number" id="td2-e-year" class="io-year-input" value="2026" onchange="syncDurCalFromInputs('end')">
+
+                <span class="io-cal-trigger" onclick="toggleDurCalendar(event, 'end')" title="Select End Date">
+                  <svg width="28" height="26" viewBox="0 0 26 24">
+                    <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                    <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                    <line x1="1" y1="10" x2="25" y2="10" stroke="#888" stroke-width="1"/>
+                    <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888" stroke-width="1"/>
+                    <line x1="1" y1="19" x2="25" y2="19" stroke="#888" stroke-width="1"/>
+                    <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888" stroke-width="1"/>
+                    <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Popup Calendar for End Date -->
+              <div id="io-cal-popup-end" class="io-cal-popup" onclick="event.stopPropagation()">
+                <div class="io-cal-head">
+                  <span class="io-cal-nav" onclick="changeDurCalMonth('end', -1)">&#9664;</span>
+                  <span id="io-cal-title-end">December 2026</span>
+                  <span class="io-cal-nav" onclick="changeDurCalMonth('end', 1)">&#9654;</span>
+                </div>
+                <table class="io-cal-table">
+                  <thead>
+                    <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+                  </thead>
+                  <tbody id="io-cal-grid-end"></tbody>
+                </table>
+              </div>
+
+              <div class="io-time-row">
+                <div class="io-time-col">
+                  <span>Hour</span>
+                  <input type="number" id="td2-e-hr" class="io-time-box" value="5" min="1" max="12">
+                </div>
+                <span class="io-colon">:</span>
+                <div class="io-time-col">
+                  <span>Min.</span>
+                  <input type="number" id="td2-e-min" class="io-time-box" value="30" min="0" max="59">
+                </div>
+                <span class="io-colon">:</span>
+                <div class="io-time-col">
+                  <span>Sec.</span>
+                  <input type="number" id="td2-e-sec" class="io-time-box" value="0" min="0" max="59">
+                </div>
+                <select id="td2-e-ampm" class="io-ampm-fixed">
+                  <option value="AM">AM</option>
+                  <option value="PM" selected>PM</option>
+                </select>
+                <span class="io-now-inline" onclick="setTd2Now('end')">Now</span>
+              </div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="calcDuration2()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="clearDuration2()">Clear</button>
+            </div>
+          </div>
+
+          <!-- ==================== RELATED CALCULATORS ==================== -->
+          <div class="io-related-wrap">
+            <div class="io-related-tab">Related</div>
+            <div class="io-related-box">
+              <a href="https://www.iocalculators.com/date-calculator.html" class="io-rel-btn" onclick="ioRelatedDurClick(event, this)">Date Calculator</a>
+              <a href="https://www.iocalculators.com/time-calculator.html" class="io-rel-btn" onclick="ioRelatedDurClick(event, this)">Time Calculator</a>
+              <a href="https://www.iocalculators.com/age-calculator.html" class="io-rel-btn" onclick="ioRelatedDurClick(event, this)">Age Calculator</a>
+            </div>
+          </div>
+
+          <!-- ==================== SEO OPTIMISED ARTICLE (IO CALCULATORS) ==================== -->
+          <div id="io-duration-article" class="io-article-section">
+            <h2>Calculate the Duration Between Two Times</h2>
+            <p class="io-art-p">Finding the elapsed time between two clock readings or two calendar timestamps can require extra care when minutes or seconds cross a 60-unit boundary, or when switching between 12-hour AM/PM clock time and 24-hour military/railway time. With the <strong>IO Calculators</strong> Time Duration Calculator, you can measure exact differences in days, hours, minutes, and seconds—as well as total converted units—in one click. When working within a single day, follow the step-by-step method below to compute the difference manually.</p>
+
+            <ol class="io-step-list">
+              <li><strong>Identify the start time and end time:</strong> Confirm which clock reading marks the beginning of the interval and which marks the completion. Subtracting the start time from the end time gives the elapsed duration across the interval.</li>
+              <li><strong>Convert 12-hour AM/PM times into 24-hour format when helpful:</strong> In 24-hour notation, AM hours from 1:00 AM to 11:59 AM keep the same hour value (with 12:00 AM midnight equal to 00:00). For PM hours from 1:00 PM to 11:59 PM, add 12 to the hour number (12:00 PM noon remains 12:00). For example, 1:00 PM equals 13:00 in 24-hour time, and 5:30 PM equals 17:30.</li>
+              <li><strong>Compare the minute values of the end time and start time:</strong>
+                <ul class="io-sub-list">
+                  <li><strong>When the ending minute value is greater than or equal to the starting minute value:</strong> Subtract the minutes directly and subtract the hours directly, keeping hours to the left of the colon (<strong>:</strong>) and minutes to the right. For example, between 9:22 AM (09:22) and 1:57 PM (13:57):
+                    <div class="io-math-example">  13:57
+-  9:22
+-------
+   4:35</div>
+                    The elapsed time is <strong>4 hours and 35 minutes</strong>.
+                  </li>
+                  <li><strong>When the starting minute value is greater than the ending minute value:</strong> Borrow 1 hour (60 minutes) from the ending hour—add 60 to the ending minutes and reduce the ending hour by 1. Then subtract minutes from minutes and hours from hours. For example, between 9:58 AM (09:58) and 1:57 PM (13:57):
+                    <div class="io-math-example">  13:57      12:117
+-  9:58  =&gt;  -  9:58
+-------      -------
+                3:59</div>
+                    The elapsed time is <strong>3 hours and 59 minutes</strong>.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <h3>Handling Seconds, Midnight Crossovers, and Multi-Day Spans</h3>
+            <p class="io-art-p">The exact same borrowing logic applies when seconds are included: 1 minute equals 60 seconds, so if the starting second value exceeds the ending second value, borrow 1 minute (add 60 seconds to the ending seconds and subtract 1 minute from the ending minutes). If an interval crosses midnight on the same day—such as starting at 10:15 PM and ending at 6:45 AM the next morning—you can either use the <strong>Time Between Two Dates</strong> tool above or add 24 hours to the next-day time before subtracting.</p>
+            <p class="io-art-p">Need to add a known duration onto a starting date or subtract a block of time from a deadline? Visit the <a href="https://www.iocalculators.com/time-calculator.html" class="io-link">Time Calculator</a> on <strong>IO Calculators</strong>. To count calendar days between dates without clock hours, check the <a href="https://www.iocalculators.com/date-calculator.html" class="io-link">Date Calculator</a>.</p>
+
+            <h3>Practical Uses of a Time Duration Calculator</h3>
+            <p class="io-art-p">Accurate duration calculation supports everyday planning across work, study, travel, and fitness routines:</p>
+            <table class="io-info-table">
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Use Case</th>
+                  <th style="width: 66%;">How Duration Calculation Helps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Work shifts &amp; timesheets</td><td>Measures total shift length, break deductions, and overtime hours across standard or overnight schedules.</td></tr>
+                <tr><td>Study &amp; project blocks</td><td>Tracks focused study sessions, sprints, and task completion times in minutes or decimal hours.</td></tr>
+                <tr><td>Travel &amp; transit schedules</td><td>Estimates layovers, flight or road trip durations, and multi-day itinerary spans across dates.</td></tr>
+                <tr><td>Daily routines &amp; recovery</td><td>Checks total time between wake-up, training, meals, and sleep windows with clear hour and minute breakdowns.</td></tr>
+              </tbody>
+            </table>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, accurate online time duration, date, and time calculators.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="time-duration-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Time Duration Calculator Engine
+    (function() {
+      const monthNamesFull = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const monthNamesShort = ["Jan.","Feb.","Mar.","Apr.","May","Jun.","Jul.","Aug.","Sep.","Oct.","Nov.","Dec."];
+
+      let durCalState = {
+        start: { year: 2026, month: 11 },
+        end:   { year: 2026, month: 11 }
+      };
+
+      ["td2-s-day", "td2-e-day"].forEach(function(id) {
+        let sel = document.getElementById(id);
+        for (let d = 1; d <= 31; d++) {
+          let opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          if (d === 12) opt.selected = true;
+          sel.appendChild(opt);
+        }
+      });
+
+      function scrollToDurTarget(el) {
+        setTimeout(function() {
+          let rect = el.getBoundingClientRect();
+          let absoluteTop = rect.top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, absoluteTop), behavior: "smooth" });
+        }, 30);
+      }
+
+      function showDurErrors(errId, resId, messages) {
+        let errBox = document.getElementById(errId);
+        let resBox = document.getElementById(resId);
+        resBox.style.display = "none";
+        errBox.innerHTML = messages.map(m => `<div class="io-error-item">${m}</div>`).join("");
+        errBox.style.display = "block";
+        scrollToDurTarget(errBox);
+      }
+
+      function hideDurErrors(errId) {
+        let errBox = document.getElementById(errId);
+        errBox.style.display = "none";
+        errBox.innerHTML = "";
+      }
+
+      function fmtInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      function fmtDec(n, maxDec) {
+        let rounded = Number(n.toFixed(maxDec));
+        let parts = rounded.toString().split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return parts.join(".");
+      }
+
+      function to24Hour(hr12, ampm) {
+        let h = hr12 % 12;
+        if (ampm === "PM") h += 12;
+        return h;
+      }
+
+      function format12ClockDisplay(hr12, min, sec, ampm) {
+        let mStr = String(min).padStart(2, "0");
+        let sStr = String(sec).padStart(2, "0");
+        return `${hr12}:${mStr}:${sStr} ${ampm}`;
+      }
+
+      function formatDateClockDisplay(dt) {
+        let mShort = monthNamesShort[dt.getMonth()];
+        let day = dt.getDate();
+        let yr = dt.getFullYear();
+        let hrs = dt.getHours();
+        let ampm = hrs >= 12 ? "PM" : "AM";
+        let h12 = hrs % 12;
+        if (h12 === 0) h12 = 12;
+        let minStr = String(dt.getMinutes()).padStart(2, "0");
+        let secStr = String(dt.getSeconds()).padStart(2, "0");
+        return `${mShort} ${day}, ${yr}, ${h12}:${minStr}:${secStr} ${ampm}`;
+      }
+
+      window.setTd1Now = function(which) {
+        let now = new Date();
+        let hrs = now.getHours();
+        let ampm = hrs >= 12 ? "PM" : "AM";
+        let h12 = hrs % 12;
+        if (h12 === 0) h12 = 12;
+
+        if (which === "start") {
+          document.getElementById("td1-sh").value = h12;
+          document.getElementById("td1-sm").value = now.getMinutes();
+          document.getElementById("td1-ss").value = now.getSeconds();
+          document.getElementById("td1-sap").value = ampm;
+        } else {
+          document.getElementById("td1-eh").value = h12;
+          document.getElementById("td1-em").value = now.getMinutes();
+          document.getElementById("td1-es").value = now.getSeconds();
+          document.getElementById("td1-eap").value = ampm;
+        }
+      };
+
+      window.swapTd1Times = function() {
+        let sh = document.getElementById("td1-sh").value;
+        let sm = document.getElementById("td1-sm").value;
+        let ss = document.getElementById("td1-ss").value;
+        let sap = document.getElementById("td1-sap").value;
+
+        document.getElementById("td1-sh").value = document.getElementById("td1-eh").value;
+        document.getElementById("td1-sm").value = document.getElementById("td1-em").value;
+        document.getElementById("td1-ss").value = document.getElementById("td1-es").value;
+        document.getElementById("td1-sap").value = document.getElementById("td1-eap").value;
+
+        document.getElementById("td1-eh").value = sh;
+        document.getElementById("td1-em").value = sm;
+        document.getElementById("td1-es").value = ss;
+        document.getElementById("td1-eap").value = sap;
+      };
+
+      window.calcDuration1 = function() {
+        let sh = parseInt(document.getElementById("td1-sh").value, 10);
+        let sm = parseInt(document.getElementById("td1-sm").value, 10);
+        let ss = parseInt(document.getElementById("td1-ss").value, 10);
+        let sap = document.getElementById("td1-sap").value;
+
+        let eh = parseInt(document.getElementById("td1-eh").value, 10);
+        let em = parseInt(document.getElementById("td1-em").value, 10);
+        let es = parseInt(document.getElementById("td1-es").value, 10);
+        let eap = document.getElementById("td1-eap").value;
+
+        let errs = [];
+        if (isNaN(sh) || sh < 1 || sh > 12) errs.push("* please provide a valid Start Hour (1-12).");
+        if (isNaN(sm) || sm < 0 || sm > 59) errs.push("* please provide a valid Start Minute (0-59).");
+        if (isNaN(ss) || ss < 0 || ss > 59) errs.push("* please provide a valid Start Second (0-59).");
+        if (isNaN(eh) || eh < 1 || eh > 12) errs.push("* please provide a valid End Hour (1-12).");
+        if (isNaN(em) || em < 0 || em > 59) errs.push("* please provide a valid End Minute (0-59).");
+        if (isNaN(es) || es < 0 || es > 59) errs.push("* please provide a valid End Second (0-59).");
+
+        if (errs.length > 0) {
+          showDurErrors("io-err-dur1", "io-res-dur1", errs);
+          return;
+        }
+
+        hideDurErrors("io-err-dur1");
+
+        let startSec = to24Hour(sh, sap) * 3600 + sm * 60 + ss;
+        let endSec = to24Hour(eh, eap) * 3600 + em * 60 + es;
+
+        let diffSec = endSec - startSec;
+        if (diffSec < 0) {
+          diffSec += 86400;
+        }
+
+        let hrs = Math.floor(diffSec / 3600);
+        let rem = diffSec % 3600;
+        let mins = Math.floor(rem / 60);
+        let secs = rem % 60;
+
+        let hrUnit = hrs === 1 ? "hour" : "hours";
+        let minUnit = mins === 1 ? "minute" : "minutes";
+        let secUnit = secs === 1 ? "second" : "seconds";
+
+        let totalHours = diffSec / 3600;
+        let totalMinutes = diffSec / 60;
+
+        let startStr = format12ClockDisplay(sh, sm, ss, sap);
+        let endStr = format12ClockDisplay(eh, em, es, eap);
+
+        let html = `
+          <div class="io-res-summary">The time between ${startStr} and ${endStr} is:</div>
+          <div class="io-res-lines">
+            ${hrs} ${hrUnit}, ${mins} ${minUnit}, and ${secs} ${secUnit}<br>
+            ${fmtDec(totalHours, 4)} ${totalHours === 1 ? "hour" : "hours"}<br>
+            ${fmtDec(totalMinutes, 2)} ${totalMinutes === 1 ? "minute" : "minutes"}<br>
+            ${fmtInt(diffSec)} ${diffSec === 1 ? "second" : "seconds"}
+          </div>
+        `;
+
+        let resBox = document.getElementById("io-res-dur1");
+        document.getElementById("io-res-dur1-body").innerHTML = html;
+        resBox.style.display = "block";
+        scrollToDurTarget(resBox);
+      };
+
+      window.clearDuration1 = function() {
+        ["td1-sh","td1-sm","td1-ss","td1-eh","td1-em","td1-es"].forEach(function(id) {
+          document.getElementById(id).value = "";
+        });
+        hideDurErrors("io-err-dur1");
+        document.getElementById("io-res-dur1").style.display = "none";
+      };
+
+      window.setTd2Now = function(which) {
+        let now = new Date();
+        let hrs = now.getHours();
+        let ampm = hrs >= 12 ? "PM" : "AM";
+        let h12 = hrs % 12;
+        if (h12 === 0) h12 = 12;
+
+        let prefix = which === "start" ? "td2-s-" : "td2-e-";
+        document.getElementById(prefix + "month").value = now.getMonth();
+        document.getElementById(prefix + "day").value = now.getDate();
+        document.getElementById(prefix + "year").value = now.getFullYear();
+        document.getElementById(prefix + "hr").value = h12;
+        document.getElementById(prefix + "min").value = now.getMinutes();
+        document.getElementById(prefix + "sec").value = now.getSeconds();
+        document.getElementById(prefix + "ampm").value = ampm;
+
+        durCalState[which].year = now.getFullYear();
+        durCalState[which].month = now.getMonth();
+        renderDurCalendar(which);
+      };
+
+      window.syncDurCalFromInputs = function(which) {
+        let prefix = which === "start" ? "td2-s-" : "td2-e-";
+        let y = parseInt(document.getElementById(prefix + "year").value, 10);
+        let m = parseInt(document.getElementById(prefix + "month").value, 10);
+        if (!isNaN(y) && y > 0) durCalState[which].year = y;
+        if (!isNaN(m)) durCalState[which].month = m;
+        renderDurCalendar(which);
+      };
+
+      window.toggleDurCalendar = function(e, which) {
+        e.stopPropagation();
+        let other = which === "start" ? "end" : "start";
+        document.getElementById("io-cal-popup-" + other).style.display = "none";
+
+        let popup = document.getElementById("io-cal-popup-" + which);
+        if (popup.style.display === "block") {
+          popup.style.display = "none";
+        } else {
+          syncDurCalFromInputs(which);
+          popup.style.display = "block";
+        }
+      };
+
+      window.changeDurCalMonth = function(which, delta) {
+        durCalState[which].month += delta;
+        if (durCalState[which].month < 0) {
+          durCalState[which].month = 11;
+          durCalState[which].year--;
+        } else if (durCalState[which].month > 11) {
+          durCalState[which].month = 0;
+          durCalState[which].year++;
+        }
+        renderDurCalendar(which);
+      };
+
+      function renderDurCalendar(which) {
+        let viewY = durCalState[which].year;
+        let viewM = durCalState[which].month;
+        let prefix = which === "start" ? "td2-s-" : "td2-e-";
+
+        document.getElementById("io-cal-title-" + which).textContent = monthNamesFull[viewM] + " " + viewY;
+        let firstDay = new Date(viewY, viewM, 1).getDay();
+        let daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+
+        let today = new Date();
+        let selYear = parseInt(document.getElementById(prefix + "year").value, 10);
+        let selMonth = parseInt(document.getElementById(prefix + "month").value, 10);
+        let selDay = parseInt(document.getElementById(prefix + "day").value, 10);
+
+        let grid = document.getElementById("io-cal-grid-" + which);
+        grid.innerHTML = "";
+        let row = document.createElement("tr");
+
+        for (let i = 0; i < firstDay; i++) {
+          let td = document.createElement("td");
+          td.className = "io-cal-empty";
+          row.appendChild(td);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) {
+            grid.appendChild(row);
+            row = document.createElement("tr");
+          }
+          let td = document.createElement("td");
+          td.textContent = d;
+
+          if (viewY === today.getFullYear() && viewM === today.getMonth() && d === today.getDate()) {
+            td.classList.add("io-cal-today");
+          }
+          if (viewY === selYear && viewM === selMonth && d === selDay) {
+            td.classList.add("io-cal-selected");
+          }
+
+          td.onclick = function() {
+            document.getElementById(prefix + "year").value = viewY;
+            document.getElementById(prefix + "month").value = viewM;
+            document.getElementById(prefix + "day").value = d;
+            document.getElementById("io-cal-popup-" + which).style.display = "none";
+          };
+          row.appendChild(td);
+        }
+        grid.appendChild(row);
+      }
+
+      document.addEventListener("click", function() {
+        let pStart = document.getElementById("io-cal-popup-start");
+        let pEnd = document.getElementById("io-cal-popup-end");
+        if (pStart) pStart.style.display = "none";
+        if (pEnd) pEnd.style.display = "none";
+      });
+
+      window.calcDuration2 = function() {
+        let sy = parseInt(document.getElementById("td2-s-year").value, 10);
+        let sm = parseInt(document.getElementById("td2-s-month").value, 10);
+        let sd = parseInt(document.getElementById("td2-s-day").value, 10);
+        let shr = parseInt(document.getElementById("td2-s-hr").value, 10);
+        let smin = parseInt(document.getElementById("td2-s-min").value, 10);
+        let ssec = parseInt(document.getElementById("td2-s-sec").value, 10);
+        let sampm = document.getElementById("td2-s-ampm").value;
+
+        let ey = parseInt(document.getElementById("td2-e-year").value, 10);
+        let em = parseInt(document.getElementById("td2-e-month").value, 10);
+        let ed = parseInt(document.getElementById("td2-e-day").value, 10);
+        let ehr = parseInt(document.getElementById("td2-e-hr").value, 10);
+        let emin = parseInt(document.getElementById("td2-e-min").value, 10);
+        let esec = parseInt(document.getElementById("td2-e-sec").value, 10);
+        let eampm = document.getElementById("td2-e-ampm").value;
+
+        let errs = [];
+        if (isNaN(sy) || sy < 1) errs.push("* please provide a valid Start Year.");
+        if (isNaN(shr) || shr < 1 || shr > 12) errs.push("* please provide a valid Start Hour (1-12).");
+        if (isNaN(smin) || smin < 0 || smin > 59) errs.push("* please provide a valid Start Minute (0-59).");
+        if (isNaN(ssec) || ssec < 0 || ssec > 59) errs.push("* please provide a valid Start Second (0-59).");
+
+        if (isNaN(ey) || ey < 1) errs.push("* please provide a valid End Year.");
+        if (isNaN(ehr) || ehr < 1 || ehr > 12) errs.push("* please provide a valid End Hour (1-12).");
+        if (isNaN(emin) || emin < 0 || emin > 59) errs.push("* please provide a valid End Minute (0-59).");
+        if (isNaN(esec) || esec < 0 || esec > 59) errs.push("* please provide a valid End Second (0-59).");
+
+        if (errs.length > 0) {
+          showDurErrors("io-err-dur2", "io-res-dur2", errs);
+          return;
+        }
+
+        hideDurErrors("io-err-dur2");
+
+        let startDt = new Date(sy, sm, sd, to24Hour(shr, sampm), smin, ssec);
+        let endDt = new Date(ey, em, ed, to24Hour(ehr, eampm), emin, esec);
+
+        let diffMs = endDt.getTime() - startDt.getTime();
+        let isNegative = diffMs < 0;
+        let absSec = Math.round(Math.abs(diffMs) / 1000);
+
+        let days = Math.floor(absSec / 86400);
+        let rem = absSec % 86400;
+        let hrs = Math.floor(rem / 3600);
+        rem = rem % 3600;
+        let mins = Math.floor(rem / 60);
+        let secs = rem % 60;
+
+        let signPrefix = isNegative ? "-" : "";
+        let dayUnit = days === 1 ? "day" : "days";
+        let hrUnit = hrs === 1 ? "hour" : "hours";
+        let minUnit = mins === 1 ? "minute" : "minutes";
+        let secUnit = secs === 1 ? "second" : "seconds";
+
+        let totalDays = (isNegative ? -1 : 1) * (absSec / 86400);
+        let totalHours = (isNegative ? -1 : 1) * (absSec / 3600);
+        let totalMinutes = (isNegative ? -1 : 1) * (absSec / 60);
+        let totalSeconds = (isNegative ? -1 : 1) * absSec;
+
+        let startDisplay = formatDateClockDisplay(startDt);
+        let endDisplay = formatDateClockDisplay(endDt);
+
+        let html = `
+          <div class="io-res-summary">The time between ${startDisplay} and ${endDisplay} is:</div>
+          <div class="io-res-lines">
+            ${signPrefix}${days} ${dayUnit}, ${hrs} ${hrUnit}, ${mins} ${minUnit}, and ${secs} ${secUnit}<br>
+            ${fmtDec(totalDays, 4)} ${Math.abs(totalDays) === 1 ? "day" : "days"}<br>
+            ${fmtDec(totalHours, 4)} ${Math.abs(totalHours) === 1 ? "hour" : "hours"}<br>
+            ${fmtDec(totalMinutes, 2)} ${Math.abs(totalMinutes) === 1 ? "minute" : "minutes"}<br>
+            ${fmtDec(totalSeconds, 0)} ${Math.abs(totalSeconds) === 1 ? "second" : "seconds"}
+          </div>
+        `;
+
+        let resBox = document.getElementById("io-res-dur2");
+        document.getElementById("io-res-dur2-body").innerHTML = html;
+        resBox.style.display = "block";
+        scrollToDurTarget(resBox);
+      };
+
+      window.clearDuration2 = function() {
+        ["td2-s-hr","td2-s-min","td2-s-sec","td2-e-hr","td2-e-min","td2-e-sec"].forEach(function(id) {
+          document.getElementById(id).value = "";
+        });
+        hideDurErrors("io-err-dur2");
+        document.getElementById("io-res-dur2").style.display = "none";
+      };
+
+      window.ioRelatedDurClick = function(e, el) {
+        e.preventDefault();
+        let url = el.getAttribute("href");
+        el.classList.add("io-rel-pressed");
+        setTimeout(function() {
+          el.classList.remove("io-rel-pressed");
+          el.classList.add("io-rel-visited-flash");
+          setTimeout(function() {
+            el.classList.remove("io-rel-visited-flash");
+            window.location.href = url;
+          }, 180);
+        }, 160);
+      };
+
+      renderDurCalendar("start");
+      renderDurCalendar("end");
+    })();
+  </script>
+</body>
+</html>
