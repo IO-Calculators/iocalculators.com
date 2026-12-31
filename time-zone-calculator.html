@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Time Zone Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Time Zone Calculator Styles */
+    #io-tz-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    #io-tz-wrapper * {
+      box-sizing: border-box;
+    }
+
+    /* Clear, Easy-to-Read Article Headings & Paragraphs */
+    #io-tz-wrapper h2 {
+      color: #003366;
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin: 26px 0 10px 0;
+    }
+    #io-tz-wrapper h3 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+    }
+    #io-tz-wrapper p.io-desc {
+      font-size: 16px;
+      color: #111111;
+      line-height: 1.55;
+      margin: 0 0 14px 0;
+    }
+    #io-tz-wrapper p.io-desc a {
+      color: #004499;
+      text-decoration: underline;
+    }
+    #io-tz-wrapper p.io-art-p {
+      font-size: 17px;
+      color: #111111;
+      line-height: 1.7;
+      margin: 0 0 16px 0;
+      text-align: justify;
+    }
+
+    /* Blue Guidance Banner */
+    #io-tz-wrapper .io-tz-banner {
+      background: #2f6699;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 400;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #io-tz-wrapper .io-tz-banner-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #2f6699;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Main Gray Calculator Box */
+    #io-tz-wrapper .io-tz-box {
+      background: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 16px 14px 18px 14px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    #io-tz-wrapper .io-tz-lbl {
+      display: block;
+      font-size: 14px;
+      color: #111111;
+      margin-bottom: 4px;
+      font-weight: normal;
+    }
+    #io-tz-wrapper .io-tz-date-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+      position: relative;
+    }
+    #io-tz-wrapper select.io-tz-sel-mon,
+    #io-tz-wrapper select.io-tz-sel-day,
+    #io-tz-wrapper input.io-tz-inp-yr,
+    #io-tz-wrapper input.io-tz-inp-time,
+    #io-tz-wrapper select.io-tz-zone-sel {
+      height: 34px;
+      border: 1px solid #486b8a;
+      background: #ffffff;
+      color: #000000;
+      font-size: 15px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      outline: none;
+    }
+    #io-tz-wrapper select.io-tz-sel-mon {
+      width: 68px;
+      flex-shrink: 0;
+    }
+    #io-tz-wrapper select.io-tz-sel-day {
+      width: 56px;
+      flex-shrink: 0;
+    }
+    #io-tz-wrapper input.io-tz-inp-yr {
+      width: 82px;
+      flex-shrink: 0;
+    }
+
+    /* Exact SVG Calendar Button from Age Calculator */
+    #io-tz-wrapper .io-tz-cal-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Popup Calendar */
+    #io-tz-wrapper .io-tz-cal-popup {
+      display: none;
+      position: absolute;
+      top: 38px;
+      left: 24px;
+      width: 222px;
+      background: #ffffff;
+      border: 1px solid #666666;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      padding: 4px;
+      user-select: none;
+    }
+    #io-tz-wrapper .io-tz-cal-head {
+      background: #e6e6e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111111;
+      border-bottom: 1px solid #cccccc;
+    }
+    #io-tz-wrapper .io-tz-cal-nav {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 0 4px;
+      color: #000000;
+      background: transparent;
+      border: none;
+    }
+    #io-tz-wrapper .io-pop-grid {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    #io-tz-wrapper .io-pop-grid th {
+      font-weight: bold;
+      padding: 3px 0;
+      color: #000000;
+    }
+    #io-tz-wrapper .io-pop-grid td {
+      padding: 3px 0;
+      cursor: pointer;
+      color: #000000;
+    }
+    #io-tz-wrapper .io-pop-grid td:hover:not(.io-pop-empty) {
+      background-color: #e6eef7;
+    }
+    #io-tz-wrapper .io-pop-today {
+      border: 1px solid #b33333;
+      background-color: #f3e6e6;
+      color: #555555 !important;
+      font-weight: bold;
+    }
+    #io-tz-wrapper .io-pop-selected {
+      background-color: #666666 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+    #io-tz-wrapper .io-pop-empty {
+      cursor: default !important;
+    }
+
+    #io-tz-wrapper .io-tz-time-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #io-tz-wrapper input.io-tz-inp-time {
+      width: 112px;
+      flex-shrink: 0;
+    }
+    #io-tz-wrapper .io-tz-time-hint {
+      font-size: 14px;
+      color: #111111;
+    }
+
+    #io-tz-wrapper .io-tz-zone-grp {
+      margin-bottom: 12px;
+    }
+    #io-tz-wrapper select.io-tz-zone-sel {
+      width: 100%;
+      height: 36px;
+    }
+
+    /* Calculate Button */
+    #io-tz-wrapper .io-tz-btn-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+    #io-tz-wrapper button.io-tz-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #io-tz-wrapper button.io-tz-btn-calc:hover {
+      background-color: #416a23;
+    }
+    #io-tz-wrapper .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #io-tz-wrapper .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+
+    /* Red Validation Errors */
+    #io-tz-wrapper .io-tz-err {
+      color: #cc0000;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+      display: none;
+    }
+
+    /* Result Box Styling */
+    #io-tz-wrapper .io-tz-res-wrap {
+      display: none;
+      margin-bottom: 16px;
+      scroll-margin-top: 75px;
+    }
+    #io-tz-wrapper .io-tz-res-hdr {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+    }
+    #io-tz-wrapper .io-tz-res-body {
+      padding: 12px 8px 10px 8px;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 17px;
+      line-height: 1.5;
+      border: 1px solid #dddddd;
+      border-top: none;
+    }
+    #io-tz-wrapper .io-tz-res-line1 {
+      color: #111111;
+      margin-bottom: 12px;
+    }
+    #io-tz-wrapper .io-tz-res-mid {
+      color: #111111;
+      margin-bottom: 12px;
+    }
+    #io-tz-wrapper .io-tz-res-line2 {
+      color: #4d7c2b;
+      font-weight: bold;
+    }
+
+    /* Map Images & Lightbox */
+    #io-tz-wrapper .io-tz-map-fig {
+      margin: 14px 0 20px 0;
+      text-align: center;
+    }
+    #io-tz-wrapper .io-tz-map-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cccccc;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+    #io-tz-wrapper .io-tz-map-cap {
+      font-size: 14px;
+      color: #444444;
+      margin-top: 6px;
+    }
+
+    /* Article Bullet Lists */
+    #io-tz-wrapper .io-tz-ul {
+      margin: 10px 0 18px 0;
+      padding-left: 24px;
+      font-size: 17px;
+      line-height: 1.68;
+      color: #111111;
+    }
+    #io-tz-wrapper .io-tz-ul li {
+      margin-bottom: 10px;
+    }
+    #io-tz-wrapper .io-tz-dst-note {
+      font-size: 16px;
+      color: #111111;
+      margin-top: 14px;
+      margin-bottom: 22px;
+    }
+    #io-tz-wrapper .io-tz-art-foot {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444444;
+    }
+
+    /* Modal for Enlarging Map */
+    .io-tz-modal {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .io-tz-modal-inner {
+      position: relative;
+      max-width: 96%;
+      max-height: 92%;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 3px;
+    }
+    .io-tz-modal-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      display: block;
+    }
+    .io-tz-modal-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #cc0000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/time-zone-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">time zone calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Time Zone Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Convert dates and times seamlessly across global UTC time zones.</div>
+        </div>
+
+        <div id="io-tz-wrapper">
+          <!-- ==================== INTRO ==================== -->
+          <p class="io-desc">
+            This Time Zone Calculator converts between different time zones. To determine time zones for various locations, use <a href="https://en.wikipedia.org/wiki/List_of_time_zones_by_country" target="_blank" rel="noopener noreferrer">this page</a> as a reference.
+          </p>
+
+          <!-- ==================== VALIDATION ERRORS ==================== -->
+          <div id="io-err-tz" class="io-tz-err"></div>
+
+          <!-- ==================== RESULT BOX ==================== -->
+          <div id="io-res-tz" class="io-tz-res-wrap">
+            <div class="io-tz-res-hdr">
+              <span>Result</span>
+            </div>
+            <div id="io-res-tz-body" class="io-tz-res-body"></div>
+          </div>
+
+          <!-- ==================== BANNER & CALCULATOR BOX ==================== -->
+          <div class="io-tz-banner">
+            <span class="io-tz-banner-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div class="io-tz-box">
+            <label class="io-tz-lbl">Date:</label>
+            <div class="io-tz-date-row">
+              <select id="tz-mon" class="io-tz-sel-mon" aria-label="Month"></select>
+              <select id="tz-day" class="io-tz-sel-day" aria-label="Day"></select>
+              <input type="number" id="tz-yr" class="io-tz-inp-yr" value="2026" min="1" max="9999" aria-label="Year">
+              <button type="button" id="tz-cal-btn" class="io-tz-cal-btn" onclick="ioTzTogglePopup(event)" title="Pick Date" aria-label="Open Date Calendar">
+                <svg width="28" height="26" viewBox="0 0 26 24">
+                  <rect x="0.5" y="0.5" width="25" height="23" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+                  <rect x="1" y="1" width="24" height="5" fill="#2c5aa0"/>
+                  <line x1="1" y1="10" x2="25" y2="10" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="14.5" x2="25" y2="14.5" stroke="#888888" stroke-width="1"/>
+                  <line x1="1" y1="19" x2="25" y2="19" stroke="#888888" stroke-width="1"/>
+                  <line x1="6.5" y1="6" x2="6.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="12.5" y1="6" x2="12.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <line x1="18.5" y1="6" x2="18.5" y2="23" stroke="#888888" stroke-width="1"/>
+                  <rect x="13" y="10.5" width="5" height="3.5" fill="none" stroke="#d93025" stroke-width="1.2"/>
+                </svg>
+              </button>
+
+              <!-- Custom Calendar Popup -->
+              <div id="io-tz-cal-popup" class="io-tz-cal-popup" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <label class="io-tz-lbl" for="tz-time">Time:</label>
+            <div class="io-tz-time-row">
+              <input type="text" id="tz-time" class="io-tz-inp-time" value="15:03:09" aria-label="Time">
+              <span class="io-tz-time-hint">(24 hours, e.g. 15:03:09)</span>
+            </div>
+
+            <div class="io-tz-zone-grp">
+              <label class="io-tz-lbl" for="tz-from">From:</label>
+              <select id="tz-from" class="io-tz-zone-sel"></select>
+            </div>
+
+            <div class="io-tz-zone-grp">
+              <label class="io-tz-lbl" for="tz-to">To:</label>
+              <select id="tz-to" class="io-tz-zone-sel"></select>
+            </div>
+
+            <div class="io-tz-btn-wrap">
+              <button type="button" class="io-tz-btn-calc" onclick="calcTimeZone()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== SEO OPTIMISED ARTICLE ==================== -->
+          <div id="io-tz-article">
+            <h2>What is Time Zone</h2>
+            <p class="io-art-p">
+              A time zone is a region on Earth that observes a uniform standard time for legal, commercial, and social purposes. Time zones generally follow national or regional borders or lines of longitude. Greenwich Mean Time (GMT) represents the mean solar time at the Royal Observatory in Greenwich, London, located near zero degrees longitude. Although GMT and Coordinated Universal Time (UTC) show essentially the same time, GMT is a time zone, whereas UTC is a global atomic time standard used as the reference for civil time around the world. While GMT once served as the primary time standard, it is mainly used today as a time zone in parts of Western Europe and West Africa, while UTC—anchored to atomic clocks and Earth's rotation—serves as the modern international standard.
+            </p>
+            <p class="io-art-p">
+              UTC does not shift for daylight saving time (DST), whereas several regions adjust their local offset during summer months—for example, the United Kingdom observes British Summer Time (BST) during warmer months.
+            </p>
+            <p class="io-art-p">
+              Most land-based time zones are defined by an offset relative to UTC, typically measured in days, hours, minutes, and seconds under the Gregorian calendar. Common offsets use whole hours such as UTC-05:00 or UTC+08:00, spanning roughly from UTC-12:00 to UTC+14:00, though some regions use half-hour or quarter-hour offsets such as UTC+06:30 or UTC+12:45.
+            </p>
+
+            <h2>World Time Zone Map</h2>
+            <p class="io-art-p">
+              Time zones around the world differ in structure and have changed substantially over time. It was not until 1929 that most countries adopted standardized hourly time zones. Nepal, the final country to adopt a standard UTC offset, introduced it in 1956 and uses a distinctive UTC+05:45 offset.
+            </p>
+            <p class="io-art-p">
+              In principle, Earth's 360-degree rotation corresponds to a 1-hour time shift every 15 degrees of longitude, though political and practical boundaries often override strict geography. For instance, both China and India span far more than 15 degrees of longitude yet each uses a single nationwide time zone, whereas Russia spans 11 time zones (having previously consolidated to 9 at one point). While general conventions guide global time zones, individual governments determine their own offsets and may update them.
+            </p>
+            <p class="io-art-p">
+              The map below shows standard time zones across the globe. Tap or click the map to view a larger version.
+            </p>
+
+            <div class="io-tz-map-fig">
+              <img
+                id="io-img-world-tz"
+                class="io-tz-map-img"
+                src="https://iocalculators.com/world-time-zones-map.png"
+                alt="Standard Time Zones of the World Map"
+                loading="lazy"
+                onclick="ioTzOpenModal(this.src, this.alt)"
+              >
+              <div class="io-tz-map-cap">Standard Time Zones of the World (Tap to enlarge)</div>
+            </div>
+
+            <h2>U.S. Time Zone Map</h2>
+            <p class="io-art-p">
+              Many countries divide their territory across multiple time zones, following the rough guideline of one hour per 15 degrees of longitude.
+            </p>
+            <p class="io-art-p">
+              Across the United States and its territories, 9 time zones are used in total. The four best-known zones cover most of the contiguous United States:
+            </p>
+
+            <ul class="io-tz-ul">
+              <li><strong>Eastern Time Zone (ET): UTC-05:00</strong> &ndash; covers 22 states in the eastern portion of the contiguous U.S., along with parts of Canada, Mexico, Panama, and Caribbean islands.</li>
+              <li><strong>Central Time Zone (CT): UTC-06:00</strong> &ndash; spans parts of Canada, the U.S., Mexico, Central America, Caribbean islands, and the eastern Pacific. Nine states lie entirely in CT, while eleven states are split with either the Mountain or Eastern time zone.</li>
+              <li><strong>Mountain Time Zone (MT): UTC-07:00</strong> &ndash; covers parts of Canada, Mexico, and the U.S. Five states are completely within MT, while ten states are shared with either the Pacific or Central time zone.</li>
+              <li><strong>Pacific Time Zone (PT): UTC-08:00</strong> &ndash; includes parts of Canada, the western U.S., and western Mexico. California and Washington sit completely in PT, three states are split between PT and MT, and Alaska is split between PT and Alaska Time.</li>
+            </ul>
+
+            <p class="io-art-p">
+              Atlantic, Alaska, Hawaii-Aleutian, Samoa, and Chamorro time zones cover the remaining U.S. states and territories, including Alaska, Hawaii, and island territories.
+            </p>
+            <p class="io-art-p">
+              These zones have standard UTC offsets ranging from UTC-04:00 through UTC+10:00, and several observe daylight saving time (DST). During DST, participating areas move one hour closer to UTC, whereas areas that do not observe DST—such as Atlantic, Samoa, and Chamorro zones—keep a single offset year-round.
+            </p>
+
+            <div class="io-tz-map-fig">
+              <img
+                id="io-img-us-tz"
+                class="io-tz-map-img"
+                src="https://iocalculators.com/us-time-zones.png"
+                alt="United States Time Zones Map"
+                loading="lazy"
+                onclick="ioTzOpenModal(this.src, this.alt)"
+              >
+              <div class="io-tz-map-cap">United States Time Zones Map (Tap to enlarge)</div>
+            </div>
+
+            <h2>Daylight Saving Time</h2>
+            <p class="io-art-p">
+              Many countries and regions—particularly across North America and Europe—observe daylight saving time (DST), also called "summer time," to make better use of evening daylight and conserve energy. DST typically moves clocks forward by one hour in spring and sets them back by one hour in autumn. Shifting clocks seasonally helps align waking and working hours with earlier sunrise and later sunset times, though it is less useful near the equator where daylight length changes little across the year, or at very high latitudes where seasonal daylight shifts are extreme.
+            </p>
+
+            <div class="io-tz-map-fig">
+              <img
+                id="io-img-dst-tz"
+                class="io-tz-map-img"
+                src="https://iocalculators.com/world-daylight-saving-time-map.png"
+                alt="World Daylight Saving Time Map"
+                loading="lazy"
+                onclick="ioTzOpenModal(this.src, this.alt)"
+              >
+              <div class="io-tz-map-cap">World Daylight Saving Time Map (Tap to enlarge)</div>
+            </div>
+
+            <div class="io-tz-dst-note">
+              * This Time Zone Calculator does not consider Daylight Saving Time in its calculations.
+            </div>
+
+            <div class="io-tz-art-foot">
+              <strong>IO Calculators</strong> &mdash; Fast and reliable UTC time zone, date, and time conversion tools.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="time-zone-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Map Lightbox Modal -->
+  <div id="io-tz-modal" class="io-tz-modal" onclick="ioTzCloseModal(event)">
+    <div class="io-tz-modal-inner">
+      <button type="button" class="io-tz-modal-close" onclick="ioTzCloseModal(event)" aria-label="Close">&times;</button>
+      <img id="io-tz-modal-img" src="" alt="">
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Time Zone Calculator Engine
+    (function() {
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const MONTH_FULL = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const today = new Date();
+
+      const UTC_ZONES = [
+        { offsetMin: -720, utcLabel: "UTC -12:00", optLabel: "(UTC-12) International Date Line West" },
+        { offsetMin: -660, utcLabel: "UTC -11:00", optLabel: "(UTC-11) Coordinated Universal Time-11" },
+        { offsetMin: -600, utcLabel: "UTC -10:00", optLabel: "(UTC-10) Hawaii" },
+        { offsetMin: -540, utcLabel: "UTC -09:00", optLabel: "(UTC-09) Alaska" },
+        { offsetMin: -480, utcLabel: "UTC -08:00", optLabel: "(UTC-08) Baja California, Pacific Time (US & Canada)" },
+        { offsetMin: -420, utcLabel: "UTC -07:00", optLabel: "(UTC-07) Arizona, Mountain Time (US & Canada)" },
+        { offsetMin: -360, utcLabel: "UTC -06:00", optLabel: "(UTC-06) Central America, Central Time (US & Canada), Mexico City" },
+        { offsetMin: -300, utcLabel: "UTC -05:00", optLabel: "(UTC-05) Bogota, Lima, Quito, Eastern Time (US & Canada)" },
+        { offsetMin: -240, utcLabel: "UTC -04:00", optLabel: "(UTC-04) Asuncion, Georgetown, La Paz, Manaus, San Juan" },
+        { offsetMin: -210, utcLabel: "UTC -03:30", optLabel: "(UTC-03:30) Newfoundland" },
+        { offsetMin: -180, utcLabel: "UTC -03:00", optLabel: "(UTC-03) Brasilia, Buenos Aires, Cayenne, Greenland" },
+        { offsetMin: -120, utcLabel: "UTC -02:00", optLabel: "(UTC-02) Coordinated Universal Time-02" },
+        { offsetMin: -60,  utcLabel: "UTC -01:00", optLabel: "(UTC-01) Azores, Cabo Verde" },
+        { offsetMin: 0,    utcLabel: "UTC +00:00", optLabel: "(UTC+00) Dublin, Edinburgh, Lisbon, London, Monrovia" },
+        { offsetMin: 60,   utcLabel: "UTC +01:00", optLabel: "(UTC+01) Amsterdam, Berlin, Brussels, Madrid, Paris, Rome, West Central Africa" },
+        { offsetMin: 120,  utcLabel: "UTC +02:00", optLabel: "(UTC+02) Athens, Bucharest, Cairo, Harare, Helsinki, Jerusalem, Kyiv" },
+        { offsetMin: 180,  utcLabel: "UTC +03:00", optLabel: "(UTC+03) Baghdad, Istanbul, Kuwait, Moscow, Nairobi, Riyadh" },
+        { offsetMin: 210,  utcLabel: "UTC +03:30", optLabel: "(UTC+03:30) Tehran" },
+        { offsetMin: 240,  utcLabel: "UTC +04:00", optLabel: "(UTC+04) Abu Dhabi, Baku, Muscat, Tbilisi, Yerevan" },
+        { offsetMin: 270,  utcLabel: "UTC +04:30", optLabel: "(UTC+04:30) Kabul" },
+        { offsetMin: 300,  utcLabel: "UTC +05:00", optLabel: "(UTC+05) Ashgabat, Islamabad, Karachi, Tashkent" },
+        { offsetMin: 330,  utcLabel: "UTC +05:30", optLabel: "(UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi, Sri Jayawardenepura" },
+        { offsetMin: 345,  utcLabel: "UTC +05:45", optLabel: "(UTC+05:45) Kathmandu" },
+        { offsetMin: 360,  utcLabel: "UTC +06:00", optLabel: "(UTC+06) Astana, Dhaka" },
+        { offsetMin: 390,  utcLabel: "UTC +06:30", optLabel: "(UTC+06:30) Yangon (Rangoon)" },
+        { offsetMin: 420,  utcLabel: "UTC +07:00", optLabel: "(UTC+07) Bangkok, Hanoi, Jakarta" },
+        { offsetMin: 480,  utcLabel: "UTC +08:00", optLabel: "(UTC+08) Beijing, Hong Kong, Kuala Lumpur, Perth, Singapore, Taipei" },
+        { offsetMin: 540,  utcLabel: "UTC +09:00", optLabel: "(UTC+09) Osaka, Sapporo, Seoul, Tokyo" },
+        { offsetMin: 570,  utcLabel: "UTC +09:30", optLabel: "(UTC+09:30) Adelaide, Darwin" },
+        { offsetMin: 600,  utcLabel: "UTC +10:00", optLabel: "(UTC+10) Brisbane, Canberra, Guam, Melbourne, Sydney" },
+        { offsetMin: 630,  utcLabel: "UTC +10:30", optLabel: "(UTC+10:30) Lord Howe Island" },
+        { offsetMin: 660,  utcLabel: "UTC +11:00", optLabel: "(UTC+11) Magadan, Solomon Is., New Caledonia" },
+        { offsetMin: 720,  utcLabel: "UTC +12:00", optLabel: "(UTC+12) Auckland, Fiji, Kamchatka, Marshall Is." },
+        { offsetMin: 765,  utcLabel: "UTC +12:45", optLabel: "(UTC+12:45) Chatham Islands" },
+        { offsetMin: 780,  utcLabel: "UTC +13:00", optLabel: "(UTC+13) Nuku'alofa, Samoa" },
+        { offsetMin: 840,  utcLabel: "UTC +14:00", optLabel: "(UTC+14) Kiritimati Island" }
+      ];
+
+      let popupYear = 2026;
+      let popupMonth = 11;
+
+      function daysInMonth(year, monthIndex) {
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      function initControls() {
+        const monSel = document.getElementById("tz-mon");
+        const daySel = document.getElementById("tz-day");
+        const fromSel = document.getElementById("tz-from");
+        const toSel = document.getElementById("tz-to");
+
+        MONTHS.forEach((m, i) => {
+          const op = document.createElement("option");
+          op.value = i;
+          op.textContent = m;
+          if (i === 11) op.selected = true;
+          monSel.appendChild(op);
+        });
+
+        for (let d = 1; d <= 31; d++) {
+          const op = document.createElement("option");
+          op.value = d;
+          op.textContent = String(d);
+          if (d === 13) op.selected = true;
+          daySel.appendChild(op);
+        }
+
+        UTC_ZONES.forEach((z, idx) => {
+          const op1 = document.createElement("option");
+          op1.value = idx;
+          op1.textContent = z.optLabel;
+          if (idx === 0) op1.selected = true;
+
+          const op2 = document.createElement("option");
+          op2.value = idx;
+          op2.textContent = z.optLabel;
+          if (idx === 0) op2.selected = true;
+
+          fromSel.appendChild(op1);
+          toSel.appendChild(op2);
+        });
+
+        document.addEventListener("click", function() {
+          const pop = document.getElementById("io-tz-cal-popup");
+          if (pop) pop.style.display = "none";
+        });
+      }
+
+      function renderCalendarPopup() {
+        const popup = document.getElementById("io-tz-cal-popup");
+        const selMo = parseInt(document.getElementById("tz-mon").value, 10);
+        const selDy = parseInt(document.getElementById("tz-day").value, 10);
+        const selYr = parseInt(document.getElementById("tz-yr").value, 10);
+
+        const firstDay = new Date(popupYear, popupMonth, 1).getDay();
+        const totalDays = daysInMonth(popupYear, popupMonth);
+
+        let rowsHtml = "<tr>";
+        for (let i = 0; i < firstDay; i++) {
+          rowsHtml += '<td class="io-pop-empty"></td>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          if ((firstDay + d - 1) % 7 === 0 && d !== 1) {
+            rowsHtml += "</tr><tr>";
+          }
+          const classes = [];
+          if (popupYear === today.getFullYear() && popupMonth === today.getMonth() && d === today.getDate()) {
+            classes.push("io-pop-today");
+          }
+          if (d === selDy && popupMonth === selMo && popupYear === selYr) {
+            classes.push("io-pop-selected");
+          }
+          const clsAttr = classes.length ? ` class="${classes.join(" ")}"` : "";
+          rowsHtml += `<td${clsAttr} data-day="${d}">${d}</td>`;
+        }
+        rowsHtml += "</tr>";
+
+        popup.innerHTML = `
+          <div class="io-tz-cal-head">
+            <button type="button" class="io-tz-cal-nav" data-dir="-1">&#9664;</button>
+            <span>${MONTH_FULL[popupMonth] || ""} ${popupYear}</span>
+            <button type="button" class="io-tz-cal-nav" data-dir="1">&#9654;</button>
+          </div>
+          <table class="io-pop-grid">
+            <thead>
+              <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+
+        popup.querySelectorAll(".io-tz-cal-nav").forEach((navBtn) => {
+          navBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dir = parseInt(navBtn.getAttribute("data-dir"), 10);
+            popupMonth += dir;
+            if (popupMonth < 0) {
+              popupMonth = 11;
+              popupYear--;
+            } else if (popupMonth > 11) {
+              popupMonth = 0;
+              popupYear++;
+            }
+            renderCalendarPopup();
+          });
+        });
+
+        popup.querySelectorAll("td[data-day]").forEach((cell) => {
+          cell.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const pickedDay = parseInt(cell.getAttribute("data-day"), 10);
+            document.getElementById("tz-yr").value = popupYear;
+            document.getElementById("tz-mon").value = popupMonth;
+            document.getElementById("tz-day").value = pickedDay;
+            popup.style.display = "none";
+          });
+        });
+      }
+
+      window.ioTzTogglePopup = function(e) {
+        if (e) e.stopPropagation();
+        const popup = document.getElementById("io-tz-cal-popup");
+        const isOpen = popup.style.display === "block";
+        if (isOpen) {
+          popup.style.display = "none";
+          return;
+        }
+        popupYear = parseInt(document.getElementById("tz-yr").value, 10) || 2026;
+        popupMonth = parseInt(document.getElementById("tz-mon").value, 10) || 0;
+        renderCalendarPopup();
+        popup.style.display = "block";
+      };
+
+      function parse24Time(str) {
+        const s = (str || "").trim();
+        const m = s.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+        if (!m) return null;
+        const h = parseInt(m[1], 10);
+        const min = parseInt(m[2], 10);
+        const sec = m[3] !== undefined ? parseInt(m[3], 10) : 0;
+        if (h < 0 || h > 23 || min < 0 || min > 59 || sec < 0 || sec > 59) return null;
+        return { h, min, sec };
+      }
+
+      function formatFormattedDateTime(dtUtc) {
+        const year = dtUtc.getUTCFullYear();
+        const monthName = MONTH_FULL[dtUtc.getUTCMonth()];
+        const day = dtUtc.getUTCDate();
+        const weekday = WEEKDAYS[dtUtc.getUTCDay()];
+        const hh = String(dtUtc.getUTCHours()).padStart(2, "0");
+        const mm = String(dtUtc.getUTCMinutes()).padStart(2, "0");
+        const ss = String(dtUtc.getUTCSeconds()).padStart(2, "0");
+        return `${monthName}, ${day} ${year} ${hh}:${mm}:${ss} (${weekday})`;
+      }
+
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.calcTimeZone = function() {
+        const errEl = document.getElementById("io-err-tz");
+        const resEl = document.getElementById("io-res-tz");
+        const resBody = document.getElementById("io-res-tz-body");
+
+        const mo = parseInt(document.getElementById("tz-mon").value, 10);
+        const dy = parseInt(document.getElementById("tz-day").value, 10);
+        const yr = parseInt(document.getElementById("tz-yr").value, 10);
+        const timeStr = document.getElementById("tz-time").value;
+        const fromIdx = parseInt(document.getElementById("tz-from").value, 10);
+        const toIdx = parseInt(document.getElementById("tz-to").value, 10);
+
+        const errs = [];
+        if (isNaN(yr) || yr < 1 || yr > 9999) {
+          errs.push("Please enter a valid year (1 to 9999).");
+        }
+
+        const tParsed = parse24Time(timeStr);
+        if (!tParsed) {
+          errs.push("Please enter a valid 24-hour time (e.g., 15:03:09).");
+        }
+
+        const testDate = new Date(Date.UTC(yr || 2000, mo, dy));
+        if (
+          isNaN(testDate.getTime()) ||
+          testDate.getUTCMonth() !== mo ||
+          testDate.getUTCDate() !== dy
+        ) {
+          errs.push("Please select a valid calendar date.");
+        }
+
+        if (errs.length > 0) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.join("<br>");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+
+        const fromZone = UTC_ZONES[fromIdx] || UTC_ZONES[0];
+        const toZone = UTC_ZONES[toIdx] || UTC_ZONES[0];
+
+        const wallFromMs = Date.UTC(yr, mo, dy, tParsed.h, tParsed.min, tParsed.sec);
+        const instantUtcMs = wallFromMs - fromZone.offsetMin * 60000;
+        const wallToMs = instantUtcMs + toZone.offsetMin * 60000;
+
+        const fromDisplayStr = formatFormattedDateTime(new Date(wallFromMs));
+        const toDisplayStr = formatFormattedDateTime(new Date(wallToMs));
+
+        resBody.innerHTML = `
+          <div class="io-tz-res-line1">${fromDisplayStr} at ${fromZone.utcLabel}.</div>
+          <div class="io-tz-res-mid">is the same time as</div>
+          <div class="io-tz-res-line2">${toDisplayStr} at ${toZone.utcLabel}</div>
+        `;
+
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioTzOpenModal = function(src, alt) {
+        if (!src) return;
+        const modal = document.getElementById("io-tz-modal");
+        const img = document.getElementById("io-tz-modal-img");
+        img.src = src;
+        img.alt = alt || "Map";
+        modal.style.display = "flex";
+      };
+
+      window.ioTzCloseModal = function(e) {
+        if (e.target.id === "io-tz-modal" || e.target.classList.contains("io-tz-modal-close")) {
+          document.getElementById("io-tz-modal").style.display = "none";
+        }
+      };
+
+      initControls();
+    })();
+  </script>
+</body>
+</html>
