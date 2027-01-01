@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Free online Mass Calculator by IO Calculators. Calculate mass (m) from density (ρ) and volume (V) with unit conversions, step-by-step solutions, and links to https://www.iocalculators.com/density-calculator." />
+  <title>Mass Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 17.5px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Mass Calculator Styles */
+    #io-mass-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+      line-height: 1.62;
+    }
+    #io-mass-wrapper * { box-sizing: border-box; }
+    #io-mass-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 26px 0 10px 0;
+      border-bottom: 1px solid #e0e6ed;
+      padding-bottom: 4px;
+    }
+    #io-mass-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 18px 0 7px 0;
+    }
+    #io-mass-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-mass-wrapper a.io-inline-link {
+      color: #004488;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .io-notice-bar {
+      background: linear-gradient(180deg, #3b6ea5 0%, #2a5380 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 8px rgba(42, 83, 128, 0.22);
+    }
+    .io-notice-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #2a5380;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .io-error-list {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+      padding: 10px 12px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    /* VVIP Result Card (No Save Button) */
+    .io-res-container {
+      display: none;
+      margin: 0 0 18px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background: linear-gradient(180deg, #568a30 0%, #446f25 100%);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #35591b;
+    }
+    .io-copy-btn {
+      background-color: #ffffff;
+      color: #35591b;
+      border: 1px solid #d1e3c4;
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    }
+    .io-copy-btn:hover { background-color: #f1f8ec; }
+    .io-copy-btn:active { transform: translateY(1px); }
+    .io-res-body {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf6 100%);
+    }
+    .io-res-main {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1f5e27;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .io-steps-box {
+      background: #ffffff;
+      border: 1px solid #dce5d7;
+      border-left: 4px solid #4d7c2b;
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 15.5px;
+      color: #111827;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .io-steps-title {
+      font-weight: 700;
+      color: #003366;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    /* Compact Side-by-Side Panel (Screenshot 1 Style) */
+    .io-calc-panel {
+      background: linear-gradient(180deg, #f1f3f5 0%, #e8ecef 100%);
+      border: 1px solid #b6c0ca;
+      border-radius: 6px;
+      padding: 14px 12px 16px 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+    }
+    .io-m-row { margin-bottom: 12px; }
+    .io-m-lbl {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .io-m-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 7px;
+      align-items: center;
+    }
+    .io-field-input,
+    .io-unit-select {
+      width: 100%;
+      height: 40px;
+      border: 1.5px solid #4a6b8a;
+      border-bottom: 3px solid #2b455e;
+      border-radius: 5px;
+      font-size: 15.5px;
+      color: #0f172a;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .io-field-input {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 35%);
+      padding: 5px 9px;
+      outline: none;
+    }
+    .io-field-input:focus {
+      border-color: #1d4ed8;
+      border-bottom-color: #1e3a8a;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.07), 0 0 0 3px rgba(29, 78, 216, 0.18);
+    }
+    .io-unit-select {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 4px 7px;
+      cursor: pointer;
+      outline: none;
+    }
+    .io-unit-select:focus {
+      border-color: #1d4ed8;
+      border-bottom-color: #1e3a8a;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .io-btn-calc {
+      background: linear-gradient(180deg, #568a30 0%, #446f25 100%);
+      color: #ffffff;
+      border: 1px solid #36591d;
+      border-bottom: 3px solid #2b4717;
+      border-radius: 5px;
+      height: 40px;
+      padding: 0 16px 0 18px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 10px rgba(68, 111, 37, 0.25);
+    }
+    .io-btn-calc:hover { background: linear-gradient(180deg, #4c7c2a 0%, #3b6120 100%); }
+    .io-btn-calc:active { transform: translateY(1.5px); border-bottom-width: 1px; }
+    .io-play-circle {
+      width: 21px;
+      height: 21px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8.5px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background: linear-gradient(180deg, #a8a8a8 0%, #8c8c8c 100%);
+      color: #ffffff;
+      border: 1px solid #777777;
+      border-bottom: 3px solid #636363;
+      border-radius: 5px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+    .io-btn-clear:hover { background: linear-gradient(180deg, #999999 0%, #7d7d7d 100%); }
+    .io-btn-clear:active { transform: translateY(1.5px); border-bottom-width: 1px; }
+
+    /* Compact Mass-in-Other-Units Table (Screenshot 8 Style) */
+    .io-other-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 8px 0;
+    }
+    .io-mass-table {
+      width: auto;
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+    }
+    .io-mass-table th {
+      background-color: #336699;
+      color: #ffffff;
+      padding: 7px 12px;
+      border: 1px solid #2b5783;
+      font-weight: 700;
+      text-align: left;
+    }
+    .io-mass-table th.num-col { text-align: right; }
+    .io-mass-table td {
+      padding: 6px 12px;
+      border: 1px solid #e2e8f0;
+      color: #111111;
+    }
+    .io-mass-table td.num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .io-mass-table tr:nth-child(even) td { background-color: #f3f4f6; }
+    .io-mass-table tr:nth-child(odd) td { background-color: #ffffff; }
+
+    .io-eq-center {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 12px 0;
+      color: #0f172a;
+    }
+    .io-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+      font-size: 15.5px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .io-frac-top {
+      border-bottom: 1.5px solid #111111;
+      padding: 0 5px 2px 5px;
+    }
+    .io-frac-bot { padding: 2px 5px 0 5px; }
+
+    .io-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+      border-radius: 0 5px 5px 0;
+    }
+
+    @media (max-width: 480px) {
+      .io-unit-select { font-size: 13px; }
+      .io-mass-table { width: 100%; }
+    }
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/mass-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">mass calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Mass Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">This is a basic mass calculator based on density and volume. This calculator takes and generates results of many common units.</div>
+        </div>
+
+        <div id="io-mass-wrapper">
+          <div class="io-notice-bar">
+            <span class="io-notice-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div id="io-err-m" class="io-error-list"></div>
+
+          <div id="io-res-m" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+              <button type="button" class="io-copy-btn" onclick="ioMCopy(this)">Copy</button>
+            </div>
+            <div id="io-res-m-body" class="io-res-body"></div>
+          </div>
+
+          <div id="io-panel-m" class="io-calc-panel">
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-density-val">Density</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-density-val" class="io-field-input" value="8900" autocomplete="off" />
+                <select id="m-density-unit" class="io-unit-select" aria-label="Density unit">
+                  <option value="kg_m3" selected>kilogram/cubic meter [kg/m&sup3;]</option>
+                  <option value="kg_cm3">kilogram/cubic centimeter [kg/cm&sup3;]</option>
+                  <option value="g_m3">gram/cubic meter [g/m&sup3;]</option>
+                  <option value="g_cm3">gram/cubic centimeter [g/cm&sup3;]</option>
+                  <option value="g_mm3">gram/cubic millimeter [g/mm&sup3;]</option>
+                  <option value="mg_m3">milligram/cubic meter [mg/m&sup3;]</option>
+                  <option value="mg_cm3">milligram/cubic centimeter [mg/cm&sup3;]</option>
+                  <option value="mg_mm3">milligram/cubic millimeter [mg/mm&sup3;]</option>
+                  <option value="eg_l">exagram/liter [Eg/L]</option>
+                  <option value="pg_l">petagram/liter [Pg/L]</option>
+                  <option value="tg_l">teragram/liter [Tg/L]</option>
+                  <option value="gg_l">gigagram/liter [Gg/L]</option>
+                  <option value="mg_l">megagram/liter [Mg/L]</option>
+                  <option value="kg_l">kilogram/liter [kg/L]</option>
+                  <option value="hg_l">hectogram/liter [hg/L]</option>
+                  <option value="dag_l">dekagram/liter [dag/L]</option>
+                  <option value="g_l">gram/liter [g/L]</option>
+                  <option value="dg_l">decigram/liter [dg/L]</option>
+                  <option value="cg_l">centigram/liter [cg/L]</option>
+                  <option value="mg_l_sub">milligram/liter [mg/L]</option>
+                  <option value="ug_l">microgram/liter [&mu;g/L]</option>
+                  <option value="ng_l">nanogram/liter [ng/L]</option>
+                  <option value="pg_l_sub">picogram/liter [pg/L]</option>
+                  <option value="fg_l">femtogram/liter [fg/L]</option>
+                  <option value="ag_l">attogram/liter [ag/L]</option>
+                  <option value="lb_in3">pound/cubic inch [lb/in&sup3;]</option>
+                  <option value="lb_ft3">pound/cubic foot [lb/ft&sup3;]</option>
+                  <option value="lb_yd3">pound/cubic yard [lb/yd&sup3;]</option>
+                  <option value="lb_gal_us">pound/gallon (US)</option>
+                  <option value="lb_gal_uk">pound/gallon (UK)</option>
+                  <option value="oz_in3">ounce/cubic inch [oz/in&sup3;]</option>
+                  <option value="oz_ft3">ounce/cubic foot [oz/ft&sup3;]</option>
+                  <option value="oz_gal_us">ounce/gallon (US)</option>
+                  <option value="oz_gal_uk">ounce/gallon (UK)</option>
+                  <option value="gr_gal_us">grain/gallon (US)</option>
+                  <option value="gr_gal_uk">grain/gallon (UK)</option>
+                  <option value="gr_ft3">grain/cubic foot [gr/ft&sup3;]</option>
+                  <option value="ton_short_yd3">ton (short)/cubic yard</option>
+                  <option value="ton_long_yd3">ton (long)/cubic yard</option>
+                  <option value="slug_ft3">slug/cubic foot [slug/ft&sup3;]</option>
+                  <option value="psi_1000ft">psi/1000 feet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-volume-val">Volume</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-volume-val" class="io-field-input" value="1" autocomplete="off" />
+                <select id="m-volume-unit" class="io-unit-select" aria-label="Volume unit">
+                  <option value="m3" selected>cubic meter [m&sup3;]</option>
+                  <option value="ft3">cubic foot [ft&sup3;]</option>
+                  <option value="yd3">cubic yard [yd&sup3;]</option>
+                  <option value="in3">cubic inch [in&sup3;]</option>
+                  <option value="km3">cubic kilometer [km&sup3;]</option>
+                  <option value="mi3">cubic mile [mi&sup3;]</option>
+                  <option value="cm3">cubic centimeter [cm&sup3;]</option>
+                  <option value="mm3">cubic millimeter [mm&sup3;]</option>
+                  <option value="l">liter [L]</option>
+                  <option value="ml">milliliter [mL]</option>
+                  <option value="pt">pint [pt]</option>
+                  <option value="qt">quart [qt]</option>
+                  <option value="gal_us">gallon (US) [gal]</option>
+                  <option value="gal_uk">gallon (UK) [gal]</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioMCalc()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioMClear()">Clear</button>
+            </div>
+          </div>
+
+          <!-- SEO-Optimised, AdSense-Friendly Article -->
+          <div id="io-mass-article">
+            <h2>What is mass?</h2>
+            <p class="io-art-p">Mass is typically defined as the amount of matter within an object. It is most commonly measured as inertial mass, involving an object's resistance to acceleration given some net force. Matter, however, is somewhat loosely defined in science, and cannot be precisely measured. In classical physics, matter is any substance that has mass and volume.</p>
+            <p class="io-art-p">The amount of mass that an object has is often correlated with its size, but objects with larger volumes do not always have more mass. An inflated balloon, for example, would have significantly less mass than a golf ball made of silver. While many different units are used to describe mass throughout the world, the standard unit of mass under the International System of Units (SI) is the kilogram (kg).</p>
+            <p class="io-art-p">There exist other common definitions of mass including active gravitational mass and passive gravitational mass. Active gravitational mass is the measure of how much gravitational force an object exerts, while passive gravitational mass is the measure of the gravitational force exerted on an object within a known gravitational field. While these are conceptually distinct, there have not been conclusive, unambiguous experiments that have demonstrated significant differences between gravitational and inertial mass.</p>
+
+            <h2>Mass vs. Weight</h2>
+            <p class="io-art-p">The words mass and weight are frequently used interchangeably, but even though mass is often expressed by measuring the weight of an object using a spring scale, they are not equivalent. The mass of an object remains constant regardless of where the object is and is, therefore, an intrinsic property of an object. Weight, on the other hand, changes based on gravity, as it is a measure of an object's resistance to its natural state of freefall. The force of gravity on the moon, for example, is approximately one-sixth that on earth, due to its smaller mass. This means that a person with a mass of 70 kg on earth would weigh approximately one-sixth of their weight on earth while on the moon. Their mass, however, would still be 70 kg on the moon. This is in accordance with the equation:</p>
+
+            <div class="io-eq-center">
+              F = <span class="io-frac"><span class="io-frac-top">Gm<sub>1</sub>m<sub>2</sub></span><span class="io-frac-bot">r<sup>2</sup></span></span>
+            </div>
+
+            <p class="io-art-p">In the equation above, <strong>F</strong> is force, <strong>G</strong> is the gravitational constant, <strong>m<sub>1</sub></strong> and <strong>m<sub>2</sub></strong> are the mass of the moon and the object it is acting upon, and <strong>r</strong> is the moon's radius. In circumstances where the gravitational field is constant, the weight of an object is proportional to its mass, and there is no issue with using the same units to express both.</p>
+            <p class="io-art-p">In the metric system, weight is measured in Newtons following the equation <strong>W = mg</strong>, where <strong>W</strong> is weight, <strong>m</strong> is mass, and <strong>g</strong> is the acceleration due to the gravitational field. On earth, this value is approximately 9.8 m/s&sup2;. It is important to note that regardless of how strong a gravitational field may be, an object that is in free fall is weightless. In cases where objects undergo acceleration through other forces (such as a centrifuge), weight is determined by multiplying the object's mass by the total acceleration away from free fall (known as proper acceleration).</p>
+            <p class="io-art-p">While mass is defined by F = ma, in situations where density and volume of the object are known, mass is also commonly calculated using the following equation, as in the calculator provided:</p>
+
+            <div class="io-eq-center">m = &rho; &times; V</div>
+
+            <p class="io-art-p">In the above equation, <strong>m</strong> is mass, <strong>&rho;</strong> is density, and <strong>V</strong> is volume. The SI unit for density is kilogram per cubic meter, or <strong>kg/m&sup3;</strong>, while volume is expressed in <strong>m&sup3;</strong>, and mass in <strong>kg</strong>. This is a rearrangement of the density equation. Further details are available on the <a class="io-inline-link" href="https://www.iocalculators.com/density-calculator" rel="noopener">density calculator</a>.</p>
+
+            <div class="io-callout">
+              <strong>Practical Note:</strong> When solving for density or volume instead of mass, visit <a class="io-inline-link" href="https://www.iocalculators.com/density-calculator" rel="noopener">https://www.iocalculators.com/density-calculator</a> for full three-way calculations.
+            </div>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>1. Why does a 70 kg person weigh less on the Moon?</h3>
+            <p class="io-art-p">Weight depends on local gravitational acceleration (g). Because the Moon's gravity is roughly one-sixth of Earth's, weight drops accordingly while mass stays 70 kg.</p>
+            <h3>2. How do I convert kilograms to pounds and metric tons?</h3>
+            <p class="io-art-p">Multiply kilograms by 2.20462262 to get pounds (lb), or divide by 1,000 to get metric tons (t).</p>
+
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "Why does a 70 kg person weigh less on the Moon?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Weight depends on local gravitational acceleration, whereas mass remains constant at 70 kg."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How do I convert kilograms to pounds and metric tons?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Multiply kilograms by 2.20462262 for pounds or divide by 1,000 for metric tons."
+                    }
+                  }
+                ]
+              }
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="mass-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Density Calculator": "https://www.iocalculators.com/density-calculator",
+      "Mass Calculator": "/mass-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "GDP Calculator": "/gdp-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Density Calculator", "Mass Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Mass Calculator Engine
+    (function () {
+      const DENS_TO_KGM3 = {
+        kg_m3: 1, kg_cm3: 1e6, g_m3: 0.001, g_cm3: 1000, g_mm3: 1e6,
+        mg_m3: 1e-6, mg_cm3: 1, mg_mm3: 1000,
+        eg_l: 1e21, pg_l: 1e18, tg_l: 1e15, gg_l: 1e12, mg_l: 1e9,
+        kg_l: 1000, hg_l: 100, dag_l: 10, g_l: 1, dg_l: 0.1, cg_l: 0.01,
+        mg_l_sub: 0.001, ug_l: 1e-6, ng_l: 1e-9, pg_l_sub: 1e-12, fg_l: 1e-15, ag_l: 1e-18,
+        lb_in3: 27679.90471020312, lb_ft3: 16.01846337396014, lb_yd3: 0.593276421257783,
+        lb_gal_us: 119.82642731668423, lb_gal_uk: 99.7763726631017,
+        oz_in3: 1729.994044387695, oz_ft3: 1.001153960872509,
+        oz_gal_us: 7.489151707292764, oz_gal_uk: 6.236023291443856,
+        gr_gal_us: 0.017118061, gr_gal_uk: 0.014253796, gr_ft3: 0.0022883519,
+        ton_short_yd3: 1186.552842515566, ton_long_yd3: 1328.939183617434,
+        slug_ft3: 515.3788184, psi_1000ft: 2.3066587258
+      };
+      const VOL_TO_M3 = {
+        m3: 1, ft3: 0.028316846592, yd3: 0.764554857984, in3: 1.6387064e-5,
+        km3: 1e9, mi3: 4.1681818254405795e9, cm3: 1e-6, mm3: 1e-9,
+        l: 0.001, ml: 1e-6, pt: 0.000473176473, qt: 0.000946352946,
+        gal_us: 0.003785411784, gal_uk: 0.00454609
+      };
+      const DENS_LABELS = {
+        kg_m3: "kilogram/cubic meter", kg_cm3: "kilogram/cubic centimeter", g_m3: "gram/cubic meter",
+        g_cm3: "gram/cubic centimeter", g_mm3: "gram/cubic millimeter", mg_m3: "milligram/cubic meter",
+        mg_cm3: "milligram/cubic centimeter", mg_mm3: "milligram/cubic millimeter", kg_l: "kilogram/liter",
+        g_l: "gram/liter", lb_in3: "pound/cubic inch", lb_ft3: "pound/cubic foot", lb_yd3: "pound/cubic yard",
+        lb_gal_us: "pound/US gallon", lb_gal_uk: "pound/UK gallon"
+      };
+      const VOL_LABELS = {
+        m3: "cubic meter", ft3: "cubic foot", yd3: "cubic yard", in3: "cubic inch", km3: "cubic kilometer",
+        mi3: "cubic mile", cm3: "cubic centimeter", mm3: "cubic millimeter", l: "liter", ml: "milliliter",
+        pt: "pint", qt: "quart", gal_us: "US gallon", gal_uk: "UK gallon"
+      };
+
+      let copyTextCache = "";
+
+      function parseNum(id) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const raw = el.value.trim().replace(/,/g, "");
+        if (raw === "") return null;
+        const v = Number(raw);
+        return Number.isFinite(v) ? v : null;
+      }
+      function fmtTableNum(n) {
+        if (!Number.isFinite(n)) return "0";
+        if (Math.abs(n) >= 1e14 || (Math.abs(n) > 0 && Math.abs(n) < 1e-6)) return n.toExponential(10).replace(/e\+?/, "E+");
+        const s = String(Number(n.toPrecision(12)));
+        return s;
+      }
+      function fmtStepNum(n) {
+        if (!Number.isFinite(n)) return "0";
+        return Number(n.toPrecision(10)).toLocaleString("en-US", { maximumFractionDigits: 6 });
+      }
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.ioMCalc = function () {
+        const errEl = document.getElementById("io-err-m");
+        const resEl = document.getElementById("io-res-m");
+        const errs = [];
+
+        const dVal = parseNum("m-density-val");
+        const vVal = parseNum("m-volume-val");
+        const dUnit = document.getElementById("m-density-unit").value;
+        const vUnit = document.getElementById("m-volume-unit").value;
+
+        if (dVal === null || dVal < 0) errs.push("Density must be a valid non-negative number.");
+        if (vVal === null || vVal < 0) errs.push("Volume must be a valid non-negative number.");
+
+        if (errs.length) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.join("<br>");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+        errEl.style.display = "none";
+
+        const rhoKgM3 = dVal * (DENS_TO_KGM3[dUnit] || 1);
+        const volM3 = vVal * (VOL_TO_M3[vUnit] || 1);
+        const massKg = rhoKgM3 * volM3;
+
+        const dLabel = DENS_LABELS[dUnit] || dUnit;
+        const vLabel = VOL_LABELS[vUnit] || vUnit;
+
+        const rows = [
+          ["kilogram", massKg],
+          ["gram", massKg * 1000],
+          ["milligram", massKg * 1e6],
+          ["ton", massKg / 1000],
+          ["pound (lb)", massKg / 0.45359237],
+          ["carat", massKg / 0.0002],
+          ["grain", massKg / 6.479891e-5],
+          ["atomic mass unit", massKg / 1.6605390666e-27]
+        ];
+
+        const tableRowsHtml = rows.map(([unitName, val]) =>
+          `<tr><td class="num-col">${fmtTableNum(val)}</td><td>${unitName}</td></tr>`
+        ).join("");
+
+        const bodyEl = document.getElementById("io-res-m-body");
+        bodyEl.innerHTML =
+          `<div class="io-res-main">Mass = ${fmtStepNum(massKg)} kilogram</div>` +
+          `<div class="io-steps-box">` +
+            `<div class="io-steps-title">Steps:</div>` +
+            `<div>m = V &times; &rho;</div>` +
+            `<div>&nbsp;&nbsp;&nbsp;= ${fmtStepNum(vVal)} ${vLabel} &times; ${fmtStepNum(dVal)} ${dLabel}</div>` +
+            `<div>&nbsp;&nbsp;&nbsp;= ${fmtStepNum(massKg)} kilogram</div>` +
+          `</div>` +
+          `<div class="io-other-title">Mass in other units.</div>` +
+          `<table class="io-mass-table"><thead><tr><th class="num-col">Amount</th><th>Unit</th></tr></thead><tbody>${tableRowsHtml}</tbody></table>`;
+
+        copyTextCache = bodyEl.innerText.trim();
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioMClear = function () {
+        document.getElementById("m-density-val").value = "";
+        document.getElementById("m-volume-val").value = "";
+        document.getElementById("io-err-m").style.display = "none";
+        document.getElementById("io-res-m").style.display = "none";
+      };
+
+      window.ioMCopy = function (btn) {
+        if (!copyTextCache) return;
+        const done = () => {
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(copyTextCache).then(done).catch(() => {});
+      };
+    })();
+  </script>
+</body>
+</html>
