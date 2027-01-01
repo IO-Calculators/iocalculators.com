@@ -63,37 +63,50 @@
       }
     }
 
-    /* Separate Related Buttons Below Panel */
-    .io-rel-bar {
+    /* Age-Calculator Style Related Tab + Single-Line Buttons */
+    .io-rel-wrap {
+      margin: 14px 0 20px 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .io-rel-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 1px solid #bbbbbb;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      line-height: 1.2;
+    }
+    .io-rel-box {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 8px;
-      margin: 0 0 18px 0;
-      padding: 8px 10px;
-      background: #f4f7fa;
-      border: 1px solid #d5dfe9;
-      border-radius: 2px;
-    }
-    .io-rel-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #003366;
-      margin-right: 4px;
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 12px 10px;
+      border-radius: 0 3px 3px 3px;
+      overflow-x: auto;
     }
     .io-rel-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 40px;
+      padding: 0 10px;
       background-color: #336699;
       color: #ffffff;
       border: 1px solid #234973;
-      border-radius: 2px;
-      height: 36px;
-      padding: 0 14px;
+      border-radius: 4px;
       font-size: 14.5px;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -107,6 +120,17 @@
       background-color: #c97a4b;
       border-color: #9e5b33;
       transform: translateY(1px);
+    }
+    @media (max-width: 420px) {
+      .io-rel-box {
+        gap: 6px;
+        padding: 10px 8px;
+      }
+      .io-rel-btn {
+        font-size: 13px;
+        padding: 0 6px;
+        height: 38px;
+      }
     }
 
     /* Sleep Calculator Styles */
@@ -314,11 +338,13 @@
             </div>
           </div>
 
-          <!-- Separate Related Buttons Below Box -->
-          <div class="io-rel-bar" aria-label="Related sleep tools">
-            <span class="io-rel-label">Related:</span>
-            <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculator.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator</a>
-            <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculatorplus.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator Plus</a>
+          <!-- Age-Calculator Style Related Tab + Single-Line Buttons -->
+          <div class="io-rel-wrap" aria-label="Related sleep calculators">
+            <div class="io-rel-tab">Related</div>
+            <div class="io-rel-box">
+              <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculator.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator</a>
+              <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculatorplus.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator Plus</a>
+            </div>
           </div>
 
           <h2>Sleep Length Calculator</h2>
@@ -669,7 +695,7 @@
 
     syncFromIndex();
 
-    // Press animation for separate Related buttons
+    // Press animation for Related buttons
     (function () {
       document.querySelectorAll(".io-rel-press").forEach(function (btn) {
         function clearPress() { btn.classList.remove("is-pressing"); }
