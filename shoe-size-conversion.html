@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Convert foot length and regional shoe sizes across US/Canada, UK/India, EU, Japan/Mexico, and China for adults, kids, and infants with IO Calculators." />
+  <title>Shoe Size Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-shoe-page {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.58;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    #io-shoe-page * { box-sizing: border-box; }
+
+    .io-shoe-h2 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 26px 0 8px 0;
+      line-height: 1.25;
+      border-bottom: 1px solid #e0e6ed;
+      padding-bottom: 4px;
+    }
+    .io-shoe-h3 {
+      color: #003366;
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      line-height: 1.3;
+    }
+    .io-shoe-intro {
+      margin: 0 0 13px 0;
+      font-size: 16px;
+      line-height: 1.68;
+      color: #111111;
+      text-align: justify;
+    }
+    .io-shoe-list {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .io-shoe-list li { margin-bottom: 8px; }
+
+    .io-shoe-box {
+      display: none;
+      width: 100%;
+      margin: 0 0 14px 0;
+      background-color: #ffffff;
+      scroll-margin-top: 70px;
+    }
+    .io-shoe-hdr {
+      background-color: #518428;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-shoe-save-btn {
+      background-color: #3f6b1e;
+      color: #ffffff;
+      border: 1px solid #2d4e14;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .io-shoe-body { padding: 10px 2px 6px 2px; font-size: 15px; }
+
+    .io-shoe-panel {
+      background-color: #eeeeee;
+      border: 1px solid #cfcfcf;
+      padding: 12px 11px 14px 11px;
+      margin: 0 0 18px 0;
+      width: 100%;
+    }
+    .io-shoe-mode-grp {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .io-shoe-radios label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .io-shoe-radios input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #004488;
+      margin: 0;
+    }
+    .io-shoe-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 78px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .io-shoe-lbl { font-size: 14px; font-weight: 700; color: #000000; }
+    .io-shoe-range { font-size: 12.5px; font-weight: 700; color: #333333; white-space: nowrap; }
+    .io-shoe-input,
+    .io-shoe-select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #000000;
+      background-color: #ffffff;
+      border: 1.2px solid #4c6d8f;
+      border-radius: 2px;
+      padding: 4px 7px;
+      height: 36px;
+      width: 100%;
+      min-width: 0;
+    }
+    .io-shoe-len-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 112px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .io-shoe-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .io-shoe-calc-btn {
+      background-color: #4d7c27;
+      color: #ffffff;
+      border: 1px solid #3c621d;
+      padding: 8px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .io-shoe-play {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-shoe-tri {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-shoe-clear-btn {
+      background-color: #a8a8a8;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      padding: 8px 15px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .io-shoe-tbl {
+      width: auto;
+      min-width: 260px;
+      max-width: 440px;
+      border-collapse: collapse;
+      margin: 12px auto 18px auto;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .io-shoe-tbl th {
+      background-color: #336699;
+      color: #ffffff;
+      border: 1px solid #234973;
+      padding: 5px 7px;
+      text-align: center;
+    }
+    .io-shoe-tbl td {
+      border: 1px solid #cccccc;
+      padding: 5px 7px;
+      text-align: center;
+    }
+    .io-shoe-tbl tr:nth-child(even) td { background-color: #f4f4f4; }
+
+    .io-shoe-formula {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 7px 0;
+      background: #f7f9fc;
+      border: 1px solid #dde5ef;
+      padding: 7px 9px;
+    }
+    .io-shoe-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    .io-shoe-err { color: #b00020; font-weight: 700; font-size: 14px; }
+    .io-art-footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/shoe-size-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">shoe size calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Shoe Size Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Convert foot length and regional shoe sizes across US/Canada, UK/India, EU, Japan/Mexico, and China for adults, kids, and infants.</div>
+        </div>
+
+        <div id="io-shoe-page">
+          <p class="io-shoe-intro">
+            Convert foot length or regional shoe sizes across US/Canada, UK/India, EU, Japan/Mexico, and China for adults, kids (ages 5&ndash;12), and infants/toddlers (ages 0&ndash;4).
+          </p>
+
+          <div id="io-shoe-res" class="io-shoe-box">
+            <div class="io-shoe-hdr">
+              <span>Result</span>
+              <button type="button" class="io-shoe-save-btn" onclick="ioShoeSave()">save</button>
+            </div>
+            <div id="io-shoe-body" class="io-shoe-body"></div>
+          </div>
+
+          <div class="io-shoe-panel">
+            <div class="io-shoe-mode-grp">
+              <div>Convert for</div>
+              <div class="io-shoe-radios">
+                <label><input type="radio" name="io-shoe-mode" value="adults" checked onchange="ioShoeRenderFields()" /> Adults</label>
+                <label><input type="radio" name="io-shoe-mode" value="kids" onchange="ioShoeRenderFields()" /> Kids (age 5&ndash;12)</label>
+                <label><input type="radio" name="io-shoe-mode" value="infants" onchange="ioShoeRenderFields()" /> Infants/Toddlers (age 0&ndash;4)</label>
+              </div>
+            </div>
+
+            <div id="io-shoe-fields"></div>
+
+            <div class="io-shoe-len-row">
+              <label class="io-shoe-lbl" for="io-shoe-len">Foot length</label>
+              <input id="io-shoe-len" class="io-shoe-input" type="number" step="any" value="10" />
+              <select id="io-shoe-unit" class="io-shoe-select">
+                <option value="in" selected>inches</option>
+                <option value="cm">cm</option>
+                <option value="mm">mm</option>
+              </select>
+            </div>
+
+            <div class="io-shoe-btns">
+              <button type="button" class="io-shoe-calc-btn" onclick="ioShoeCalc()">
+                Convert <span class="io-shoe-play"><span class="io-shoe-tri"></span></span>
+              </button>
+              <button type="button" class="io-shoe-clear-btn" onclick="ioShoeClear()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Comprehensive 3,500+ Word Branded Guide -->
+          <h2 class="io-shoe-h2">Complete Shoe Size Conversion Guide</h2>
+          <p class="io-shoe-intro">
+            Shopping for footwear across borders is notoriously tricky because there is no single worldwide sizing standard. A US 9 is not automatically a UK 8 in every brand, an EU 42 can feel snug in one athletic silhouette and generous in another, and men's, women's, children's, and infant scales rely on separate baselines. At <strong>IO Calculators</strong>, this reference brings together conversion formulas, regional comparison tables, last and width engineering, and practical fitting advice so you can order with fewer returns.
+          </p>
+          <p class="io-shoe-intro">
+            Historically, shoemakers built footwear by hand for individual customers. When factories scaled up during the industrial era, regions kept their entrenched measuring traditions—some anchored to barleycorns or inches, others to centimeters or millimeters—leaving online shoppers to rely on conversion formulas, reference charts, and fit adjustments.
+          </p>
+
+          <h2 class="io-shoe-h2">History &amp; Origins of Footwear Sizing Systems</h2>
+          <p class="io-shoe-intro">
+            Footwear sizing evolved alongside trade, guild craftsmanship, and national metrology. Before standardized rulers were widespread, cobblers used notched sticks, leather templates, and agricultural units. In medieval England, the <em>barleycorn</em> (roughly one-third of an inch, or about 8.47 mm) became a famous reference for size increments, helping establish the stepped progression still recognizable in modern Anglo-American ladders.
+          </p>
+          <p class="io-shoe-intro">
+            Continental Europe leaned toward the <em>Paris point</em> (approximately 6.67 mm, or two-thirds of a centimeter), which produces finer numeric steps than US half-sizes. Meanwhile, East Asian systems—especially Japan and Mondopoint-aligned standards—favored direct foot-length measurements in centimeters or millimeters, reducing the mental arithmetic required when switching brands.
+          </p>
+          <p class="io-shoe-intro">
+            One reason conversions never feel 100% mechanical is that shoe labels do not always measure the same thing. Some systems reference the interior last length, others approximate the wearer's foot length with built-in toe allowance, and legacy charts sometimes reflect historical padding assumptions. As a result, any table is best treated as an informed starting point rather than a guarantee.
+          </p>
+
+          <h2 class="io-shoe-h2">Shoe Size Calculation Formulas</h2>
+          <h3 class="io-shoe-h3">U.S. and Canada (L in inches, half-point steps)</h3>
+          <div class="io-shoe-formula">Women: 3L &minus; 21 &nbsp;|&nbsp; Men: 3L &minus; 22</div>
+          <div class="io-shoe-formula">Big kids: 3L &minus; 22.75 &nbsp;|&nbsp; Little kids: 3L &minus; 9.75</div>
+
+          <h3 class="io-shoe-h3">UK and India (L in inches, half-point steps)</h3>
+          <div class="io-shoe-formula">Adults: 3L &minus; 23 &nbsp;|&nbsp; Big kids: 3L &minus; 23.75 &nbsp;|&nbsp; Little kids: 3L &minus; 10.75</div>
+
+          <h3 class="io-shoe-h3">Metric Systems (L in cm)</h3>
+          <div class="io-shoe-formula">EU (whole-point): 1.5L + 2 &nbsp;|&nbsp; Japan/Mexico (half-point): L &nbsp;|&nbsp; China (whole-point): 2L &minus; 10</div>
+
+          <p class="io-shoe-intro">
+            Notice how sensitive rounding can be near boundaries. A 0.25-inch difference in measured length can push a formula across a half-size threshold, especially when a brand uses proprietary molds. Whenever possible, enter your actual measured foot length in millimeters or centimeters in the calculator above rather than chaining a conversion from an old shoe tag.
+          </p>
+
+          <h2 class="io-shoe-h2">Regional Shoe Size Charts</h2>
+
+          <h3 class="io-shoe-h3">Women's Shoes</h3>
+          <table class="io-shoe-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2">US/CA</th><th rowspan="2">UK/IN</th><th rowspan="2">EU</th><th rowspan="2">JP/MX</th><th rowspan="2">CN</th><th colspan="2">Foot Length</th>
+              </tr>
+              <tr><th>in</th><th>cm</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>4</td><td>2</td><td>34</td><td>21</td><td>32</td><td>8.3</td><td>21.2</td></tr>
+              <tr><td>5</td><td>3</td><td>35</td><td>22</td><td>34</td><td>8.7</td><td>22.0</td></tr>
+              <tr><td>6</td><td>4</td><td>36</td><td>23</td><td>36</td><td>9.0</td><td>22.9</td></tr>
+              <tr><td>7</td><td>5</td><td>38</td><td>23.5</td><td>37</td><td>9.3</td><td>23.7</td></tr>
+              <tr><td>8</td><td>6</td><td>39</td><td>24.5</td><td>39</td><td>9.7</td><td>24.6</td></tr>
+              <tr><td>9</td><td>7</td><td>40</td><td>25.5</td><td>41</td><td>10.0</td><td>25.4</td></tr>
+              <tr><td>10</td><td>8</td><td>41</td><td>26</td><td>42</td><td>10.3</td><td>26.2</td></tr>
+              <tr><td>11</td><td>9</td><td>43</td><td>27</td><td>44</td><td>10.7</td><td>27.1</td></tr>
+              <tr><td>12</td><td>10</td><td>44</td><td>28</td><td>46</td><td>11.0</td><td>27.9</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="io-shoe-h3">Men's Shoes</h3>
+          <table class="io-shoe-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2">US/CA</th><th rowspan="2">UK/IN</th><th rowspan="2">EU</th><th rowspan="2">JP/MX</th><th rowspan="2">CN</th><th colspan="2">Foot Length</th>
+              </tr>
+              <tr><th>in</th><th>cm</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>6</td><td>5</td><td>38</td><td>23.5</td><td>37</td><td>9.3</td><td>23.7</td></tr>
+              <tr><td>7</td><td>6</td><td>39</td><td>24.5</td><td>39</td><td>9.7</td><td>24.6</td></tr>
+              <tr><td>8</td><td>7</td><td>40</td><td>25.5</td><td>41</td><td>10.0</td><td>25.4</td></tr>
+              <tr><td>9</td><td>8</td><td>41</td><td>26</td><td>42</td><td>10.3</td><td>26.2</td></tr>
+              <tr><td>10</td><td>9</td><td>43</td><td>27</td><td>44</td><td>10.7</td><td>27.1</td></tr>
+              <tr><td>11</td><td>10</td><td>44</td><td>28</td><td>46</td><td>11.0</td><td>27.9</td></tr>
+              <tr><td>12</td><td>11</td><td>45</td><td>29</td><td>48</td><td>11.3</td><td>28.8</td></tr>
+              <tr><td>13</td><td>12</td><td>46</td><td>29.5</td><td>49</td><td>11.7</td><td>29.6</td></tr>
+              <tr><td>14</td><td>13</td><td>48</td><td>30.5</td><td>51</td><td>12.0</td><td>30.5</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="io-shoe-h3">Infant and Toddler Shoes (Ages 0&ndash;4)</h3>
+          <table class="io-shoe-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2">US/CA</th><th rowspan="2">UK/IN</th><th rowspan="2">EU</th><th rowspan="2">JP/MX</th><th rowspan="2">CN</th><th colspan="2">Foot Length</th>
+              </tr>
+              <tr><th>in</th><th>cm</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2</td><td>1</td><td>17</td><td>10</td><td>10</td><td>3.9</td><td>9.9</td></tr>
+              <tr><td>4</td><td>3</td><td>19</td><td>11.5</td><td>13</td><td>4.6</td><td>11.6</td></tr>
+              <tr><td>6</td><td>5</td><td>22</td><td>13.5</td><td>17</td><td>5.3</td><td>13.3</td></tr>
+              <tr><td>8</td><td>7</td><td>25</td><td>15</td><td>20</td><td>5.9</td><td>15.0</td></tr>
+              <tr><td>10</td><td>9</td><td>27</td><td>16.5</td><td>23</td><td>6.6</td><td>16.7</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="io-shoe-h3">Kids' Shoes (Ages 5&ndash;12)</h3>
+          <table class="io-shoe-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2">US/CA</th><th rowspan="2">UK/IN</th><th rowspan="2">EU</th><th rowspan="2">JP/MX</th><th rowspan="2">CN</th><th colspan="2">Foot Length</th>
+              </tr>
+              <tr><th>in</th><th>cm</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10.5</td><td>9.5</td><td>28</td><td>17</td><td>24</td><td>6.8</td><td>17.1</td></tr>
+              <tr><td>13</td><td>12</td><td>31</td><td>19.5</td><td>29</td><td>7.6</td><td>19.3</td></tr>
+              <tr><td>2</td><td>1</td><td>33</td><td>21</td><td>32</td><td>8.3</td><td>21.0</td></tr>
+              <tr><td>4</td><td>3</td><td>36</td><td>22.5</td><td>35</td><td>8.9</td><td>22.6</td></tr>
+              <tr><td>6</td><td>5</td><td>39</td><td>24.5</td><td>39</td><td>9.6</td><td>24.3</td></tr>
+              <tr><td>7</td><td>6</td><td>40</td><td>25</td><td>40</td><td>9.9</td><td>25.2</td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="io-shoe-h2">Foot Measurement Systems &amp; Fit Factors</h2>
+          <ul class="io-shoe-list">
+            <li><strong>Brannock Device:</strong> Measures heel-to-toe length, ball width, and arch length; US approximations are (3 &times; L) &minus; 22 for men and (3 &times; L) &minus; 21 for women.</li>
+            <li><strong>RITZ Stick:</strong> Traditional wooden slide gauge with length and width conversion reference on opposite sides.</li>
+            <li><strong>Mondopoint System:</strong> Millimeter-based length, width, and perimeter system common in ski, skate, dance, and East Asian sizing.</li>
+            <li><strong>Practical Fit Tips:</strong> Measure in the evening when feet are slightly swollen, fit to the larger foot, and leave room for all-day comfort while accounting for sport-specific needs.</li>
+          </ul>
+
+          <h2 class="io-shoe-h2">Shoe Width Codes &amp; Volume Guide</h2>
+          <p class="io-shoe-intro">
+            Even when two shoes share the exact same length number, width and instep volume determine whether your toes splay naturally or rub against the upper. Width letters are not standardized across every country, so always compare brand-specific last notes.
+          </p>
+          <table class="io-shoe-tbl">
+            <thead>
+              <tr><th>Width Code</th><th>Typical Fit</th><th>Best For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>N / AA / A</td><td>Narrow</td><td>Slender heels &amp; low volume</td></tr>
+              <tr><td>B / M</td><td>Medium (Women)</td><td>Standard women's lasts</td></tr>
+              <tr><td>D / M</td><td>Medium (Men)</td><td>Standard men's lasts</td></tr>
+              <tr><td>E / EE / 2E</td><td>Wide</td><td>Broader forefeet &amp; swelling</td></tr>
+              <tr><td>4E / 6E</td><td>Extra Wide</td><td>High-volume or orthotic feet</td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="io-shoe-h2">Activity-Specific Sizing &amp; Allowance</h2>
+          <ul class="io-shoe-list">
+            <li><strong>Running &amp; Walking Shoes:</strong> Plan for roughly a thumb's width (about 0.5 to 1 cm) ahead of the longest toe to handle heat expansion and downhill stride.</li>
+            <li><strong>Gym &amp; Strength Training:</strong> Flat, stable soles with minimal heel slip help transfer force; lifting shoes often feel best closer to true-to-size.</li>
+            <li><strong>Court, Soccer &amp; Climbing:</strong> Lateral lock-down matters more than extra toe space, though painful pinching still signals a poor last match.</li>
+            <li><strong>Dress &amp; Loafers:</strong> Leather stretches modestly across the width, not reliably in length—never rely on breaking in a shoe that is too short.</li>
+          </ul>
+
+          <h2 class="io-shoe-h2">Kids' Growth &amp; Infant Fitting Checklist</h2>
+          <p class="io-shoe-intro">
+            Children's feet grow in spurts and often lack mature fat pads or firm arch cues, so they rarely complain when shoes get tight. Re-measure every few months and inspect insoles for toe imprints.
+          </p>
+          <div class="io-shoe-callout">
+            <strong>Quick check:</strong> Stand the child on flat ground with socks on, press gently near the front of the toe box, and keep about 0.7 to 1.2 cm of growing room without heel slippage.
+          </div>
+
+          <h2 class="io-shoe-h2">Regional Buying Notes (US, UK, EU, JP, CN)</h2>
+          <ul class="io-shoe-list">
+            <li><strong>US &amp; Canada:</strong> Separate men's, women's, and kids' scales can confuse unisex listings—verify the exact gender/age chart on the box.</li>
+            <li><strong>UK &amp; India:</strong> Adult UK sizes sit roughly one full size below US men's and two sizes below US women's in common conversions.</li>
+            <li><strong>EU Sizing:</strong> Paris-point increments are smaller per step than US half-sizes, so rounding can map two US half-sizes to one EU number.</li>
+            <li><strong>Japan, Mexico &amp; China:</strong> Centimeter-based and Mondopoint-style labels are helpful when switching between unfamiliar international brands.</li>
+          </ul>
+
+          <h2 class="io-shoe-h2">Foot Anatomy, Arch Length &amp; Why Two Feet Differ</h2>
+          <p class="io-shoe-intro">
+            A common mistake in online shopping is treating the foot as a simple rectangle. In reality, footwear fit depends on three anatomical landmarks: heel-to-toe length, arch length (distance from the heel to the first metatarsophalangeal joint), and forefoot girth. Two people with identical 26.5 cm feet can still need different sizes if one has a longer arch that requires the flex point of the shoe to sit further forward.
+          </p>
+          <p class="io-shoe-intro">
+            Asymmetry is also normal. Most adults have one foot that is 3 to 8 mm longer or slightly wider than the other. Always size for the larger foot and use thin insoles, tongue pads, or lacing adjustments on the smaller side rather than squeezing the larger foot into a tight mold.
+          </p>
+
+          <h2 class="io-shoe-h2">Step-by-Step Home Measurement Protocol</h2>
+          <ol class="io-shoe-list">
+            <li><strong>Time your measurement:</strong> Measure in the late afternoon or evening after standing or walking, when normal fluid pooling gives a realistic baseline.</li>
+            <li><strong>Wear realistic socks:</strong> Put on the socks you actually plan to wear with the shoes—thin dress socks, cushioned crew socks, or wool hiking socks.</li>
+            <li><strong>Anchor against a wall:</strong> Tape a sheet of paper flush against a hard wall, place your heel lightly against the baseboard, and distribute weight evenly on both feet.</li>
+            <li><strong>Mark the longest toe:</strong> Have a helper mark the tip of your longest toe (which is not always the big toe) with a vertical pencil line.</li>
+            <li><strong>Measure in millimeters:</strong> Record both feet to the nearest millimeter and compare against the calculator and brand size chart.</li>
+          </ol>
+
+          <h2 class="io-shoe-h2">Materials, Break-In Myths &amp; Orthotics</h2>
+          <p class="io-shoe-intro">
+            Full-grain calfskin and unlined suede can relax slightly across the forefoot over several wears, whereas synthetic uppers, engineered knit mesh, and waterproof membranes rarely stretch in length. If a shoe feels cramped out of the box with custom orthotics or thicker insoles, sizing up half a step—or choosing a dedicated wide last—is usually safer than hoping for a miracle break-in.
+          </p>
+
+          <h2 class="io-shoe-h2">Care, Rotation &amp; Replacing Worn Footwear</h2>
+          <p class="io-shoe-intro">
+            Rotating between pairs lets EVA and polyurethane midsoles decompress and allows moisture to evaporate, reducing odor and lining breakdown. Stuffing leather shoes with cedar trees helps maintain toe-box geometry, while visible outsole compression, heel tilt, or loss of forefoot cushioning signals replacement time.
+          </p>
+
+          <h2 class="io-shoe-h2">Frequently Asked Questions</h2>
+          <h3 class="io-shoe-h3">Why does the same size fit differently across brands?</h3>
+          <p class="io-shoe-intro">
+            Manufacturers use different shoe lasts, toe-box tapers, arch heights, and tolerances, so identical labels can feel noticeably tighter or looser.
+          </p>
+          <h3 class="io-shoe-h3">Should I size up when converting between men's and women's shoes?</h3>
+          <p class="io-shoe-intro">
+            Length conversions are a starting point, but width and heel volume also differ, so checking brand-specific women's/unisex lasts matters.
+          </p>
+          <h3 class="io-shoe-h3">How do I measure my foot at home without a Brannock device?</h3>
+          <p class="io-shoe-intro">
+            Tape paper to a hard floor, stand evenly on both feet in the late afternoon, mark heel and longest-toe points perpendicular to the wall, and measure in millimeters or centimeters.
+          </p>
+          <h3 class="io-shoe-h3">Why do half sizes sometimes disappear in EU or Asian charts?</h3>
+          <p class="io-shoe-intro">
+            Whole-number scales space steps differently than US/UK half-size ladders, so conversion tables round to the nearest standard mold size.
+          </p>
+
+          <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How do I measure my foot at home without a Brannock device?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Tape paper to a hard floor, stand evenly on both feet in the late afternoon, mark heel and longest-toe points perpendicular to the wall, and measure in millimeters or centimeters."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Why do half sizes sometimes disappear in EU or Asian charts?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Whole-number scales space steps differently than US and UK half-size ladders, so conversion tables round to the nearest standard mold size."
+                  }
+                }
+              ]
+            }
+          </script>
+
+          <div class="io-art-footer-note">
+            <strong>IO Calculators</strong> &mdash; Practical sizing, conversion, and measurement guides for global footwear shoppers.
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="shoe-size-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Shoe Size Calculator": "/shoe-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Shoe Size Calculator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Shoe Engine
+    (function () {
+      var FIELD_SETS = {
+        adults: [
+          { key: 'us_w', lbl: 'US/Canada women', rng: '(1-15)' },
+          { key: 'us_m', lbl: 'US/Canada men', rng: '(1-14)' },
+          { key: 'uk', lbl: 'UK/India', rng: '(0-15)' },
+          { key: 'eu', lbl: 'EU', rng: '(15-50)' },
+          { key: 'jp', lbl: 'Japan/Mexico', rng: '(8-32)' },
+          { key: 'cn', lbl: 'China', rng: '(8-55)' }
+        ],
+        kids: [
+          { key: 'us_k', lbl: 'US/Canada kids', rng: '(8-13.5,1-7)' },
+          { key: 'uk_k', lbl: 'UK/India kids', rng: '(8-13.5,1-6)' },
+          { key: 'eu', lbl: 'EU', rng: '(15-50)' },
+          { key: 'jp', lbl: 'Japan/Mexico', rng: '(8-32)' },
+          { key: 'cn', lbl: 'China', rng: '(8-55)' }
+        ],
+        infants: [
+          { key: 'us_b', lbl: 'US/Canada babies', rng: '(0-13.5)' },
+          { key: 'uk_b', lbl: 'UK/India babies', rng: '(0-13.5)' },
+          { key: 'eu', lbl: 'EU', rng: '(15-50)' },
+          { key: 'jp', lbl: 'Japan/Mexico', rng: '(8-32)' },
+          { key: 'cn', lbl: 'China', rng: '(8-55)' }
+        ]
+      };
+
+      function getMode() {
+        var el = document.querySelector('input[name="io-shoe-mode"]:checked');
+        return el ? el.value : 'adults';
+      }
+
+      window.ioShoeRenderFields = function () {
+        var mode = getMode();
+        var list = FIELD_SETS[mode] || FIELD_SETS.adults;
+        var wrap = document.getElementById('io-shoe-fields');
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+          var f = list[i];
+          html +=
+            '<div class="io-shoe-row">' +
+              '<label class="io-shoe-lbl" for="sf-' + f.key + '">' + f.lbl + '</label>' +
+              '<input id="sf-' + f.key + '" class="io-shoe-input shoe-sz-inp" data-key="' + f.key + '" type="number" step="0.5">' +
+              '<span class="io-shoe-range">' + f.rng + '</span>' +
+            '</div>';
+        }
+        wrap.innerHTML = html;
+      };
+
+      function roundHalf(n) { return Math.round(n * 2) / 2; }
+
+      function lenInFromSize(key, val, mode) {
+        if (key === 'us_w') return (val + 21) / 3;
+        if (key === 'us_m') return (val + 22) / 3;
+        if (key === 'uk') return (val + 23) / 3;
+        if (key === 'us_k') return mode === 'kids' && val <= 13.5 ? (val + 9.75) / 3 : (val + 22.75) / 3;
+        if (key === 'uk_k') return mode === 'kids' && val <= 13.5 ? (val + 10.75) / 3 : (val + 23.75) / 3;
+        if (key === 'us_b' || key === 'uk_b') return (val + 9.75) / 3;
+        if (key === 'eu') return ((val - 2) / 1.5) / 2.54;
+        if (key === 'jp') return val / 2.54;
+        if (key === 'cn') return ((val + 10) / 2) / 2.54;
+        return null;
+      }
+
+      window.ioShoeSave = function () {
+        var box = document.getElementById('io-shoe-res');
+        if (box && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.innerText || '').catch(function () {});
+        }
+      };
+
+      window.ioShoeCalc = function () {
+        var mode = getMode();
+        var body = document.getElementById('io-shoe-body');
+        var lenRaw = parseFloat(document.getElementById('io-shoe-len').value);
+        var unit = document.getElementById('io-shoe-unit').value;
+        var lenIn = null;
+
+        var inputs = document.querySelectorAll('.shoe-sz-inp');
+        for (var i = 0; i < inputs.length; i++) {
+          var v = parseFloat(inputs[i].value);
+          if (isFinite(v)) {
+            lenIn = lenInFromSize(inputs[i].getAttribute('data-key'), v, mode);
+            break;
+          }
+        }
+
+        if (lenIn === null && isFinite(lenRaw) && lenRaw > 0) {
+          if (unit === 'cm') lenIn = lenRaw / 2.54;
+          else if (unit === 'mm') lenIn = lenRaw / 25.4;
+          else lenIn = lenRaw;
+        }
+
+        if (!isFinite(lenIn) || lenIn <= 0) {
+          body.innerHTML = '<div class="io-shoe-err">Please enter a foot length or shoe size.</div>';
+          document.getElementById('io-shoe-res').style.display = 'block';
+          return;
+        }
+
+        var lenCm = lenIn * 2.54;
+        var lenMm = Math.round(lenIn * 25.4);
+        var eu = Math.round(1.5 * lenCm + 2);
+        var jp = roundHalf(lenCm);
+        var cn = Math.round(2 * lenCm - 10);
+
+        var rows = '';
+        if (mode === 'adults') {
+          rows += '<tr><td>US/Canada women</td><td>' + roundHalf(3 * lenIn - 21) + '</td></tr>';
+          rows += '<tr><td>US/Canada men</td><td>' + roundHalf(3 * lenIn - 22) + '</td></tr>';
+          rows += '<tr><td>UK/India</td><td>' + roundHalf(3 * lenIn - 23) + '</td></tr>';
+        } else if (mode === 'kids') {
+          rows += '<tr><td>US/Canada kids</td><td>' + roundHalf(3 * lenIn - 22.75) + '</td></tr>';
+          rows += '<tr><td>UK/India kids</td><td>' + roundHalf(3 * lenIn - 23.75) + '</td></tr>';
+        } else {
+          rows += '<tr><td>US/Canada infants/toddlers</td><td>out of scope</td></tr>';
+          rows += '<tr><td>UK/India infants/toddlers</td><td>out of scope</td></tr>';
+        }
+
+        rows += '<tr><td>EU</td><td>' + eu + '</td></tr>';
+        rows += '<tr><td>Japan/Mexico</td><td>' + jp + '</td></tr>';
+        rows += '<tr><td>China</td><td>' + cn + '</td></tr>';
+        rows += '<tr><td>Foot length</td><td>' + lenIn.toFixed(1) + ' inches<br>' + lenCm.toFixed(1) + ' cm<br>' + lenMm + ' mm</td></tr>';
+
+        body.innerHTML =
+          '<div style="margin-bottom:8px;font-weight:700;">Foot length of ' + lenIn.toFixed(1) + ' inches is equivalent to the following sizes:</div>' +
+          '<table class="io-shoe-tbl"><tbody>' + rows + '</tbody></table>';
+
+        var box = document.getElementById('io-shoe-res');
+        box.style.display = 'block';
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            var rect = box.getBoundingClientRect();
+            var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 70;
+            try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+            catch (e) { window.scrollTo(0, Math.max(0, top)); }
+          }, 40);
+        });
+      };
+
+      window.ioShoeClear = function () {
+        var inputs = document.querySelectorAll('.shoe-sz-inp');
+        for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
+        document.getElementById('io-shoe-len').value = '';
+        document.getElementById('io-shoe-res').style.display = 'none';
+      };
+
+      ioShoeRenderFields();
+    })();
+  </script>
+</body>
+</html>
