@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <meta name="description" content="Calculate Density, Volume, or Mass using the density formula ρ = m / V with full unit conversions and step-by-step solutions on IO Calculators." />
+  <meta name="description" content="Free online Density Calculator by IO Calculators. Calculate density (ρ), mass (m), or volume (V) with unit conversions, step-by-step formulas, common material densities, and FAQs." />
   <title>Density Calculator - IO Calculators</title>
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
@@ -79,7 +79,7 @@
       color: #003366;
       font-size: 22px;
       font-weight: bold;
-      margin: 26px 0 8px 0;
+      margin: 26px 0 10px 0;
       border-bottom: 1px solid #e0e6ed;
       padding-bottom: 4px;
     }
@@ -95,6 +95,13 @@
       margin: 0 0 14px 0;
       text-align: justify;
     }
+    #io-density-wrapper ul.io-art-ul {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    #io-density-wrapper ul.io-art-ul li { margin-bottom: 8px; }
 
     .io-eq-row {
       display: flex;
@@ -200,7 +207,7 @@
       background: linear-gradient(180deg, #ffffff 0%, #f8fbf6 100%);
     }
     .io-res-main {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: #1f5e27;
       margin-bottom: 12px;
@@ -276,14 +283,12 @@
       color: #1e293b;
       margin-bottom: 5px;
     }
-    /* Side-by-side layout matching Screenshot 4 on all screens */
     .io-d-controls {
       display: grid;
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
       gap: 8px;
       align-items: center;
     }
-    /* Identical 3D/bordered box styling for Target (= ?), Input, and Select */
     .io-target-eq,
     .io-field-input,
     .io-unit-select {
@@ -388,33 +393,67 @@
     .io-btn-clear:hover { background: linear-gradient(180deg, #999999 0%, #7d7d7d 100%); }
     .io-btn-clear:active { transform: translateY(1.5px); border-bottom-width: 1px; }
 
-    .io-info-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 22px 0;
-      font-size: 15px;
-      border: 1px solid #cccccc;
+    /* Formula & Where Card (Screenshot 4-6 style) */
+    .io-formula-box {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin: 12px 0 16px 0;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 5px;
+      font-size: 17px;
     }
-    .io-info-table th {
-      background-color: #2c5aa0;
+    .io-where-list {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #111111;
+    }
+
+    /* Clean Reference Tables (Matching Screenshots 4, 5, 6) */
+    .io-ref-table {
+      width: auto;
+      max-width: 100%;
+      min-width: 310px;
+      border-collapse: collapse;
+      margin: 10px 0 22px 0;
+      font-size: 15.5px;
+      border: 1px solid #d4d4d8;
+    }
+    .io-ref-table th {
+      background-color: #336699;
       color: #ffffff;
       text-align: left;
-      padding: 8px 10px;
-      font-size: 15.5px;
-      border: 1px solid #2c5aa0;
+      padding: 9px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid #2b5783;
     }
-    .io-info-table td {
-      padding: 7px 10px;
-      border: 1px solid #dddddd;
+    .io-ref-table td {
+      padding: 8px 14px;
+      border: 1px solid #e4e4e7;
       vertical-align: top;
       color: #111111;
     }
-    .io-info-table tr:nth-child(even) td { background-color: #f5f5f5; }
-    .io-info-table tr:nth-child(odd) td { background-color: #ffffff; }
+    .io-ref-table tr:nth-child(even) td { background-color: #f3f4f6; }
+    .io-ref-table tr:nth-child(odd) td { background-color: #ffffff; }
+
+    .io-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+      border-radius: 0 5px 5px 0;
+    }
 
     @media (max-width: 480px) {
       .io-tab-btn { font-size: 13px; padding: 9px 4px; }
       .io-unit-select { font-size: 13.5px; }
+      .io-ref-table { width: 100%; min-width: 0; }
     }
     @media (min-width: 768px) {
       .cat-wrap .cat-page-layout {
@@ -471,7 +510,6 @@
           </div>
 
           <div id="io-panel-d" class="io-calc-panel">
-            <!-- Density Row -->
             <div class="io-d-row">
               <label class="io-d-lbl" for="d-density-val">Density (&rho;)</label>
               <div class="io-d-controls">
@@ -493,7 +531,6 @@
               </div>
             </div>
 
-            <!-- Volume Row -->
             <div class="io-d-row">
               <label class="io-d-lbl" for="d-volume-val">Volume (V)</label>
               <div class="io-d-controls">
@@ -513,7 +550,6 @@
               </div>
             </div>
 
-            <!-- Mass Row -->
             <div class="io-d-row">
               <label class="io-d-lbl" for="d-mass-val">Mass (m)</label>
               <div class="io-d-controls">
@@ -539,19 +575,47 @@
             </div>
           </div>
 
+          <!-- SEO-Optimised, AdSense-Friendly Guide -->
           <div id="io-density-article">
-            <p class="io-art-p">The density of a material, typically denoted using the Greek symbol <strong>&rho;</strong>, is defined as its mass per unit volume: <strong>&rho; = m / V</strong>, where <em>&rho;</em> is density, <em>m</em> is mass, and <em>V</em> is volume.</p>
-            <p class="io-art-p">Although the arithmetic is straightforward, unit consistency is crucial. Mixing metric and imperial units—or confusing milliliters with cubic meters—will distort the result. Always verify your units and confirm dimensional analysis yields mass divided by volume.</p>
+            <h2>What Is Density and How Is It Calculated?</h2>
+            <p class="io-art-p">The density of a material, typically denoted using the Greek symbol <strong>&rho;</strong> (rho), is defined as its mass per unit volume. In physics, chemistry, engineering, and logistics, density tells you how tightly matter is packed into a given space—explaining why a small block of tungsten feels heavier than a large pillow of foam or why steel ships float when shaped into hollow hulls.</p>
 
-            <h3>Temperature &amp; Pressure Effects</h3>
-            <p class="io-art-p">Pressure and temperature also influence density. In solids and liquids, density shifts are usually modest, whereas gases respond dramatically to both variables. Raising pressure compresses volume and increases density; raising temperature typically expands volume and lowers density—with notable exceptions such as water reaching maximum density near 4&deg;C.</p>
+            <div class="io-formula-box">
+              <div class="io-eq-row" style="margin:0;">
+                <span>&rho; =</span>
+                <span class="io-frac"><span class="io-frac-top">m</span><span class="io-frac-bot">V</span></span>
+              </div>
+              <div class="io-where-list">
+                <div><strong>where:</strong></div>
+                <div>&rho; is the density</div>
+                <div>m is the mass</div>
+                <div>V is the volume</div>
+              </div>
+            </div>
+
+            <p class="io-art-p">The calculation of density is straightforward, yet unit consistency is essential. Mixing metric and imperial units—or confusing milliliters with cubic meters—produces inaccurate results. Always verify units before solving and confirm dimensional analysis yields <strong>mass / volume</strong>.</p>
+
+            <h2>Rearranging the Density Formula for Mass and Volume</h2>
+            <ul class="io-art-ul">
+              <li><strong>Find Density (&rho; = m / V):</strong> Divide mass by volume when both measurements are known.</li>
+              <li><strong>Find Mass (m = &rho; &times; V):</strong> Multiply material density by volume to estimate shipment weight, raw-material cost, or structural loads.</li>
+              <li><strong>Find Volume (V = m / &rho;):</strong> Divide mass by density to determine tank capacity, casting molds, or displaced fluid volume.</li>
+            </ul>
+
+            <div class="io-callout">
+              <strong>Worked Example:</strong> An 8,900 kg copper block occupying 1 m&sup3; has a density of &rho; = 8,900 / 1 = <strong>8,900 kg/m&sup3;</strong>.
+            </div>
+
+            <h3>Effects of Temperature and Pressure on Density</h3>
+            <p class="io-art-p">Density is not strictly constant; pressure and temperature both shift it. In solids and liquids, changes are usually modest. In gases, however, density responds sharply to both variables. Higher pressure compresses volume and increases density, whereas higher temperature generally expands volume and lowers density—with notable exceptions such as water reaching peak density near 4&deg;C.</p>
 
             <h2>Common Density Units</h2>
-            <table class="io-info-table">
+            <p class="io-art-p">Below is a quick reference converting common density units into the SI baseline (kg/m&sup3;):</p>
+            <table class="io-ref-table">
               <thead>
                 <tr>
-                  <th style="width: 58%;">Unit</th>
-                  <th style="width: 42%;">kg/m&sup3;</th>
+                  <th>Unit</th>
+                  <th>kg/m&sup3;</th>
                 </tr>
               </thead>
               <tbody>
@@ -577,11 +641,12 @@
             </table>
 
             <h2>Density of Common Materials</h2>
-            <table class="io-info-table">
+            <p class="io-art-p">Compare everyday substances, metals, planetary bodies, and extreme astrophysical states:</p>
+            <table class="io-ref-table">
               <thead>
                 <tr>
-                  <th style="width: 60%;">Material</th>
-                  <th style="width: 40%;">Density in kg/m&sup3;</th>
+                  <th>Material</th>
+                  <th>Density in kg/m&sup3;</th>
                 </tr>
               </thead>
               <tbody>
@@ -598,11 +663,41 @@
               </tbody>
             </table>
 
+            <h2>Practical Applications in Science &amp; Industry</h2>
+            <p class="io-art-p">Accurate density calculations power quality control in metallurgy, aerospace weight budgeting, chemical blending, construction aggregate testing, and freight volume planning. In labs, comparing measured density against reference values also helps verify alloy purity or detect air pockets inside castings.</p>
+
             <h2>Frequently Asked Questions</h2>
-            <h3>1. Why does copper (8,950 kg/m&sup3;) float in mercury?</h3>
-            <p class="io-art-p">Buoyancy depends on relative density: liquid mercury has a density around 13,534 kg/m&sup3;, which is higher than copper, so copper floats on it.</p>
+            <h3>1. Why does ice float on liquid water?</h3>
+            <p class="io-art-p">As water freezes into crystalline ice, hydrogen bonds space molecules farther apart, lowering ice's density below liquid water (~1,000 kg/m&sup3; at STP).</p>
             <h3>2. How do I convert g/cm&sup3; to kg/m&sup3;?</h3>
-            <p class="io-art-p">Multiply by 1,000. For example, pure water at ~1 g/cm&sup3; equals 1,000 kg/m&sup3;.</p>
+            <p class="io-art-p">Multiply by 1,000. For example, 1 g/cm&sup3; equals 1,000 kg/m&sup3;.</p>
+            <h3>3. Can density be used to identify an unknown metal?</h3>
+            <p class="io-art-p">It narrows down candidates effectively—for instance, distinguishing gold (~19,300 kg/m&sup3;) from iron (~7,874 kg/m&sup3;)—though alloys and internal voids can shift readings.</p>
+
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "Why does ice float on liquid water?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "As water freezes, hydrogen bonds space molecules farther apart, making ice less dense than liquid water."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How do I convert g/cm3 to kg/m3?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Multiply by 1,000. For example, 1 g/cm3 equals 1,000 kg/m3."
+                    }
+                  }
+                ]
+              }
+            </script>
           </div>
         </div>
       </div>
@@ -797,39 +892,9 @@
 
     // Density Calculator Engine
     (function () {
-      const MASS_TO_KG = {
-        kg: 1,
-        g: 0.001,
-        mg: 1e-6,
-        t: 1000,
-        lb: 0.45359237,
-        oz: 0.028349523125,
-        ct: 0.0002
-      };
-      const VOL_TO_M3 = {
-        m3: 1,
-        l: 0.001,
-        ml: 1e-6,
-        gal_us: 0.003785411784,
-        gal_uk: 0.00454609,
-        ft3: 0.028316846592,
-        yd3: 0.764554857984,
-        in3: 1.6387064e-5,
-        cm3: 1e-6
-      };
-      const DENS_TO_KGM3 = {
-        kg_m3: 1,
-        kg_cm3: 1e6,
-        g_m3: 0.001,
-        g_cm3: 1000,
-        kg_l: 1000,
-        g_l: 1,
-        lb_in3: 27679.90471020312,
-        lb_ft3: 16.01846337396014,
-        lb_yd3: 0.593276421257783,
-        lb_gal_us: 119.82642731668423,
-        lb_gal_uk: 99.7763726631017
-      };
+      const MASS_TO_KG = { kg: 1, g: 0.001, mg: 1e-6, t: 1000, lb: 0.45359237, oz: 0.028349523125, ct: 0.0002 };
+      const VOL_TO_M3 = { m3: 1, l: 0.001, ml: 1e-6, gal_us: 0.003785411784, gal_uk: 0.00454609, ft3: 0.028316846592, yd3: 0.764554857984, in3: 1.6387064e-5, cm3: 1e-6 };
+      const DENS_TO_KGM3 = { kg_m3: 1, kg_cm3: 1e6, g_m3: 0.001, g_cm3: 1000, kg_l: 1000, g_l: 1, lb_in3: 27679.90471020312, lb_ft3: 16.01846337396014, lb_yd3: 0.593276421257783, lb_gal_us: 119.82642731668423, lb_gal_uk: 99.7763726631017 };
       const UNIT_LABELS = {
         kg: "kilogram", g: "gram", mg: "milligram", t: "metric ton", lb: "pound", oz: "ounce", ct: "carat",
         m3: "cubic meter", l: "liter", ml: "milliliter", gal_us: "US gallon", gal_uk: "UK gallon",
@@ -902,44 +967,17 @@
 
         let mainText = "", stepsHtml = "";
         if (mode === "density") {
-          const mKg = mVal * MASS_TO_KG[mUnit];
-          const vM3 = vVal * VOL_TO_M3[vUnit];
-          const rhoKgM3 = mKg / vM3;
-          const rhoOut = rhoKgM3 / DENS_TO_KGM3[dUnit];
+          const rhoOut = (mVal * MASS_TO_KG[mUnit] / (vVal * VOL_TO_M3[vUnit])) / DENS_TO_KGM3[dUnit];
           mainText = `Density (&rho;) = ${fmt(rhoOut)} ${UNIT_LABELS[dUnit]}`;
-          stepsHtml =
-            `<div class="io-steps-title">Steps:</div>
-            <div>&rho; = m / V</div>
-            <div class="io-step-frac">
-              <span>=</span>
-              <span class="io-frac"><span class="io-frac-top">${fmt(mVal)} ${UNIT_LABELS[mUnit]}</span><span class="io-frac-bot">${fmt(vVal)} ${UNIT_LABELS[vUnit]}</span></span>
-            </div>
-            <div>= ${fmt(rhoOut)} ${UNIT_LABELS[dUnit]}</div>`;
+          stepsHtml = `<div class="io-steps-title">Steps:</div><div>&rho; = m / V</div><div class="io-step-frac"><span>=</span><span class="io-frac"><span class="io-frac-top">${fmt(mVal)} ${UNIT_LABELS[mUnit]}</span><span class="io-frac-bot">${fmt(vVal)} ${UNIT_LABELS[vUnit]}</span></span></div><div>= ${fmt(rhoOut)} ${UNIT_LABELS[dUnit]}</div>`;
         } else if (mode === "volume") {
-          const mKg = mVal * MASS_TO_KG[mUnit];
-          const rhoKgM3 = dVal * DENS_TO_KGM3[dUnit];
-          const vM3 = mKg / rhoKgM3;
-          const vOut = vM3 / VOL_TO_M3[vUnit];
+          const vOut = (mVal * MASS_TO_KG[mUnit] / (dVal * DENS_TO_KGM3[dUnit])) / VOL_TO_M3[vUnit];
           mainText = `Volume (V) = ${fmt(vOut)} ${UNIT_LABELS[vUnit]}`;
-          stepsHtml =
-            `<div class="io-steps-title">Steps:</div>
-            <div>V = m / &rho;</div>
-            <div class="io-step-frac">
-              <span>=</span>
-              <span class="io-frac"><span class="io-frac-top">${fmt(mVal)} ${UNIT_LABELS[mUnit]}</span><span class="io-frac-bot">${fmt(dVal)} ${UNIT_LABELS[dUnit]}</span></span>
-            </div>
-            <div>= ${fmt(vOut)} ${UNIT_LABELS[vUnit]}</div>`;
+          stepsHtml = `<div class="io-steps-title">Steps:</div><div>V = m / &rho;</div><div class="io-step-frac"><span>=</span><span class="io-frac"><span class="io-frac-top">${fmt(mVal)} ${UNIT_LABELS[mUnit]}</span><span class="io-frac-bot">${fmt(dVal)} ${UNIT_LABELS[dUnit]}</span></span></div><div>= ${fmt(vOut)} ${UNIT_LABELS[vUnit]}</div>`;
         } else {
-          const vM3 = vVal * VOL_TO_M3[vUnit];
-          const rhoKgM3 = dVal * DENS_TO_KGM3[dUnit];
-          const mKg = vM3 * rhoKgM3;
-          const mOut = mKg / MASS_TO_KG[mUnit];
+          const mOut = (vVal * VOL_TO_M3[vUnit] * dVal * DENS_TO_KGM3[dUnit]) / MASS_TO_KG[mUnit];
           mainText = `Mass (m) = ${fmt(mOut)} ${UNIT_LABELS[mUnit]}`;
-          stepsHtml =
-            `<div class="io-steps-title">Steps:</div>
-            <div>m = V &times; &rho;</div>
-            <div>= ${fmt(vVal)} ${UNIT_LABELS[vUnit]} &times; ${fmt(dVal)} ${UNIT_LABELS[dUnit]}</div>
-            <div>= ${fmt(mOut)} ${UNIT_LABELS[mUnit]}</div>`;
+          stepsHtml = `<div class="io-steps-title">Steps:</div><div>m = V &times; &rho;</div><div>= ${fmt(vVal)} ${UNIT_LABELS[vUnit]} &times; ${fmt(dVal)} ${UNIT_LABELS[dUnit]}</div><div>= ${fmt(mOut)} ${UNIT_LABELS[mUnit]}</div>`;
         }
 
         const bodyEl = document.getElementById("io-res-d-body");
