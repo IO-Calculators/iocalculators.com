@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Free online Molarity Calculator by IO Calculators. Solve for molarity, mass, molecular weight, or solution volume with step-by-step formulas, mass concentration, and moles of solute." />
+  <title>Molarity Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-molarity-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+      line-height: 1.62;
+    }
+    #io-molarity-wrapper * { box-sizing: border-box; }
+    #io-molarity-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 28px 0 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    #io-molarity-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 18px 0 7px 0;
+    }
+    #io-molarity-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-molarity-wrapper ul.io-art-list {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 16px 0;
+      padding-left: 22px;
+      line-height: 1.65;
+    }
+    #io-molarity-wrapper ul.io-art-list li { margin-bottom: 6px; }
+
+    .io-eq-block {
+      text-align: center;
+      font-size: 18px;
+      color: #111111;
+      margin: 10px 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .io-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .io-frac-top {
+      border-bottom: 1.5px solid #111111;
+      padding: 0 6px 2px 6px;
+    }
+    .io-frac-bot { padding: 2px 6px 0 6px; }
+
+    .io-notice-bar {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .io-notice-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2c5aa0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 10px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .io-res-container {
+      display: none;
+      margin: 14px 0 16px 0;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 12px 14px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+      font-size: 16.5px;
+      color: #000000;
+    }
+    .io-res-line {
+      font-size: 18.5px;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+    .io-res-line strong { color: #1f5e27; }
+    .io-steps-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #000000;
+      margin: 12px 0 8px 0;
+    }
+    .io-step-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 15px 12px 17px 12px;
+      margin-bottom: 14px;
+    }
+    .io-m-row { margin-bottom: 12px; }
+    .io-m-lbl {
+      display: block;
+      font-size: 15.5px;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+    .io-m-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 7px;
+      align-items: center;
+    }
+    .io-field-input,
+    .io-unit-select {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15.5px;
+      color: #000000;
+      padding: 0 7px;
+    }
+
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover { background-color: #416a23; }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background-color: #999999;
+      color: #ffffff;
+      border: 1px solid #888888;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .io-btn-clear:hover { background-color: #888888; }
+
+    .io-related-box {
+      margin: 14px 0 22px 0;
+    }
+    .io-related-tag {
+      display: inline-block;
+      background-color: #e2e8f0;
+      color: #111111;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 4px 10px;
+      border-radius: 2px 2px 0 0;
+    }
+    .io-related-link {
+      display: inline-block;
+      background-color: #003366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 0 2px 2px 2px;
+    }
+    .io-related-link:hover { background-color: #002244; }
+
+    .io-example-box {
+      background-color: #eeeeee;
+      border: 1px solid #cccccc;
+      padding: 12px 14px;
+      margin: 14px 0 18px 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .io-example-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .io-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 22px 0;
+      font-size: 14.5px;
+      border: 1px solid #cccccc;
+    }
+    .io-data-table th {
+      background-color: #336699;
+      color: #ffffff;
+      padding: 7px 6px;
+      border: 1px solid #2b5783;
+      font-weight: bold;
+      text-align: left;
+    }
+    .io-data-table td {
+      padding: 7px 8px;
+      border: 1px solid #dddddd;
+      color: #111111;
+      vertical-align: top;
+    }
+    .io-data-table tr:nth-child(odd) td { background-color: #f5f5f5; }
+    .io-data-table tr:nth-child(even) td { background-color: #ffffff; }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/molarity-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">molarity calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Molarity Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Please provide any three values in the fields below to calculate the fourth value in the molarity equation:</div>
+        </div>
+
+        <div id="io-molarity-wrapper">
+          <div class="io-eq-block">
+            <span>Molarity =</span>
+            <span class="io-frac"><span class="io-frac-top">Mass</span><span class="io-frac-bot">Molecular Weight &times; Volume</span></span>
+          </div>
+
+          <div class="io-notice-bar">
+            <span class="io-notice-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div id="io-err-m" class="io-error-list"></div>
+
+          <div id="io-res-m" class="io-res-container">
+            <div class="io-res-header"><span>Result</span></div>
+            <div id="io-res-m-body" class="io-res-body"></div>
+          </div>
+
+          <div class="io-calc-panel">
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-mass-val">Mass</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-mass-val" class="io-field-input" value="100" autocomplete="off" />
+                <select id="m-mass-unit" class="io-unit-select" aria-label="Mass unit"></select>
+              </div>
+            </div>
+
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-mw-val">Molecular Weight</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-mw-val" class="io-field-input" value="58.44" autocomplete="off" />
+                <select id="m-mw-unit" class="io-unit-select" aria-label="Molecular weight unit"></select>
+              </div>
+            </div>
+
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-vol-val">Volume</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-vol-val" class="io-field-input" value="2" autocomplete="off" />
+                <select id="m-vol-unit" class="io-unit-select" aria-label="Volume unit"></select>
+              </div>
+            </div>
+
+            <div class="io-m-row">
+              <label class="io-m-lbl" for="m-conc-val">Concentration</label>
+              <div class="io-m-controls">
+                <input type="text" inputmode="decimal" id="m-conc-val" class="io-field-input" placeholder="" autocomplete="off" />
+                <select id="m-conc-unit" class="io-unit-select" aria-label="Concentration unit"></select>
+              </div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioMCalc()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioMClear()">Clear</button>
+            </div>
+          </div>
+
+          <div class="io-related-box">
+            <div class="io-related-tag">Related</div><br />
+            <a class="io-related-link" href="/molecular-weight-calculator.html">Molecular Weight Calculator</a>
+          </div>
+
+          <h2>Understanding Molarity in Chemistry</h2>
+          <p class="io-art-p">
+            Molarity (M), often called molar concentration, expresses how many moles of a solute are dissolved in one liter of final solution. Chemists, pharmacists, and analytical labs rely on molarity to standardize reagents, track reaction stoichiometry, and prepare reproducible dilutions. Unlike molality—which uses solvent mass—molarity depends on total solution volume, so temperature changes can slightly alter it through thermal expansion.
+          </p>
+          <div class="io-eq-block">
+            <span>M =</span>
+            <span class="io-frac"><span class="io-frac-top">n</span><span class="io-frac-bot">V</span></span>
+          </div>
+          <ul class="io-art-list">
+            <li><strong>M</strong> = molarity of the solution (mol/L or M).</li>
+            <li><strong>n</strong> = amount of solute in moles (mol).</li>
+            <li><strong>V</strong> = total volume of the solution (L).</li>
+          </ul>
+
+          <div class="io-example-box">
+            <div class="io-example-title">Example: Finding Molarity from Moles</div>
+            <p class="io-art-p" style="margin-bottom:8px;">
+              Dissolving 2 mol of sodium chloride (NaCl) in enough water to reach 1 L of solution gives:
+            </p>
+            <div class="io-eq-block" style="margin:6px 0;">
+              <span>M =</span>
+              <span class="io-frac"><span class="io-frac-top">n</span><span class="io-frac-bot">V</span></span>
+              <span>=</span>
+              <span class="io-frac"><span class="io-frac-top">2 mol</span><span class="io-frac-bot">1 L</span></span>
+              <span>= 2 M</span>
+            </div>
+          </div>
+
+          <div class="io-example-box">
+            <div class="io-example-title">Example: Finding Required Volume</div>
+            <p class="io-art-p" style="margin-bottom:8px;">
+              To deliver 0.5 mol of HCl from a 1 M stock solution, rearrange the equation:
+            </p>
+            <div class="io-eq-block" style="margin:6px 0;">
+              <span>V =</span>
+              <span class="io-frac"><span class="io-frac-top">n</span><span class="io-frac-bot">M</span></span>
+              <span>=</span>
+              <span class="io-frac"><span class="io-frac-top">0.5 mol</span><span class="io-frac-bot">1 M</span></span>
+              <span>= 0.5 L (500 mL)</span>
+            </div>
+          </div>
+
+          <h2>Calculating Molarity from Mass and Molecular Weight</h2>
+          <p class="io-art-p">
+            Balances measure mass rather than moles directly. First divide solute mass (m) by molar mass or molecular weight (MW) to obtain moles, then divide by solution volume (V). In routine lab calculations, g/mol values are commonly entered as molecular weight, though SI precision distinguishes molar mass (mass per mole) from relative molecular mass.
+          </p>
+          <div class="io-eq-block">
+            <span>M =</span>
+            <span class="io-frac"><span class="io-frac-top">m</span><span class="io-frac-bot">MW &times; V</span></span>
+          </div>
+
+          <div class="io-example-box">
+            <div class="io-example-title">Example: NaCl Solution Prep</div>
+            <p class="io-art-p" style="margin-bottom:8px;">
+              For 10 g of NaCl (MW = 58.44 g/mol) diluted to 500 mL (0.5 L):
+            </p>
+            <div class="io-eq-block" style="margin:6px 0;">
+              <span>M =</span>
+              <span class="io-frac"><span class="io-frac-top">10 g</span><span class="io-frac-bot">58.44 g/mol &times; 0.5 L</span></span>
+              <span>&approx; 0.342 M</span>
+            </div>
+          </div>
+
+          <div class="io-example-box">
+            <div class="io-example-title">Example: Weighing Solute for a Target Concentration</div>
+            <p class="io-art-p" style="margin-bottom:8px;">
+              To make 2 L of 1 M KNO<sub>3</sub> (MW = 101.1 g/mol), solve for mass: <strong>m = M &times; MW &times; V = 1 &times; 101.1 &times; 2 = 202.2 g</strong>.
+            </p>
+          </div>
+
+          <h2>Key Chemistry Terms &amp; Disambiguation</h2>
+          <table class="io-data-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">Term</th>
+                <th>Practical Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Molarity / Molar concentration</strong></td><td>Moles of solute per liter of final solution (mol/L).</td></tr>
+              <tr><td><strong>Mole (mol)</strong></td><td>SI unit for amount of substance, defined via the Avogadro constant (6.02214076 &times; 10<sup>23</sup> entities/mol).</td></tr>
+              <tr><td><strong>Solvent</strong></td><td>The major component that dissolves other substances (water in aqueous solutions).</td></tr>
+              <tr><td><strong>Solute</strong></td><td>The dissolved substance—solid, liquid, or gas.</td></tr>
+              <tr><td><strong>Solution</strong></td><td>Homogeneous mixture of solute(s) and solvent.</td></tr>
+              <tr><td><strong>Molar mass vs. Molecular weight</strong></td><td>Molar mass carries units (typically g/mol); relative molecular mass is dimensionless relative to the dalton.</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Best Practices &amp; Common Lab Pitfalls</h2>
+          <ul class="io-art-list">
+            <li><strong>Top up to the mark:</strong> Dissolve solids in less than the final volume first, then dilute to the calibration line in a volumetric flask.</li>
+            <li><strong>Watch waters of hydration:</strong> Hydrated salts weigh more per mole than anhydrous forms; always match the formula on the bottle.</li>
+            <li><strong>Verify unit consistency:</strong> Convert mL to L and mg to g before checking stoichiometry.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <h3>1. Which field can be left blank in this calculator?</h3>
+          <p class="io-art-p">Leave any one of the four fields (Mass, Molecular Weight, Volume, or Concentration) empty while filling the other three, then click Calculate[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).</p>
+          <h3>2. When should I use mass concentration instead of molarity?</h3>
+          <p class="io-art-p">Use mass concentration (such as g/L or ppm) when comparing total dry weight per volume across mixtures of unknown or differing molecular weights[span_21](start_span)[span_21](end_span).</p>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="molarity-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Density Calculator": "https://www.iocalculators.com/density-calculator",
+      "Mass Calculator": "/mass-calculator.html",
+      "Weight Calculator": "/weight-calculator.html",
+      "Speed Calculator": "/speed-calculator.html",
+      "Molarity Calculator": "/molarity-calculator.html",
+      "Molecular Weight Calculator": "/molecular-weight-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator", "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator", "Password Generator", "Dice Roller",
+            "Conversion", "Density Calculator", "Mass Calculator", "Weight Calculator", "Speed Calculator", "Molarity Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    (function () {
+      const MASS_UNITS = [
+        { id: "t", label: "t [metric ton]", g: 1e6, sfx: "t" },
+        { id: "kg", label: "kg [kilogram]", g: 1000, sfx: "kg" },
+        { id: "g", label: "g [gram]", g: 1, sfx: "g" },
+        { id: "mg", label: "mg [milligram]", g: 0.001, sfx: "mg" },
+        { id: "ug", label: "µg [microgram]", g: 1e-6, sfx: "µg" },
+        { id: "Da", label: "Da [atomic mass unit]", g: 1.6605390666e-24, sfx: "Da" },
+        { id: "lb", label: "lb [pound]", g: 453.59237, sfx: "lb" },
+        { id: "oz", label: "oz [ounce]", g: 28.349523125, sfx: "oz" }
+      ];
+      const MW_UNITS = [
+        { id: "gmol", label: "g/mol [gram/mole]", gPerMol: 1, sfx: "g/mol" },
+        { id: "kgmol", label: "kg/mol [kilogram/mole]", gPerMol: 1000, sfx: "kg/mol" }
+      ];
+      const VOL_UNITS = [
+        { id: "m3", label: "m³ [cubic meter]", L: 1000, sfx: "m³" },
+        { id: "cm3", label: "cm³ [cubic centimeter]", L: 0.001, sfx: "cm³" },
+        { id: "mm3", label: "mm³ [cubic millimeter]", L: 1e-6, sfx: "mm³" },
+        { id: "L", label: "L [liter]", L: 1, sfx: "L" },
+        { id: "mL", label: "mL [milliliter]", L: 0.001, sfx: "mL" },
+        { id: "gal", label: "gal [US gallon]", L: 3.785411784, sfx: "gal" },
+        { id: "qt", label: "qt [US quart]", L: 0.946352946, sfx: "qt" },
+        { id: "pt", label: "pt [US pint]", L: 0.473176473, sfx: "pt" },
+        { id: "c", label: "c [US cup]", L: 0.2365882365, sfx: "c" },
+        { id: "floz", label: "fl oz [US fluid ounce]", L: 0.0295735295625, sfx: "fl oz" },
+        { id: "yd3", label: "yd³ [cubic yard]", L: 764.554857984, sfx: "yd³" },
+        { id: "ft3", label: "ft³ [cubic foot]", L: 28.316846592, sfx: "ft³" },
+        { id: "in3", label: "in³ [cubic inch]", L: 0.016387064, sfx: "in³" }
+      ];
+      const CONC_UNITS = [
+        { id: "M", label: "M [molar, mole/liter]", type: "molar", molPerL: 1, sfx: "M" },
+        { id: "mM", label: "mM [millimolar, millimole/liter]", type: "molar", molPerL: 0.001, sfx: "mM" },
+        { id: "uM", label: "µM [micromolar, micromole/liter]", type: "molar", molPerL: 1e-6, sfx: "µM" },
+        { id: "nM", label: "nM [nanomolar, nanomole/liter]", type: "molar", molPerL: 1e-9, sfx: "nM" },
+        { id: "molm3", label: "mol/m³ [mole/cubic meter]", type: "molar", molPerL: 0.001, sfx: "mol/m³" },
+        { id: "kgL", label: "kg/L [kilogram/liter]", type: "mass", gPerL: 1000, sfx: "kg/L" },
+        { id: "gL", label: "g/L [gram/liter]", type: "mass", gPerL: 1, sfx: "g/L" },
+        { id: "mgL", label: "mg/L [milligram/liter]", type: "mass", gPerL: 0.001, sfx: "mg/L" },
+        { id: "ppm", label: "ppm [parts per million]", type: "mass", gPerL: 0.001, sfx: "ppm" },
+        { id: "ppb", label: "ppb [parts per billion]", type: "mass", gPerL: 1e-6, sfx: "ppb" },
+        { id: "kgm3", label: "kg/m³ [kilogram/cubic meter]", type: "mass", gPerL: 1, sfx: "kg/m³" },
+        { id: "gm3", label: "g/m³ [gram/cubic meter]", type: "mass", gPerL: 0.001, sfx: "g/m³" }
+      ];
+
+      const massSel = document.getElementById("m-mass-unit");
+      const mwSel = document.getElementById("m-mw-unit");
+      const volSel = document.getElementById("m-vol-unit");
+      const concSel = document.getElementById("m-conc-unit");
+
+      MASS_UNITS.forEach(u => massSel.add(new Option(u.label, u.id)));
+      MW_UNITS.forEach(u => mwSel.add(new Option(u.label, u.id)));
+      VOL_UNITS.forEach(u => volSel.add(new Option(u.label, u.id)));
+      CONC_UNITS.forEach(u => concSel.add(new Option(u.label, u.id)));
+
+      massSel.value = "g";
+      mwSel.value = "gmol";
+      volSel.value = "L";
+      concSel.value = "M";
+
+      const M_MAP = Object.fromEntries(MASS_UNITS.map(u => [u.id, u]));
+      const MW_MAP = Object.fromEntries(MW_UNITS.map(u => [u.id, u]));
+      const V_MAP = Object.fromEntries(VOL_UNITS.map(u => [u.id, u]));
+      const C_MAP = Object.fromEntries(CONC_UNITS.map(u => [u.id, u]));
+
+      function parseField(id) {
+        const raw = document.getElementById(id).value.trim().replace(/,/g, "");
+        if (raw === "") return null;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : NaN;
+      }
+      function fmt(n) {
+        if (!Number.isFinite(n)) return "0";
+        if (Math.abs(n) >= 1e15 || (Math.abs(n) > 0 && Math.abs(n) < 1e-9)) return n.toExponential(8);
+        return String(Number(n.toPrecision(13)));
+      }
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.ioMCalc = function () {
+        const errEl = document.getElementById("io-err-m");
+        const resEl = document.getElementById("io-res-m");
+        const resBody = document.getElementById("io-res-m-body");
+
+        const mRaw = parseField("m-mass-val");
+        const mwRaw = parseField("m-mw-val");
+        const vRaw = parseField("m-vol-val");
+        const cRaw = parseField("m-conc-val");
+
+        const errs = [];
+        [mRaw, mwRaw, vRaw, cRaw].forEach(val => {
+          if (Number.isNaN(val)) errs.push("Please enter valid numeric values.");
+        });
+
+        const provided = [mRaw !== null, mwRaw !== null, vRaw !== null, cRaw !== null];
+        const count = provided.filter(Boolean).length;
+        if (count !== 3 && !errs.length) {
+          errs.push("Please enter any three values and leave the fourth field blank.");
+        }
+
+        const mU = M_MAP[massSel.value] || M_MAP.g;
+        const mwU = MW_MAP[mwSel.value] || MW_MAP.gmol;
+        const vU = V_MAP[volSel.value] || V_MAP.L;
+        const cU = C_MAP[concSel.value] || C_MAP.M;
+
+        let massG = mRaw !== null ? mRaw * mU.g : null;
+        let mwGmol = mwRaw !== null ? mwRaw * mwU.gPerMol : null;
+        let volL = vRaw !== null ? vRaw * vU.L : null;
+        let molarityM = null;
+
+        if (cRaw !== null) {
+          if (cU.type === "molar") {
+            molarityM = cRaw * cU.molPerL;
+          } else {
+            if (mwGmol === null || mwGmol <= 0) {
+              errs.push("Molecular Weight is required when converting mass concentration.");
+            } else {
+              molarityM = (cRaw * cU.gPerL) / mwGmol;
+            }
+          }
+        }
+
+        if (!errs.length) {
+          if (cRaw === null) {
+            if (massG < 0 || mwGmol <= 0 || volL <= 0) errs.push("Mass must be non-negative; Molecular Weight and Volume must be greater than 0.");
+            else molarityM = massG / (mwGmol * volL);
+          } else if (mRaw === null) {
+            if (mwGmol <= 0 || volL <= 0 || molarityM < 0) errs.push("Please provide positive Molecular Weight and Volume.");
+            else massG = molarityM * mwGmol * volL;
+          } else if (mwRaw === null) {
+            if (volL <= 0 || molarityM <= 0 || massG < 0) errs.push("Please provide positive Volume and Concentration.");
+            else mwGmol = massG / (molarityM * volL);
+          } else if (vRaw === null) {
+            if (mwGmol <= 0 || molarityM <= 0 || massG < 0) errs.push("Please provide positive Molecular Weight and Concentration.");
+            else volL = massG / (molarityM * mwGmol);
+          }
+        }
+
+        if (errs.length) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.join("<br>");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+        const massConcGL = massG / volL;
+        const moles = massG / mwGmol;
+        const concOut = cU.type === "molar" ? molarityM / cU.molPerL : massConcGL / cU.gPerL;
+
+        if (cRaw === null) document.getElementById("m-conc-val").value = fmt(concOut);
+        if (mRaw === null) document.getElementById("m-mass-val").value = fmt(massG / mU.g);
+        if (mwRaw === null) document.getElementById("m-mw-val").value = fmt(mwGmol / mwU.gPerMol);
+        if (vRaw === null) document.getElementById("m-vol-val").value = fmt(volL / vU.L);
+
+        resBody.innerHTML =
+          `<div class="io-res-line">Molarity = <strong>${fmt(molarityM)} M</strong></div>` +
+          `<div class="io-res-line">Mass Concentration = ${fmt(massConcGL)} g/L</div>` +
+          `<div class="io-res-line">Moles of solute = ${fmt(moles)} mol</div>` +
+          `<div class="io-steps-title">Steps:</div>` +
+          `<div class="io-step-row"><span>molarity =</span><span class="io-frac"><span class="io-frac-top">mass</span><span class="io-frac-bot">molecular weight &times; volume</span></span><span>=</span><span class="io-frac"><span class="io-frac-top">${fmt(massG)} g</span><span class="io-frac-bot">${fmt(mwGmol)} g/mol &times; ${fmt(volL)} L</span></span><span>= ${fmt(molarityM)} M</span></div>` +
+          `<div class="io-step-row"><span>mass concentration =</span><span class="io-frac"><span class="io-frac-top">mass</span><span class="io-frac-bot">volume</span></span><span>=</span><span class="io-frac"><span class="io-frac-top">${fmt(massG)} g</span><span class="io-frac-bot">${fmt(volL)} L</span></span><span>= ${fmt(massConcGL)} g/L</span></div>` +
+          `<div class="io-step-row"><span>moles of solute =</span><span class="io-frac"><span class="io-frac-top">mass</span><span class="io-frac-bot">molecular weight</span></span><span>=</span><span class="io-frac"><span class="io-frac-top">${fmt(massG)} g</span><span class="io-frac-bot">${fmt(mwGmol)} g/mol</span></span><span>= ${fmt(moles)} mol</span></div>`;
+
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioMClear = function () {
+        ["m-mass-val", "m-mw-val", "m-vol-val", "m-conc-val"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("io-err-m").style.display = "none";
+        document.getElementById("io-res-m").style.display = "none";
+      };
+    })();
+  </script>
+</body>
+</html>
