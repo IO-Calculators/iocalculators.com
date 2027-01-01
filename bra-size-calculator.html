@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Estimate your bra size from bust and band measurements across US, UK, EU, FR/BE/ES, and AU/NZ systems—plus convert sizes and learn sister sizing with IO Calculators." />
+  <title>Bra Size Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-bra-page {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.58;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    #io-bra-page * { box-sizing: border-box; }
+
+    .io-bra-h2 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 26px 0 8px 0;
+      line-height: 1.25;
+    }
+    .io-bra-h3 {
+      color: #003366;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      line-height: 1.28;
+    }
+    .io-bra-intro {
+      margin: 0 0 13px 0;
+      font-size: 16px;
+      line-height: 1.68;
+      color: #111111;
+      text-align: justify;
+    }
+
+    /* Banner */
+    .io-bra-banner {
+      background-color: #2f5f94;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .io-bra-banner-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2f5f94;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Result Box */
+    .io-bra-box {
+      display: none;
+      width: 100%;
+      margin: 0 0 14px 0;
+      background-color: #ffffff;
+      scroll-margin-top: 70px;
+    }
+    .io-bra-hdr {
+      background-color: #518428;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-bra-save-btn {
+      background-color: #3f6b1e;
+      color: #ffffff;
+      border: 1px solid #2d4e14;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .io-bra-body {
+      padding: 10px 2px 6px 2px;
+      font-size: 15px;
+      color: #000000;
+    }
+
+    /* Panel */
+    .io-bra-panel {
+      background-color: #eeeeee;
+      border: 1px solid #cfcfcf;
+      padding: 12px 11px 14px 11px;
+      margin: 0 0 18px 0;
+      width: 100%;
+    }
+    .io-bra-lbl {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+    .io-bra-pair {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .io-bra-input,
+    .io-bra-select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #000000;
+      background-color: #ffffff;
+      border: 1.2px solid #4c6d8f;
+      border-radius: 2px;
+      padding: 4px 7px;
+      height: 36px;
+      width: 100%;
+      min-width: 0;
+    }
+    .io-bra-conv-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .io-bra-conv-lbl {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #000000;
+      text-align: left;
+    }
+    .io-bra-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .io-bra-calc-btn {
+      background-color: #4d7c27;
+      color: #ffffff;
+      border: 1px solid #3c621d;
+      padding: 8px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .io-bra-calc-btn:active { background-color: #3c621d; }
+    .io-bra-play {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-bra-tri {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-bra-clear-btn {
+      background-color: #a8a8a8;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      padding: 8px 15px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .io-bra-diagram {
+      display: block;
+      margin: 10px auto 12px auto;
+      max-width: 180px;
+      height: auto;
+    }
+
+    /* Tables */
+    .io-bra-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px auto 18px auto;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .io-bra-tbl.is-compact {
+      width: auto;
+      min-width: 260px;
+      max-width: 440px;
+    }
+    .io-bra-tbl th {
+      background-color: #336699;
+      color: #ffffff;
+      border: 1px solid #234973;
+      padding: 6px 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .io-bra-tbl td {
+      border: 1px solid #cccccc;
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .io-bra-tbl tr:nth-child(even) td { background-color: #f4f4f4; }
+
+    .io-bra-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #1f2937;
+    }
+    .io-bra-list {
+      margin: 8px 0 16px 0;
+      padding-left: 22px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .io-bra-list li { margin-bottom: 8px; }
+    .io-bra-note {
+      font-size: 14.5px;
+      margin: 8px 0 12px 0;
+      line-height: 1.45;
+    }
+    .io-bra-err { color: #b00020; font-weight: 700; font-size: 14px; }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/bra-size-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">bra size calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Bra Size Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Estimate your bra size across US, UK, EU, FR/BE/ES, and AU/NZ sizing charts—and convert existing sizes effortlessly.</div>
+        </div>
+
+        <div id="io-bra-page">
+          <p class="io-bra-intro">
+            This calculator estimates bra size based on bust size and band size (frame size). To ensure accuracy, measure to the nearest &frac14; inch or &frac12; cm. This calculator provides results for the United States, the United Kingdom, European Union, France, Belgium, Spain, Australia, and New Zealand.
+          </p>
+
+          <div id="io-bra-res" class="io-bra-box">
+            <div class="io-bra-hdr">
+              <span>Result</span>
+              <button type="button" class="io-bra-save-btn" onclick="ioBraSave('io-bra-res')">save</button>
+            </div>
+            <div id="io-bra-body" class="io-bra-body"></div>
+          </div>
+
+          <div class="io-bra-banner">
+            <span class="io-bra-banner-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div class="io-bra-panel">
+            <label class="io-bra-lbl" for="io-bra-bust">Bust Size</label>
+            <div class="io-bra-pair">
+              <input id="io-bra-bust" class="io-bra-input" type="number" step="any" value="38" />
+              <select id="io-bra-bust-unit" class="io-bra-select">
+                <option value="in" selected>inches</option>
+                <option value="cm">centimeters</option>
+              </select>
+            </div>
+
+            <label class="io-bra-lbl" for="io-bra-band">Band Size</label>
+            <div class="io-bra-pair">
+              <input id="io-bra-band" class="io-bra-input" type="number" step="any" value="34" />
+              <select id="io-bra-band-unit" class="io-bra-select">
+                <option value="in" selected>inches</option>
+                <option value="cm">centimeters</option>
+              </select>
+            </div>
+
+            <div class="io-bra-btns">
+              <button type="button" class="io-bra-calc-btn" onclick="ioBraCalc()">
+                Calculate <span class="io-bra-play"><span class="io-bra-tri"></span></span>
+              </button>
+              <button type="button" class="io-bra-clear-btn" onclick="ioBraClear()">Clear</button>
+            </div>
+          </div>
+
+          <svg class="io-bra-diagram" viewBox="0 0 220 110" aria-label="Bust size and band size diagram">
+            <path d="M72 18 C78 38, 66 56, 56 98 M148 18 C142 38, 154 56, 164 98 M78 46 C86 68, 108 68, 110 50 C112 68, 134 68, 142 46" fill="none" stroke="#1b365d" stroke-width="2.2"/>
+            <line x1="56" y1="54" x2="164" y2="54" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="62" y1="74" x2="158" y2="74" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <text x="6" y="56" font-size="11" fill="#000" font-weight="700">bust size</text>
+            <text x="6" y="76" font-size="11" fill="#000" font-weight="700">band size</text>
+          </svg>
+
+          <p class="io-bra-intro">
+            The bust size is the <strong>loose circumference</strong> measured around the chest over the fullest part of the breasts, while standing straight with arms to the side, and wearing a properly fitted bra.
+          </p>
+          <p class="io-bra-intro">
+            The band or frame size is the <strong>firm circumference</strong>, fitted not tightly, measured directly underneath the breasts.
+          </p>
+
+          <!-- Bra Size Converter -->
+          <h2 class="io-bra-h2">Bra Size Converter</h2>
+          <p class="io-bra-intro">
+            Use the following converter to translate bra sizes between international regions and sizing conventions.
+          </p>
+
+          <div id="io-conv-res" class="io-bra-box">
+            <div class="io-bra-hdr">
+              <span>Result</span>
+              <button type="button" class="io-bra-save-btn" onclick="ioBraSave('io-conv-res')">save</button>
+            </div>
+            <div id="io-conv-body" class="io-bra-body"></div>
+          </div>
+
+          <div class="io-bra-panel">
+            <div class="io-bra-conv-row">
+              <label class="io-bra-conv-lbl" for="io-conv-loc">Location</label>
+              <select id="io-conv-loc" class="io-bra-select">
+                <option value="US/CA" selected>US/CA</option>
+                <option value="UK">UK</option>
+                <option value="EU">EU (EN 13402)</option>
+                <option value="FR">FR/BE/ES</option>
+                <option value="AU">Australia/New Zealand</option>
+                <option value="US+4">US/CA (Underbust +4)</option>
+                <option value="UK+4">UK (Underbust +4)</option>
+                <option value="UKDC">UK Dress Code</option>
+              </select>
+            </div>
+
+            <div class="io-bra-conv-row">
+              <label class="io-bra-conv-lbl" for="io-conv-size">Size</label>
+              <select id="io-conv-size" class="io-bra-select">
+                <option value="28" selected>28 inches</option>
+                <option value="30">30 inches</option>
+                <option value="32">32 inches</option>
+                <option value="34">34 inches</option>
+                <option value="36">36 inches</option>
+                <option value="38">38 inches</option>
+                <option value="40">40 inches</option>
+                <option value="42">42 inches</option>
+                <option value="44">44 inches</option>
+                <option value="46">46 inches</option>
+                <option value="48">48 inches</option>
+                <option value="50">50 inches</option>
+                <option value="52">52 inches</option>
+                <option value="54">54 inches</option>
+                <option value="56">56 inches</option>
+                <option value="58">58 inches</option>
+                <option value="60">60 inches</option>
+              </select>
+            </div>
+
+            <div class="io-bra-conv-row">
+              <label class="io-bra-conv-lbl" for="io-conv-cup">Cup</label>
+              <select id="io-conv-cup" class="io-bra-select">
+                <option value="AA" selected>AA</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="DD/E">DD/E</option>
+                <option value="DDD/F">DDD/F</option>
+                <option value="DDDD/G">DDDD/G</option>
+                <option value="H">H</option>
+              </select>
+            </div>
+
+            <div class="io-bra-btns">
+              <button type="button" class="io-bra-calc-btn" onclick="ioConvCalc()">
+                Convert <span class="io-bra-play"><span class="io-bra-tri"></span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed 1,200–1,500 Word Branded SEO Article -->
+          <h2 class="io-bra-h2">Understanding Incorrect Bra Fit &amp; Why Sizing Varies</h2>
+          <p class="io-bra-intro">
+            Surveys and retail fitting studies routinely estimate that anywhere between 70% and 85% of women wear incorrectly fitted bras. While data collection methods differ across sources—meaning exact percentages can vary—the everyday discomfort caused by poorly matched sizing is very real. Across fitting rooms and medical guidance, the single most frequent mistake is selecting a back band that is too loose paired with a cup that is too small.
+          </p>
+          <p class="io-bra-intro">
+            A major reason for this confusion is the absence of a universal manufacturing standard. Band elasticity, cup depth, wire curvature, and strap placement differ not only between countries, but even between two styles sold by the exact same brand. A 34B in a molded T-shirt bra may feel noticeably tighter or shallower than a 34B in an unlined lace balconette. Treating calculator results from <strong>IO Calculators</strong> as a reliable starting point—rather than an inflexible label—saves time and frustration when shopping online or in person.
+          </p>
+
+          <h3 class="io-bra-h3">Common Warning Signs of an Ill-Fitting Bra</h3>
+          <ul class="io-bra-list">
+            <li><strong>The band rides up the back:</strong> Because the band provides roughly 80% of the support, a band that arcs upward between the shoulder blades is usually too large.</li>
+            <li><strong>Straps dig into shoulders or slip constantly:</strong> Tight, painful marks often happen when straps are over-tightened to compensate for a loose band.</li>
+            <li><strong>Gaping or overflowing cups:</strong> Spillage over the top or sides indicates a cup that is too small; hollow wrinkles can point to a cup that is too large or simply mismatched in shape.</li>
+            <li><strong>The center gore floats:</strong> On underwired bras, the small fabric bridge between the cups should lie flat against the sternum. If it lifts away, the cup volume is typically insufficient.</li>
+            <li><strong>Underwires pinch tissue:</strong> Wires should rest comfortably on the ribcage behind the breast tissue, never pressing directly onto the sides.</li>
+          </ul>
+
+          <h2 class="io-bra-h2">How to Measure Bust and Band Size Accurately at Home</h2>
+          <p class="io-bra-intro">
+            Accurate measurements start with a flexible, non-stretching cloth tailor's tape measure. Stand upright in front of a mirror with relaxed shoulders, keep the tape strictly parallel to the floor all the way around your torso, and avoid holding your breath. Taking each measurement twice ensures consistency.
+          </p>
+          <p class="io-bra-intro">
+            First, measure your <strong>band size (underbust)</strong> directly underneath the breasts. The tape should be snug and level against your ribcage—firm enough not to slip, yet comfortable enough to exhale normally. Record the number to the nearest quarter-inch or half-centimeter. Second, measure your <strong>bust size (overbust)</strong> loosely around the fullest part of the chest. If you wear a bra during measurement, choose an unpadded, non-minimizing style that lifts naturally without compressing tissue.
+          </p>
+
+          <div class="io-bra-callout">
+            <strong>Quick tip on posture &amp; timing:</strong> Avoid measuring immediately after a heavy workout or during peak bloating when ribcage and breast volume can temporarily fluctuate. If you fall exactly between two band sizes, trying both the tighter band (on the loosest hook) and the larger band (on the tightest hook) quickly reveals which feels more stable.
+          </div>
+
+          <h2 class="io-bra-h2">Bra Size Anatomy: Band Size vs. Cup Size</h2>
+          <p class="io-bra-intro">
+            Every standard bra size combines two measurements: a numeric <strong>band size</strong> describing the circumference around the ribcage, and a lettered <strong>cup size</strong> calculated from the difference between the bust and band measurements. A cup letter is never a fixed physical volume on its own—it scales proportionally with the band. For example, a 38C holds substantially more cup volume than a 32C.
+          </p>
+
+          <h3 class="io-bra-h3">Band Size (Frame Size) Reference Table</h3>
+          <p class="io-bra-intro">
+            Band sizing labels look dramatically different across the globe. In Continental Europe, the EN 13402 standard bases band size directly on underbust centimeters, while French, Belgian, and Spanish systems add 15 cm to that EU figure. Australia and New Zealand align band numbers with women's dress sizes. Refer to the table below for approximate conversions.
+          </p>
+
+          <table class="io-bra-tbl is-compact">
+            <thead>
+              <tr>
+                <th>Band Size</th>
+                <th>FR/BE/ES</th>
+                <th>EU (EN 13402)</th>
+                <th>US and UK</th>
+                <th>AU, NZ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>XXS</td><td>75</td><td>60</td><td>28</td><td>6</td></tr>
+              <tr><td>XS</td><td>80</td><td>65</td><td>30</td><td>8</td></tr>
+              <tr><td>S</td><td>85</td><td>70</td><td>32</td><td>10</td></tr>
+              <tr><td>M</td><td>90</td><td>75</td><td>34</td><td>12</td></tr>
+              <tr><td>L</td><td>95</td><td>80</td><td>36</td><td>14</td></tr>
+              <tr><td>XL</td><td>100</td><td>85</td><td>38</td><td>16</td></tr>
+              <tr><td>XXL</td><td>105</td><td>90</td><td>40</td><td>18</td></tr>
+              <tr><td>3XL</td><td>110</td><td>95</td><td>42</td><td>20</td></tr>
+              <tr><td>4XL</td><td>115</td><td>100</td><td>44</td><td>22</td></tr>
+              <tr><td>5XL</td><td>120</td><td>105</td><td>46</td><td>24</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="io-bra-h3">Cup Size Progression (Inches &amp; Centimeters)</h3>
+          <p class="io-bra-intro">
+            Once you know the difference between bust and band, cup sizing follows a predictable step pattern. In US and UK systems, each additional inch typically advances the cup by one letter—though US and UK naming diverges right after D. US brands commonly progress through DD, DDD (F), DDDD (G), H, and I, whereas UK brands consistently use double letters such as DD, E, F, FF, G, and GG.
+          </p>
+
+          <table class="io-bra-tbl is-compact">
+            <thead>
+              <tr>
+                <th>Bust/band difference in inches</th>
+                <th>US cup size</th>
+                <th>UK/AU cup size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&lt;1</td><td>AA</td><td>AA</td></tr>
+              <tr><td>1</td><td>A</td><td>A</td></tr>
+              <tr><td>2</td><td>B</td><td>B</td></tr>
+              <tr><td>3</td><td>C</td><td>C</td></tr>
+              <tr><td>4</td><td>D</td><td>D</td></tr>
+              <tr><td>5</td><td>E or DD</td><td>DD</td></tr>
+              <tr><td>6</td><td>F or DDD</td><td>E</td></tr>
+              <tr><td>7</td><td>G or DDDD</td><td>F</td></tr>
+              <tr><td>8</td><td>H</td><td>FF</td></tr>
+              <tr><td>9</td><td>I</td><td>G</td></tr>
+              <tr><td>10</td><td>J</td><td>GG</td></tr>
+              <tr><td>11</td><td>K</td><td>H</td></tr>
+              <tr><td>12</td><td>L</td><td>HH</td></tr>
+              <tr><td>13</td><td>M</td><td>J</td></tr>
+              <tr><td>14</td><td>N</td><td>JJ</td></tr>
+            </tbody>
+          </table>
+
+          <table class="io-bra-tbl is-compact">
+            <thead>
+              <tr>
+                <th>Bust/band difference in cm</th>
+                <th>Continental Europe cup size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>10-11</td><td>AA</td></tr>
+              <tr><td>12-13</td><td>A</td></tr>
+              <tr><td>14-15</td><td>B</td></tr>
+              <tr><td>16-17</td><td>C</td></tr>
+              <tr><td>18-19</td><td>D</td></tr>
+              <tr><td>20-21</td><td>E</td></tr>
+              <tr><td>22-23</td><td>F</td></tr>
+              <tr><td>24-25</td><td>G</td></tr>
+              <tr><td>26-27</td><td>H</td></tr>
+              <tr><td>28-29</td><td>I</td></tr>
+              <tr><td>30-31</td><td>J</td></tr>
+              <tr><td>32-33</td><td>K</td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="io-bra-h2">The Underbust +4 Method vs. Modern Snug Sizing</h2>
+          <p class="io-bra-intro">
+            You may notice that some legacy department-store charts instruct you to add 4 or 5 inches to your measured ribcage before picking a band size. Historically, this method existed decades ago when bra fabrics contained far less elastic spandex and elastane. Today's stretch textiles are engineered to grip firmly at your true underbust measurement. Still, because a handful of traditional manufacturers still draft patterns using the "+4" rule, <strong>IO Calculators</strong> displays both standard and +4 equivalents side by side so you can check a brand's size guide before ordering.
+          </p>
+
+          <h2 class="io-bra-h2">Understanding Sister Sizes</h2>
+          <p class="io-bra-intro">
+            If your calculated band feels too tight while the cup volume feels right—or if the band feels too loose while the cup fits well—<strong>sister sizing</strong> helps you adjust the band without changing total cup volume. The rule is simple: when you go <em>down</em> one band size, go <em>up</em> one cup letter; when you go <em>up</em> one band size, go <em>down</em> one cup letter.
+          </p>
+          <p class="io-bra-intro">
+            For example, a <strong>34C</strong> shares nearly the same cup volume as a <strong>32D</strong> (tighter band) and a <strong>36B</strong> (looser band). Sister sizing is best kept within one step in either direction; jumping two or three band sizes alters wire width and strap placement too much to deliver proper support.
+          </p>
+
+          <h2 class="io-bra-h2">Bra Care, Lifespan &amp; When to Re-Measure</h2>
+          <p class="io-bra-intro">
+            Even a perfectly fitted bra loses elasticity over time. Rotating between three or four everyday bras allows the spandex fibers to recover for 24 hours between wears. Hand-washing in cool water with mild detergent and laying flat to dry preserves both underwire shape and band tension far longer than machine heat cycles.
+          </p>
+          <p class="io-bra-intro">
+            Plan to re-measure every 6 to 12 months, and always after notable changes in weight, fitness routine, pregnancy, or nursing. Also remember the hook rule: a brand-new bra should fit comfortably on the <strong>loosest hook</strong>. As the band naturally stretches over the coming months, you can move inward to the middle and tightest hooks to extend its usable lifespan.
+          </p>
+
+          <h2 class="io-bra-h2">Frequently Asked Questions</h2>
+          <h3 class="io-bra-h3">1. Why does the same size fit differently across brands?</h3>
+          <p class="io-bra-intro">
+            Fabric stretch, padding thickness, and cup projection vary by manufacturer. Unlined seamed bras tend to accommodate fuller projection better than stiff molded T-shirt bras.
+          </p>
+          <h3 class="io-bra-h3">2. Should I measure myself while wearing a bra or bare?</h3>
+          <p class="io-bra-intro">
+            You can measure either way, though wearing a well-fitting unpadded bra helps support breast tissue evenly for a cleaner bust reading. Avoid padded, push-up, or sports bras while measuring.
+          </p>
+          <h3 class="io-bra-h3">3. Are US and UK cup sizes identical?</h3>
+          <p class="io-bra-intro">
+            Up through D, US and UK cups match closely. Beyond D, US charts commonly list DD, DDD, and DDDD (or E, F, G), while UK charts follow DD, E, F, FF, G, and GG—so always double-check the country label when ordering internationally.
+          </p>
+
+          <div class="io-art-footer-note">
+            <strong>IO Calculators</strong> &mdash; Practical sizing and conversion tools built for clarity across international standards.
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="bra-size-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Bra Size Engine
+    (function () {
+      var US_CUPS = ['AA', 'A', 'B', 'C', 'D', 'DD/E', 'DDD/F', 'DDDD/G', 'H', 'I', 'J', 'K', 'L', 'M', 'N'];
+      var UK_CUPS = ['AA', 'A', 'B', 'C', 'D', 'DD', 'E', 'F', 'FF', 'G', 'GG', 'H', 'HH', 'J', 'JJ'];
+
+      function cupFromDiffIn(diff) {
+        if (diff < 1) return { idx: 0, us: 'AA', uk: 'AA', eu: 'AA' };
+        var idx = Math.max(0, Math.min(US_CUPS.length - 1, Math.round(diff)));
+        var euMap = ['AA', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'];
+        return {
+          idx: idx,
+          us: US_CUPS[idx],
+          uk: UK_CUPS[idx],
+          eu: euMap[Math.min(euMap.length - 1, idx)]
+        };
+      }
+
+      function euBandFromIn(bandIn) { return Math.round((bandIn * 2.54) / 5) * 5; }
+      function frBandFromIn(bandIn) { return euBandFromIn(bandIn) + 15; }
+      function auDressCode(bandIn) {
+        var dc = Math.round((bandIn - 28) / 2) + 6;
+        return 'dress code ' + dc;
+      }
+
+      function showExclusive(activeId, otherId) {
+        var active = document.getElementById(activeId);
+        var other = document.getElementById(otherId);
+        if (other) other.style.display = 'none';
+        active.style.display = 'block';
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            var rect = active.getBoundingClientRect();
+            var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 70;
+            try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+            catch (e) { window.scrollTo(0, Math.max(0, top)); }
+          }, 40);
+        });
+      }
+
+      window.ioBraSave = function (id) {
+        var el = document.getElementById(id);
+        if (el && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(el.innerText || '').catch(function () {});
+        }
+      };
+
+      window.ioBraCalc = function () {
+        var bustVal = parseFloat(document.getElementById('io-bra-bust').value);
+        var bandVal = parseFloat(document.getElementById('io-bra-band').value);
+        var bustUnit = document.getElementById('io-bra-bust-unit').value;
+        var bandUnit = document.getElementById('io-bra-band-unit').value;
+        var body = document.getElementById('io-bra-body');
+
+        if (!isFinite(bustVal) || !isFinite(bandVal) || bustVal <= 0 || bandVal <= 0) {
+          body.innerHTML = '<div class="io-bra-err">Please enter valid positive bust and band sizes.</div>';
+          showExclusive('io-bra-res', 'io-conv-res');
+          return;
+        }
+
+        var bustIn = bustUnit === 'cm' ? bustVal / 2.54 : bustVal;
+        var bandIn = bandUnit === 'cm' ? bandVal / 2.54 : bandVal;
+        var bandRounded = Math.round(bandIn);
+        var cup = cupFromDiffIn(bustIn - bandIn);
+
+        var bandPlus4 = bandRounded + 4;
+        var euBand = euBandFromIn(bandRounded);
+        var frBand = frBandFromIn(bandRounded);
+        var auCode = auDressCode(bandRounded);
+
+        body.innerHTML =
+          '<table class="io-bra-tbl">' +
+            '<thead><tr><th>Location</th><th>Size</th><th>Cup</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>US/CA</td><td>' + bandRounded + '</td><td>' + cup.us + '</td></tr>' +
+              '<tr><td>UK</td><td>' + bandRounded + ' or ' + auCode + '</td><td>' + cup.uk + '</td></tr>' +
+              '<tr><td>US/CA (Underbust +4)*</td><td>' + bandPlus4 + '</td><td>' + cup.us + '</td></tr>' +
+              '<tr><td>UK (Underbust +4)*</td><td>' + bandPlus4 + '</td><td>' + cup.uk + '</td></tr>' +
+              '<tr><td>EU (EN 13402)</td><td>' + euBand + ' cm</td><td>' + cup.eu + '</td></tr>' +
+              '<tr><td>FR/BE/ES</td><td>' + frBand + ' cm</td><td>' + cup.eu + '</td></tr>' +
+              '<tr><td>Australia/New Zealand</td><td>' + auCode + '</td><td>' + cup.uk + '</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<div class="io-bra-note">The calculation result is only a starting point. A professional fitting or trying on bras to see which sizes work best is recommended.</div>' +
+          '<div class="io-bra-note">* few manufacturers use the underbust +4 method which adds four or five inches to the band size.</div>';
+
+        showExclusive('io-bra-res', 'io-conv-res');
+      };
+
+      window.ioBraClear = function () {
+        document.getElementById('io-bra-bust').value = '';
+        document.getElementById('io-bra-band').value = '';
+        document.getElementById('io-bra-res').style.display = 'none';
+      };
+
+      window.ioConvCalc = function () {
+        var loc = document.getElementById('io-conv-loc').value;
+        var sizeIn = parseInt(document.getElementById('io-conv-size').value, 10);
+        var cup = document.getElementById('io-conv-cup').value;
+        var body = document.getElementById('io-conv-body');
+
+        var ukCup = cup === 'DD/E' ? 'DD' : cup === 'DDD/F' ? 'E' : cup === 'DDDD/G' ? 'F' : cup;
+        var euCup = cup === 'DD/E' ? 'E' : cup === 'DDD/F' ? 'F' : cup === 'DDDD/G' ? 'G' : cup;
+        var euBand = euBandFromIn(sizeIn);
+        var frBand = frBandFromIn(sizeIn);
+        var plus4 = sizeIn + 4;
+        var ukDress = Math.round((sizeIn - 28) / 2) + 4;
+
+        body.innerHTML =
+          '<div class="io-bra-note">Bra size of <strong>' + sizeIn + cup + '</strong> in <strong>' + loc + '</strong> is equivalent to the following sizes.</div>' +
+          '<table class="io-bra-tbl">' +
+            '<thead><tr><th>Location</th><th>Size</th><th>Cup</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>UK</td><td>' + sizeIn + '</td><td>' + ukCup + '</td></tr>' +
+              '<tr><td>EU under EN 13402</td><td>' + euBand + '</td><td>' + euCup + '</td></tr>' +
+              '<tr><td>FR, BE, or ES</td><td>' + frBand + '</td><td>' + euCup + '</td></tr>' +
+              '<tr><td>Australia or New Zealand</td><td>' + (Math.round((sizeIn - 28) / 2) + 6) + '</td><td>' + ukCup + '</td></tr>' +
+              '<tr><td>US or CA with underbust +4</td><td>' + plus4 + '</td><td>' + cup + '</td></tr>' +
+              '<tr><td>UK with underbust +4</td><td>' + plus4 + '</td><td>' + ukCup + '</td></tr>' +
+              '<tr><td>UK using dress code</td><td>' + ukDress + '</td><td>' + ukCup + '</td></tr>' +
+            '</tbody>' +
+          '</table>';
+
+        showExclusive('io-conv-res', 'io-bra-res');
+      };
+    })();
+  </script>
+</body>
+</html>
