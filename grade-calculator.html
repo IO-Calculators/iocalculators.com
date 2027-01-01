@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate weighted course grades, mixed letter/percentage averages, and the exact final exam score you need with IO Calculators." />
+  <title>Grade Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-grd-page {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.58;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    #io-grd-page * { box-sizing: border-box; }
+
+    .io-grd-h2 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 24px 0 8px 0;
+      line-height: 1.25;
+    }
+    .io-grd-h3 {
+      color: #003366;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      line-height: 1.28;
+    }
+    .io-grd-intro {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #111111;
+      text-align: justify;
+    }
+
+    /* Banner */
+    .io-grd-banner {
+      background-color: #2f5f94;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .io-grd-banner-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2f5f94;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Result Box */
+    .io-grd-box {
+      display: none;
+      width: 100%;
+      margin: 0 0 12px 0;
+      background-color: #ffffff;
+      scroll-margin-top: 70px;
+    }
+    .io-grd-hdr {
+      background-color: #518428;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-grd-save-btn {
+      background-color: #3f6b1e;
+      color: #ffffff;
+      border: 1px solid #2d4e14;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .io-grd-body {
+      padding: 10px 2px 6px 2px;
+      font-size: 15.5px;
+      color: #000000;
+      font-weight: 600;
+    }
+    .io-grd-big { font-size: 19px; font-weight: 700; margin: 0 0 10px 0; }
+    .io-grd-val { color: #008000; font-weight: 700; }
+
+    /* Clean Centered Panel */
+    .io-grd-panel {
+      background-color: #eeeeee;
+      border: 1px solid #cfcfcf;
+      padding: 10px 10px 12px 10px;
+      margin: 0 0 16px 0;
+      width: 100%;
+    }
+    .io-grd-grid-hdr {
+      display: grid;
+      grid-template-columns: 1.65fr 0.68fr 0.88fr;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 6px;
+      text-align: center;
+      align-items: end;
+      line-height: 1.18;
+    }
+    .io-grd-row {
+      display: grid;
+      grid-template-columns: 1.65fr 0.68fr 0.88fr;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .io-grd-input,
+    .io-grd-select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #000000;
+      background-color: #ffffff;
+      border: 1.2px solid #4c6d8f;
+      border-radius: 2px;
+      padding: 4px 7px;
+      height: 36px;
+      width: 100%;
+      min-width: 0;
+    }
+    .io-grd-wt-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .io-grd-wt-wrap .io-grd-input { padding-right: 22px; }
+    .io-grd-unit {
+      position: absolute;
+      right: 7px;
+      color: #222222;
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .io-grd-add-wrap { text-align: center; margin: 7px 0 9px 0; }
+    .io-grd-link-btn {
+      background: none;
+      border: none;
+      color: #003366;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .io-grd-sec-bar {
+      background-color: #004488;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      margin: 8px 0 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-grd-plan-row {
+      display: grid;
+      grid-template-columns: max-content 138px;
+      gap: 9px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+    }
+    .io-grd-plan-lbl {
+      text-align: right;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .io-grd-help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid #555555;
+      color: #333333;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .io-grd-tip {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #999999;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      margin: -2px auto 7px auto;
+      max-width: 320px;
+      color: #222222;
+    }
+
+    /* Settings Drawer */
+    .io-grd-settings { display: none; background-color: #eeeeee; margin: 9px 0 7px 0; }
+    .io-grd-close {
+      background-color: #d93025;
+      color: #ffffff;
+      border: none;
+      border-radius: 2px;
+      width: 20px;
+      height: 20px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-grd-settings-body { padding: 8px 6px 4px 6px; font-size: 14.5px; font-weight: 700; }
+    .io-grd-setting-grp { display: flex; gap: 10px; align-items: flex-start; justify-content: center; margin-bottom: 8px; }
+    .io-grd-setting-lbl { min-width: 112px; text-align: right; font-weight: 700; padding-top: 1px; }
+    .io-grd-radio-list label,
+    .io-grd-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .io-grd-radio-list input[type="radio"],
+    .io-grd-check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #004488;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .io-grd-check-row { justify-content: center; }
+
+    /* Buttons */
+    .io-grd-btns { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 10px; flex-wrap: nowrap; }
+    .io-grd-calc-btn {
+      background-color: #4d7c27;
+      color: #ffffff;
+      border: 1px solid #3c621d;
+      padding: 7px 15px 7px 17px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .io-grd-calc-btn:active { background-color: #3c621d; }
+    .io-grd-play {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .io-grd-tri {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-grd-clear-btn {
+      background-color: #a8a8a8;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    /* Tables */
+    .io-grd-tbl { width: 100%; border-collapse: collapse; margin: 12px 0 18px 0; font-size: 14px; font-weight: 700; }
+    .io-grd-tbl.is-scale { width: auto; min-width: 265px; max-width: 360px; margin: 14px auto; }
+    .io-grd-tbl th {
+      background-color: #336699;
+      color: #ffffff;
+      border: 1px solid #234973;
+      padding: 6px 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .io-grd-tbl.is-dark th { background-color: #111111; border-color: #111111; text-align: left; }
+    .io-grd-tbl td { border: 1px solid #cccccc; padding: 6px 10px; text-align: center; }
+    .io-grd-tbl.is-dark td { border-color: #999999; text-align: right; }
+    .io-grd-tbl.is-dark td:first-child,
+    .io-grd-tbl.is-dark th:first-child { text-align: left; }
+    .io-grd-tbl tr:nth-child(even) td { background-color: #f4f4f4; }
+    .io-grd-tbl.is-dark tr:nth-child(even) td { background-color: #ffffff; }
+    .io-grd-tbl-tot td { background-color: #d9dde2 !important; font-weight: 700; }
+    .io-grd-tbl-sub td { background-color: #666666 !important; color: #ffffff; font-weight: 700; }
+
+    /* Related Box */
+    .io-grd-related-wrap { margin: 16px 0 22px 0; }
+    .io-grd-related-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      color: #000000;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 6px 13px 5px 13px;
+      border-radius: 3px 3px 0 0;
+      margin-bottom: -1px;
+    }
+    .io-grd-related-box { background-color: #eeeeee; padding: 12px 13px; border-radius: 0 3px 3px 3px; }
+    .io-grd-related-btn {
+      display: inline-block;
+      background-color: #004488;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 3px;
+      transition: background-color 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .io-grd-related-btn:active,
+    .io-grd-related-btn.is-pressed { background-color: #c97a4b; }
+
+    .io-grd-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #1f2937;
+    }
+    .io-grd-err { color: #b00020; font-weight: 700; font-size: 14px; }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/grade-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">grade calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Grade Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Compute weighted course averages from mixed percentages, points, or letter grades—and see what you need on your final exam.</div>
+        </div>
+
+        <div id="io-grd-page">
+          <p class="io-grd-intro">
+            Use this calculator to find out the grade of a course based on weighted averages. It accepts numerical percentages, point values, and letter grades, and can estimate the score required on remaining assignments to reach a target grade.
+          </p>
+
+          <div id="io-grd-res" class="io-grd-box">
+            <div class="io-grd-hdr">
+              <span>Result</span>
+              <button type="button" class="io-grd-save-btn" onclick="ioGrdSaveNote('io-grd-res')">save</button>
+            </div>
+            <div id="io-grd-body" class="io-grd-body"></div>
+          </div>
+
+          <div class="io-grd-banner">
+            <span class="io-grd-banner-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div class="io-grd-panel">
+            <div class="io-grd-grid-hdr">
+              <div>Assignment/Exam<br>(optional)</div>
+              <div>Grade</div>
+              <div>Weight</div>
+            </div>
+
+            <div id="io-grd-rows"></div>
+
+            <div class="io-grd-add-wrap">
+              <button type="button" class="io-grd-link-btn" onclick="ioGrdAddRow()">+ add more rows</button>
+            </div>
+
+            <div id="io-grd-plan-wrap">
+              <div class="io-grd-sec-bar">Final Grade Planning (Optional)</div>
+              <div style="padding:3px 2px 2px 2px;">
+                <div class="io-grd-plan-row">
+                  <label class="io-grd-plan-lbl" for="io-grd-goal">
+                    Final Grade Goal
+                    <button type="button" class="io-grd-help" onclick="ioGrdTip('io-grd-tip-goal')">?</button>
+                  </label>
+                  <input id="io-grd-goal" class="io-grd-input" type="text" />
+                </div>
+                <div id="io-grd-tip-goal" class="io-grd-tip">Enter your desired final grade as a percentage (e.g. 90) or letter (e.g. A-).</div>
+
+                <div class="io-grd-plan-row">
+                  <label class="io-grd-plan-lbl" for="io-grd-rem-wt">Weight of Remaining Tasks</label>
+                  <div class="io-grd-wt-wrap">
+                    <input id="io-grd-rem-wt" class="io-grd-input" type="number" step="any" min="0" />
+                    <span class="io-grd-unit io-grd-wt-unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="io-grd-settings" class="io-grd-settings">
+              <div class="io-grd-sec-bar" style="margin-top:0;">
+                <span>Settings</span>
+                <button type="button" class="io-grd-close" onclick="ioGrdToggleSettings(false)" aria-label="Close">&times;</button>
+              </div>
+              <div class="io-grd-settings-body">
+                <div class="io-grd-setting-grp">
+                  <div class="io-grd-setting-lbl">Grade Format:</div>
+                  <div class="io-grd-radio-list">
+                    <label><input type="radio" name="io-grd-fmt" value="mix" checked onchange="ioGrdChangeFmt('mix')" /> Points, percentage, mix</label>
+                    <label><input type="radio" name="io-grd-fmt" value="letters" onchange="ioGrdChangeFmt('letters')" /> Letters</label>
+                  </div>
+                </div>
+                <div class="io-grd-setting-grp">
+                  <div class="io-grd-setting-lbl">Weight Format:</div>
+                  <div class="io-grd-radio-list">
+                    <label><input type="radio" name="io-grd-wtfmt" value="percent" checked onchange="ioGrdChangeWtFmt('percent')" /> Percentage</label>
+                    <label><input type="radio" name="io-grd-wtfmt" value="points" onchange="ioGrdChangeWtFmt('points')" /> Points</label>
+                  </div>
+                </div>
+                <label class="io-grd-check-row">
+                  <input type="checkbox" id="io-grd-chk-plan" checked onchange="ioGrdTogglePlan()" /> Show Final Grade Planning Options
+                </label>
+              </div>
+            </div>
+
+            <div class="io-grd-btns">
+              <button type="button" class="io-grd-calc-btn" onclick="ioGrdCalc()">
+                Calculate <span class="io-grd-play"><span class="io-grd-tri"></span></span>
+              </button>
+              <button type="button" class="io-grd-clear-btn" onclick="ioGrdClear()">Clear</button>
+              <button type="button" class="io-grd-link-btn" onclick="ioGrdToggleSettings()">Settings</button>
+            </div>
+          </div>
+
+          <!-- Final Grade Calculator -->
+          <h2 class="io-grd-h2">Final Grade Calculator</h2>
+          <p class="io-grd-intro">
+            Use this calculator to find out the grade needed on the final exam to earn a desired course grade. Enter your current standing, target grade, and final exam weight.
+          </p>
+
+          <div id="io-fin-res" class="io-grd-box">
+            <div class="io-grd-hdr">
+              <span>Result</span>
+              <button type="button" class="io-grd-save-btn" onclick="ioGrdSaveNote('io-fin-res')">save</button>
+            </div>
+            <div id="io-fin-body" class="io-grd-body"></div>
+          </div>
+
+          <div class="io-grd-panel">
+            <div class="io-grd-plan-row">
+              <label class="io-grd-plan-lbl" for="io-fin-cur">Your current grade:</label>
+              <input id="io-fin-cur" class="io-grd-input" type="number" step="any" value="88" />
+            </div>
+            <div class="io-grd-plan-row">
+              <label class="io-grd-plan-lbl" for="io-fin-want">The grade you want:</label>
+              <input id="io-fin-want" class="io-grd-input" type="number" step="any" value="85" />
+            </div>
+            <div class="io-grd-plan-row">
+              <label class="io-grd-plan-lbl" for="io-fin-wt">Your final is worth:</label>
+              <div class="io-grd-wt-wrap">
+                <input id="io-fin-wt" class="io-grd-input" type="number" step="any" value="40" />
+                <span class="io-grd-unit">%</span>
+              </div>
+            </div>
+            <div class="io-grd-btns">
+              <button type="button" class="io-grd-calc-btn" onclick="ioFinCalc()">
+                Calculate <span class="io-grd-play"><span class="io-grd-tri"></span></span>
+              </button>
+              <button type="button" class="io-grd-clear-btn" onclick="ioFinClear()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Related -->
+          <div class="io-grd-related-wrap">
+            <div class="io-grd-related-tab">Related</div>
+            <div class="io-grd-related-box">
+              <a class="io-grd-related-btn" href="https://www.iocalculators.com/gpa-calculator.html">GPA Calculator</a>
+            </div>
+          </div>
+
+          <!-- Branded SEO Guide -->
+          <h2 class="io-grd-h2">Letter Grade, GPA, and Percentage Reference Scale</h2>
+          <p class="io-grd-intro">
+            When a syllabus mixes percentages and letters—for example, a 90% homework, a B project, and an 88% midterm—converting every item to a common scale makes the math transparent. The table below shows the standard reference equivalents used by IO Calculators.
+          </p>
+
+          <table class="io-grd-tbl is-scale">
+            <thead>
+              <tr>
+                <th>Letter Grade</th>
+                <th>GPA</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>A+</td><td>4.3</td><td>97&ndash;100%</td></tr>
+              <tr><td>A</td><td>4</td><td>93&ndash;96%</td></tr>
+              <tr><td>A&minus;</td><td>3.7</td><td>90&ndash;92%</td></tr>
+              <tr><td>B+</td><td>3.3</td><td>87&ndash;89%</td></tr>
+              <tr><td>B</td><td>3</td><td>83&ndash;86%</td></tr>
+              <tr><td>B&minus;</td><td>2.7</td><td>80&ndash;82%</td></tr>
+              <tr><td>C+</td><td>2.3</td><td>77&ndash;79%</td></tr>
+              <tr><td>C</td><td>2</td><td>73&ndash;76%</td></tr>
+              <tr><td>C&minus;</td><td>1.7</td><td>70&ndash;72%</td></tr>
+              <tr><td>D+</td><td>1.3</td><td>67&ndash;69%</td></tr>
+              <tr><td>D</td><td>1</td><td>63&ndash;66%</td></tr>
+              <tr><td>D&minus;</td><td>0.7</td><td>60&ndash;62%</td></tr>
+              <tr><td>F</td><td>0</td><td>0&ndash;59%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="io-grd-callout">
+            <strong>Final exam formula:</strong> Required Final = <code>[Goal &minus; Current &times; (1 &minus; Weight)] / Weight</code>. If the result is over 100%, a curve, extra credit, or syllabus adjustment would be needed to hit that target.
+          </div>
+
+          <h2 class="io-grd-h2">Brief History of Grading Systems</h2>
+          <p class="io-grd-intro">
+            Early universities ranked students qualitatively or by rigid class tiers. In 1785, Yale grouped students into ranks such as <em>optimi</em>, second <em>optimi</em>, <em>inferiores</em>, and <em>pejores</em>, while William and Mary distinguished top performers as No. 1 and orderly peers as No. 2. Harvard experimented with numerical bands (such as 1&ndash;200, or 1&ndash;100 in math and philosophy) before shifting to numbered classes later in the 19th century.
+          </p>
+          <p class="io-grd-intro">
+            In 1887, Mount Holyoke College became an early pioneer of letter-based grading—initially using a strict threshold where anything below 75% was failing—before letter scales spread across high schools and colleges worldwide. Even today, exact cutoffs and plus/minus rules vary significantly by institution.
+          </p>
+
+          <h3 class="io-grd-h3">Letter Grades vs. Narrative Feedback</h3>
+          <p class="io-grd-intro">
+            Letter grades excel at summarizing objective coursework quickly, especially in large classes where written narratives for hundreds of students are impractical. Still, schools like Saint Ann's School in New York City have shown that anecdotal evaluations can offer richer qualitative feedback. In practice, pairing a weighted grade tracker with targeted instructor feedback gives students the clearest picture of both standing and skill growth.
+          </p>
+
+          <h2 class="io-grd-h2">Frequently Asked Questions</h2>
+          <h3 class="io-grd-h3">1. Do my weights have to add up to 100%?</h3>
+          <p class="io-grd-intro">
+            For a completed course, yes—weights normally sum to 100%. For an ongoing course, the calculator divides by the sum of weights entered so far, and you can use <strong>Final Grade Planning</strong> to factor in remaining weight.
+          </p>
+          <h3 class="io-grd-h3">2. Can I mix points and percentages in one calculation?</h3>
+          <p class="io-grd-intro">
+            Keep <strong>Points, percentage, mix</strong> selected in Settings, convert raw scores into percentages if your syllabus uses uneven point totals, and enter each item's weight.
+          </p>
+          <h3 class="io-grd-h3">3. How do I turn a course grade into cumulative GPA?</h3>
+          <p class="io-grd-intro">
+            Once you know your course grade, head over to our <a href="/gpa-calculator.html">GPA Calculator</a> to weight it by credit hours alongside your other classes.
+          </p>
+
+          <div class="io-art-footer-note">
+            <strong>IO Calculators</strong> &mdash; Fast, transparent grading utilities for weighted averages, final exam planning, and GPA tracking.
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="grade-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Grade Engine
+    (function () {
+      var LETTER_GPA = {
+        'A+': 4.3, 'A': 4.0, 'A-': 3.7,
+        'B+': 3.3, 'B': 3.0, 'B-': 2.7,
+        'C+': 2.3, 'C': 2.0, 'C-': 1.7,
+        'D+': 1.3, 'D': 1.0, 'D-': 0.7,
+        'F': 0.0
+      };
+      var LETTER_OPTS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F'];
+
+      var fmt = 'mix';
+      var wtFmt = 'percent';
+
+      var rowsData = [
+        { name: 'Homework 1', grade: '90', wt: '5' },
+        { name: 'Project', grade: 'B', wt: '20' },
+        { name: 'Midterm exam', grade: '88', wt: '20' },
+        { name: '', grade: '', wt: '' },
+        { name: '', grade: '', wt: '' },
+        { name: '', grade: '', wt: '' },
+        { name: '', grade: '', wt: '' },
+        { name: '', grade: '', wt: '' }
+      ];
+
+      function pctToGpa(p) {
+        if (p >= 97) return 4.3;
+        if (p >= 93) return 4.0;
+        if (p >= 90) return 3.7;
+        if (p >= 87) return 3.3;
+        if (p >= 83) return 3.0;
+        if (p >= 80) return 2.7;
+        if (p >= 77) return 2.3;
+        if (p >= 73) return 2.0;
+        if (p >= 70) return 1.7;
+        if (p >= 67) return 1.3;
+        if (p >= 63) return 1.0;
+        if (p >= 60) return 0.7;
+        return 0.0;
+      }
+
+      function gpaToLetter(g) {
+        if (g >= 4.15) return 'A+';
+        if (g >= 3.85) return 'A';
+        if (g >= 3.5) return 'A-';
+        if (g >= 3.15) return 'B+';
+        if (g >= 2.85) return 'B';
+        if (g >= 2.5) return 'B-';
+        if (g >= 2.15) return 'C+';
+        if (g >= 1.85) return 'C';
+        if (g >= 1.5) return 'C-';
+        if (g >= 1.15) return 'D+';
+        if (g >= 0.85) return 'D';
+        if (g >= 0.35) return 'D-';
+        return 'F';
+      }
+
+      function parseGrade(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return null;
+        var up = s.toUpperCase();
+        if (LETTER_GPA.hasOwnProperty(up)) return { gpa: LETTER_GPA[up], pct: (LETTER_GPA[up] / 4.0) * 100, label: up };
+        var num = parseFloat(s.replace('%', ''));
+        if (!isFinite(num)) return null;
+        if (num <= 4.3 && s.indexOf('%') === -1 && num >= 0 && up.indexOf('.') !== -1) return { gpa: num, pct: (num / 4.0) * 100, label: String(num) };
+        return { gpa: pctToGpa(num), pct: num, label: String(num) };
+      }
+
+      function syncRows() {
+        var els = document.querySelectorAll('#io-grd-rows .io-grd-row');
+        for (var i = 0; i < els.length; i++) {
+          var idx = parseInt(els[i].getAttribute('data-i'), 10);
+          rowsData[idx].name = els[i].querySelector('.g-name').value;
+          rowsData[idx].grade = els[i].querySelector('.g-grd').value;
+          rowsData[idx].wt = els[i].querySelector('.g-wt').value;
+        }
+      }
+
+      function renderRows() {
+        var wrap = document.getElementById('io-grd-rows');
+        var unit = wtFmt === 'percent' ? '%' : 'pts';
+        var html = '';
+        for (var i = 0; i < rowsData.length; i++) {
+          var r = rowsData[i];
+          var grdInput = '';
+          if (fmt === 'letters') {
+            var opts = '';
+            for (var j = 0; j < LETTER_OPTS.length; j++) {
+              var opt = LETTER_OPTS[j];
+              opts += '<option value="' + opt + '"' + (String(r.grade || '').toUpperCase() === opt ? ' selected' : '') + '>' + (opt || '-') + '</option>';
+            }
+            grdInput = '<select class="io-grd-select g-grd">' + opts + '</select>';
+          } else {
+            grdInput = '<input class="io-grd-input g-grd" type="text" value="' + String(r.grade || '').replace(/"/g, '&quot;') + '">';
+          }
+          html +=
+            '<div class="io-grd-row" data-i="' + i + '">' +
+              '<input class="io-grd-input g-name" type="text" value="' + String(r.name || '').replace(/"/g, '&quot;') + '">' +
+              grdInput +
+              '<div class="io-grd-wt-wrap">' +
+                '<input class="io-grd-input g-wt" type="number" step="any" min="0" value="' + String(r.wt || '') + '">' +
+                '<span class="io-grd-unit">' + unit + '</span>' +
+              '</div>' +
+            '</div>';
+        }
+        wrap.innerHTML = html;
+        var wtUnitEl = document.querySelector('.io-grd-wt-unit');
+        if (wtUnitEl) wtUnitEl.textContent = unit;
+      }
+
+      window.ioGrdAddRow = function () { syncRows(); rowsData.push({ name: '', grade: '', wt: '' }); renderRows(); };
+      window.ioGrdChangeFmt = function (nextFmt) { syncRows(); fmt = nextFmt; renderRows(); };
+      window.ioGrdChangeWtFmt = function (nextWt) { syncRows(); wtFmt = nextWt; renderRows(); };
+      window.ioGrdToggleSettings = function (force) {
+        var el = document.getElementById('io-grd-settings');
+        if (typeof force === 'boolean') el.style.display = force ? 'block' : 'none';
+        else el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      };
+      window.ioGrdTogglePlan = function () {
+        var show = document.getElementById('io-grd-chk-plan').checked;
+        document.getElementById('io-grd-plan-wrap').style.display = show ? 'block' : 'none';
+      };
+      window.ioGrdTip = function (id) {
+        var el = document.getElementById(id);
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      };
+      window.ioGrdSaveNote = function (boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        var text = box.innerText || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
+      };
+
+      function showExclusive(activeId, otherId) {
+        var active = document.getElementById(activeId);
+        var other = document.getElementById(otherId);
+        if (other) other.style.display = 'none';
+        active.style.display = 'block';
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            var rect = active.getBoundingClientRect();
+            var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 70;
+            try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+            catch (e) { window.scrollTo(0, Math.max(0, top)); }
+          }, 40);
+        });
+      }
+
+      window.ioGrdCalc = function () {
+        syncRows();
+        var body = document.getElementById('io-grd-body');
+        var sumWt = 0, sumWtGpa = 0, sumWtPct = 0, tRows = '';
+
+        for (var i = 0; i < rowsData.length; i++) {
+          var r = rowsData[i], wt = parseFloat(r.wt), parsed = parseGrade(r.grade);
+          if (!parsed || !isFinite(wt) || wt <= 0) continue;
+          sumWt += wt; sumWtGpa += wt * parsed.gpa; sumWtPct += wt * parsed.pct;
+          tRows += '<tr><td>' + (r.name || ('Item ' + (i + 1))) + '</td><td>' + parsed.label + '</td><td>' + wt + '</td></tr>';
+        }
+
+        if (sumWt <= 0) {
+          body.innerHTML = '<div class="io-grd-err">Please enter at least one grade and weight.</div>';
+          showExclusive('io-grd-res', 'io-fin-res');
+          return;
+        }
+
+        var avgGpa = sumWtGpa / sumWt, avgPct = sumWtPct / sumWt, avgLetter = gpaToLetter(avgGpa);
+        var extra = '';
+        if (document.getElementById('io-grd-chk-plan').checked) {
+          var goalRaw = document.getElementById('io-grd-goal').value.trim();
+          var remWt = parseFloat(document.getElementById('io-grd-rem-wt').value);
+          var goalParsed = parseGrade(goalRaw);
+          if (goalParsed && isFinite(remWt) && remWt > 0) {
+            var needed = ((goalParsed.pct * (sumWt + remWt)) - sumWtPct) / remWt;
+            extra = '<div style="margin-top:8px;font-size:14.5px;font-weight:700;">Needed on remaining ' + remWt + ' weight: <span class="io-grd-val">' + needed.toFixed(2) + '%</span></div>';
+          }
+        }
+
+        body.innerHTML =
+          '<div class="io-grd-big">Average grade: <span class="io-grd-val">' + avgLetter + ' (' + avgGpa.toFixed(2) + ')</span></div>' +
+          '<table class="io-grd-tbl is-dark" style="margin-top:6px;">' +
+            '<thead><tr><th>Assignment/Exam</th><th style="text-align:right;">Grade</th><th style="text-align:right;">Weight</th></tr></thead>' +
+            '<tbody>' + tRows +
+              '<tr class="io-grd-tbl-tot"><td>Total:</td><td></td><td>' + Number(sumWt.toFixed(2)) + '</td></tr>' +
+              '<tr class="io-grd-tbl-sub"><td>Average Grade:</td><td colspan="2">' + avgLetter + ' (' + avgGpa.toFixed(2) + ')</td></tr>' +
+            '</tbody>' +
+          '</table>' + extra;
+
+        showExclusive('io-grd-res', 'io-fin-res');
+      };
+
+      window.ioGrdClear = function () {
+        for (var i = 0; i < rowsData.length; i++) { rowsData[i].name = ''; rowsData[i].grade = ''; rowsData[i].wt = ''; }
+        document.getElementById('io-grd-goal').value = '';
+        document.getElementById('io-grd-rem-wt').value = '';
+        document.getElementById('io-grd-res').style.display = 'none';
+        renderRows();
+      };
+
+      window.ioFinCalc = function () {
+        var cur = parseFloat(document.getElementById('io-fin-cur').value);
+        var want = parseFloat(document.getElementById('io-fin-want').value);
+        var wt = parseFloat(document.getElementById('io-fin-wt').value);
+        var body = document.getElementById('io-fin-body');
+
+        if (!isFinite(cur) || !isFinite(want) || !isFinite(wt) || wt <= 0 || wt > 100) {
+          body.innerHTML = '<div class="io-grd-err">Please enter valid grades and a final weight between 0 and 100.</div>';
+          showExclusive('io-fin-res', 'io-grd-res');
+          return;
+        }
+
+        var w = wt / 100;
+        var needed = (want - cur * (1 - w)) / w;
+        body.innerHTML = 'You will need a grade of <span class="io-grd-val">' + needed.toFixed(1) + '</span> or higher on the final.';
+        showExclusive('io-fin-res', 'io-grd-res');
+      };
+
+      window.ioFinClear = function () {
+        document.getElementById('io-fin-cur').value = '';
+        document.getElementById('io-fin-want').value = '';
+        document.getElementById('io-fin-wt').value = '';
+        document.getElementById('io-fin-res').style.display = 'none';
+      };
+
+      var relBtn = document.querySelector('.io-grd-related-btn');
+      if (relBtn) {
+        var pressOn = function () { relBtn.classList.add('is-pressed'); };
+        var pressOff = function () { relBtn.classList.remove('is-pressed'); };
+        relBtn.addEventListener('touchstart', pressOn, { passive: true });
+        relBtn.addEventListener('touchend', pressOff);
+        relBtn.addEventListener('touchcancel', pressOff);
+        relBtn.addEventListener('mousedown', pressOn);
+        relBtn.addEventListener('mouseup', pressOff);
+        relBtn.addEventListener('mouseleave', pressOff);
+        window.addEventListener('pageshow', pressOff);
+      }
+
+      renderRows();
+    })();
+  </script>
+</body>
+</html>
