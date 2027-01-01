@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate your Golf Course Handicap and Handicap Index from 18-hole or 9-hole scores, course rating, slope rating, and PCC with IO Calculators." />
+  <title>Golf Handicap Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-golf-page {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.62;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    #io-golf-page * { box-sizing: border-box; }
+
+    .io-golf-h2 {
+      color: #003366;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 26px 0 8px 0;
+      line-height: 1.25;
+      border-bottom: 1px solid #dde4ec;
+      padding-bottom: 4px;
+    }
+    .io-golf-h3 {
+      color: #003366;
+      font-size: 17.5px;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      line-height: 1.3;
+    }
+    .io-golf-p {
+      margin: 0 0 13px 0;
+      font-size: 16px;
+      line-height: 1.68;
+      color: #111111;
+      text-align: justify;
+    }
+    .io-golf-ul {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .io-golf-ul li { margin-bottom: 8px; }
+    .io-golf-bar { background: #336699; color: #fff; font-weight: 700; font-size: 14.5px; padding: 7px 10px; margin: 10px 0 0; border-radius: 2px 2px 0 0; }
+    .io-golf-panel { background: #eee; border: 1px solid #cfcfcf; padding: 12px; margin: 0 0 18px; width: 100%; }
+    .io-golf-row { display: grid; grid-template-columns: 165px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .io-golf-lbl { font-size: 14.5px; font-weight: 700; color: #000; }
+    .io-golf-input { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; color: #000; background: #fff; border: 1.2px solid #4c6d8f; border-radius: 2px; padding: 5px 8px; height: 36px; width: 100%; min-width: 0; }
+    .io-golf-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+    .io-golf-calc-btn { background: #4d7c27; color: #fff; border: 1px solid #3c621d; padding: 8px 16px; font-size: 15px; font-weight: 700; border-radius: 3px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .io-golf-play { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.28); display: inline-flex; align-items: center; justify-content: center; }
+    .io-golf-tri { width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid #fff; margin-left: 2px; }
+    .io-golf-clear-btn { background: #a8a8a8; color: #fff; border: 1px solid #8c8c8c; padding: 8px 14px; font-size: 15px; font-weight: 700; border-radius: 3px; cursor: pointer; }
+    .io-golf-add-btn { background: #336699; color: #fff; border: 1px solid #234973; padding: 8px 14px; font-size: 14.5px; font-weight: 700; border-radius: 3px; cursor: pointer; }
+    .io-golf-box { display: none; width: 100%; margin: 10px 0 12px; background: #fff; scroll-margin-top: 70px; }
+    .io-golf-hdr { background: #518428; color: #fff; font-weight: 700; font-size: 18px; padding: 6px 10px; }
+    .io-golf-body { padding: 10px 2px 6px; font-size: 15px; }
+    .io-golf-round { background: #e3e3e3; border: 1px solid #c8c8c8; padding: 10px; margin-bottom: 10px; }
+    .io-golf-round-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 700; }
+    .io-golf-del { background: #c62828; color: #fff; border: none; width: 22px; height: 22px; border-radius: 2px; font-weight: 700; cursor: pointer; line-height: 1; }
+    .io-golf-tbl { width: 100%; max-width: 560px; border-collapse: collapse; margin: 12px auto 18px; font-size: 13.5px; font-weight: 700; }
+    .io-golf-tbl th { background: #336699; color: #fff; border: 1px solid #234973; padding: 6px 5px; text-align: center; font-weight: 700; }
+    .io-golf-tbl td { border: 1px solid #999; padding: 6px 5px; text-align: center; color: #000; }
+    .io-golf-tbl tr:nth-child(even) td { background: #f4f4f4; }
+    .io-golf-hi { color: #2f5e12; font-weight: 900; }
+    .io-golf-sub { font-size: 15px; font-weight: 900; color: #003366; margin-bottom: 8px; }
+    .io-golf-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    .io-golf-err { color: #b00020; font-weight: 700; font-size: 14px; }
+    .io-art-footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/golf-handicap-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">golf handicap calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Golf Handicap Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Compute your Course Handicap and Handicap Index using course rating, slope rating, par, 9-hole or 18-hole scores, and PCC adjustments.</div>
+        </div>
+
+        <div id="io-golf-page">
+          <h3 class="io-golf-h3">Handicap of Course Calculator</h3>
+          <p class="io-golf-p">Use this calculator to find out the handicap of a golfer for a specific course.</p>
+
+          <div id="io-course-res" class="io-golf-box">
+            <div class="io-golf-hdr">Result</div>
+            <div id="io-course-body" class="io-golf-body"></div>
+          </div>
+
+          <div class="io-golf-bar">Modify values and click Calculate to use</div>
+          <div class="io-golf-panel">
+            <div class="io-golf-row">
+              <label class="io-golf-lbl" for="io-gc-idx">Index of Your Handicap</label>
+              <input id="io-gc-idx" class="io-golf-input" type="number" step="any" value="10" />
+            </div>
+            <div class="io-golf-row">
+              <label class="io-golf-lbl" for="io-gc-rating">Rating of Course</label>
+              <input id="io-gc-rating" class="io-golf-input" type="number" step="any" value="70" />
+            </div>
+            <div class="io-golf-row">
+              <label class="io-golf-lbl" for="io-gc-slope">Rating of Course Slope</label>
+              <input id="io-gc-slope" class="io-golf-input" type="number" step="any" value="121" />
+            </div>
+            <div class="io-golf-row">
+              <label class="io-golf-lbl" for="io-gc-par">Course Par Score</label>
+              <input id="io-gc-par" class="io-golf-input" type="number" step="any" value="72" />
+            </div>
+            <div class="io-golf-btns">
+              <button type="button" class="io-golf-calc-btn" onclick="ioCourseCalc()">Calculate <div class="io-golf-play"><div class="io-golf-tri"></div></div></button>
+              <button type="button" class="io-golf-clear-btn" onclick="ioCourseClear()">Clear</button>
+            </div>
+          </div>
+
+          <h3 class="io-golf-h3">Index of Handicap Calculator</h3>
+          <p class="io-golf-p">Use this calculator to compute the index of handicap for a golfer given data from at least 54 holes (3 rounds of 18-holes) of playing data. When filling the form, please provide either an 18-hole or 9-hole score. Do not provide both. The playing condition adjustment is an optional value between -1 and 3. If left blank, it will be treated as 0.</p>
+
+          <div id="io-index-res" class="io-golf-box">
+            <div class="io-golf-hdr">Result</div>
+            <div id="io-index-body" class="io-golf-body"></div>
+          </div>
+
+          <div class="io-golf-bar">Round &mdash; Course Info and Scores</div>
+          <div class="io-golf-panel">
+            <div id="io-golf-rounds"></div>
+            <div class="io-golf-btns">
+              <button type="button" class="io-golf-calc-btn" onclick="ioIndexCalc()">Calculate <div class="io-golf-play"><div class="io-golf-tri"></div></div></button>
+              <button type="button" class="io-golf-add-btn" onclick="ioAddRound()">+ Add Round</button>
+              <button type="button" class="io-golf-clear-btn" onclick="ioIndexClear()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Detailed Branded Golf Handicap Guide -->
+          <h2 class="io-golf-h2">What Is a Golf Handicap?</h2>
+          <p class="io-golf-p">A golf handicap is a numerical measure of a golfer's potential playing ability. A higher handicap generally reflects less consistent or less experienced play relative to a lower handicap. In stroke play—where total strokes across every hole in a round determine the winner—handicaps allow players of different skill levels to compete on fairer terms by adjusting gross scores into net scores.</p>
+          <p class="io-golf-p">While amateur golf relies heavily on handicap systems for club events, leagues, inter-club matches, and casual weekend wagers, professional golf does not use handicaps. Because a handicap is calculated from recent round history rather than a single lifetime score, it is dynamic and updates continuously as new qualifying rounds are posted.</p>
+
+          <h2 class="io-golf-h2">Origins of Handicapping, Scratch Golfers, and Bogey Golfers</h2>
+          <p class="io-golf-p">The term "handicapping" originated in horse racing ("hand-in-cap"), where odds and weights were drawn to balance competition between mismatched contenders. Early golf administrators adopted the same philosophy by assigning stroke allowances so newcomers could play meaningfully alongside seasoned champions before formal Handicap Committees standardized club rules worldwide.</p>
+          <ul class="io-golf-ul">
+            <li><strong>Scratch golfer:</strong> A player with a Handicap Index of 0.0 (or better, expressed with a "+" sign) who can routinely play to the Course Rating expectations on standard tees.</li>
+            <li><strong>Bogey golfer:</strong> A recreational player whose handicap sits around 18 to 20, averaging roughly one stroke over par per hole on a course of average difficulty.</li>
+            <li><strong>Plus-handicap golfer:</strong> An elite amateur who must actually <em>add</em> strokes to their gross score to compete on a level net basis against a scratch opponent.</li>
+          </ul>
+
+          <h2 class="io-golf-h2">Rating of Course, Rating of Slope, and Course Handicap</h2>
+          <p class="io-golf-p">Officially rated courses use two complementary difficulty metrics to describe how hard a specific set of tees plays under normal weather conditions:</p>
+          <ul class="io-golf-ul">
+            <li><strong>Course Rating (typically 67 to 77):</strong> Estimates the expected score for a scratch golfer under normal playing conditions. A par-72 layout rated 74.2 is noticeably tougher for an elite player than a par-72 layout rated 68.9.</li>
+            <li><strong>Slope Rating (55 to 155, standard 113):</strong> Measures the <em>relative</em> difficulty of a course for a bogey golfer compared to a scratch golfer. Higher slopes signify forced carries, water hazards, narrow fairways, and punitive rough that penalize higher-handicap players disproportionately.</li>
+          </ul>
+
+          <div class="io-golf-callout">
+            <strong>Course Handicap Formula:</strong> <code>Course Handicap = Handicap Index &times; (Slope Rating &divide; 113) + (Course Rating &minus; Par)</code>. Rounding to the nearest whole number gives the exact strokes you receive for that day's tees.
+          </div>
+
+          <h2 class="io-golf-h2">Score Differentials &amp; How Your Handicap Index Is Calculated</h2>
+          <p class="io-golf-p">Every qualifying round produces a <strong>Score Differential</strong>, which normalizes your raw score against the course's difficulty so a 85 on a championship layout can be compared fairly to an 85 on a short municipal course:</p>
+          <div class="io-golf-callout">
+            <strong>Score Differential Formula:</strong> <code>(113 &divide; Slope Rating) &times; (Adjusted Gross Score &minus; Course Rating &minus; PCC)</code>. Once you have at least 20 posted rounds, the World Handicap System (WHS) averages the <strong>lowest 8 of your most recent 20 differentials</strong>.
+          </div>
+
+          <table class="io-golf-tbl">
+            <thead>
+              <tr><th>Number of Score Differentials</th><th>Differentials Used</th><th>Adjustment</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3 rounds</td><td>Lowest 1</td><td>&minus;2.0</td></tr>
+              <tr><td>4 rounds</td><td>Lowest 1</td><td>&minus;1.0</td></tr>
+              <tr><td>5 rounds</td><td>Lowest 1</td><td>0.0</td></tr>
+              <tr><td>6 rounds</td><td>Average of lowest 2</td><td>&minus;1.0</td></tr>
+              <tr><td>7&ndash;8 rounds</td><td>Average of lowest 2</td><td>0.0</td></tr>
+              <tr><td>9&ndash;11 rounds</td><td>Average of lowest 3</td><td>0.0</td></tr>
+              <tr><td>12&ndash;14 rounds</td><td>Average of lowest 4</td><td>0.0</td></tr>
+              <tr><td>15&ndash;16 rounds</td><td>Average of lowest 5</td><td>0.0</td></tr>
+              <tr><td>17&ndash;18 rounds</td><td>Average of lowest 6</td><td>0.0</td></tr>
+              <tr><td>19 rounds</td><td>Average of lowest 7</td><td>0.0</td></tr>
+              <tr><td>20 rounds</td><td>Average of lowest 8</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="io-golf-h2">Playing Conditions Calculation (PCC)</h2>
+          <p class="io-golf-p">Because golf is played outdoors, weather and course setup—such as heavy rain, gusty winds, unusually firm greens, or tucked tournament hole locations—can shift scoring across the entire field. The Playing Conditions Calculation (PCC) compares all acceptable scores posted on a given day against expected player performance and applies an adjustment between <strong>&minus;1</strong> (easier conditions) and <strong>+3</strong> (significantly harder conditions) only when statistical evidence confirms a field-wide anomaly.</p>
+          <p class="io-golf-p">Posting your score on the actual day of play matters because PCC is tied to daily field performance rather than retrospective edits. Leaving the PCC field blank in our calculator treats it as 0.</p>
+
+          <h2 class="io-golf-h2">Net Double Bogey &amp; Maximum Hole Score</h2>
+          <p class="io-golf-p">One blow-up hole (such as a 10 on a par 4 after losing two balls out of bounds) should not permanently inflate a golfer's potential ability. For handicap posting, the maximum score allowed on any single hole is <strong>Net Double Bogey</strong>: <code>Par + 2 + any handicap strokes received on that hole</code>. Before entering a round into your tracker, adjusting extreme holes down to Net Double Bogey keeps your differential realistic.</p>
+
+          <h2 class="io-golf-h2">Handicap Allowances by Competition Format</h2>
+          <ul class="io-golf-ul">
+            <li><strong>Individual Stroke Play:</strong> 95% of Course Handicap is recommended in formal competitions to keep equity across varying handicap tiers.</li>
+            <li><strong>Individual Match Play:</strong> 100% difference between the two players' Course Handicaps; the lower-handicap player plays off scratch.</li>
+            <li><strong>Four-Ball (Better Ball) Stroke Play:</strong> 85% of Course Handicap per player.</li>
+            <li><strong>Four-Ball Match Play:</strong> 90% of the difference from the lowest-handicap player in the group.</li>
+          </ul>
+
+          <h2 class="io-golf-h2">How to Track Rounds for Accurate Results</h2>
+          <ul class="io-golf-ul">
+            <li><strong>Enter either 18-hole or 9-hole score:</strong> Never populate both fields for the same round card.</li>
+            <li><strong>Verify tees and slope:</strong> Always match the Course Rating and Slope Rating to the exact tee set played (not a neighboring color).</li>
+            <li><strong>Keep a steady sample:</strong> More recent qualifying rounds smooth out outlier days and give your Handicap Index true statistical reliability.</li>
+          </ul>
+
+          <h2 class="io-golf-h2">Frequently Asked Questions</h2>
+          <h3 class="io-golf-h3">Is a lower golf handicap better?</h3>
+          <p class="io-golf-p">Yes. Lower numbers indicate stronger potential scoring relative to course difficulty.</p>
+          <h3 class="io-golf-h3">What happens if Condition Adjustment is left blank?</h3>
+          <p class="io-golf-p">It defaults to 0, meaning no extra daily weather/setup offset is added to that round's differential.</p>
+          <h3 class="io-golf-h3">What is the maximum Handicap Index allowed under WHS?</h3>
+          <p class="io-golf-p">Under the World Handicap System, the maximum Handicap Index is <strong>54.0</strong> for both men and women, making the system welcoming for beginners.</p>
+
+          <div class="io-art-footer-note">
+            <strong>IO Calculators</strong> &mdash; Clear, accurate golf handicap math for Course Handicap, Handicap Index, and score differentials.
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="golf-handicap-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Shoe Size Calculator": "/shoe-size-calculator.html",
+      "Tip Calculator": "/tip-calculator.html",
+      "Golf Handicap Calculator": "/golf-handicap-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Tip Calculator", "Golf Handicap Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Shoe Size Calculator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Golf Handicap Engine
+    (function () {
+      var SEED = [
+        { r: '70.3', s: '126', h18: '85', h9: '', pcc: '' },
+        { r: '35.3', s: '122', h18: '', h9: '41', pcc: '' },
+        { r: '66.8', s: '120', h18: '82', h9: '', pcc: '' },
+        { r: '65.9', s: '118', h18: '85', h9: '', pcc: '' },
+        { r: '74.3', s: '137', h18: '88', h9: '', pcc: '' },
+        { r: '71.1', s: '126', h18: '90', h9: '', pcc: '' }
+      ];
+
+      function scrollToEl(el) {
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            var rect = el.getBoundingClientRect();
+            var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 70;
+            try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+            catch (e) { window.scrollTo(0, Math.max(0, top)); }
+          }, 40);
+        });
+      }
+
+      function showExclusive(activeId, otherId) {
+        var other = document.getElementById(otherId);
+        var active = document.getElementById(activeId);
+        if (other) other.style.display = 'none';
+        if (active) { active.style.display = 'block'; scrollToEl(active); }
+      }
+
+      window.ioCourseCalc = function () {
+        var idx = parseFloat(document.getElementById('io-gc-idx').value);
+        var rating = parseFloat(document.getElementById('io-gc-rating').value);
+        var slope = parseFloat(document.getElementById('io-gc-slope').value);
+        var par = parseFloat(document.getElementById('io-gc-par').value);
+        var body = document.getElementById('io-course-body');
+        if (!isFinite(idx) || !isFinite(rating) || !isFinite(slope) || !isFinite(par) || slope <= 0) {
+          body.innerHTML = '<div class="io-golf-err">Please enter valid handicap index, course rating, slope rating, and par.</div>';
+          showExclusive('io-course-res', 'io-index-res');
+          return;
+        }
+        var ch = Math.round(idx * (slope / 113) + (rating - par));
+        body.innerHTML = '<div style="font-size:17px;font-weight:900;">Your handicap for the course: <div class="io-golf-hi" style="display:inline;">' + ch + '</div></div>';
+        showExclusive('io-course-res', 'io-index-res');
+      };
+
+      window.ioCourseClear = function () {
+        document.getElementById('io-gc-idx').value = '';
+        document.getElementById('io-gc-rating').value = '';
+        document.getElementById('io-gc-slope').value = '';
+        document.getElementById('io-gc-par').value = '';
+        document.getElementById('io-course-res').style.display = 'none';
+      };
+
+      function renumberRounds() {
+        var cards = document.querySelectorAll('#io-golf-rounds .io-golf-round');
+        for (var i = 0; i < cards.length; i++) {
+          var lbl = cards[i].querySelector('.io-round-num');
+          if (lbl) lbl.textContent = (i + 1) + '.';
+        }
+      }
+
+      window.ioAddRound = function (data) {
+        var d = data || { r: '', s: '', h18: '', h9: '', pcc: '' };
+        var wrap = document.getElementById('io-golf-rounds');
+        var div = document.createElement('div');
+        div.className = 'io-golf-round';
+        div.innerHTML =
+          '<div class="io-golf-round-top"><button type="button" class="io-golf-del" title="Remove round" onclick="ioDelRound(this)">x</button><div class="io-round-num">0.</div><div>Round Info</div></div>' +
+          '<div class="io-golf-row"><label class="io-golf-lbl">Rating of Course</label><input class="io-golf-input g-r" type="number" step="any" value="' + d.r + '"></div>' +
+          '<div class="io-golf-row"><label class="io-golf-lbl">Rating of Slope</label><input class="io-golf-input g-s" type="number" step="any" value="' + d.s + '"></div>' +
+          '<div class="io-golf-row"><label class="io-golf-lbl">18-hole Score</label><input class="io-golf-input g-18" type="number" step="any" value="' + d.h18 + '"></div>' +
+          '<div class="io-golf-row"><label class="io-golf-lbl">9-hole Score</label><input class="io-golf-input g-9" type="number" step="any" value="' + d.h9 + '"></div>' +
+          '<div class="io-golf-row"><label class="io-golf-lbl">Condition Adjustment</label><input class="io-golf-input g-pcc" type="number" step="any" value="' + d.pcc + '"></div>';
+        wrap.appendChild(div);
+        renumberRounds();
+      };
+
+      window.ioDelRound = function (btn) {
+        var cards = document.querySelectorAll('#io-golf-rounds .io-golf-round');
+        if (cards.length <= 1) return;
+        var card = btn.closest('.io-golf-round');
+        if (card) card.remove();
+        renumberRounds();
+      };
+
+      window.ioIndexCalc = function () {
+        var cards = document.querySelectorAll('#io-golf-rounds .io-golf-round');
+        var body = document.getElementById('io-index-body');
+        var rows = [];
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          var r = parseFloat(c.querySelector('.g-r').value);
+          var s = parseFloat(c.querySelector('.g-s').value);
+          var h18 = parseFloat(c.querySelector('.g-18').value);
+          var h9 = parseFloat(c.querySelector('.g-9').value);
+          var pccRaw = c.querySelector('.g-pcc').value;
+          var pcc = pccRaw === '' ? 0 : parseFloat(pccRaw);
+          if (!isFinite(r) || !isFinite(s) || s <= 0 || !isFinite(pcc)) continue;
+          var has18 = isFinite(h18), has9 = isFinite(h9);
+          if (has18 && has9) {
+            body.innerHTML = '<div class="io-golf-err">Round ' + (i + 1) + ': enter either 18-hole or 9-hole score, not both.</div>';
+            showExclusive('io-index-res', 'io-course-res');
+            return;
+          }
+          if (!has18 && !has9) continue;
+          var score = has18 ? h18 : h9 * 2;
+          var diff = (113 / s) * (score - r) + pcc;
+          rows.push({ num: i + 1, r: r, s: s, score: has18 ? h18 : h9, pcc: pcc, diff: Number(diff.toFixed(1)) });
+        }
+        if (rows.length === 0) {
+          body.innerHTML = '<div class="io-golf-err">Please enter valid course rating, slope rating, and scores for at least one round.</div>';
+          showExclusive('io-index-res', 'io-course-res');
+          return;
+        }
+        var sorted = rows.slice().sort(function (a, b) { return a.diff - b.diff; });
+        var count = sorted.length >= 20 ? 8 : sorted.length >= 6 ? Math.max(1, Math.round(sorted.length * 0.4)) : 1;
+        var sum = 0;
+        for (var j = 0; j < count; j++) sum += sorted[j].diff;
+        var indexVal = (sum / count).toFixed(1);
+
+        var trs = '';
+        for (var k = 0; k < rows.length; k++) {
+          var x = rows[k];
+          trs += '<tr><td>' + x.num + '</td><td>' + x.r + '</td><td>' + x.s + '</td><td>' + x.score + '</td><td>' + x.pcc + '</td><td>' + x.diff.toFixed(1) + '</td></tr>';
+        }
+        body.innerHTML =
+          '<div style="font-size:17px;font-weight:900;margin-bottom:4px;">Your index of handicap is <div class="io-golf-hi" style="display:inline;">' + indexVal + '</div>.</div>' +
+          '<div class="io-golf-sub">This is based on your lowest differential.</div>' +
+          '<table id="io-diff-tbl" class="io-golf-tbl" style="display:table;"><thead><tr><th>Round</th><th>Rating of Course</th><th>Rating of Slope</th><th>Score</th><th>Playing Conditions Adjustment</th><th>Differential</th></tr></thead><tbody>' + trs + '</tbody></table>';
+        showExclusive('io-index-res', 'io-course-res');
+      };
+
+      window.ioIndexClear = function () {
+        document.getElementById('io-golf-rounds').innerHTML = '';
+        ioAddRound();
+        document.getElementById('io-index-res').style.display = 'none';
+      };
+
+      for (var i = 0; i < SEED.length; i++) ioAddRound(SEED[i]);
+    })();
+  </script>
+</body>
+</html>
