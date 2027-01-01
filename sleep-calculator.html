@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate optimal bedtimes and wake-up times based on 90-minute sleep cycles, sleep latency, and CDC age guidelines with IO Calculators." />
   <title>Sleep Calculator - IO Calculators</title>
   <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
   <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
@@ -52,7 +53,6 @@
       letter-spacing: -0.2px;
     }
 
-    /* Hide sidebar ad + calculator box on mobile view */
     @media (max-width: 767px) {
       .cat-wrap .cat-page-sidebar,
       #catPageSidebar {
@@ -63,21 +63,37 @@
       }
     }
 
-    /* Related Button + Press Animation */
-    .io-rel-wrap {
-      position: relative;
-      display: inline-block;
-      font-family: Arial, Helvetica, sans-serif;
+    /* Separate Related Buttons Below Panel */
+    .io-rel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px 0;
+      padding: 8px 10px;
+      background: #f4f7fa;
+      border: 1px solid #d5dfe9;
+      border-radius: 2px;
+    }
+    .io-rel-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #003366;
+      margin-right: 4px;
     }
     .io-rel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background-color: #336699;
       color: #ffffff;
       border: 1px solid #234973;
       border-radius: 2px;
-      height: 40px;
-      padding: 0 16px;
-      font-size: 16px;
+      height: 36px;
+      padding: 0 14px;
+      font-size: 14.5px;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -92,50 +108,6 @@
       border-color: #9e5b33;
       transform: translateY(1px);
     }
-    .io-rel-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 225px;
-      background-color: #ffffff;
-      border: 1.5px solid #336699;
-      border-radius: 3px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-      padding: 6px;
-      z-index: 9999;
-    }
-    .io-rel-panel.open {
-      display: block;
-      animation: ioRelFade 0.16s ease;
-    }
-    @keyframes ioRelFade {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .io-rel-link {
-      display: block;
-      padding: 9px 12px;
-      color: #003366;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 2px;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-    .io-rel-link:hover {
-      background-color: #eef4fa;
-    }
-    .io-rel-link:active {
-      background-color: #c97a4b;
-      color: #ffffff;
-    }
 
     /* Sleep Calculator Styles */
     #io-sleep-calc-wrapper {
@@ -146,13 +118,37 @@
       margin: 0 auto;
       padding: 6px 0;
       box-sizing: border-box;
-      line-height: 1.55;
+      line-height: 1.62;
     }
     #io-sleep-calc-wrapper * { box-sizing: border-box; }
-    #io-sleep-calc-wrapper h2 { color: #003366; font-size: 22px; font-weight: bold; margin: 24px 0 8px 0; }
-    #io-sleep-calc-wrapper h3 { color: #003366; font-size: 18px; font-weight: bold; margin: 18px 0 7px 0; }
+    #io-sleep-calc-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 26px 0 8px 0;
+      border-bottom: 1px solid #e0e6ed;
+      padding-bottom: 4px;
+    }
+    #io-sleep-calc-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 18px 0 7px 0;
+    }
     #io-sleep-calc-wrapper p.io-desc,
-    #io-sleep-calc-wrapper p.io-art-p { font-size: 16px; color: #111111; margin: 0 0 14px 0; text-align: justify; }
+    #io-sleep-calc-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-sleep-calc-wrapper ul.io-art-ul {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    #io-sleep-calc-wrapper ul.io-art-ul li { margin-bottom: 8px; }
     #io-sleep-calc-wrapper a.io-link { color: #004499; text-decoration: underline; cursor: pointer; }
 
     .io-error-list { color: #cc0000; font-size: 15px; font-weight: bold; margin: 0 0 12px 0; padding-left: 4px; line-height: 1.5; display: none; }
@@ -162,7 +158,7 @@
     .io-copy-btn:hover { background-color: #eef5ea; }
     .io-res-body { padding: 12px 10px; font-size: 17px; color: #000000; background: #ffffff; border: 1px solid #dddddd; border-top: none; line-height: 1.65; }
 
-    .io-calc-panel { background-color: #eeeeee; border: 1px solid #bbbbbb; padding: 14px 10px 16px 10px; position: relative; scroll-margin-top: 75px; margin-bottom: 14px; }
+    .io-calc-panel { background-color: #eeeeee; border: 1px solid #bbbbbb; padding: 14px 10px 16px 10px; position: relative; scroll-margin-top: 75px; margin-bottom: 10px; }
     .io-sl-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 15px; color: #111111; }
     .io-sl-lbl { width: 82px; font-size: 14px; color: #111111; padding-top: 2px; flex-shrink: 0; }
     .io-radio-stack { display: flex; flex-direction: column; gap: 6px; }
@@ -215,6 +211,15 @@
     .io-sleep-table td { padding: 7px 10px; border: 1px solid #dddddd; vertical-align: top; color: #111111; }
     .io-sleep-table tr:nth-child(even) td { background-color: #f5f5f5; }
     .io-sleep-table tr:nth-child(odd) td { background-color: #ffffff; }
+
+    .io-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
 
     @media (max-width: 520px) {
       .io-time-row, .io-presets-row, .io-dur-wrap { padding-left: 0; }
@@ -305,15 +310,15 @@
                 Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
               </button>
               <button type="button" class="io-btn-clear" onclick="ioSlClearCycle()">Clear</button>
-              <div class="io-rel-wrap">
-                <button type="button" id="ioRelatedBtn" class="io-rel-btn" aria-expanded="false" aria-controls="ioRelatedPanel">Related</button>
-                <div id="ioRelatedPanel" class="io-rel-panel" role="region" aria-label="Related Sleep Calculators">
-                  <a class="io-rel-link" href="https://www.iosleepcalculator.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator</a>
-                  <a class="io-rel-link" href="https://www.iosleepcalculatorplus.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator Plus</a>
-                </div>
-              </div>
               <a class="io-settings-link" onclick="ioSlToggleSettings()">Settings</a>
             </div>
+          </div>
+
+          <!-- Separate Related Buttons Below Box -->
+          <div class="io-rel-bar" aria-label="Related sleep tools">
+            <span class="io-rel-label">Related:</span>
+            <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculator.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator</a>
+            <a class="io-rel-btn io-rel-press" href="https://www.iosleepcalculatorplus.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator Plus</a>
           </div>
 
           <h2>Sleep Length Calculator</h2>
@@ -413,6 +418,67 @@
                 <tr><td><strong>65 years and older</strong></td><td>7–8 hours</td></tr>
               </tbody>
             </table>
+
+            <h2>Sleep Inertia, Alarm Timing &amp; Why 6 Hours Can Feel Worse Than 7.5</h2>
+            <p class="io-art-p">Many people experience severe grogginess—known as <strong>sleep inertia</strong>—after sleeping for an exact number of hours without regard to cycle boundaries. Waking up abruptly from slow-wave (deep) sleep leaves the prefrontal cortex temporarily sluggish, which can last anywhere from 15 to 60 minutes. Aligning alarms with the end of a 5-cycle (7.5-hour) or 6-cycle (9-hour) window helps you surface into lighter sleep before the alarm rings.</p>
+
+            <div class="io-callout">
+              <strong>Practical rule:</strong> Add your realistic fall-asleep latency (typically 10–20 minutes) to your cycle total. If you need to wake at 6:00 AM with a 15-minute buffer, 5 cycles = 7h 30m + 15m = 7h 45m before 6:00 AM (10:15 PM bedtime).
+            </div>
+
+            <h2>Sleep Hygiene Checklist for Daily Consistency</h2>
+            <ul class="io-art-ul">
+              <li><strong>Anchor your wake time:</strong> Waking up within 30–60 minutes of the same time every day—including weekends—stabilizes cortisol and melatonin release.</li>
+              <li><strong>Morning light exposure:</strong> Get 10–20 minutes of outdoor light soon after waking to lock in your circadian phase.</li>
+              <li><strong>Caffeine &amp; alcohol timing:</strong> Cut off caffeine 8–10 hours before bed and avoid late-evening alcohol, which fragments REM sleep in the second half of the night.</li>
+              <li><strong>Cool, dark, quiet bedroom:</strong> Keep room temperatures around 65–68&deg;F (18–20&deg;C) and dim overhead LEDs 60 minutes prior to sleep.</li>
+              <li><strong>Wind-down buffer:</strong> Use a consistent 20-minute low-stimulation routine (reading, stretching, breathing) so your brain associates bed with sleep rather than scrolling.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>1. Are all sleep cycles exactly 90 minutes long?</h3>
+            <p class="io-art-p">No. While 90 minutes is a reliable average for adults, individual cycles commonly range from 80 to 110 minutes and shift across the night (more deep sleep early, more REM toward morning).</p>
+            <h3>2. How long does it take an average person to fall asleep?</h3>
+            <p class="io-art-p">Healthy sleep latency is typically 10 to 20 minutes. Falling asleep in under 5 minutes can signal accumulated sleep debt, while taking over 30–40 minutes repeatedly suggests stress, mistimed naps, or conditioning issues.</p>
+            <h3>3. Should I hit snooze in the morning?</h3>
+            <p class="io-art-p">Repeated snoozing fragments your final REM stage and increases sleep inertia. Setting one alarm for the latest realistic wake time is generally more restorative.</p>
+            <h3>4. How do shift workers and travelers adjust their sleep schedule?</h3>
+            <p class="io-art-p">Shift bedtime and light exposure gradually by 30–60 minutes per day, use strategic short naps (20 minutes or 1 full cycle), and prioritize a dark recovery environment after night shifts.</p>
+            <h3>5. When should I talk to a doctor about sleep problems?</h3>
+            <p class="io-art-p">Seek medical guidance if you experience loud snoring with gasping, persistent insomnia lasting more than three weeks, restless legs, or excessive daytime sleepiness despite adequate time in bed.</p>
+
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "Are all sleep cycles exactly 90 minutes long?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "No. While 90 minutes is a reliable average for adults, individual cycles commonly range from 80 to 110 minutes and shift across the night."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How long does it take an average person to fall asleep?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Healthy sleep latency is typically 10 to 20 minutes. Falling asleep in under 5 minutes can signal sleep debt."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Should I hit snooze in the morning?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Repeated snoozing fragments your final REM stage and increases sleep inertia. Setting one alarm for your target wake time is generally more restorative."
+                    }
+                  }
+                ]
+              }
+            </script>
           </div>
         </div>
       </div>
@@ -603,36 +669,14 @@
 
     syncFromIndex();
 
-    // Related Button Press & Toggle
+    // Press animation for separate Related buttons
     (function () {
-      var btn = document.getElementById("ioRelatedBtn");
-      var panel = document.getElementById("ioRelatedPanel");
-      if (!btn || !panel) return;
-
-      function clearPress() { btn.classList.remove("is-pressing"); }
-      btn.addEventListener("pointerdown", function () { btn.classList.add("is-pressing"); });
-      btn.addEventListener("pointerup", clearPress);
-      btn.addEventListener("pointercancel", clearPress);
-      btn.addEventListener("pointerleave", clearPress);
-
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var isOpen = panel.classList.toggle("open");
-        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!panel.contains(e.target) && e.target !== btn) {
-          panel.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          panel.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        }
+      document.querySelectorAll(".io-rel-press").forEach(function (btn) {
+        function clearPress() { btn.classList.remove("is-pressing"); }
+        btn.addEventListener("pointerdown", function () { btn.classList.add("is-pressing"); });
+        btn.addEventListener("pointerup", clearPress);
+        btn.addEventListener("pointercancel", clearPress);
+        btn.addEventListener("pointerleave", clearPress);
       });
     })();
 
