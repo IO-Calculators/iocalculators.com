@@ -63,6 +63,80 @@
       }
     }
 
+    /* Related Button + Press Animation */
+    .io-rel-wrap {
+      position: relative;
+      display: inline-block;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .io-rel-btn {
+      background-color: #336699;
+      color: #ffffff;
+      border: 1px solid #234973;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+    .io-rel-btn:hover {
+      background-color: #28537d;
+    }
+    .io-rel-btn:active,
+    .io-rel-btn.is-pressing {
+      background-color: #c97a4b;
+      border-color: #9e5b33;
+      transform: translateY(1px);
+    }
+    .io-rel-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 225px;
+      background-color: #ffffff;
+      border: 1.5px solid #336699;
+      border-radius: 3px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      padding: 6px;
+      z-index: 9999;
+    }
+    .io-rel-panel.open {
+      display: block;
+      animation: ioRelFade 0.16s ease;
+    }
+    @keyframes ioRelFade {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .io-rel-link {
+      display: block;
+      padding: 9px 12px;
+      color: #003366;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .io-rel-link:hover {
+      background-color: #eef4fa;
+    }
+    .io-rel-link:active {
+      background-color: #c97a4b;
+      color: #ffffff;
+    }
+
     /* Sleep Calculator Styles */
     #io-sleep-calc-wrapper {
       font-family: Arial, Helvetica, sans-serif;
@@ -231,6 +305,13 @@
                 Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
               </button>
               <button type="button" class="io-btn-clear" onclick="ioSlClearCycle()">Clear</button>
+              <div class="io-rel-wrap">
+                <button type="button" id="ioRelatedBtn" class="io-rel-btn" aria-expanded="false" aria-controls="ioRelatedPanel">Related</button>
+                <div id="ioRelatedPanel" class="io-rel-panel" role="region" aria-label="Related Sleep Calculators">
+                  <a class="io-rel-link" href="https://www.iosleepcalculator.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator</a>
+                  <a class="io-rel-link" href="https://www.iosleepcalculatorplus.com/" target="_blank" rel="noopener noreferrer">Sleep Calculator Plus</a>
+                </div>
+              </div>
               <a class="io-settings-link" onclick="ioSlToggleSettings()">Settings</a>
             </div>
           </div>
@@ -521,6 +602,39 @@
     }
 
     syncFromIndex();
+
+    // Related Button Press & Toggle
+    (function () {
+      var btn = document.getElementById("ioRelatedBtn");
+      var panel = document.getElementById("ioRelatedPanel");
+      if (!btn || !panel) return;
+
+      function clearPress() { btn.classList.remove("is-pressing"); }
+      btn.addEventListener("pointerdown", function () { btn.classList.add("is-pressing"); });
+      btn.addEventListener("pointerup", clearPress);
+      btn.addEventListener("pointercancel", clearPress);
+      btn.addEventListener("pointerleave", clearPress);
+
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = panel.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!panel.contains(e.target) && e.target !== btn) {
+          panel.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          panel.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
 
     // Sleep Calculator Engine
     (function() {
