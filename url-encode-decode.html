@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Free client-side URL Encoder and Decoder. Convert special characters, spaces, and UTF-8 text to RFC 3986 percent-encoding safely in your browser with IO Calculators." />
+  <title>URL Encode and Decode - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* URL Encode/Decode Tool Styles */
+    .io-url-wrap {
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 750px;
+      margin: 0 auto;
+      color: #222222;
+      line-height: 1.65;
+    }
+    .io-intro-p {
+      font-size: 16px;
+      color: #222222;
+      margin: 0 0 18px 0;
+      text-align: justify;
+    }
+    .io-box {
+      background-color: #eeeeee;
+      border: 1px solid #c6c6c6;
+      padding: 12px 14px 14px 14px;
+      margin-bottom: 26px;
+    }
+    .io-box button[class*="save"],
+    .io-box a[class*="save"],
+    .io-box .save-btn,
+    .io-box .btn-save {
+      display: none !important;
+    }
+    .io-field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 6px;
+    }
+    .io-input-area {
+      width: 100%;
+      height: 88px;
+      padding: 8px 10px;
+      font-size: 16px;
+      font-weight: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222222;
+      background-color: #ffffff;
+      border: 1px solid #8c8c8c;
+      box-sizing: border-box;
+      resize: vertical;
+      border-radius: 3px;
+    }
+    .io-input-area::placeholder { color: #777777; }
+    .io-input-area:focus { outline: none; border-color: #4c7c23; }
+    .io-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 4px;
+      margin: 12px 0 14px 0;
+    }
+    .io-btn-green {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: #4d7d23;
+      color: #ffffff;
+      border: none;
+      padding: 10px 10px 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      line-height: 1.2;
+      border-radius: 2px;
+    }
+    .io-btn-green:hover { background-color: #40691c; }
+    .io-circle-arrow {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 10px;
+      padding-left: 2px;
+      box-sizing: border-box;
+    }
+    .io-btn-clear {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #9c9c9c;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      line-height: 1.2;
+      border-radius: 2px;
+    }
+    .io-btn-clear:hover { background-color: #888888; }
+    .io-res-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+    .io-copy-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 15px;
+      font-weight: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #0055aa;
+      text-decoration: underline;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .io-copy-link:hover { color: #003366; }
+
+    /* Detailed SEO Article Styles */
+    .io-article h2 {
+      color: #073763;
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 28px 0 10px 0;
+      font-weight: 700;
+    }
+    .io-article h3 {
+      color: #073763;
+      font-size: 18px;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      font-weight: 700;
+    }
+    .io-article p {
+      font-size: 16.5px;
+      line-height: 1.72;
+      margin: 0 0 15px 0;
+      color: #222222;
+      text-align: justify;
+    }
+    .io-article ul,
+    .io-article ol {
+      margin: 8px 0 16px 0;
+      padding-left: 24px;
+      font-size: 16px;
+      color: #222222;
+    }
+    .io-article li { margin-bottom: 8px; }
+    .io-mono-box {
+      background-color: #f4f6f8;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0b4f8a;
+      padding: 10px 14px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14.5px;
+      word-break: break-all;
+      margin: 12px 0 18px 0;
+    }
+    .io-callout-box {
+      background-color: #f4f8fb;
+      border-left: 4px solid #0b4f8a;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    .io-sample-url {
+      color: #0055aa;
+      word-break: break-all;
+      font-size: 15px;
+    }
+    .io-tbl-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px 0;
+    }
+    .io-url-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    .io-url-table th {
+      background-color: #2a5f8e;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid #2a5f8e;
+    }
+    .io-url-table td {
+      padding: 7px 10px;
+      border: 1px solid #d4d4d4;
+    }
+    .io-url-table tr:nth-child(even) td {
+      background-color: #f4f4f4;
+    }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/url-encode-decode.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">url encode and decode</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">URL Encode and Decode</h1>
+          <div class="cat-page-sub" id="catPageSub">Safely encode or decode URLs, query parameters, and UTF-8 text using RFC 3986 percent-encoding directly in your browser.</div>
+        </div>
+
+        <div class="io-url-wrap">
+          <p class="io-intro-p">
+            Use the tool below to encode or decode data to and from a URL-compatible format. To ensure data safety, the encoding and decoding are performed within your browser without being sent across the internet.
+          </p>
+
+          <div class="io-box" id="ioCalcBox">
+            <label class="io-field-label" for="ioTextBox">Text to encode or decode:</label>
+            <textarea id="ioTextBox" class="io-input-area" placeholder="Enter text or URL here..."></textarea>
+
+            <div class="io-actions">
+              <button type="button" class="io-btn-green" onclick="ioRunTool('encode')">
+                <span>Encode</span>
+                <span class="io-circle-arrow">&#9654;</span>
+              </button>
+              <button type="button" class="io-btn-green" onclick="ioRunTool('decode')">
+                <span>Decode</span>
+                <span class="io-circle-arrow">&#9654;</span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioClearBox()">Clear</button>
+            </div>
+
+            <div class="io-res-bar" id="ioResBar">
+              <span id="ioResHeading">Result:</span>
+              <button type="button" class="io-copy-link" id="ioCopyAction" onclick="ioCopyOut()">
+                <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;">
+                  <rect x="4" y="1" width="9" height="11" fill="#ffffff" stroke="#222222" stroke-width="1.2"/>
+                  <rect x="1" y="4" width="9" height="11" fill="#ffffff" stroke="#222222" stroke-width="1.2"/>
+                  <line x1="3" y1="7" x2="8" y2="7" stroke="#222222" stroke-width="1"/>
+                  <line x1="3" y1="9.5" x2="8" y2="9.5" stroke="#222222" stroke-width="1"/>
+                  <line x1="3" y1="12" x2="6.5" y2="12" stroke="#222222" stroke-width="1"/>
+                </svg>
+                <span>copy</span>
+              </button>
+            </div>
+            <textarea id="ioOutBox" class="io-input-area" readonly placeholder="Result will appear here..."></textarea>
+          </div>
+
+          <!-- ==================== 1000+ WORD UNIQUE BRANDED SEO GUIDE ==================== -->
+          <div class="io-article">
+            <h2>Complete Guide to URL Encoding and Decoding (Percent-Encoding)</h2>
+            <p>
+              Every time you click a search link, submit a web form, share a tracking URL, or call a REST API, your browser relies on <strong>URL encoding</strong> to keep that web address intact and unambiguous. Standard Uniform Resource Locators (URLs) were originally designed to carry only a limited subset of US-ASCII characters. Whenever a link needs to include spaces, punctuation marks, query delimiters, emojis, or non-English scripts such as Urdu, Arabic, Chinese, or accented European letters, those characters must be safely converted so servers and browsers parse them the exact same way.
+            </p>
+            <p>
+              At <strong>IO Calculators</strong>, our client-side URL Encoder and Decoder performs every conversion locally inside your browser using standard JavaScript encoding APIs. Nothing you paste—whether it is an API query parameter, a redirect callback URL, or a debugging payload—is ever uploaded to a remote server.
+            </p>
+
+            <h2>What Is Percent-Encoding and How Does It Work?</h2>
+            <p>
+              During URL encoding, any unsupported or structurally ambiguous character is replaced with a <strong>percent sign (<code>%</code>)</strong> followed by two hexadecimal digits representing its byte value. Because the percent symbol drives the entire escaping mechanism, the formal technical name specified in <strong>RFC 3986</strong> is <strong>percent-encoding</strong>.
+            </p>
+            <p>
+              For single-byte ASCII characters, the conversion maps directly to the character's hex code: a space becomes <code>%20</code>, a caret (<code>^</code>) becomes <code>%5E</code>, and a less-than symbol (<code>&lt;</code>) becomes <code>%3C</code>. For multi-byte Unicode characters, the text is first converted into a sequence of bytes using <strong>UTF-8</strong>, and then each individual byte is prefixed with <code>%</code>. For example, the Greek capital letter Omega (<code>&Omega;</code>) encodes as <code>%CE%A9</code>, and Beta (<code>&beta;</code>) encodes as <code>%CE%B2</code>.
+            </p>
+
+            <h2>RFC 3986 Reserved vs. Unreserved Characters</h2>
+            <p>
+              The RFC 3986 URI standard divides valid US-ASCII characters into two clear categories: <strong>reserved characters</strong> (which hold structural roles inside a URL) and <strong>unreserved characters</strong> (which carry no special syntax meaning and are always safe to include directly).
+            </p>
+            <p><strong>Reserved characters:</strong></p>
+            <div class="io-mono-box">!#$&amp;'()*+,/:;=?@[]</div>
+
+            <p><strong>Unreserved characters:</strong></p>
+            <div class="io-mono-box">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~</div>
+
+            <p>
+              When reserved characters perform their intended structural job—like <code>/</code> separating directory paths or <code>?</code> introducing a query string—they stay unencoded. However, when those exact same symbols appear as <em>data values</em> inside a query parameter, they must be percent-encoded so parsers do not mistake them for URL delimiters. Look at the example below:
+            </p>
+            <p>
+              <a href="https://www.iocalculators.com/url-encode-decode.html?toprocess=encode%20%2F%20and%20%3F" class="io-sample-url">
+                https://www.iocalculators.com/url-encode-decode.html?toprocess=encode%20%2F%20and%20%3F
+              </a>
+            </p>
+            <p>
+              Notice how the structural slashes after <code>https://</code> and the question mark before <code>toprocess=</code> remain plain characters, while the value <code>encode / and ?</code> becomes <code>encode%20%2F%20and%20%3F</code>.
+            </p>
+
+            <h2>Quick Reference Table: Common URL-Encoded Characters</h2>
+            <div class="io-tbl-scroll">
+              <table class="io-url-table">
+                <thead>
+                  <tr>
+                    <th>Character</th>
+                    <th>Description</th>
+                    <th>Encoded Value</th>
+                    <th>Character</th>
+                    <th>Description</th>
+                    <th>Encoded Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code> </code></td><td>Space</td><td><code>%20</code></td><td><code>&amp;</code></td><td>Ampersand</td><td><code>%26</code></td></tr>
+                  <tr><td><code>!</code></td><td>Exclamation</td><td><code>%21</code></td><td><code>=</code></td><td>Equals sign</td><td><code>%3D</code></td></tr>
+                  <tr><td><code>#</code></td><td>Hash / Fragment</td><td><code>%23</code></td><td><code>?</code></td><td>Question mark</td><td><code>%3F</code></td></tr>
+                  <tr><td><code>$</code></td><td>Dollar sign</td><td><code>%24</code></td><td><code>/</code></td><td>Forward slash</td><td><code>%2F</code></td></tr>
+                  <tr><td><code>%</code></td><td>Percent sign</td><td><code>%25</code></td><td><code>+</code></td><td>Plus sign</td><td><code>%2B</code></td></tr>
+                  <tr><td><code>:</code></td><td>Colon</td><td><code>%3A</code></td><td><code>@</code></td><td>At symbol</td><td><code>%40</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>Space Encoding: <code>%20</code> vs. <code>+</code></h2>
+            <p>
+              If you have inspected URLs from search engines or HTML form submissions, you have probably seen spaces encoded as both <code>%20</code> and <code>+</code>. RFC 3986 (used inside URL paths and by JavaScript's <code>encodeURIComponent()</code>) always represents a space as <code>%20</code>. Meanwhile, the older <code>application/x-www-form-urlencoded</code> format used by HTML <code>&lt;form&gt;</code> POST/GET submissions represents a space as <code>+</code>. Our decoder handles both seamlessly, turning <code>+</code> back into a readable space when decoding form-encoded strings.
+            </p>
+
+            <div class="io-callout-box">
+              <strong>Developer Tip (<code>encodeURI</code> vs. <code>encodeURIComponent</code>):</strong> Use <code>encodeURI()</code> when you want to encode a <em>complete URL</em> while keeping <code>https://</code>, <code>/</code>, <code>?</code>, and <code>&amp;</code> intact. Use <code>encodeURIComponent()</code>—the method powering the IO Calculators tool above—when encoding an individual <em>query parameter value</em> or path segment.
+            </div>
+
+            <h2>Common URL Encoding Bugs &amp; How to Avoid Them</h2>
+            <ul>
+              <li><strong>Double encoding:</strong> Encoding an already-encoded string turns <code>%20</code> into <code>%2520</code> (because <code>%</code> itself becomes <code>%25</code>). Servers will then read a literal <code>%20</code> instead of a space.</li>
+              <li><strong>Broken OAuth / redirect URLs:</strong> Passing a callback URL containing <code>?</code> or <code>&amp;</code> without encoding causes the outer URL to swallow the inner parameters.</li>
+              <li><strong>Malformed percent sequences:</strong> A stray <code>%</code> not followed by two valid hexadecimal digits (like <code>100%</code>) triggers a <code>URIError</code> in browsers and strict API gateways.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <h3>1. Why does the decoder turn <code>+</code> into a space?</h3>
+            <p>
+              HTML forms encode spaces as <code>+</code> under the <code>application/x-www-form-urlencoded</code> standard. Converting <code>+</code> to a space during decoding ensures pasted query strings from Google, forms, and analytics links decode cleanly.
+            </p>
+            <h3>2. Is URL encoding safe for passwords or secret tokens?</h3>
+            <p>
+              No. Just like Base64, percent-encoding is a reversible formatting rule, not encryption. Always transmit sensitive tokens and passwords over HTTPS and never expose private secrets in visible query strings where server logs and browser history can record them.
+            </p>
+            <h3>3. Does this tool send my URLs to IO Calculators' servers?</h3>
+            <p>
+              Never. Every encode and decode operation runs entirely inside your browser using native JavaScript. Your URLs and text stay 100% private on your device.
+            </p>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, privacy-first online tools for URL encoding/decoding, Base64 conversion, IP subnetting, bandwidth planning, and everyday math.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="url-encode-decode-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // URL Encode / Decode Engine
+    (function () {
+      var box = document.getElementById('ioCalcBox');
+      if (!box) return;
+      box.querySelectorAll('button, a').forEach(function (el) {
+        if (el.id !== 'ioCopyAction' && !el.classList.contains('io-btn-green') && !el.classList.contains('io-btn-clear')) {
+          if (/save/i.test(el.textContent || el.className || '')) el.remove();
+        }
+      });
+    })();
+
+    function ioRunTool(mode) {
+      var inp = document.getElementById('ioTextBox');
+      var out = document.getElementById('ioOutBox');
+      var lbl = document.getElementById('ioResHeading');
+      var val = inp.value;
+
+      if (!val) {
+        out.value = '';
+        lbl.textContent = 'Result:';
+        return;
+      }
+
+      try {
+        if (mode === 'encode') {
+          out.value = encodeURIComponent(val);
+          lbl.textContent = 'Encoded result:';
+        } else if (mode === 'decode') {
+          out.value = decodeURIComponent(val.replace(/\+/g, ' '));
+          lbl.textContent = 'Decoded result:';
+        }
+      } catch (err) {
+        out.value = 'Invalid URL-encoded input.';
+        lbl.textContent = 'Result:';
+      }
+    }
+
+    function ioClearBox() {
+      document.getElementById('ioTextBox').value = '';
+      document.getElementById('ioOutBox').value = '';
+      document.getElementById('ioResHeading').textContent = 'Result:';
+    }
+
+    function ioCopyOut() {
+      var out = document.getElementById('ioOutBox');
+      var btn = document.getElementById('ioCopyAction');
+      if (!out.value) return;
+
+      var copyHtml = '<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;"><rect x="4" y="1" width="9" height="11" fill="#ffffff" stroke="#222222" stroke-width="1.2"/><rect x="1" y="4" width="9" height="11" fill="#ffffff" stroke="#222222" stroke-width="1.2"/><line x1="3" y1="7" x2="8" y2="7" stroke="#222222" stroke-width="1"/><line x1="3" y1="9.5" x2="8" y2="9.5" stroke="#222222" stroke-width="1"/><line x1="3" y1="12" x2="6.5" y2="12" stroke="#222222" stroke-width="1"/></svg><span>copy</span>';
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out.value).then(function () {
+          btn.innerHTML = '<span>&#10004; copied</span>';
+          setTimeout(function () { btn.innerHTML = copyHtml; }, 1400);
+        });
+      } else {
+        out.select();
+        document.execCommand('copy');
+      }
+    }
+  </script>
+</body>
+</html>
