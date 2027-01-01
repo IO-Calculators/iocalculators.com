@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate bandwidth, convert data units, estimate download and upload times, and plan website hosting traffic with our free online Bandwidth Calculator." />
+  <title>Bandwidth Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Bandwidth Calculator Styles */
+    #io-bw-calc {
+      width: 100%;
+      max-width: 720px;
+      margin: 6px auto;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222222;
+      box-sizing: border-box;
+      line-height: 1.65;
+    }
+    #io-bw-calc * {
+      box-sizing: border-box;
+    }
+    #io-bw-calc .io-bw-intro {
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0 0 16px 0;
+      color: #222222;
+      text-align: justify;
+    }
+    #io-bw-calc h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a3d6d;
+      margin: 26px 0 10px 0;
+      line-height: 1.3;
+    }
+    #io-bw-calc h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3d6d;
+      margin: 20px 0 8px 0;
+      line-height: 1.35;
+    }
+    #io-bw-calc .io-bw-sub {
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 0 0 10px 0;
+      color: #222222;
+    }
+    #io-bw-calc .io-bw-panel {
+      background: #eeeeee;
+      border: 1px solid #d0d0d0;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    #io-bw-calc .io-bw-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    #io-bw-calc .io-bw-field {
+      margin-bottom: 10px;
+    }
+    #io-bw-calc .io-bw-lbl {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #222222;
+    }
+    #io-bw-calc input[type="number"] {
+      height: 36px;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid #555555;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #111111;
+      width: 140px;
+    }
+    #io-bw-calc select {
+      height: 36px;
+      font-size: 15px;
+      padding: 4px 8px;
+      border: 1px solid #555555;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #111111;
+    }
+    #io-bw-calc .io-bw-eq {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222222;
+    }
+    #io-bw-calc .io-bw-mid-txt {
+      text-align: center;
+      font-size: 16px;
+      color: #222222;
+      margin: 8px 0;
+    }
+    #io-bw-calc .io-bw-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    #io-bw-calc .io-bw-calc-btn {
+      background: #558822;
+      color: #ffffff;
+      border: 1px solid #446e1a;
+      border-radius: 3px;
+      padding: 7px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #io-bw-calc .io-bw-calc-btn:active,
+    #io-bw-calc .io-bw-calc-btn.is-pressed {
+      background: #c96a3b;
+      border-color: #a85228;
+      color: #ffffff;
+    }
+    #io-bw-calc .io-bw-play {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 10px solid #ffffff;
+    }
+    #io-bw-calc .io-bw-clr-btn {
+      background: #aaaaaa;
+      color: #ffffff;
+      border: 1px solid #969696;
+      border-radius: 3px;
+      padding: 7px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #io-bw-calc .io-bw-clr-btn:active,
+    #io-bw-calc .io-bw-clr-btn.is-pressed {
+      background: #c96a3b;
+      border-color: #a85228;
+      color: #ffffff;
+    }
+    #io-bw-calc .io-bw-res-box {
+      display: none;
+      margin: 10px 0 14px 0;
+      border: 1px solid #c5d6b0;
+    }
+    #io-bw-calc .io-bw-res-bar {
+      background: #558822;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 5px 10px;
+    }
+    #io-bw-calc .io-bw-res-body {
+      background: #f9fcf7;
+      padding: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #222222;
+    }
+    #io-bw-calc .io-bw-res-body p {
+      margin: 0 0 8px 0;
+    }
+    #io-bw-calc .io-bw-res-body p:last-child {
+      margin-bottom: 0;
+    }
+    #io-bw-calc .io-bw-hl {
+      color: #2c6614;
+      font-weight: 700;
+    }
+    #io-bw-calc .io-bw-list {
+      margin: 8px 0 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    #io-bw-calc .io-bw-rel-wrap {
+      margin: 22px 0 20px 0;
+    }
+    #io-bw-calc .io-bw-rel-tab {
+      display: inline-block;
+      background: #f2f2f2;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+    }
+    #io-bw-calc .io-bw-rel-box {
+      background: #f2f2f2;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #io-bw-calc .io-bw-rel-btn {
+      display: inline-block;
+      background: #1a4d7c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 3px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #io-bw-calc .io-bw-rel-btn:active,
+    #io-bw-calc .io-bw-rel-btn.is-pressed {
+      background: #c96a3b;
+      color: #ffffff;
+    }
+    #io-bw-calc .io-bw-guide p {
+      font-size: 16.5px;
+      line-height: 1.7;
+      margin: 0 0 15px 0;
+      color: #222222;
+      text-align: justify;
+    }
+    #io-bw-calc .io-bw-guide ul,
+    #io-bw-calc .io-bw-guide ol {
+      margin: 8px 0 18px 0;
+      padding-left: 24px;
+      font-size: 16px;
+      color: #222222;
+    }
+    #io-bw-calc .io-bw-guide li {
+      margin-bottom: 8px;
+    }
+    .io-bw-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #1a4d7c;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    #io-bw-calc .io-bw-tbl-wrap {
+      width: 100%;
+      margin: 10px 0 20px 0;
+    }
+    #io-bw-calc table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    #io-bw-calc .io-bw-net-tbl td {
+      padding: 5px 8px;
+      border: 1px solid #d4d4d4;
+      color: #111111;
+    }
+    #io-bw-calc .io-bw-net-tbl tr:nth-child(odd) td {
+      background: #f2f3f5;
+    }
+    #io-bw-calc .io-bw-net-tbl tr:nth-child(even) td {
+      background: #ffffff;
+    }
+    #io-bw-calc .io-bw-net-tbl td:last-child {
+      width: 118px;
+      white-space: nowrap;
+    }
+    #io-bw-calc .io-bw-mob-tbl th {
+      background: #2b5984;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 6px 6px;
+      border: 1px solid #b8c4d0;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    #io-bw-calc .io-bw-mob-tbl td {
+      padding: 5px 6px;
+      border: 1px solid #d4d4d4;
+      color: #111111;
+    }
+    #io-bw-calc .io-bw-mob-tbl tr:nth-child(odd) td {
+      background: #f2f3f5;
+    }
+    #io-bw-calc .io-bw-mob-tbl tr:nth-child(even) td {
+      background: #ffffff;
+    }
+    #io-bw-calc .io-bw-gen-cell {
+      background: #e6e8ec;
+      font-weight: 700;
+      text-align: center;
+      width: 34px;
+    }
+    #io-bw-calc .io-bw-rate-col {
+      text-align: center;
+      white-space: nowrap;
+      width: 104px;
+    }
+    #io-bw-calc .io-bw-span-val {
+      text-align: center !important;
+    }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/bandwidth-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">bandwidth calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Bandwidth Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Convert data units, estimate transfer times, calculate website traffic, and map monthly hosting usage to bit rates.</div>
+        </div>
+
+        <div id="io-bw-calc">
+          <p class="io-bw-intro">This calculator can be used to compute a variety of calculations related to bandwidth, including converting between different units of data size, calculating download/upload time, calculating the amount of bandwidth a website uses, or converting between monthly data usage and its equivalent bandwidth.</p>
+
+          <!-- 1. Data Unit Converter -->
+          <h2>Data Unit Converter</h2>
+          <div id="ioBwConvRes" class="io-bw-res-box">
+            <div class="io-bw-res-bar">Result</div>
+            <div id="ioBwConvBody" class="io-bw-res-body"></div>
+          </div>
+          <div class="io-bw-panel">
+            <div class="io-bw-row">
+              <input type="number" id="ioBwConvVal" value="500" step="any" />
+              <select id="ioBwConvUnit">
+                <option value="b">bits (b)</option>
+                <option value="kb">kilobits (kb)</option>
+                <option value="mb">megabits (mb)</option>
+                <option value="gb">gigabits (gb)</option>
+                <option value="tb">terabits (tb)</option>
+                <option value="B">Bytes (B)</option>
+                <option value="KB">Kilobytes (KB)</option>
+                <option value="MB" selected="selected">Megabytes (MB)</option>
+                <option value="GB">Gigabytes (GB)</option>
+                <option value="TB">Terabytes (TB)</option>
+              </select>
+              <span class="io-bw-eq">= ?</span>
+            </div>
+            <div class="io-bw-btns">
+              <button type="button" class="io-bw-calc-btn" onclick="ioBwCalcConv()">Calculate <span class="io-bw-play"></span></button>
+              <button type="button" class="io-bw-clr-btn" onclick="ioBwClrConv()">Clear</button>
+            </div>
+          </div>
+
+          <!-- 2. Download/Upload Time Calculator -->
+          <h2>Download/Upload Time Calculator</h2>
+          <div id="ioBwTimeRes" class="io-bw-res-box">
+            <div class="io-bw-res-bar">Result</div>
+            <div id="ioBwTimeBody" class="io-bw-res-body"></div>
+          </div>
+          <div class="io-bw-panel">
+            <div class="io-bw-field">
+              <label for="ioBwFileSize" class="io-bw-lbl">File Size</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwFileSize" value="500" step="any" />
+                <select id="ioBwFileUnit">
+                  <option value="KB">Kilobytes (KB)</option>
+                  <option value="MB" selected="selected">Megabytes (MB)</option>
+                  <option value="GB">Gigabytes (GB)</option>
+                  <option value="TB">Terabytes (TB)</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-field">
+              <label for="ioBwSpeedVal" class="io-bw-lbl">Bandwidth</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwSpeedVal" value="5" step="any" />
+                <select id="ioBwSpeedUnit">
+                  <option value="kbps">kbit/s</option>
+                  <option value="Mbps" selected="selected">Mbit/s</option>
+                  <option value="Gbps">Gbit/s</option>
+                  <option value="KBps">KB/s</option>
+                  <option value="MBps">MB/s</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-btns">
+              <button type="button" class="io-bw-calc-btn" onclick="ioBwCalcTime()">Calculate <span class="io-bw-play"></span></button>
+              <button type="button" class="io-bw-clr-btn" onclick="ioBwClrTime()">Clear</button>
+            </div>
+          </div>
+
+          <!-- 3. Website Bandwidth Calculator -->
+          <h2>Website Bandwidth Calculator</h2>
+          <p class="io-bw-sub">Use this calculator to estimate the bandwidth needs or actual data usage of a website. Be sure to include the bot traffic (Google bots, Bing bots, etc.) as well as other connection needs. Often the bots use more bandwidth than real users.</p>
+          <div id="ioBwSiteRes" class="io-bw-res-box">
+            <div class="io-bw-res-bar">Result</div>
+            <div id="ioBwSiteBody" class="io-bw-res-body"></div>
+          </div>
+          <div class="io-bw-panel">
+            <div class="io-bw-field">
+              <label for="ioBwViews" class="io-bw-lbl">Page Views</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwViews" value="5000" step="any" />
+                <select id="ioBwViewsPeriod">
+                  <option value="day" selected="selected">Per Day</option>
+                  <option value="month">Per Month</option>
+                  <option value="year">Per Year</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-field">
+              <label for="ioBwPageSize" class="io-bw-lbl">Average Page Size</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwPageSize" value="500" step="any" />
+                <select id="ioBwPageUnit">
+                  <option value="KB" selected="selected">Kilobytes (KB)</option>
+                  <option value="MB">Megabytes (MB)</option>
+                  <option value="GB">Gigabytes (GB)</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-field">
+              <label for="ioBwRedundancy" class="io-bw-lbl">Redundancy Factor</label>
+              <input type="number" id="ioBwRedundancy" value="2" step="any" />
+            </div>
+            <div class="io-bw-btns">
+              <button type="button" class="io-bw-calc-btn" onclick="ioBwCalcSite()">Calculate <span class="io-bw-play"></span></button>
+              <button type="button" class="io-bw-clr-btn" onclick="ioBwClrSite()">Clear</button>
+            </div>
+          </div>
+
+          <!-- 4. Hosting Bandwidth Converter -->
+          <h2>Hosting Bandwidth Converter</h2>
+          <p class="io-bw-sub">Please provide any one value below to convert to the other.</p>
+          <div id="ioBwHostRes" class="io-bw-res-box">
+            <div class="io-bw-res-bar">Result</div>
+            <div id="ioBwHostBody" class="io-bw-res-body"></div>
+          </div>
+          <div class="io-bw-panel">
+            <div class="io-bw-field">
+              <label for="ioBwMonthlyUsage" class="io-bw-lbl">Monthly Usage</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwMonthlyUsage" value="1000" step="any" />
+                <select id="ioBwMonthlyUnit">
+                  <option value="MB">Megabytes (MB)</option>
+                  <option value="GB" selected="selected">Gigabytes (GB)</option>
+                  <option value="TB">Terabytes (TB)</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-mid-txt">is equivalent to</div>
+            <div class="io-bw-field">
+              <label for="ioBwHostBw" class="io-bw-lbl">Bandwidth</label>
+              <div class="io-bw-row">
+                <input type="number" id="ioBwHostBw" value="" step="any" />
+                <select id="ioBwHostBwUnit">
+                  <option value="kbps">kbit/s</option>
+                  <option value="Mbps" selected="selected">Mbit/s</option>
+                  <option value="Gbps">Gbit/s</option>
+                </select>
+              </div>
+            </div>
+            <div class="io-bw-btns">
+              <button type="button" class="io-bw-calc-btn" onclick="ioBwCalcHost()">Calculate <span class="io-bw-play"></span></button>
+              <button type="button" class="io-bw-clr-btn" onclick="ioBwClrHost()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Related Calculators -->
+          <div class="io-bw-rel-wrap">
+            <div class="io-bw-rel-tab">Related</div>
+            <div class="io-bw-rel-box">
+              <a href="https://www.iocalculators.com/ip-subnet-calculator.html" class="io-bw-rel-btn">IP Subnet Calculator</a>
+              <a href="https://www.iocalculators.com/binary-calculator.html" class="io-bw-rel-btn">Binary Calculator</a>
+            </div>
+          </div>
+
+          <!-- Detailed Humanized SEO Guide & Reference Tables -->
+          <div class="io-bw-guide">
+            <p>
+              In everyday conversation, people often say "bandwidth" when they really mean internet speed—and while the two concepts are closely linked, understanding the difference saves a lot of confusion when shopping for fiber plans, sizing cloud servers, or diagnosing slow downloads. Technically, bandwidth describes the maximum rate of data transfer across a communication channel over a given period, usually measured in bits per second (bit/s) and its metric multiples.
+            </p>
+            <p>
+              Even on a gigabit link, real-world throughput rarely hits 100% of the advertised ceiling. Packet headers, TCP acknowledgments, TLS encryption, Wi-Fi interference, and congested peering routes all shave off a slice of usable speed.
+            </p>
+
+            <h2>Bits vs. Bytes: Why a 100 Mbit/s Plan Does Not Download at 100 MB/s</h2>
+            <p>
+              The single most common source of math mistakes in networking is mixing up <strong>bits</strong> and <strong>Bytes</strong>. A single bit represents a binary state (<code>0</code> or <code>1</code>), while one byte equals <strong>8 bits</strong>. Internet service providers, mobile carriers, and switch ports almost always advertise speeds in bits per second (such as Mbit/s or Gbit/s), whereas operating systems, file managers, and SSD specs report file sizes in bytes (such as MB, GB, or TB).
+            </p>
+            <p>
+              To get a rough real-world transfer rate in megabytes per second, divide your advertised megabit speed by 8 and then allow a modest cushion for protocol overhead. A 100 Mbit/s connection tops out around 12.5 MB/s under ideal lab conditions—not 100 MB/s.
+            </p>
+
+            <div class="io-bw-callout">
+              <strong>Decimal vs. binary note:</strong> This calculator uses standard SI/networking multipliers (1 KB = 1,000 bytes, 1 MB = 1,000,000 bytes, 1 GB = 1,000,000,000 bytes) for bit-rate conversions. Storage tools and older file systems sometimes display kibibytes/mebibytes (base-1024), which explains minor differences on disk.
+            </div>
+
+            <h2>How to Estimate Download &amp; Upload Times Accurately</h2>
+            <p>
+              Transfer duration is simply total data divided by effective throughput. If you are moving a 500 MB backup over a 5 Mbit/s link, the raw math is <code>(500 &times; 8) / 5 = 800 seconds</code> (about 13 minutes and 20 seconds). In practice, add 10% to 25% extra time when transferring thousands of tiny files—because connection setup and latency slow down small-file batches far more than a single large archive.
+            </p>
+
+            <h2>Planning Website Bandwidth (Including Bots &amp; Spikes)</h2>
+            <p>
+              When sizing hosting or CDN allowances, multiplying daily visitors by page weight is only a starting point. Real production traffic includes search crawlers, AI scrapers, RSS/API pollers, hotlinked images, CSS/JS bundles, and sudden traffic spikes from social shares or ad campaigns.
+            </p>
+            <ul>
+              <li><strong>Audit real asset weight:</strong> Uncompressed hero images, auto-playing video, and heavy third-party scripts often outweigh HTML text ten-to-one.</li>
+              <li><strong>Apply a redundancy factor:</strong> A multiplier of <code>1.5&times;</code> to <code>3&times;</code> helps absorb bursts, retries, and crawler sweeps without triggering bandwidth overage fees.</li>
+              <li><strong>Offload static media:</strong> Serving images, fonts, and downloads through a CDN reduces origin server bandwidth and improves global page-load times.</li>
+            </ul>
+
+            <h2>Monthly Hosting Data vs. Continuous Bandwidth</h2>
+            <p>
+              Hosting providers sometimes quote a monthly transfer cap (for example, 1 TB/month), while colocation and dedicated circuits are billed by committed bit rate (for example, 100 Mbit/s). Because traffic is bursty—peaking in the evening and dipping overnight—average monthly bit rate is always lower than peak circuit capacity.
+            </p>
+
+            <h2>Common Internet Connection Bandwidth</h2>
+            <div class="io-bw-tbl-wrap">
+              <table class="io-bw-net-tbl">
+                <tbody>
+                  <tr><td>Modem / Dialup</td><td>56 kbit/s</td></tr>
+                  <tr><td>ADSL Lite</td><td>1.5 Mbit/s</td></tr>
+                  <tr><td>T1/DS1</td><td>1.544 Mbit/s</td></tr>
+                  <tr><td>E1 / E-carrier</td><td>2.048 Mbit/s</td></tr>
+                  <tr><td>ADSL1</td><td>8 Mbit/s</td></tr>
+                  <tr><td>Ethernet</td><td>10 Mbit/s</td></tr>
+                  <tr><td>Wireless 802.11b</td><td>11 Mbit/s</td></tr>
+                  <tr><td>ADSL2+</td><td>24 Mbit/s</td></tr>
+                  <tr><td>T3/DS3</td><td>44.736 Mbit/s</td></tr>
+                  <tr><td>Wireless 802.11g</td><td>54 Mbit/s</td></tr>
+                  <tr><td>Fast Ethernet</td><td>100 Mbit/s</td></tr>
+                  <tr><td>OC3</td><td>155 Mbit/s</td></tr>
+                  <tr><td>Wireless 802.11n</td><td>600 Mbit/s</td></tr>
+                  <tr><td>OC12</td><td>622 Mbit/s</td></tr>
+                  <tr><td>Gigabit Ethernet</td><td>1 Gbit/s</td></tr>
+                  <tr><td>OC48</td><td>2.5 Gbit/s</td></tr>
+                  <tr><td>USB 3.0</td><td>5 Gbit/s</td></tr>
+                  <tr><td>OC192</td><td>9.6 Gbit/s</td></tr>
+                  <tr><td>10 Gigabit Ethernet, USB 3.1</td><td>10 Gbit/s</td></tr>
+                  <tr><td>20 Gigabit Ethernet, USB 3.2</td><td>20 Gbit/s</td></tr>
+                  <tr><td>40 Gigabit Ethernet, Thunderbolt 3</td><td>40 Gbit/s</td></tr>
+                  <tr><td>100 Gigabit Ethernet</td><td>100 Gbit/s</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>Mobile Broadband Connection Bandwidth</h2>
+            <div class="io-bw-tbl-wrap">
+              <table class="io-bw-mob-tbl">
+                <thead>
+                  <tr>
+                    <th colspan="2"></th>
+                    <th class="io-bw-rate-col">Down<br>(Mbit/s)</th>
+                    <th class="io-bw-rate-col">Up<br>(Mbit/s)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td rowspan="4" class="io-bw-gen-cell">2G</td><td>GSM CSD</td><td class="io-bw-rate-col">0.0096</td><td class="io-bw-rate-col">0.0096</td></tr>
+                  <tr><td>CDPD</td><td colspan="2" class="io-bw-span-val">up to 0.0192</td></tr>
+                  <tr><td>GSM GPRS (2.5G)</td><td colspan="2" class="io-bw-span-val">0.056 - 0.115</td></tr>
+                  <tr><td>GSM EDGE (2.75G)</td><td colspan="2" class="io-bw-span-val">up to 0.237</td></tr>
+
+                  <tr><td rowspan="7" class="io-bw-gen-cell">3G</td><td>UMTS W-CDMA</td><td colspan="2" class="io-bw-span-val">0.4</td></tr>
+                  <tr><td>UMTS HSPA</td><td class="io-bw-rate-col">14.4</td><td class="io-bw-rate-col">5.8</td></tr>
+                  <tr><td>UMTS TDD</td><td colspan="2" class="io-bw-span-val">16</td></tr>
+                  <tr><td>CDMA2000 1xRTT</td><td class="io-bw-rate-col">0.3</td><td class="io-bw-rate-col">0.15</td></tr>
+                  <tr><td>CDMA2000 EV-DO</td><td class="io-bw-rate-col">2.5-4.9</td><td class="io-bw-rate-col">0.15-1.8</td></tr>
+                  <tr><td>GSM EDGE-Evolution</td><td class="io-bw-rate-col">1.6</td><td class="io-bw-rate-col">0.5</td></tr>
+                  <tr><td>HSPA+</td><td class="io-bw-rate-col">21-672</td><td class="io-bw-rate-col">5.8-168</td></tr>
+
+                  <tr><td rowspan="4" class="io-bw-gen-cell">4G</td><td>Mobile WiMAX (802.16)</td><td class="io-bw-rate-col">37-365</td><td class="io-bw-rate-col">17-376</td></tr>
+                  <tr><td>LTE</td><td class="io-bw-rate-col">100-300</td><td class="io-bw-rate-col">50-75</td></tr>
+                  <tr><td>LTE-Advanced Moving Fast</td><td colspan="2" class="io-bw-span-val">100</td></tr>
+                  <tr><td>LTE-Advanced Stationary or Moving Slow</td><td colspan="2" class="io-bw-span-val">up to 1000</td></tr>
+
+                  <tr><td rowspan="3" class="io-bw-gen-cell">5G</td><td>MBWA (802.20)</td><td colspan="2" class="io-bw-span-val">80</td></tr>
+                  <tr><td>HSPA+</td><td class="io-bw-rate-col">400-25000</td><td class="io-bw-rate-col">200-3000</td></tr>
+                  <tr><td>Mobile WiMAX (802.16)</td><td class="io-bw-rate-col">300-700</td><td class="io-bw-rate-col">186-400</td></tr>
+                  <tr><td class="io-bw-gen-cell">5G</td><td>5G</td><td class="io-bw-rate-col">400-3000</td><td class="io-bw-rate-col">500-1500</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Frequently Asked Questions</h3>
+            <ol>
+              <li><strong>Why is my download speed slower than the calculator's estimate?</strong> Server throttling, VPN routing, Wi-Fi congestion, and TCP/TLS overhead all reduce sustained throughput below theoretical line rate.</li>
+              <li><strong>Does bandwidth affect ping or latency?</strong> Not directly. A wide pipe moves big files faster, while latency depends on physical distance, routing hops, and queue bufferbloat.</li>
+              <li><strong>How much bandwidth does a typical blog need?</strong> Lightweight text-and-image blogs often run comfortably on a few gigabytes per month, whereas media-heavy sites or video portals need far more.</li>
+            </ol>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, practical tools for bandwidth conversions, transfer-time planning, subnetting, and binary math.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="bandwidth-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Bandwidth Calculator Engine
+    (function() {
+      var TO_BITS = {
+        b: 1,
+        kb: 1e3,
+        mb: 1e6,
+        gb: 1e9,
+        tb: 1e12,
+        B: 8,
+        KB: 8e3,
+        MB: 8e6,
+        GB: 8e9,
+        TB: 8e12
+      };
+
+      var SPEED_TO_BPS = {
+        kbps: 1e3,
+        Mbps: 1e6,
+        Gbps: 1e9,
+        KBps: 8e3,
+        MBps: 8e6
+      };
+
+      var SECONDS_PER_MONTH = (365 / 12) * 86400;
+
+      function fmtNum(n) {
+        if (!isFinite(n)) return "0";
+        if (Math.abs(n) >= 1e15 || (n !== 0 && Math.abs(n) < 1e-9)) {
+          return n.toExponential(6);
+        }
+        return String(Number(n.toPrecision(12)));
+      }
+
+      window.ioBwCalcConv = function() {
+        var val = parseFloat(document.getElementById("ioBwConvVal").value);
+        var unit = document.getElementById("ioBwConvUnit").value;
+        var box = document.getElementById("ioBwConvRes");
+        var body = document.getElementById("ioBwConvBody");
+        if (isNaN(val)) {
+          box.style.display = "none";
+          return;
+        }
+        var totalBits = val * TO_BITS[unit];
+        var order = [
+          ["b", "bits (b)"],
+          ["kb", "kilobits (kb)"],
+          ["mb", "megabits (mb)"],
+          ["gb", "gigabits (gb)"],
+          ["tb", "terabits (tb)"],
+          ["B", "Bytes (B)"],
+          ["KB", "Kilobytes (KB)"],
+          ["MB", "Megabytes (MB)"],
+          ["GB", "Gigabytes (GB)"],
+          ["TB", "Terabytes (TB)"]
+        ];
+        var items = order.map(function(pair) {
+          return "<li>" + fmtNum(totalBits / TO_BITS[pair[0]]) + " " + pair[1] + "</li>";
+        }).join("");
+
+        body.innerHTML = "<p>" + fmtNum(val) + " " + unit + " is equivalent to any of the following:</p><ul class=\"io-bw-list\">" + items + "</ul>";
+        box.style.display = "block";
+      };
+
+      window.ioBwClrConv = function() {
+        document.getElementById("ioBwConvVal").value = "";
+        document.getElementById("ioBwConvRes").style.display = "none";
+      };
+
+      window.ioBwCalcTime = function() {
+        var size = parseFloat(document.getElementById("ioBwFileSize").value);
+        var fUnit = document.getElementById("ioBwFileUnit").value;
+        var spd = parseFloat(document.getElementById("ioBwSpeedVal").value);
+        var sUnit = document.getElementById("ioBwSpeedUnit").value;
+        var box = document.getElementById("ioBwTimeRes");
+        var body = document.getElementById("ioBwTimeBody");
+
+        if (isNaN(size) || isNaN(spd) || spd <= 0 || size < 0) {
+          box.style.display = "none";
+          return;
+        }
+        var bits = size * TO_BITS[fUnit];
+        var bps = spd * SPEED_TO_BPS[sUnit];
+        var sec = bits / bps;
+
+        var days = Math.floor(sec / 86400);
+        var hrs = Math.floor((sec % 86400) / 3600);
+        var mins = Math.floor((sec % 3600) / 60);
+        var remSec = Math.round(sec % 60);
+        if (remSec === 60) { remSec = 0; mins += 1; }
+
+        var parts = [];
+        if (days > 0) parts.push(days + (days === 1 ? " day" : " days"));
+        if (hrs > 0) parts.push(hrs + (hrs === 1 ? " hour" : " hours"));
+        if (mins > 0) parts.push(mins + (mins === 1 ? " minute" : " minutes"));
+        if (remSec > 0 || parts.length === 0) parts.push(remSec + (remSec === 1 ? " second" : " seconds"));
+
+        body.innerHTML = "<p>Download or upload time needed is:<br><span class=\"io-bw-hl\">~" + parts.join(" ") + "</span></p>";
+        box.style.display = "block";
+      };
+
+      window.ioBwClrTime = function() {
+        document.getElementById("ioBwFileSize").value = "";
+        document.getElementById("ioBwSpeedVal").value = "";
+        document.getElementById("ioBwTimeRes").style.display = "none";
+      };
+
+      window.ioBwCalcSite = function() {
+        var views = parseFloat(document.getElementById("ioBwViews").value);
+        var period = document.getElementById("ioBwViewsPeriod").value;
+        var pSize = parseFloat(document.getElementById("ioBwPageSize").value);
+        var pUnit = document.getElementById("ioBwPageUnit").value;
+        var red = parseFloat(document.getElementById("ioBwRedundancy").value);
+        var box = document.getElementById("ioBwSiteRes");
+        var body = document.getElementById("ioBwSiteBody");
+
+        if (isNaN(views) || isNaN(pSize) || isNaN(red) || views < 0 || pSize < 0) {
+          box.style.display = "none";
+          return;
+        }
+
+        var viewsPerMonth = views;
+        if (period === "day") viewsPerMonth = views * (365 / 12);
+        if (period === "year") viewsPerMonth = views / 12;
+
+        var monthlyBytes = viewsPerMonth * pSize * (TO_BITS[pUnit] / 8);
+        var monthlyGB = monthlyBytes / 1e9;
+        var mbps = (monthlyBytes * 8) / SECONDS_PER_MONTH / 1e6;
+
+        var adjMonthlyGB = monthlyGB * red;
+        var adjMbps = mbps * red;
+
+        body.innerHTML =
+          "<p>Actual bandwidth needed is <span class=\"io-bw-hl\">" + fmtNum(mbps) + " Mbits/s</span> or <span class=\"io-bw-hl\">" + fmtNum(monthlyGB) + " GB per month</span>.</p>" +
+          "<p>With redundancy factor of " + fmtNum(red) + ", the bandwidth needed is <span class=\"io-bw-hl\">" + fmtNum(adjMbps) + " Mbits/s</span> or <span class=\"io-bw-hl\">" + fmtNum(adjMonthlyGB) + " GB per month</span>.</p>";
+        box.style.display = "block";
+      };
+
+      window.ioBwClrSite = function() {
+        document.getElementById("ioBwViews").value = "";
+        document.getElementById("ioBwPageSize").value = "";
+        document.getElementById("ioBwRedundancy").value = "";
+        document.getElementById("ioBwSiteRes").style.display = "none";
+      };
+
+      window.ioBwCalcHost = function() {
+        var mVal = parseFloat(document.getElementById("ioBwMonthlyUsage").value);
+        var mUnit = document.getElementById("ioBwMonthlyUnit").value;
+        var bVal = parseFloat(document.getElementById("ioBwHostBw").value);
+        var bUnit = document.getElementById("ioBwHostBwUnit").value;
+        var box = document.getElementById("ioBwHostRes");
+        var body = document.getElementById("ioBwHostBody");
+
+        var bFactor = (bUnit === "kbps") ? 1e3 : (bUnit === "Gbps" ? 1e9 : 1e6);
+
+        if (!isNaN(mVal)) {
+          var bytesPerMonth = mVal * (TO_BITS[mUnit] / 8);
+          var bps = (bytesPerMonth * 8) / SECONDS_PER_MONTH;
+          var convertedBw = bps / bFactor;
+          document.getElementById("ioBwHostBw").value = fmtNum(convertedBw);
+          body.innerHTML = "<p><span class=\"io-bw-hl\">" + fmtNum(mVal) + " " + document.getElementById("ioBwMonthlyUnit").selectedOptions[0].text + "</span> per month is equivalent to <span class=\"io-bw-hl\">" + fmtNum(convertedBw) + " " + bUnit + "</span>.</p>";
+          box.style.display = "block";
+          return;
+        }
+
+        if (!isNaN(bVal)) {
+          var totalBitsMonth = bVal * bFactor * SECONDS_PER_MONTH;
+          var convertedUsage = totalBitsMonth / TO_BITS[mUnit];
+          document.getElementById("ioBwMonthlyUsage").value = fmtNum(convertedUsage);
+          body.innerHTML = "<p><span class=\"io-bw-hl\">" + fmtNum(bVal) + " " + bUnit + "</span> is equivalent to <span class=\"io-bw-hl\">" + fmtNum(convertedUsage) + " " + document.getElementById("ioBwMonthlyUnit").selectedOptions[0].text + "</span> per month.</p>";
+          box.style.display = "block";
+          return;
+        }
+
+        box.style.display = "none";
+      };
+
+      window.ioBwClrHost = function() {
+        document.getElementById("ioBwMonthlyUsage").value = "";
+        document.getElementById("ioBwHostBw").value = "";
+        document.getElementById("ioBwHostRes").style.display = "none";
+      };
+
+      var pressTargets = document.querySelectorAll("#io-bw-calc button, #io-bw-calc .io-bw-rel-btn");
+      pressTargets.forEach(function(el) {
+        el.addEventListener("pointerdown", function() {
+          el.classList.add("is-pressed");
+        });
+        function releasePress() {
+          el.classList.remove("is-pressed");
+        }
+        el.addEventListener("pointerup", releasePress);
+        el.addEventListener("pointercancel", releasePress);
+        el.addEventListener("pointerleave", releasePress);
+      });
+    })();
+  </script>
+</body>
+</html>
