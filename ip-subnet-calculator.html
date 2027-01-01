@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>IP Subnet Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* IP Subnet Calculator Styles */
+    .io-sub-wrap {
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 750px;
+      margin: 0 auto;
+      color: #222222;
+      line-height: 1.65;
+    }
+    .io-sub-intro {
+      font-size: 16px;
+      color: #222222;
+      margin: 0 0 18px 0;
+      text-align: justify;
+    }
+    .io-sub-h2 {
+      color: #0b3b68;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 28px 0 10px 0;
+      line-height: 1.3;
+    }
+    .io-sub-h3 {
+      color: #0b3b68;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 22px 0 8px 0;
+      line-height: 1.35;
+    }
+    .io-sub-panel {
+      background-color: #eeeeee;
+      border: 1px solid #c6c6c6;
+      padding: 14px 14px 16px 14px;
+      margin-bottom: 18px;
+    }
+    .io-sub-panel button[class*="save"],
+    .io-sub-panel a[class*="save"],
+    .io-sub-panel .save-btn,
+    .io-sub-panel .btn-save,
+    .io-sub-res-box button[class*="save"],
+    .io-sub-res-box a[class*="save"] {
+      display: none !important;
+    }
+    .io-class-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .io-class-label {
+      min-width: 105px;
+      color: #222222;
+    }
+    .io-radio-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #222222;
+    }
+    .io-radio-item input[type="radio"] {
+      accent-color: #2c6496;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .io-field-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .io-field-lbl {
+      min-width: 105px;
+      font-size: 15px;
+      color: #222222;
+    }
+    .io-select,
+    .io-text-input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      padding: 8px 10px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111111;
+      background-color: #ffffff;
+      border: 1px solid #3c648a;
+      border-radius: 2px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+    }
+    .io-select:focus,
+    .io-text-input:focus {
+      outline: none;
+      border-color: #1b4973;
+      box-shadow: 0 0 0 1px #1b4973;
+    }
+    .io-v6-block {
+      margin-bottom: 12px;
+    }
+    .io-v6-block .io-field-lbl {
+      display: block;
+      margin-bottom: 5px;
+      color: #333333;
+    }
+    .io-v6-block .io-select,
+    .io-v6-block .io-text-input {
+      max-width: 100%;
+      width: 100%;
+    }
+    .io-btn-row {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      margin-top: 14px;
+      margin-left: 115px;
+    }
+    .io-v6-btn-row {
+      margin-left: 0;
+      justify-content: center;
+    }
+    @media (max-width: 540px) {
+      .io-btn-row {
+        margin-left: 0;
+        justify-content: center;
+      }
+      .io-class-label {
+        min-width: auto;
+        margin-right: 4px;
+      }
+    }
+    .io-btn-calc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background-color: #4d7d23;
+      color: #ffffff;
+      border: none;
+      padding: 9px 12px 9px 18px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .io-btn-calc:hover {
+      background-color: #40691c;
+    }
+    .io-btn-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 10px;
+      padding-left: 2px;
+      box-sizing: border-box;
+    }
+    .io-btn-clr {
+      background-color: #a6a6a6;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .io-btn-clr:hover {
+      background-color: #8f8f8f;
+    }
+    .io-sub-res-box {
+      margin-top: 14px;
+      margin-bottom: 22px;
+    }
+    .io-res-banner {
+      background-color: #4c7c23;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 7px 12px;
+    }
+    .io-res-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      border-bottom: 1px solid #d0d0d0;
+    }
+    .io-res-table td {
+      padding: 7px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid #e2e2e2;
+      word-break: break-word;
+    }
+    .io-res-table tr:nth-child(odd) td {
+      background-color: #f4f4f4;
+    }
+    .io-res-table tr:nth-child(even) td {
+      background-color: #ffffff;
+    }
+    .io-res-key {
+      width: 34%;
+      color: #222222;
+    }
+    .io-res-val {
+      width: 66%;
+      color: #111111;
+    }
+
+    /* Related Section with Press/Hover Effect */
+    .io-related-wrap {
+      margin: 24px 0 20px 0;
+    }
+    .io-related-tab {
+      display: inline-block;
+      background-color: #eeeeee;
+      color: #111111;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 5px 16px;
+      border-radius: 4px 4px 0 0;
+    }
+    .io-related-bar {
+      background-color: #eeeeee;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .io-rel-btn {
+      display: inline-block;
+      background-color: #0b4f8a;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      padding: 8px 13px;
+      font-size: 15px;
+      border-radius: 2px;
+      transition: background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .io-rel-btn:hover,
+    .io-rel-btn:active,
+    .io-rel-btn:focus {
+      background-color: #c47751 !important;
+      color: #ffffff !important;
+    }
+
+    .io-sub-article p {
+      font-size: 16.5px;
+      margin: 0 0 15px 0;
+      color: #222222;
+      text-align: justify;
+    }
+    .io-sub-list {
+      margin: 8px 0 18px 0;
+      padding-left: 24px;
+      font-size: 16px;
+      color: #222222;
+    }
+    .io-sub-list li {
+      margin-bottom: 8px;
+    }
+    .io-callout-box {
+      background-color: #f4f8fb;
+      border-left: 4px solid #0b4f8a;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    .io-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      margin: 14px 0 22px 0;
+    }
+    .io-ref-table th {
+      background-color: #2a5f8e;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: left;
+      padding: 8px 10px;
+    }
+    .io-ref-table th:last-child,
+    .io-ref-table td:last-child {
+      text-align: right;
+    }
+    .io-ref-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .io-ref-table tr:nth-child(even) td {
+      background-color: #f4f4f4;
+    }
+    .io-class-divider td {
+      background-color: #ffffff !important;
+      text-align: center !important;
+      font-weight: bold;
+      color: #222222;
+      padding: 8px 10px;
+    }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/ip-subnet-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">ip subnet calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">IP Subnet Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Calculate IPv4 and IPv6 subnets, CIDR prefixes, usable host ranges, masks, and reverse DNS records.</div>
+        </div>
+
+        <div class="io-sub-wrap" id="ioSubnetRoot">
+          <p class="io-sub-intro">
+            This calculator returns a variety of information regarding Internet Protocol version 4 (IPv4) and IPv6 subnets including possible network addresses, usable host ranges, subnet mask, and IP class, among others.
+          </p>
+
+          <!-- IPv4 Subnet Calculator -->
+          <h2 class="io-sub-h2">IPv4 Subnet Calculator</h2>
+          <div class="io-sub-panel">
+            <div class="io-class-row">
+              <span class="io-class-label">Network Class</span>
+              <label class="io-radio-item"><input type="radio" name="ioV4Class" value="ANY" checked onchange="ioOnClassChange()"> Any</label>
+              <label class="io-radio-item"><input type="radio" name="ioV4Class" value="A" onchange="ioOnClassChange()"> A</label>
+              <label class="io-radio-item"><input type="radio" name="ioV4Class" value="B" onchange="ioOnClassChange()"> B</label>
+              <label class="io-radio-item"><input type="radio" name="ioV4Class" value="C" onchange="ioOnClassChange()"> C</label>
+            </div>
+
+            <div class="io-field-row">
+              <label class="io-field-lbl" for="ioV4Subnet">Subnet</label>
+              <select id="ioV4Subnet" class="io-select"></select>
+            </div>
+
+            <div class="io-field-row">
+              <label class="io-field-lbl" for="ioV4Ip">IP Address</label>
+              <input type="text" id="ioV4Ip" class="io-text-input" value="153.117.120.104">
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioCalcV4()">
+                <span>Calculate</span>
+                <span class="io-btn-arrow">&#9654;</span>
+              </button>
+              <button type="button" class="io-btn-clr" onclick="ioClearV4()">Clear</button>
+            </div>
+          </div>
+
+          <!-- IPv4 Result Box -->
+          <div id="ioV4ResultWrap" class="io-sub-res-box" style="display:none;">
+            <div class="io-res-banner">Result</div>
+            <table class="io-res-table" id="ioV4ResultTable"></table>
+          </div>
+
+          <!-- IPv6 Subnet Calculator -->
+          <h2 class="io-sub-h2">IPv6 Subnet Calculator</h2>
+          <div class="io-sub-panel">
+            <div class="io-v6-block">
+              <label class="io-field-lbl" for="ioV6Prefix">Prefix Length:</label>
+              <select id="ioV6Prefix" class="io-select"></select>
+            </div>
+
+            <div class="io-v6-block">
+              <label class="io-field-lbl" for="ioV6Ip">IP Address:</label>
+              <input type="text" id="ioV6Ip" class="io-text-input" value="2001:db8:85a3::8a2e:370:7334">
+            </div>
+
+            <div class="io-btn-row io-v6-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioCalcV6()">
+                <span>Calculate</span>
+                <span class="io-btn-arrow">&#9654;</span>
+              </button>
+              <button type="button" class="io-btn-clr" onclick="ioClearV6()">Clear</button>
+            </div>
+          </div>
+
+          <!-- IPv6 Result Box -->
+          <div id="ioV6ResultWrap" class="io-sub-res-box" style="display:none;">
+            <div class="io-res-banner">Result</div>
+            <table class="io-res-table" id="ioV6ResultTable"></table>
+          </div>
+
+          <!-- Related Calculators -->
+          <div class="io-related-wrap">
+            <div class="io-related-tab">Related</div>
+            <div class="io-related-bar">
+              <a href="https://www.iocalculators.com/bandwidth-calculator.html" class="io-rel-btn">Bandwidth Calculator</a>
+              <a href="https://www.iocalculators.com/binary-calculator.html" class="io-rel-btn">Binary Calculator</a>
+            </div>
+          </div>
+
+          <!-- Comprehensive, Humanized, AdSense-Friendly SEO Guide -->
+          <div class="io-sub-article">
+            <h2 class="io-sub-h2">Understanding Subnetting in Everyday Networking</h2>
+            <p>
+              A subnet is a logical division of an IP network—the foundational addressing layer of the TCP/IP protocol suite that powers the modern internet, corporate intranets, cloud VPCs, and home routers. When engineers split a larger address block into smaller segments, they call the process <strong>subnetting</strong>. Routers sit between those segments and control how packets move from one subnet to another, acting as both traffic directors and security boundaries.
+            </p>
+            <p>
+              Even if you rarely touch CLI routing tables, subnetting shapes almost every digital experience. It keeps broadcast noise contained inside a single office floor, isolates payment servers from public web traffic, prevents VPN clients from colliding with local printers, and makes firewall rules readable instead of chaotic.
+            </p>
+
+            <h2 class="io-sub-h2">Network Prefixes, Host Bits, and CIDR Notation</h2>
+            <p>
+              Every IP address can be thought of as having two halves: a <strong>network prefix</strong> (which identifies the shared subnetwork) and a <strong>host identifier</strong> (which distinguishes a specific device inside that subnetwork). In Classless Inter-Domain Routing (CIDR), the slash followed by a number—such as <code>/24</code> or <code>/64</code>—tells you exactly how many leading bits belong to the network.
+            </p>
+            <p>
+              In IPv4, administrators often pair CIDR notation with a dot-decimal subnet mask like <code>255.255.255.0</code>. In IPv6, prefix lengths serve the same boundary role without dot-decimal masks. Once you know the prefix length, everything else follows from binary math: remaining bits determine address capacity, while bitwise AND operations reveal the network and broadcast boundaries.
+            </p>
+
+            <h3 class="io-sub-h3">From Classful Addressing to CIDR</h3>
+            <p>
+              Early IPv4 deployments relied on rigid Class A, B, and C boundaries where the first octets implied a fixed mask. That design wasted huge blocks of addresses as organizations grew past a single class. CIDR replaced those rigid assumptions by allowing masks to fall on arbitrary bit boundaries, making route aggregation possible across global BGP tables and cloud providers.
+            </p>
+
+            <h2 class="io-sub-h2">IPv4 Subnet Reference Table</h2>
+            <p>Below is a table providing typical subnets for IPv4, including masks and usable host counts for standard segments.</p>
+
+            <table class="io-ref-table" id="ioSubnetRefTable">
+              <thead>
+                <tr>
+                  <th>Prefix size</th>
+                  <th>Network mask</th>
+                  <th>Usable hosts per subnet</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+            <div class="io-callout-box">
+              <strong>Practical rule of thumb:</strong> In most standard IPv4 subnets (from <code>/1</code> to <code>/30</code>), two addresses are reserved—the network ID (lowest address) and the broadcast address (highest address). Point-to-point <code>/31</code> links (RFC 3021) and <code>/32</code> host routes behave differently, which is why our calculator flags those edge cases explicitly.
+            </div>
+
+            <h2 class="io-sub-h2">Private, Public, and Special-Use IPv4 Ranges</h2>
+            <p>
+              Not every IPv4 address is routable on the public internet. Recognizing reserved blocks saves hours during VPN troubleshooting, NAT configuration, and cloud peering:
+            </p>
+            <ul class="io-sub-list">
+              <li><strong>RFC 1918 Private Ranges:</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code> are meant for internal LANs and VPCs and require NAT or private tunnels to reach external endpoints.</li>
+              <li><strong>Loopback (<code>127.0.0.0/8</code>):</strong> Used by a host to send traffic back to itself (commonly <code>127.0.0.1</code>) for local service testing.</li>
+              <li><strong>Link-Local (<code>169.254.0.0/16</code>):</strong> Automatically assigned (APIPA) when DHCP fails, often signaling a cable, VLAN, or lease-server issue.</li>
+              <li><strong>Multicast &amp; Experimental:</strong> Class D (<code>224.0.0.0&ndash;239.255.255.255</code>) supports group delivery, while Class E ranges are reserved for research and special handling.</li>
+            </ul>
+
+            <h2 class="io-sub-h2">Worked Subnetting Examples (Including VLSM)</h2>
+            <p>
+              Suppose a branch office receives <code>192.168.10.0/24</code> (256 total addresses, 254 usable hosts). Instead of dumping every device into one flat broadcast domain, Variable Length Subnet Masking (VLSM) lets you size each department to its real demand:
+            </p>
+            <ul class="io-sub-list">
+              <li><strong>Employee workstations (up to 126 hosts):</strong> Assign <code>192.168.10.0/25</code> (usable <code>.1</code> to <code>.126</code>, broadcast <code>.127</code>).</li>
+              <li><strong>Servers &amp; storage (up to 62 hosts):</strong> Assign <code>192.168.10.128/26</code> (usable <code>.129</code> to <code>.190</code>, broadcast <code>.191</code>).</li>
+              <li><strong>Guest Wi-Fi (up to 30 hosts):</strong> Assign <code>192.168.10.192/27</code> (usable <code>.193</code> to <code>.222</code>, broadcast <code>.223</code>).</li>
+              <li><strong>Router-to-router links:</strong> Carve <code>/30</code> or <code>/31</code> blocks from the remaining slice so management subnets stay compact.</li>
+            </ul>
+
+            <h2 class="io-sub-h2">IPv6 Subnetting: Why /64 Is the Default Standard</h2>
+            <p>
+              With 128-bit addresses, IPv6 eliminates IPv4 scarcity and changes how engineers plan subnets. In most LANs, VLANs, and cloud subnets, a <strong>/64</strong> prefix is the standard allocation because it leaves 64 bits for interface identifiers and supports Stateless Address Autoconfiguration (SLAAC) cleanly.
+            </p>
+            <p>
+              For real-world deployments, avoid rationing IPv6 like scarce IPv4 space. Organizations commonly request a <code>/48</code> or <code>/56</code> from their ISP or cloud provider, then assign individual <code>/64</code> subnets per site, department, or security zone. Documentation examples frequently use <code>2001:db8::/32</code> (RFC 3849), which is reserved strictly for guides and diagrams rather than live production traffic.
+            </p>
+
+            <h2 class="io-sub-h2">Common Subnetting Mistakes &amp; Troubleshooting Checklist</h2>
+            <p>
+              Most outage tickets involving subnets come from small human errors rather than complex protocol bugs:
+            </p>
+            <ul class="io-sub-list">
+              <li><strong>Overlapping CIDR blocks:</strong> Peering two VPCs or VPN sites that both use <code>10.0.0.0/16</code> breaks routing tables immediately.</li>
+              <li><strong>Wrong default gateway:</strong> A gateway IP must sit inside the host's calculated subnet range—not on a neighboring VLAN.</li>
+              <li><strong>Off-by-one mask typos:</strong> Mixing up <code>/25</code> and <code>/26</code> often makes half the printers or cameras unreachable from a single subnet.</li>
+              <li><strong>Forgetting reverse DNS &amp; wildcard masks:</strong> ACLs use inverted (wildcard) masks, and mail/monitoring audits rely on accurate <code>in-addr.arpa</code> PTR records.</li>
+            </ul>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, accurate networking and utility calculators for IPv4/IPv6 subnetting, bandwidth planning, and binary conversions.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="ip-subnet-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // IP Subnet Calculator Engine
+    (function () {
+      var root = document.getElementById("ioSubnetRoot");
+      if (root) {
+        root.querySelectorAll("button, a").forEach(function (el) {
+          if (!el.classList.contains("io-btn-calc") && !el.classList.contains("io-btn-clr") && !el.classList.contains("io-rel-btn")) {
+            if (/^\s*save\s*$/i.test(el.textContent || "")) {
+              el.remove();
+            }
+          }
+        });
+
+        root.querySelectorAll(".io-rel-btn").forEach(function (btn) {
+          btn.addEventListener("touchstart", function () {
+            btn.style.backgroundColor = "#c47751";
+          }, { passive: true });
+          btn.addEventListener("touchend", function () {
+            btn.style.backgroundColor = "";
+          });
+          btn.addEventListener("touchcancel", function () {
+            btn.style.backgroundColor = "";
+          });
+        });
+      }
+
+      var v6Sel = document.getElementById("ioV6Prefix");
+      for (var p = 1; p <= 128; p++) {
+        var opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = "/" + p;
+        if (p === 64) opt.selected = true;
+        v6Sel.appendChild(opt);
+      }
+
+      var tbody = document.querySelector("#ioSubnetRefTable tbody");
+      for (var i = 1; i <= 32; i++) {
+        if (i === 8) {
+          var clsA = document.createElement("tr");
+          clsA.className = "io-class-divider";
+          clsA.innerHTML = "<td colspan='3'>Class A</td>";
+          tbody.appendChild(clsA);
+        } else if (i === 16) {
+          var clsB = document.createElement("tr");
+          clsB.className = "io-class-divider";
+          clsB.innerHTML = "<td colspan='3'>Class B</td>";
+          tbody.appendChild(clsB);
+        } else if (i === 24) {
+          var clsC = document.createElement("tr");
+          clsC.className = "io-class-divider";
+          clsC.innerHTML = "<td colspan='3'>Class C</td>";
+          tbody.appendChild(clsC);
+        }
+        var maskNum = i === 32 ? 0xffffffff : ((0xffffffff << (32 - i)) >>> 0);
+        var maskStr = ioNumToIp(maskNum);
+        var hostBits = 32 - i;
+        var usable = hostBits <= 1 ? 0 : Math.pow(2, hostBits) - 2;
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td>/" + i + "</td><td>" + maskStr + "</td><td>" + usable.toLocaleString("en-US") + "</td>";
+        tbody.appendChild(tr);
+      }
+
+      ioPopulateSubnetSelect("ANY", 30);
+    })();
+
+    function ioNumToIp(num) {
+      return [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255
+      ].join(".");
+    }
+
+    function ioIpToNum(ipStr) {
+      var parts = ipStr.trim().split(".");
+      if (parts.length !== 4) return null;
+      var res = 0;
+      for (var i = 0; i < 4; i++) {
+        if (!/^\d+$/.test(parts[i])) return null;
+        var v = parseInt(parts[i], 10);
+        if (v < 0 || v > 255) return null;
+        res = ((res << 8) + v) >>> 0;
+      }
+      return res >>> 0;
+    }
+
+    function ioPopulateSubnetSelect(cls, defaultPrefix) {
+      var sel = document.getElementById("ioV4Subnet");
+      var startP = 1;
+      var endP = 32;
+      if (cls === "A") { startP = 8; endP = 32; }
+      else if (cls === "B") { startP = 16; endP = 32; }
+      else if (cls === "C") { startP = 24; endP = 32; }
+
+      sel.innerHTML = "";
+      for (var p = startP; p <= endP; p++) {
+        var maskNum = p === 32 ? 0xffffffff : ((0xffffffff << (32 - p)) >>> 0);
+        var o = document.createElement("option");
+        o.value = p;
+        o.textContent = ioNumToIp(maskNum) + " /" + p;
+        if (p === defaultPrefix) o.selected = true;
+        sel.appendChild(o);
+      }
+      if (!sel.value && sel.options.length > 0) {
+        sel.selectedIndex = 0;
+      }
+    }
+
+    function ioOnClassChange() {
+      var radios = document.getElementsByName("ioV4Class");
+      var cls = "ANY";
+      for (var i = 0; i < radios.length; i++) {
+        if (radios[i].checked) cls = radios[i].value;
+      }
+      var curPrefix = parseInt(document.getElementById("ioV4Subnet").value, 10) || 30;
+      ioPopulateSubnetSelect(cls, curPrefix);
+    }
+
+    function ioGetIpClass(firstOctet) {
+      if (firstOctet >= 1 && firstOctet <= 126) return "A";
+      if (firstOctet >= 128 && firstOctet <= 191) return "B";
+      if (firstOctet >= 192 && firstOctet <= 223) return "C";
+      if (firstOctet >= 224 && firstOctet <= 239) return "D";
+      if (firstOctet >= 240 && firstOctet <= 255) return "E";
+      return "Special";
+    }
+
+    function ioGetIpType(octets) {
+      var a = octets[0], b = octets[1];
+      if (a === 10) return "Private";
+      if (a === 172 && b >= 16 && b <= 31) return "Private";
+      if (a === 192 && b === 168) return "Private";
+      if (a === 127) return "Loopback";
+      if (a === 169 && b === 254) return "Link-local";
+      if (a === 0) return "Special";
+      return "Public";
+    }
+
+    function ioCalcV4() {
+      var ipStr = document.getElementById("ioV4Ip").value;
+      var prefix = parseInt(document.getElementById("ioV4Subnet").value, 10);
+      var ipNum = ioIpToNum(ipStr);
+      var wrap = document.getElementById("ioV4ResultWrap");
+      var tbl = document.getElementById("ioV4ResultTable");
+
+      if (ipNum === null) {
+        wrap.style.display = "block";
+        tbl.innerHTML = "<tr><td class='io-res-key'>Error:</td><td class='io-res-val'>Please enter a valid IPv4 address (e.g., 153.117.120.104).</td></tr>";
+        return;
+      }
+
+      var maskNum = prefix === 0 ? 0 : ((0xffffffff << (32 - prefix)) >>> 0);
+      var wildNum = (~maskNum) >>> 0;
+      var netNum = (ipNum & maskNum) >>> 0;
+      var bcastNum = (netNum | wildNum) >>> 0;
+      var hostBits = 32 - prefix;
+      var totalHosts = Math.pow(2, hostBits);
+      var usableHosts = hostBits <= 1 ? 0 : totalHosts - 2;
+
+      var usableRangeStr;
+      if (prefix === 32) {
+        usableRangeStr = ioNumToIp(ipNum);
+      } else if (prefix === 31) {
+        usableRangeStr = ioNumToIp(netNum) + " - " + ioNumToIp(bcastNum);
+      } else {
+        var firstUsable = (netNum + 1) >>> 0;
+        var lastUsable = (bcastNum - 1) >>> 0;
+        usableRangeStr = ioNumToIp(firstUsable) + " - " + ioNumToIp(lastUsable);
+      }
+
+      var octets = [
+        (ipNum >>> 24) & 255,
+        (ipNum >>> 16) & 255,
+        (ipNum >>> 8) & 255,
+        ipNum & 255
+      ];
+
+      var binMask = [
+        ((maskNum >>> 24) & 255).toString(2).padStart(8, "0"),
+        ((maskNum >>> 16) & 255).toString(2).padStart(8, "0"),
+        ((maskNum >>> 8) & 255).toString(2).padStart(8, "0"),
+        (maskNum & 255).toString(2).padStart(8, "0")
+      ].join(".");
+
+      var binId = ipNum.toString(2).padStart(32, "0");
+      var hexId = "0x" + ipNum.toString(16).padStart(8, "0");
+      var arpa = octets[3] + "." + octets[2] + "." + octets[1] + "." + octets[0] + ".in-addr.arpa";
+
+      var h1 = ((ipNum >>> 16) & 0xffff).toString(16).padStart(4, "0");
+      var h2 = (ipNum & 0xffff).toString(16).padStart(4, "0");
+      var ipv4Mapped = "::ffff:" + h1 + "." + h2;
+      var sixToFour = "2002:" + h1 + "." + h2 + "::/48";
+
+      var rows = [
+        ["IP Address:", ioNumToIp(ipNum)],
+        ["Network Address:", ioNumToIp(netNum)],
+        ["Usable Host IP Range:", usableRangeStr],
+        ["Broadcast Address:", ioNumToIp(bcastNum)],
+        ["Total Number of Hosts:", totalHosts.toLocaleString("en-US")],
+        ["Number of Usable Hosts:", usableHosts.toLocaleString("en-US")],
+        ["Subnet Mask:", ioNumToIp(maskNum)],
+        ["Wildcard Mask:", ioNumToIp(wildNum)],
+        ["Binary Subnet Mask:", binMask],
+        ["IP Class:", ioGetIpClass(octets[0])],
+        ["CIDR Notation:", "/" + prefix],
+        ["IP Type:", ioGetIpType(octets)],
+        ["Short:", ioNumToIp(ipNum) + " /" + prefix],
+        ["Binary ID:", binId],
+        ["Integer ID:", ipNum.toString(10)],
+        ["Hex ID:", hexId],
+        ["in-addr.arpa:", arpa],
+        ["IPv4 Mapped Address:", ipv4Mapped],
+        ["6to4 Prefix:", sixToFour]
+      ];
+
+      tbl.innerHTML = rows.map(function (r) {
+        return "<tr><td class='io-res-key'>" + r[0] + "</td><td class='io-res-val'>" + r[1] + "</td></tr>";
+      }).join("");
+      wrap.style.display = "block";
+    }
+
+    function ioClearV4() {
+      document.getElementById("ioV4Ip").value = "";
+      document.getElementById("ioV4ResultWrap").style.display = "none";
+    }
+
+    function ioParseIpv6(str) {
+      str = str.trim().toLowerCase();
+      var zoneIdx = str.indexOf("%");
+      if (zoneIdx !== -1) str = str.slice(0, zoneIdx);
+      if (!str) return null;
+
+      var halves = str.split("::");
+      if (halves.length > 2) return null;
+
+      var hextets = [];
+      if (halves.length === 2) {
+        var left = halves[0] ? halves[0].split(":") : [];
+        var right = halves[1] ? halves[1].split(":") : [];
+        for (var i = 0; i < left.length; i++) {
+          if (!/^[0-9a-f]{1,4}$/.test(left[i])) return null;
+          hextets.push(parseInt(left[i], 16));
+        }
+        var missing = 8 - (left.length + right.length);
+        if (missing < 1) return null;
+        for (var m = 0; m < missing; m++) hextets.push(0);
+        for (var j = 0; j < right.length; j++) {
+          if (!/^[0-9a-f]{1,4}$/.test(right[j])) return null;
+          hextets.push(parseInt(right[j], 16));
+        }
+      } else {
+        var parts = str.split(":");
+        if (parts.length !== 8) return null;
+        for (var k = 0; k < 8; k++) {
+          if (!/^[0-9a-f]{1,4}$/.test(parts[k])) return null;
+          hextets.push(parseInt(parts[k], 16));
+        }
+      }
+
+      var val = 0n;
+      for (var h = 0; h < 8; h++) {
+        val = (val << 16n) + BigInt(hextets[h]);
+      }
+      return val;
+    }
+
+    function ioFormatFullV6(val) {
+      var groups = [];
+      for (var i = 7; i >= 0; i--) {
+        var g = Number((val >> BigInt(i * 16)) & 0xffffn);
+        groups.push(g.toString(16).padStart(4, "0"));
+      }
+      return groups.join(":");
+    }
+
+    function ioFormatShortV6(val) {
+      var groups = [];
+      for (var i = 7; i >= 0; i--) {
+        var g = Number((val >> BigInt(i * 16)) & 0xffffn);
+        groups.push(g.toString(16));
+      }
+      var bestStart = -1, bestLen = 0, curStart = -1, curLen = 0;
+      for (var j = 0; j < 8; j++) {
+        if (groups[j] === "0") {
+          if (curStart === -1) curStart = j;
+          curLen++;
+          if (curLen > bestLen) {
+            bestStart = curStart;
+            bestLen = curLen;
+          }
+        } else {
+          curStart = -1;
+          curLen = 0;
+        }
+      }
+      if (bestLen >= 2) {
+        var before = groups.slice(0, bestStart).join(":");
+        var after = groups.slice(bestStart + bestLen).join(":");
+        if (!before && !after) return "::";
+        if (!before) return "::" + after;
+        if (!after) return before + "::";
+        return before + "::" + after;
+      }
+      return groups.join(":");
+    }
+
+    function ioCalcV6() {
+      var ipStr = document.getElementById("ioV6Ip").value;
+      var prefix = parseInt(document.getElementById("ioV6Prefix").value, 10);
+      var wrap = document.getElementById("ioV6ResultWrap");
+      var tbl = document.getElementById("ioV6ResultTable");
+
+      var ipVal = ioParseIpv6(ipStr);
+      if (ipVal === null) {
+        wrap.style.display = "block";
+        tbl.innerHTML = "<tr><td class='io-res-key'>Error:</td><td class='io-res-val'>Please enter a valid IPv6 address.</td></tr>";
+        return;
+      }
+
+      var allOnes = (1n << 128n) - 1n;
+      var maskVal = prefix === 0 ? 0n : ((allOnes << BigInt(128 - prefix)) & allOnes);
+      var netVal = ipVal & maskVal;
+      var endVal = netVal | (allOnes ^ maskVal);
+      var hostBits = 128 - prefix;
+      var totalIps = (1n << BigInt(hostBits)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      var rows = [
+        ["IP Address:", ioFormatShortV6(ipVal) + "/" + prefix],
+        ["Full IP Address:", ioFormatFullV6(ipVal)],
+        ["Total IP Addresses:", totalIps],
+        ["Network:", ioFormatShortV6(netVal) + "::"],
+        ["IP Range:", ioFormatFullV6(netVal) + " - " + ioFormatFullV6(endVal)]
+      ];
+
+      tbl.innerHTML = rows.map(function (r) {
+        return "<tr><td class='io-res-key'>" + r[0] + "</td><td class='io-res-val'>" + r[1] + "</td></tr>";
+      }).join("");
+      wrap.style.display = "block";
+    }
+
+    function ioClearV6() {
+      document.getElementById("ioV6Ip").value = "";
+      document.getElementById("ioV6ResultWrap").style.display = "none";
+    }
+  </script>
+</body>
+</html>
