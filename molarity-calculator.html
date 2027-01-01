@@ -309,8 +309,19 @@
       font-size: 16px;
       padding: 8px 12px;
       border-radius: 0 2px 2px 2px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
-    .io-related-link:hover { background-color: #002244; }
+    .io-related-link:hover {
+      background-color: #2c5aa0;
+      color: #ffffff;
+    }
+    .io-related-link:active,
+    .io-related-link.is-pressed {
+      background-color: #4d7c2b;
+      color: #ffffff;
+    }
 
     .io-example-box {
       background-color: #eeeeee;
@@ -440,7 +451,7 @@
 
           <div class="io-related-box">
             <div class="io-related-tag">Related</div><br />
-            <a class="io-related-link" href="/molecular-weight-calculator.html">Molecular Weight Calculator</a>
+            <a id="ioRelatedMwBtn" class="io-related-link" href="/molecular-weight-calculator.html">Molecular Weight Calculator</a>
           </div>
 
           <h2>Understanding Molarity in Chemistry</h2>
@@ -540,9 +551,9 @@
 
           <h2>Frequently Asked Questions</h2>
           <h3>1. Which field can be left blank in this calculator?</h3>
-          <p class="io-art-p">Leave any one of the four fields (Mass, Molecular Weight, Volume, or Concentration) empty while filling the other three, then click Calculate[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).</p>
+          <p class="io-art-p">Leave any one of the four fields (Mass, Molecular Weight, Volume, or Concentration) empty while filling the other three, then click Calculate.</p>
           <h3>2. When should I use mass concentration instead of molarity?</h3>
-          <p class="io-art-p">Use mass concentration (such as g/L or ppm) when comparing total dry weight per volume across mixtures of unknown or differing molecular weights[span_21](start_span)[span_21](end_span).</p>
+          <p class="io-art-p">Use mass concentration (such as g/L or ppm) when comparing total dry weight per volume across mixtures of unknown or differing molecular weights.</p>
         </div>
       </div>
 
@@ -723,6 +734,19 @@
     syncFromIndex();
 
     (function () {
+      const relBtn = document.getElementById("ioRelatedMwBtn");
+      if (relBtn) {
+        const pressOn = () => relBtn.classList.add("is-pressed");
+        const pressOff = () => relBtn.classList.remove("is-pressed");
+        relBtn.addEventListener("pointerdown", pressOn);
+        relBtn.addEventListener("pointerup", pressOff);
+        relBtn.addEventListener("pointerleave", pressOff);
+        relBtn.addEventListener("pointercancel", pressOff);
+        relBtn.addEventListener("touchstart", pressOn, { passive: true });
+        relBtn.addEventListener("touchend", pressOff, { passive: true });
+        relBtn.addEventListener("touchcancel", pressOff, { passive: true });
+      }
+
       const MASS_UNITS = [
         { id: "t", label: "t [metric ton]", g: 1e6, sfx: "t" },
         { id: "kg", label: "kg [kilogram]", g: 1000, sfx: "kg" },
