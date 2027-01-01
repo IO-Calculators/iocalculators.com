@@ -63,7 +63,6 @@
       }
     }
 
-    /* Speed Calculator Styles (Date Calculator Box Aesthetic) */
     #io-speed-wrapper {
       font-family: Arial, Helvetica, sans-serif;
       color: #000000;
@@ -72,14 +71,16 @@
       margin: 0 auto;
       padding: 4px 0;
       box-sizing: border-box;
-      line-height: 1.58;
+      line-height: 1.62;
     }
     #io-speed-wrapper * { box-sizing: border-box; }
     #io-speed-wrapper h2 {
       color: #003366;
       font-size: 22px;
       font-weight: bold;
-      margin: 26px 0 10px 0;
+      margin: 28px 0 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
     }
     #io-speed-wrapper h3 {
       color: #003366;
@@ -98,7 +99,10 @@
       color: #111111;
       margin: 0 0 16px 0;
       padding-left: 22px;
-      line-height: 1.62;
+      line-height: 1.65;
+    }
+    #io-speed-wrapper ul.io-art-list li {
+      margin-bottom: 6px;
     }
 
     .io-eq-block {
@@ -110,6 +114,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .io-frac {
       display: inline-flex;
@@ -203,6 +208,7 @@
       gap: 8px;
       font-size: 16px;
       line-height: 1.55;
+      flex-wrap: wrap;
     }
 
     .io-tabs-bar {
@@ -234,15 +240,8 @@
       padding: 15px 12px 17px 12px;
       margin-bottom: 22px;
     }
-    .io-s-row {
-      margin-bottom: 12px;
-    }
-    .io-s-lbl {
-      display: block;
-      font-size: 15.5px;
-      color: #111111;
-      margin-bottom: 4px;
-    }
+    .io-s-row { margin-bottom: 12px; }
+    .io-s-lbl { display: block; font-size: 15.5px; color: #111111; margin-bottom: 4px; }
     .io-s-controls {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -294,12 +293,7 @@
       padding: 0 4px 0 7px;
       min-width: 0;
     }
-    .io-time-sfx {
-      font-size: 13px;
-      color: #666666;
-      flex-shrink: 0;
-      pointer-events: none;
-    }
+    .io-time-sfx { font-size: 13px; color: #666666; flex-shrink: 0; pointer-events: none; }
 
     .io-conv-row {
       display: grid;
@@ -308,10 +302,7 @@
       align-items: center;
       margin-bottom: 10px;
     }
-    .io-conv-lbl {
-      font-size: 15.5px;
-      color: #111111;
-    }
+    .io-conv-lbl { font-size: 15.5px; color: #111111; }
 
     .io-btn-row {
       display: flex;
@@ -372,12 +363,7 @@
       font-size: 16px;
       line-height: 1.6;
     }
-    .io-example-title {
-      font-size: 18px;
-      font-weight: bold;
-      color: #111111;
-      margin-bottom: 6px;
-    }
+    .io-example-title { font-size: 18px; font-weight: bold; color: #111111; margin-bottom: 6px; }
 
     .io-data-table {
       width: 100%;
@@ -460,8 +446,8 @@
             <div id="io-row-speed" class="io-s-row">
               <label class="io-s-lbl" for="s-speed-val">Speed</label>
               <div class="io-s-controls">
-                <div id="s-speed-unknown" class="io-unknown-val" style="display:none;">= ?</div>
-                <input type="text" inputmode="decimal" id="s-speed-val" class="io-field-input" autocomplete="off" />
+                <div id="s-speed-unknown" class="io-unknown-val">= ?</div>
+                <input type="text" inputmode="decimal" id="s-speed-val" class="io-field-input" style="display:none;" autocomplete="off" />
                 <select id="s-speed-unit" class="io-unit-select" aria-label="Speed unit"></select>
               </div>
             </div>
@@ -494,7 +480,7 @@
           </div>
 
           <h2>Speed Converter</h2>
-          <p class="io-art-p">The following converter converts between common units of speed[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).</p>
+          <p class="io-art-p">The following converter converts between common units of speed.</p>
 
           <div id="io-err-conv" class="io-error-list"></div>
           <div id="io-res-conv" class="io-res-container">
@@ -523,75 +509,92 @@
             </div>
           </div>
 
-          <h2>Speed, distance, and time</h2>
-          <h3>What is speed?</h3>
-          <p class="io-art-p">
-            Speed is defined as the change of position of an object over time. In other words, it measures the rate at which an object travels over a given distance. In the International System of Units (SI), speed is measured in meters per second (m/s), while everyday and regional contexts use kilometers per hour (km/h), miles per hour (mph), knots (kn), or feet per second (ft/s). Choosing a unit depends on scale—measuring a snail in m/s or a race car in mm/s creates inconvenient numbers.
-          </p>
-
-          <h3>The relationship between speed, distance, and time</h3>
-          <div class="io-eq-block">
-            <span>speed =</span>
-            <span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">time</span></span>
-          </div>
-          <ul class="io-art-list">
-            <li>Speed increases if more distance is covered in the same time, or the same distance is covered in less time.</li>
-            <li>Distance can be calculated from speed and time using <strong>distance = speed &times; time</strong>.</li>
-            <li>Time required can be calculated from distance and speed using <strong>time = distance / speed</strong>.</li>
-          </ul>
-
-          <div class="io-example-box">
-            <div class="io-example-title">Example:</div>
-            <p class="io-art-p" style="margin-bottom:8px;">
-              Imagine riding a bicycle at a constant speed of 10 meters per second (m/s) for 1 minute. Convert 1 minute to 60 seconds, then apply the distance formula:
+          <div id="io-speed-article">
+            <h2>Speed, distance, and time</h2>
+            <h3>What is speed?</h3>
+            <p class="io-art-p">
+              Speed measures how fast an object changes position over time. In the International System of Units (SI), it is expressed in meters per second (m/s), while everyday driving, aviation, and maritime operations commonly use kilometers per hour (km/h), miles per hour (mph), knots (kn), or feet per second (ft/s). Unit selection depends on both regional conventions and scale—expressing a snail's pace in m/s or a jet's cruise speed in mm/s creates unwieldy numbers.
             </p>
-            <div class="io-eq-block" style="margin:6px 0;">
-              <span>distance = speed &times; time = 10 m/s &times; 60 s = 600 m</span>
+            <p class="io-art-p">
+              In practice, speed is a scalar magnitude derived from motion; when direction is included, physicists refer to velocity. For route planning, fitness tracking, and freight estimates, average speed over a trip is usually more actionable than instantaneous fluctuations.
+            </p>
+
+            <h3>The relationship between speed, distance, and time</h3>
+            <div class="io-eq-block">
+              <span>speed =</span>
+              <span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">time</span></span>
             </div>
-            <p class="io-art-p" style="margin-bottom:0;">You travel 600 meters in one minute.</p>
+            <ul class="io-art-list">
+              <li>Speed increases when a greater distance is covered in the same time, or the same distance is covered in less time.</li>
+              <li>Distance can be found from speed and time using <strong>distance = speed &times; time</strong>.</li>
+              <li>Time can be found from distance and speed using <strong>time = distance / speed</strong>.</li>
+            </ul>
+
+            <div class="io-example-box">
+              <div class="io-example-title">Example:</div>
+              <p class="io-art-p" style="margin-bottom:8px;">
+                Riding a bicycle at a constant 10 meters per second (m/s) for 1 minute (60 seconds) gives <strong>distance = 10 m/s &times; 60 s = 600 m</strong>.
+              </p>
+            </div>
+
+            <h2>Common units of speed</h2>
+            <table class="io-data-table">
+              <thead>
+                <tr>
+                  <th class="left-col">Unit</th>
+                  <th>m/s</th>
+                  <th>km/h</th>
+                  <th>mph</th>
+                  <th>kn</th>
+                  <th>ft/s</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="left-col">1 meter/second [m/s]</td><td>1</td><td>3.6</td><td>2.236928</td><td>1.943844</td><td>3.280840</td></tr>
+                <tr><td class="left-col">1 kilometer/hour [km/h]</td><td>0.277778</td><td>1</td><td>0.621369</td><td>0.539957</td><td>0.911344</td></tr>
+                <tr><td class="left-col">1 mile/hour [mph]</td><td>0.44704</td><td>1.60935</td><td>1</td><td>0.868979</td><td>1.466672</td></tr>
+                <tr><td class="left-col">1 knot [kn]</td><td>0.514444</td><td>1.852</td><td>1.150775</td><td>1</td><td>1.687810</td></tr>
+                <tr><td class="left-col">1 foot/second [ft/s]</td><td>0.3048</td><td>1.097280</td><td>0.681816</td><td>0.592484</td><td>1</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Examples of different speeds</h2>
+            <table class="io-data-table">
+              <thead>
+                <tr>
+                  <th class="left-col">Reference</th>
+                  <th>m/s</th>
+                  <th>km/h</th>
+                  <th>mph</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="left-col">Average walking speed</td><td>1.4</td><td>5</td><td>3.1</td></tr>
+                <tr><td class="left-col">Peak human running speed</td><td>12.42</td><td>44.7</td><td>27.8</td></tr>
+                <tr><td class="left-col">Peak cheetah running speed</td><td>33.53</td><td>120.7</td><td>75</td></tr>
+                <tr><td class="left-col">Average orbital speed of the Earth</td><td>29,783</td><td>107,218</td><td>66,623</td></tr>
+                <tr><td class="left-col">Average orbital speed of the Sun</td><td>251,000</td><td>904,000</td><td>561,000</td></tr>
+                <tr><td class="left-col">Speed of sound in air (sea level, 20&deg;C)</td><td>343</td><td>1,235</td><td>768</td></tr>
+                <tr><td class="left-col">Speed of light in vacuum</td><td>299,792,458</td><td>1,079,252,848</td><td>670,616,629</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Conversion shortcuts &amp; real-world applications</h2>
+            <h3>1. Road travel, pace, and ETA planning</h3>
+            <p class="io-art-p">
+              Multiplying m/s by 3.6 gives km/h; dividing km/h by 3.6 returns m/s. For multi-segment trips with stops, traffic lights, or elevation changes, compute total distance divided by total elapsed time rather than averaging posted speed limits.
+            </p>
+            <h3>2. Aviation, maritime knots, and light speed</h3>
+            <p class="io-art-p">
+              Knots (nautical miles per hour) align directly with latitude/longitude navigation, where 1 nautical mile equals 1,852 meters. At extreme scales, fractional light speed (c) expresses relativistic motion without writing nine-digit constants repeatedly.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>1. How do I switch between Find Speed, Find Distance, and Find Time?</h3>
+            <p class="io-art-p">Use the three tabs directly above the calculator panel; the unknown field becomes <code>= ?</code> while the other two inputs calculate automatically on click.</p>
+            <h3>2. Why does the Speed Converter include light speed [c]?</h3>
+            <p class="io-art-p">Including <code>c</code> lets students and engineers compare everyday transport rates against the universal vacuum speed limit in one tool.</p>
           </div>
-
-          <h2>Common units of speed</h2>
-          <table class="io-data-table">
-            <thead>
-              <tr>
-                <th class="left-col">Unit</th>
-                <th>m/s</th>
-                <th>km/h</th>
-                <th>mph</th>
-                <th>kn</th>
-                <th>ft/s</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="left-col">1 meter/second [m/s]</td><td>1</td><td>3.6</td><td>2.236928</td><td>1.943844</td><td>3.280840</td></tr>
-              <tr><td class="left-col">1 kilometer/hour [km/h]</td><td>0.277778</td><td>1</td><td>0.621369</td><td>0.539957</td><td>0.911344</td></tr>
-              <tr><td class="left-col">1 mile/hour [mph]</td><td>0.44704</td><td>1.60935</td><td>1</td><td>0.868979</td><td>1.466672</td></tr>
-              <tr><td class="left-col">1 knot [kn]</td><td>0.514444</td><td>1.852</td><td>1.150775</td><td>1</td><td>1.687810</td></tr>
-              <tr><td class="left-col">1 foot/second [ft/s]</td><td>0.3048</td><td>1.097280</td><td>0.681816</td><td>0.592484</td><td>1</td></tr>
-            </tbody>
-          </table>
-
-          <h2>Examples of different speeds</h2>
-          <table class="io-data-table">
-            <thead>
-              <tr>
-                <th class="left-col">Reference</th>
-                <th>m/s</th>
-                <th>km/h</th>
-                <th>mph</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="left-col">Average walking speed</td><td>1.4</td><td>5</td><td>3.1</td></tr>
-              <tr><td class="left-col">Peak human running speed</td><td>12.42</td><td>44.7</td><td>27.8</td></tr>
-              <tr><td class="left-col">Peak cheetah running speed</td><td>33.53</td><td>120.7</td><td>75</td></tr>
-              <tr><td class="left-col">Average orbital speed of the Earth</td><td>29,783</td><td>107,218</td><td>66,623</td></tr>
-              <tr><td class="left-col">Average orbital speed of the Sun</td><td>251,000</td><td>904,000</td><td>561,000</td></tr>
-              <tr><td class="left-col">Speed of sound in air (sea level, 20&deg;C)</td><td>343</td><td>1,235</td><td>768</td></tr>
-              <tr><td class="left-col">Speed of light in vacuum</td><td>299,792,458</td><td>1,079,252,848</td><td>670,616,629</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
