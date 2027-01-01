@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate Gross Domestic Product (GDP) and Gross National Product (GNP) using the Expenditure Approach or Resource Cost-Income Approach with IO Calculators." />
+  <title>GDP Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 17.5px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* GDP Calculator Styles */
+    #io-gdp-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+      line-height: 1.62;
+    }
+    #io-gdp-wrapper * { box-sizing: border-box; }
+    #io-gdp-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 24px 0 8px 0;
+      border-bottom: 1px solid #e0e6ed;
+      padding-bottom: 4px;
+    }
+    #io-gdp-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 18px 0 7px 0;
+    }
+    #io-gdp-wrapper p.io-desc,
+    #io-gdp-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-gdp-wrapper ul.io-art-ul {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    #io-gdp-wrapper ul.io-art-ul li { margin-bottom: 8px; }
+
+    .io-formula-line {
+      font-size: 15.5px;
+      color: #111111;
+      margin: 6px 0 12px 0;
+      line-height: 1.5;
+    }
+    .io-formula-line strong { color: #000000; }
+
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15.5px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      padding-left: 2px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .io-res-container {
+      display: none;
+      margin: 0 0 14px 0;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-copy-btn {
+      background-color: #ffffff;
+      color: #4d7c2b;
+      border: none;
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .io-copy-btn:hover { background-color: #eef5ea; }
+    .io-res-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+      font-size: 16px;
+    }
+    .io-res-table th {
+      background-color: #f0f0f0;
+      color: #000000;
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border-bottom: 1px solid #dddddd;
+    }
+    .io-res-table th.num,
+    .io-res-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .io-res-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #efefef;
+      color: #111111;
+    }
+    .io-res-table tr.io-total-row td {
+      background-color: #e9e9e9;
+      font-weight: bold;
+      color: #000000;
+      border-top: 1px solid #d0d0d0;
+    }
+    .io-res-table tr.io-total-row td.num {
+      color: #2e7d32;
+      font-size: 17.5px;
+    }
+
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 14px 12px 16px 12px;
+      margin-bottom: 16px;
+      scroll-margin-top: 75px;
+    }
+    .io-field-group {
+      margin-bottom: 10px;
+    }
+    .io-field-label {
+      display: block;
+      font-size: 15px;
+      color: #222222;
+      margin-bottom: 3px;
+    }
+    .io-field-input {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 16px;
+      padding: 5px 8px;
+      color: #000000;
+      outline: none;
+    }
+    .io-field-input:focus {
+      border-color: #2c5aa0;
+      box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.14);
+    }
+
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 18px 0 20px;
+      font-size: 16.5px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .io-btn-calc:hover { background-color: #416a23; }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background-color: #9e9e9e;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16.5px;
+      cursor: pointer;
+    }
+    .io-btn-clear:hover { background-color: #8b8b8b; }
+
+    .io-footnote {
+      font-size: 14px;
+      color: #222222;
+      margin: -6px 0 18px 0;
+      line-height: 1.45;
+    }
+
+    .io-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px 0;
+      font-size: 15px;
+      border: 1px solid #cccccc;
+    }
+    .io-info-table th {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 15.5px;
+      border: 1px solid #2c5aa0;
+    }
+    .io-info-table td {
+      padding: 7px 10px;
+      border: 1px solid #dddddd;
+      vertical-align: top;
+      color: #111111;
+    }
+    .io-info-table tr:nth-child(even) td { background-color: #f5f5f5; }
+    .io-info-table tr:nth-child(odd) td { background-color: #ffffff; }
+
+    .io-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/gdp-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">gdp calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">GDP Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Calculate Gross Domestic Product (GDP) using either the expenditure approach or the resource cost-income approach below. Refer to the guide underneath for definitions, formulas, and economic context.</div>
+        </div>
+
+        <div id="io-gdp-wrapper">
+          <!-- Sub-Calculator 1: Expenditure Approach -->
+          <h2>Expenditure Approach</h2>
+          <p class="io-desc">Using this approach:</p>
+          <div class="io-formula-line"><strong>GDP</strong> = personal consumption + gross investment + government consumption + net exports of goods and services</div>
+
+          <div id="io-err-exp" class="io-error-list"></div>
+
+          <div id="io-res-exp" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+              <button type="button" class="io-copy-btn" onclick="ioGdpCopy('exp', this)">Copy</button>
+            </div>
+            <div id="io-res-exp-body"></div>
+          </div>
+
+          <div id="io-panel-exp" class="io-calc-panel">
+            <div class="io-field-group">
+              <label class="io-field-label" for="exp-pc">Personal Consumption</label>
+              <input type="text" inputmode="decimal" id="exp-pc" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="exp-gi">Gross Investment</label>
+              <input type="text" inputmode="decimal" id="exp-gi" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="exp-gc">Government Consumption</label>
+              <input type="text" inputmode="decimal" id="exp-gc" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="exp-ex">Exports</label>
+              <input type="text" inputmode="decimal" id="exp-ex" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="exp-im">Imports</label>
+              <input type="text" inputmode="decimal" id="exp-im" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioGdpCalcExp()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioGdpClearExp()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Sub-Calculator 2: Resource Cost-Income Approach -->
+          <h2>Resource Cost-Income Approach</h2>
+          <p class="io-desc">Using this approach:</p>
+          <div class="io-formula-line">
+            <strong>GNP</strong> = employee compensation + proprietors' income + rental income + corporate profits + interest income<br />
+            <strong>GDP</strong> = GNP + indirect business taxes + depreciation + net income of foreigners*
+          </div>
+
+          <div id="io-err-inc" class="io-error-list"></div>
+
+          <div id="io-res-inc" class="io-res-container">
+            <div class="io-res-header">
+              <span>Result</span>
+              <button type="button" class="io-copy-btn" onclick="ioGdpCopy('inc', this)">Copy</button>
+            </div>
+            <div id="io-res-inc-body"></div>
+          </div>
+
+          <div id="io-panel-inc" class="io-calc-panel">
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-ec">Employee Compensation</label>
+              <input type="text" inputmode="decimal" id="inc-ec" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-pi">Proprietors' Income</label>
+              <input type="text" inputmode="decimal" id="inc-pi" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-ri">Rental Income</label>
+              <input type="text" inputmode="decimal" id="inc-ri" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-cp">Corporate Profits</label>
+              <input type="text" inputmode="decimal" id="inc-cp" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-ii">Interest Income</label>
+              <input type="text" inputmode="decimal" id="inc-ii" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-it">Indirect Business Taxes</label>
+              <input type="text" inputmode="decimal" id="inc-it" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-dp">Depreciation</label>
+              <input type="text" inputmode="decimal" id="inc-dp" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-field-group">
+              <label class="io-field-label" for="inc-nf">Net Income of Foreigners*</label>
+              <input type="text" inputmode="decimal" id="inc-nf" class="io-field-input" autocomplete="off" />
+            </div>
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioGdpCalcInc()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioGdpClearInc()">Clear</button>
+            </div>
+          </div>
+
+          <p class="io-footnote">* Net income of foreigners refers to the income earned by foreigners inside the country minus the income earned abroad by domestic citizens.</p>
+
+          <!-- Original Rearranged & Expanded Guide -->
+          <div id="io-gdp-article">
+            <h2>What Is Gross Domestic Product (GDP)?</h2>
+            <p class="io-art-p">Gross Domestic Product (GDP) is the headline scorecard economists, central banks, and investors use to track the total size and momentum of an economy. Formally, the Organisation for Economic Co-operation and Development (OECD) describes GDP as an aggregate measure of production equal to the sum of gross values added by all resident and institutional units engaged in producing goods and services, adjusted for product taxes and subsidies. In everyday terms, it captures the total market value of all <em>final</em> goods and services produced inside a country's borders during a defined window—typically a single quarter (three months) or a full calendar year.</p>
+            <p class="io-art-p">Because GDP reflects both output and overall demand, its growth rate acts as a barometer of economic health. Annual expansion above roughly 2% in mature economies is generally viewed as solid, healthy activity that supports job creation and business confidence. Conversely, when real GDP contracts for two consecutive quarters, economists often treat that pattern as a technical indicator of recession—signaling weaker household demand, slowing investment, or rising unemployment.</p>
+
+            <h2>Three Standard Ways Economists Measure GDP</h2>
+            <p class="io-art-p">In theory, every dollar spent on a final product becomes a dollar of income for someone involved in creating it. Because of this circular flow of money, statistical agencies can calculate GDP from three different angles that should converge toward the same total once measurement errors are reconciled.</p>
+
+            <table class="io-info-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Method</th>
+                  <th style="width: 44%;">Core Formula / Concept</th>
+                  <th style="width: 32%;">Key Strength or Limitation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Expenditure (Spending) Approach</strong></td>
+                  <td>Personal consumption + gross investment + government spending + (exports &minus; imports)</td>
+                  <td>Best for tracking demand drivers; widely reported in quarterly news releases.</td>
+                </tr>
+                <tr>
+                  <td><strong>Resource Cost-Income Approach</strong></td>
+                  <td>Employee compensation + proprietors' income + rental income + corporate profits + interest + indirect taxes + depreciation + net income of foreigners</td>
+                  <td>Shows how economic output is split between labor, business owners, lenders, and government.</td>
+                </tr>
+                <tr>
+                  <td><strong>Production (Value-Added) Approach</strong></td>
+                  <td>Sum of (gross value of output &minus; intermediate consumption) across agriculture, industry, construction, energy, and services</td>
+                  <td>Used by most nations globally, though separating intermediate from final goods can be complex.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="io-art-p">National agencies undertake enormous data-gathering efforts to publish these figures. In the United States, for instance, the Department of Commerce compiles estimates every quarter by surveying hundreds of thousands of businesses and households alongside reports from agencies covering agriculture, energy, healthcare, and education. Because complete filings arrive gradually, an <em>advance</em> (initial) estimate is released using partial data, followed by revised estimates several months later as fuller records are verified.</p>
+
+            <h2>Deep Dive: The Expenditure Approach</h2>
+            <p class="io-art-p">The first calculator on this page applies the expenditure approach, which adds up every category of final spending on domestically produced goods and services:</p>
+            <ul class="io-art-ul">
+              <li><strong>Personal Consumption (C):</strong> Usually the largest slice of GDP. It covers household purchases of durable goods (vehicles, appliances), nondurable goods (food, fuel), and services (medical care, rent, education). Note that buying a newly constructed home is counted under investment rather than personal consumption.</li>
+              <li><strong>Gross Investment (I):</strong> Captures capital spending by businesses to build productive capacity—such as constructing a factory, buying machinery, or expanding software and inventory. Simply buying existing stocks, bonds, or second-hand assets counts as saving or asset transfer rather than new GDP investment.</li>
+              <li><strong>Government Consumption (G):</strong> Includes direct government spending on final goods and services such as infrastructure projects, defense equipment, public education, and civil servant salaries. Transfer payments like Social Security pensions or unemployment benefits are excluded because no new production occurs in direct exchange for those checks.</li>
+              <li><strong>Net Exports (X &minus; M):</strong> Subtracting total imports (M) from total exports (X) ensures GDP reflects only domestic production. Exports add to GDP because they are made locally for foreign buyers, while imports are subtracted because spending on foreign-made items appears inside consumption, investment, or government totals.</li>
+            </ul>
+
+            <div class="io-callout">
+              <strong>Quick Example (Expenditure):</strong> If personal consumption = 1, gross investment = 2, government consumption = 3, exports = 4, and imports = 5, then Net Exports = 4 &minus; 5 = &minus;1. Total GDP = 1 + 2 + 3 + (&minus;1) = <strong>5</strong>.
+            </div>
+
+            <h2>Deep Dive: The Resource Cost-Income Approach</h2>
+            <p class="io-art-p">The second calculator measures GDP from the income side, first calculating <strong>Gross National Product (GNP)</strong>—the total market value produced in a year using labor and property owned by a country's citizens regardless of location—and then adjusting to arrive at domestic output (GDP):</p>
+            <ul class="io-art-ul">
+              <li><strong>Employee Compensation:</strong> Total wages, salaries, bonuses, and employer contributions toward social insurance, healthcare, and retirement programs paid to workers.</li>
+              <li><strong>Proprietors' Income:</strong> Earnings flowing to unincorporated businesses such as sole proprietorships and partnerships, blending returns to labor, land, capital, and entrepreneurship.</li>
+              <li><strong>Rental Income:</strong> Net income earned by property owners for leasing land or buildings, excluding rental revenue collected by corporate real estate firms (which already appears under corporate profits).</li>
+              <li><strong>Corporate Profits:</strong> Pre-tax income generated by corporations, whether distributed to shareholders as dividends or retained and reinvested in the business.</li>
+              <li><strong>Interest Income:</strong> Property income earned by owners of financial assets such as bank deposits, corporate bonds, debt securities, and loans.</li>
+              <li><strong>Indirect Business Taxes:</strong> Sales taxes, excise duties, business property taxes, and licensing fees collected by governments on production and sales (net of production subsidies).</li>
+              <li><strong>Depreciation (Capital Consumption Allowance):</strong> The estimated wear and tear on machinery, buildings, and equipment that a country must replace simply to maintain existing productive capacity rather than expand it.</li>
+              <li><strong>Net Income of Foreigners:</strong> Income earned domestically by foreign nationals and foreign-owned entities minus income earned abroad by domestic citizens. Adding this bridges citizen-based GNP to border-based GDP.</li>
+            </ul>
+
+            <h2>What GDP Leaves Out</h2>
+            <p class="io-art-p">As the International Monetary Fund emphasizes, GDP does not capture every productive activity inside a society. Unpaid domestic labor (cooking for one's family, childcare, caregiving), volunteer work, and informal or black-market transactions are excluded because they lack verifiable market prices and reliable reporting trails. A classic illustration is a baker: the bread sold to paying customers adds to GDP, whereas an identical loaf baked at home for the baker's family does not—only the purchased flour and ingredients enter the tally.</p>
+            <p class="io-art-p">GDP also omits non-monetary factors that deeply shape human well-being, such as leisure time, environmental degradation, income inequality, literacy, and public health outcomes. Two countries with identical GDP totals can offer dramatically different everyday lives for their citizens.</p>
+
+            <h2>Nominal GDP vs. Real GDP vs. GDP per Capita (PPP)</h2>
+            <p class="io-art-p">When comparing economic performance over time or across borders, choosing the right GDP metric prevents misleading conclusions:</p>
+            <table class="io-info-table">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">Metric</th>
+                  <th style="width: 42%;">What It Measures</th>
+                  <th style="width: 32%;">Best Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nominal GDP</strong></td>
+                  <td>Total output valued at current market prices without removing inflation or exchange-rate swings.</td>
+                  <td>Measuring the current dollar size of an economy in a single year.</td>
+                </tr>
+                <tr>
+                  <td><strong>Real GDP</strong></td>
+                  <td>Total output adjusted for inflation using a constant base year's prices.</td>
+                  <td>Tracking genuine year-over-year production growth or recessions.</td>
+                </tr>
+                <tr>
+                  <td><strong>GDP per Capita (PPP)</strong></td>
+                  <td>Total GDP divided by population and adjusted for Purchasing Power Parity (local cost of living).</td>
+                  <td>Comparing average living standards between nations with different price levels.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="io-art-p">Purchasing Power Parity (PPP) estimates the theoretical exchange rate that would give two currencies equal buying power over an identical basket of everyday goods and services. Because currencies float daily and living costs vary widely between high-income and developing economies, nominal GDP comparisons can overstate or understate real living standards. Using GDP per capita at PPP corrects for price-level differences and offers a much fairer cross-country snapshot.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>1. Why can GDP be negative or decrease?</h3>
+            <p class="io-art-p">While total GDP itself is positive in normal economies, GDP <em>growth</em> can turn negative when consumer spending, business investment, or exports fall sharply during downturns. Within the expenditure formula, net exports can also be negative when imports exceed exports.</p>
+            <h3>2. What is the main difference between GDP and GNP?</h3>
+            <p class="io-art-p">GDP focuses on <strong>location</strong> (everything produced inside a country's borders, regardless of who owns the factory). GNP focuses on <strong>nationality</strong> (everything produced by a country's citizens and companies, whether operating at home or overseas).</p>
+            <h3>3. Should transfer payments be entered under Government Consumption?</h3>
+            <p class="io-art-p">No. Social security checks, welfare stipends, and unemployment benefits redistribute existing income rather than purchasing new goods or services, so they are excluded from GDP.</p>
+            <h3>4. Can I enter decimal values or negative numbers in the calculator?</h3>
+            <p class="io-art-p">Yes. Both sub-calculators accept whole numbers, decimals, and negative values (for example, negative net income of foreigners or negative corporate profits during a downturn).</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="gdp-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "GDP Calculator": "/gdp-calculator.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "GDP Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // GDP Calculator Engine
+    (function () {
+      const copyCache = { exp: "", inc: "" };
+
+      function parseNum(id) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const raw = el.value.trim().replace(/,/g, "");
+        if (raw === "") return null;
+        const val = Number(raw);
+        return Number.isFinite(val) ? val : null;
+      }
+
+      function fmtNum(n) {
+        if (!Number.isFinite(n)) return "0";
+        return n.toLocaleString("en-US", { maximumFractionDigits: 6 });
+      }
+
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      function hideOther(which) {
+        if (which === "exp") {
+          document.getElementById("io-res-inc").style.display = "none";
+          document.getElementById("io-err-inc").style.display = "none";
+        } else {
+          document.getElementById("io-res-exp").style.display = "none";
+          document.getElementById("io-err-exp").style.display = "none";
+        }
+      }
+
+      window.ioGdpCalcExp = function () {
+        hideOther("exp");
+        const fields = [
+          { id: "exp-pc", err: "Personal consumption need to be numeric", label: "Personal Consumption:" },
+          { id: "exp-gi", err: "Gross investment need to be numeric", label: "Gross Investment:" },
+          { id: "exp-gc", err: "Government consumption need to be numeric", label: "Government Consumption:" },
+          { id: "exp-ex", err: "Export need to be numeric", label: "Export:" },
+          { id: "exp-im", err: "Import need to be numeric", label: "Import:" }
+        ];
+        const errs = [], vals = [];
+        fields.forEach(f => {
+          const v = parseNum(f.id);
+          if (v === null) errs.push(f.err);
+          vals.push(v);
+        });
+
+        const errEl = document.getElementById("io-err-exp");
+        const resEl = document.getElementById("io-res-exp");
+        if (errs.length) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.map(e => `<div>${escapeHtml(e)}</div>`).join("");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+        const [pc, gi, gc, ex, im] = vals;
+        const gdp = pc + gi + gc + (ex - im);
+
+        const bodyEl = document.getElementById("io-res-exp-body");
+        bodyEl.innerHTML =
+          `<table class="io-res-table">
+            <thead><tr><th>Item</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Personal Consumption:</td><td class="num">${fmtNum(pc)}</td></tr>
+              <tr><td>Gross Investment:</td><td class="num">${fmtNum(gi)}</td></tr>
+              <tr><td>Government Consumption:</td><td class="num">${fmtNum(gc)}</td></tr>
+              <tr><td>Export:</td><td class="num">${fmtNum(ex)}</td></tr>
+              <tr><td>Import:</td><td class="num">${fmtNum(im)}</td></tr>
+              <tr class="io-total-row"><td>GDP:</td><td class="num">${fmtNum(gdp)}</td></tr>
+            </tbody>
+          </table>`;
+        copyCache.exp = bodyEl.innerText.trim();
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioGdpClearExp = function () {
+        ["exp-pc", "exp-gi", "exp-gc", "exp-ex", "exp-im"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("io-err-exp").style.display = "none";
+        document.getElementById("io-res-exp").style.display = "none";
+      };
+
+      window.ioGdpCalcInc = function () {
+        hideOther("inc");
+        const fields = [
+          { id: "inc-ec", err: "Employee compensation need to be numeric" },
+          { id: "inc-pi", err: "Proprietors' income need to be numeric" },
+          { id: "inc-ri", err: "Rental income need to be numeric" },
+          { id: "inc-cp", err: "Corporate profits need to be numeric" },
+          { id: "inc-ii", err: "Interest income need to be numeric" },
+          { id: "inc-it", err: "Indirect business taxes need to be numeric" },
+          { id: "inc-dp", err: "Depreciation need to be numeric" },
+          { id: "inc-nf", err: "Net income of foreigners need to be numeric" }
+        ];
+        const errs = [], vals = [];
+        fields.forEach(f => {
+          const v = parseNum(f.id);
+          if (v === null) errs.push(f.err);
+          vals.push(v);
+        });
+
+        const errEl = document.getElementById("io-err-inc");
+        const resEl = document.getElementById("io-res-inc");
+        if (errs.length) {
+          resEl.style.display = "none";
+          errEl.innerHTML = errs.map(e => `<div>${escapeHtml(e)}</div>`).join("");
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+
+        errEl.style.display = "none";
+        const [ec, pi, ri, cp, ii, it, dp, nf] = vals;
+        const gnp = ec + pi + ri + cp + ii;
+        const gdp = gnp + it + dp + nf;
+
+        const bodyEl = document.getElementById("io-res-inc-body");
+        bodyEl.innerHTML =
+          `<table class="io-res-table">
+            <thead><tr><th>Item</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Employee Compensation:</td><td class="num">${fmtNum(ec)}</td></tr>
+              <tr><td>Proprietors' Income:</td><td class="num">${fmtNum(pi)}</td></tr>
+              <tr><td>Rental Income:</td><td class="num">${fmtNum(ri)}</td></tr>
+              <tr><td>Corporate Profits:</td><td class="num">${fmtNum(cp)}</td></tr>
+              <tr><td>Interest Income:</td><td class="num">${fmtNum(ii)}</td></tr>
+              <tr class="io-total-row"><td>GNP:</td><td class="num">${fmtNum(gnp)}</td></tr>
+              <tr><td>Indirect Business Taxes:</td><td class="num">${fmtNum(it)}</td></tr>
+              <tr><td>Depreciation:</td><td class="num">${fmtNum(dp)}</td></tr>
+              <tr><td>Net Income of Foreigners:</td><td class="num">${fmtNum(nf)}</td></tr>
+              <tr class="io-total-row"><td>GDP:</td><td class="num">${fmtNum(gdp)}</td></tr>
+            </tbody>
+          </table>`;
+        copyCache.inc = bodyEl.innerText.trim();
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioGdpClearInc = function () {
+        ["inc-ec", "inc-pi", "inc-ri", "inc-cp", "inc-ii", "inc-it", "inc-dp", "inc-nf"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("io-err-inc").style.display = "none";
+        document.getElementById("io-res-inc").style.display = "none";
+      };
+
+      window.ioGdpCopy = function (which, btn) {
+        const text = copyCache[which] || "";
+        if (!text) return;
+        const done = () => {
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
+      };
+    })();
+  </script>
+</body>
+</html>
