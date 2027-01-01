@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Free client-side Base64 encoder and decoder for text, images, and files. Convert UTF-8, ASCII, and binary data safely in your browser with IO Calculators." />
+  <title>Base64 Encode and Decode - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Base64 Calculator */
+    #b64tool {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+      font-size: 17px;
+      line-height: 1.55;
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    #b64tool * { box-sizing: border-box; }
+
+    #b64tool .b64-description {
+      font-size: 16.5px;
+      line-height: 1.55;
+      margin: 10px 0 16px;
+      text-align: justify;
+    }
+    #b64tool .b64-panel {
+      background: #f0eeee;
+      border: 1px solid #c9c9c9;
+      padding: 14px;
+      margin: 14px 0 32px;
+    }
+    #b64tool label {
+      display: block;
+      margin: 4px 0;
+      font-weight: 600;
+    }
+    #b64tool textarea,
+    #b64tool select,
+    #b64tool input {
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+    }
+    #b64tool textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 10px;
+      border: 1px solid #777;
+      border-radius: 4px;
+      background: white;
+      color: #222;
+      resize: vertical;
+    }
+    #b64tool select {
+      width: 64%;
+      max-width: 420px;
+      min-height: 46px;
+      padding: 8px;
+      background: white;
+      border: 1px solid #777;
+      border-radius: 4px;
+    }
+    #b64tool input[type="text"] {
+      width: 100%;
+      max-width: 420px;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #777;
+      border-radius: 4px;
+      background: #fff;
+      color: #111;
+    }
+    #b64tool .b64-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    #b64tool .b64-row label { margin: 0; }
+    #b64tool .b64-btn {
+      background: #4b7d25;
+      color: white;
+      border: 0;
+      padding: 11px 18px;
+      min-width: 112px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      min-height: 46px;
+      border-radius: 2px;
+    }
+    #b64tool .b64-btn:hover { background: #385f1c; }
+    #b64tool .b64-btn.clear { background: #9a9a9a; font-weight: normal; }
+    #b64tool .b64-btn.clear:hover { background: #7f7f7f; }
+    #b64tool .b64-result-title {
+      font-weight: bold;
+      margin: 10px 0 6px;
+    }
+    #b64tool .b64-links {
+      display: inline-flex;
+      gap: 13px;
+      margin-left: 6px;
+    }
+    #b64tool .b64-links a {
+      color: #176486;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    #b64tool .b64-error { color: #d00000; margin: 7px 0; font-weight: 600; }
+    #b64tool h2 {
+      color: #073763;
+      font-size: 23px;
+      line-height: 1.3;
+      margin: 30px 0 12px;
+    }
+    #b64tool h3 {
+      color: #073763;
+      font-size: 19px;
+      margin: 22px 0 8px;
+      line-height: 1.35;
+    }
+    #b64tool .b64-article {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: #222;
+      margin-top: 10px;
+    }
+    #b64tool .b64-article p {
+      margin: 0 0 15px;
+      text-align: justify;
+    }
+    #b64tool .b64-article ul,
+    #b64tool .b64-article ol {
+      margin: 8px 0 16px;
+      padding-left: 24px;
+    }
+    #b64tool .b64-article li {
+      margin-bottom: 8px;
+    }
+    #b64tool .b64-tbl-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+    #b64tool .b64-article table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      width: 100%;
+      font-size: 14.5px;
+    }
+    #b64tool .b64-article td,
+    #b64tool .b64-article th {
+      border: 1px solid #ccc;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    #b64tool .b64-article th {
+      background: #2a5f8e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    #b64tool .b64-article tr:nth-child(even) td {
+      background: #f6f8fa;
+    }
+    #b64tool .b64-code {
+      background: #f4f6f8;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0b4f8a;
+      padding: 12px 14px;
+      overflow-wrap: anywhere;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14px;
+      margin: 14px 0 18px;
+    }
+    #b64tool .b64-callout {
+      background: #f4f8fb;
+      border-left: 4px solid #0b4f8a;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    #b64tool .b64-file { margin-top: 12px; }
+    #b64tool .b64-file input[type="file"] { max-width: 100%; margin: 12px 0; }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (max-width: 600px) {
+      #b64tool { font-size: 16.5px; }
+      #b64tool .b64-description { font-size: 16px; }
+      #b64tool .b64-panel { padding: 10px; }
+      #b64tool .b64-btn {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 8px;
+        font-size: 16px;
+      }
+      #b64tool select { width: 100%; max-width: none; }
+      #b64tool .b64-row { gap: 7px; }
+      #b64tool h2 { font-size: 21px; }
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/base64-encode-and-decode.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">base64 encode and decode</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Base64 Encode and Decode</h1>
+          <div class="cat-page-sub" id="catPageSub">Convert text, images, and binary files to and from Base64 locally in your browser with zero server uploads.</div>
+        </div>
+
+        <div id="b64tool">
+          <!-- TEXT ENCODER / DECODER -->
+          <p class="b64-description">
+            Use the tools below to Base64-encode or decode text, images, and files. To ensure data safety, the encoding and decoding are performed completely within your browser without sending anything across the internet.
+          </p>
+
+          <div class="b64-panel">
+            <label for="b64input">Text to encode or decode:</label>
+            <textarea id="b64input" placeholder="Paste text or Base64 string here..."></textarea>
+
+            <div class="b64-row">
+              <label for="b64charset">Character:</label>
+              <select id="b64charset">
+                <option value="utf-8">UTF-8</option>
+                <option value="ascii">ASCII</option>
+                <option value="utf-16le">UTF-16</option>
+                <option value="utf-16be">UTF-16BE</option>
+                <option value="big5">Big5 (Chinese)</option>
+                <option value="gb18030">GB 18030 (Chinese)</option>
+                <option value="gbk">GBK (Chinese)</option>
+                <option value="gb2312">GB 2312 (Chinese)</option>
+                <option value="euc-jp">EUC-JP (Japanese)</option>
+                <option value="iso-2022-jp">ISO-2022-JP (Japanese)</option>
+                <option value="shift_jis">Shift JIS (Japanese)</option>
+                <option value="euc-kr">EUC-KR (Korean)</option>
+                <option value="koi8-r">KOI8-R (Russian)</option>
+                <option value="koi8-u">KOI8-U (Ukrainian)</option>
+                <option value="macintosh">Macintosh (x-mac-roman)</option>
+                <option value="x-mac-cyrillic">Mac OS Cyrillic</option>
+                <option value="iso-8859-1">ISO-8859-1 (Latin1/Western European)</option>
+                <option value="iso-8859-2">ISO-8859-2 (Latin2/Eastern European)</option>
+                <option value="iso-8859-3">ISO-8859-3 (Latin3/South European)</option>
+                <option value="iso-8859-4">ISO-8859-4 (Latin4/North European)</option>
+                <option value="iso-8859-5">ISO-8859-5 (Latin/Cyrillic)</option>
+                <option value="iso-8859-6">ISO-8859-6 (Latin/Arabic)</option>
+                <option value="iso-8859-7">ISO-8859-7 (Latin/Greek)</option>
+                <option value="iso-8859-8">ISO-8859-8 (Latin/Hebrew)</option>
+                <option value="iso-8859-8-i">ISO-8859-8-I (Latin/Hebrew)</option>
+                <option value="iso-8859-10">ISO-8859-10 (Latin6/Nordic)</option>
+                <option value="iso-8859-13">ISO-8859-13 (Latin7/Baltic Rim)</option>
+                <option value="iso-8859-14">ISO-8859-14 (Latin8/Celtic)</option>
+                <option value="iso-8859-15">ISO-8859-15 (Latin9/Western European)</option>
+                <option value="iso-8859-16">ISO-8859-16 (Latin10/South-Eastern European)</option>
+                <option value="windows-874">Windows-874 (Thai)</option>
+                <option value="windows-1250">Windows-1250 (Eastern European)</option>
+                <option value="windows-1251">Windows-1251 (Cyrillic)</option>
+                <option value="windows-1252">Windows-1252 (Western European)</option>
+                <option value="windows-1253">Windows-1253 (Greek)</option>
+                <option value="windows-1254">Windows-1254 (Turkish)</option>
+                <option value="windows-1255">Windows-1255 (Hebrew)</option>
+                <option value="windows-1256">Windows-1256 (Arabic)</option>
+                <option value="windows-1257">Windows-1257 (Baltic)</option>
+                <option value="windows-1258">Windows-1258 (Vietnamese)</option>
+              </select>
+            </div>
+
+            <div class="b64-row">
+              <button type="button" class="b64-btn" onclick="b64Encode()">Encode &#9654;</button>
+              <button type="button" class="b64-btn" onclick="b64Decode()">Decode &#9654;</button>
+              <button type="button" class="b64-btn clear" onclick="b64Clear()">Clear</button>
+            </div>
+
+            <div id="b64error" class="b64-error"></div>
+
+            <div class="b64-result-title">
+              <span id="b64resultlabel">Encoded result:</span>
+              <span class="b64-links">
+                <a onclick="b64Copy()">&#9636; copy</a>
+                <a onclick="b64DownloadText()">&#8595; download</a>
+              </span>
+            </div>
+
+            <textarea id="b64result" readonly></textarea>
+          </div>
+
+          <!-- FILE ENCODER / DECODER -->
+          <h2>Base64 Encode / Decode an Image or File</h2>
+
+          <p class="b64-description">
+            Use the tool below to Base64-encode or decode images and files. For text output, the result appears right inside the text area with copy and download options. For binary decoding, the reconstructed file downloads straight to your device.
+          </p>
+
+          <div class="b64-panel b64-file">
+            <div class="b64-row">
+              <label for="b64filemode">I want to:</label>
+              <select id="b64filemode" onchange="b64FileMode()">
+                <option value="encode">encode a file</option>
+                <option value="decode">decode a file</option>
+              </select>
+            </div>
+
+            <div id="b64fileencode">
+              <input type="file" id="b64file" />
+              <br />
+              <button type="button" class="b64-btn" onclick="b64EncodeFile()">Encode &#9654;</button>
+              <div class="b64-result-title">
+                Encoded file result:
+                <span class="b64-links">
+                  <a onclick="b64CopyFile()">&#9636; copy</a>
+                  <a onclick="b64DownloadFileText()">&#8595; download</a>
+                </span>
+              </div>
+              <textarea id="b64fileresult" readonly></textarea>
+            </div>
+
+            <div id="b64filedecode" style="display:none">
+              <label for="b64decodefile">Base64 data:</label>
+              <textarea id="b64decodefile" placeholder="Paste Base64 data here..."></textarea>
+              <br /><br />
+              <label for="b64filename">Output file name:</label>
+              <input type="text" id="b64filename" value="decoded-file.bin" />
+              <br /><br />
+              <button type="button" class="b64-btn" onclick="b64DecodeFile()">Decode &#9654;</button>
+            </div>
+
+            <div id="b64fileerror" class="b64-error"></div>
+          </div>
+
+          <!-- ==================== 1000+ WORD UNIQUE BRANDED SEO ARTICLE ==================== -->
+          <div class="b64-article">
+            <h2>Complete Guide to Base64 Encoding and Decoding</h2>
+            <p>
+              In modern web development, API engineering, email delivery, and digital file management, data rarely travels through just one kind of system. A photo uploaded from a smartphone, a PDF invoice generated by a server, or a cryptographic token inside a JSON payload often needs to pass safely through text-only protocols and storage formats that were never designed to carry raw binary bytes. <strong>Base64 encoding</strong> solves that problem cleanly by translating arbitrary binary data into a compact, predictable sequence of printable ASCII characters.
+            </p>
+            <p>
+              At <strong>IO Calculators</strong>, our browser-based Base64 Encoder and Decoder lets you convert plain text, multi-language UTF-8 strings, images, and downloadable binary files instantly—without uploading a single byte to a remote server. Whether you are debugging an HTTP authorization header, inspecting a Data URI inside CSS, or rebuilding a corrupted attachment, understanding how Base64 works under the hood will save you time and prevent subtle encoding bugs.
+            </p>
+
+            <h2>How the Base64 Character Set Works (RFC 4648)</h2>
+            <p>
+              The name <em>Base64</em> comes directly from the size of its alphabet: exactly <strong>64 safe, printable characters</strong> standardized under RFC 4648. Because these characters are universally supported across operating systems, email relays, databases, URLs (with a slight variant), and programming languages, they dramatically reduce the chance of control characters being misread or stripped during transit.
+            </p>
+            <p>
+              Specifically, standard Base64 maps numbers from <code>0</code> through <code>63</code> to:
+            </p>
+            <ul>
+              <li><strong>Uppercase letters</strong> <code>A&ndash;Z</code> (values 0&ndash;25)</li>
+              <li><strong>Lowercase letters</strong> <code>a&ndash;z</code> (values 26&ndash;51)</li>
+              <li><strong>Decimal digits</strong> <code>0&ndash;9</code> (values 52&ndash;61)</li>
+              <li><strong>Two symbol characters:</strong> <code>+</code> (value 62) and <code>/</code> (value 63)</li>
+            </ul>
+            <p>
+              A separate symbol, the equals sign (<code>=</code>), does not represent a data value—instead, it serves as <strong>padding</strong> at the end of the encoded string when the input byte length is not evenly divisible by 3.
+            </p>
+
+            <div class="b64-tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th colspan="8">Standard Base64 Index Table (RFC 4648)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0: A</td><td>8: I</td><td>16: Q</td><td>24: Y</td>
+                    <td>32: g</td><td>40: o</td><td>48: w</td><td>56: 4</td>
+                  </tr>
+                  <tr>
+                    <td>1: B</td><td>9: J</td><td>17: R</td><td>25: Z</td>
+                    <td>33: h</td><td>41: p</td><td>49: x</td><td>57: 5</td>
+                  </tr>
+                  <tr>
+                    <td>2: C</td><td>10: K</td><td>18: S</td><td>26: a</td>
+                    <td>34: i</td><td>42: q</td><td>50: y</td><td>58: 6</td>
+                  </tr>
+                  <tr>
+                    <td>3: D</td><td>11: L</td><td>19: T</td><td>27: b</td>
+                    <td>35: j</td><td>43: r</td><td>51: z</td><td>59: 7</td>
+                  </tr>
+                  <tr>
+                    <td>4: E</td><td>12: M</td><td>20: U</td><td>28: c</td>
+                    <td>36: k</td><td>44: s</td><td>52: 0</td><td>60: 8</td>
+                  </tr>
+                  <tr>
+                    <td>5: F</td><td>13: N</td><td>21: V</td><td>29: d</td>
+                    <td>37: l</td><td>45: t</td><td>53: 1</td><td>61: 9</td>
+                  </tr>
+                  <tr>
+                    <td>6: G</td><td>14: O</td><td>22: W</td><td>30: e</td>
+                    <td>38: m</td><td>46: u</td><td>54: 2</td><td>62: +</td>
+                  </tr>
+                  <tr>
+                    <td>7: H</td><td>15: P</td><td>23: X</td><td>31: f</td>
+                    <td>39: n</td><td>47: v</td><td>55: 3</td><td>63: /</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>Step-by-Step Binary Math Behind Base64</h2>
+            <p>
+              Computers store data in <strong>8-bit bytes</strong>, whereas each Base64 character carries only <strong>6 bits</strong> of information ($2^6 = 64$). To convert smoothly between 8-bit input and 6-bit output, Base64 groups input bytes into chunks of three:
+            </p>
+            <p>
+              <strong>3 bytes &times; 8 bits = 24 bits = 4 Base64 characters &times; 6 bits</strong>
+            </p>
+            <p>
+              This 3-to-4 grouping is why Base64 output is always roughly <strong>33% larger</strong> than the original binary data (a 4/3 expansion ratio). Let's trace three classic examples so you can see exactly how the bits shift and how padding works.
+            </p>
+
+            <h3>Example 1: Exact 3-Byte Input ("Dog")</h3>
+            <p>
+              The word <code>Dog</code> contains 3 ASCII characters, totaling 24 bits—so it divides cleanly into four 6-bit blocks with no padding needed:
+            </p>
+            <div class="b64-tbl-scroll">
+              <table>
+                <tbody>
+                  <tr><th>Input letter</th><td>D</td><td>o</td><td>g</td></tr>
+                  <tr><th>8-bit decimal value</th><td>68</td><td>111</td><td>103</td></tr>
+                  <tr><th>Binary (8-bit bytes)</th><td>01000100</td><td>01101111</td><td>01100111</td></tr>
+                  <tr><th>6-bit decimal value</th><td>17</td><td>6</td><td>61</td><td>39</td></tr>
+                  <tr><th>Encoded Base64 letter</th><td>R</td><td>G</td><td>9</td><td>n</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Example 2: 2-Byte Input ("Do") — Single Padding (=)</h3>
+            <p>
+              When only 2 bytes (16 bits) remain at the end of a stream, they are regrouped into three 6-bit characters by adding two zero bits to the right, and a single <code>=</code> is appended so the final output length stays a multiple of 4:
+            </p>
+            <div class="b64-tbl-scroll">
+              <table>
+                <tbody>
+                  <tr><th>Input letter</th><td>D</td><td>o</td></tr>
+                  <tr><th>8-bit decimal value</th><td>68</td><td>111</td></tr>
+                  <tr><th>6-bit decimal value</th><td>17</td><td>6</td><td>60</td></tr>
+                  <tr><th>Encoded Base64 letter</th><td>R</td><td>G</td><td>8</td><td>=</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Example 3: 4-Byte Input ("Dogs") — Double Padding (==)</h3>
+            <p>
+              With 4 bytes, the first 3 bytes produce <code>RG9n</code>, while the leftover single byte (<code>s</code>, 8 bits) is padded with four zero bits to form two 6-bit groups (<code>c</code> and <code>w</code>), followed by <code>==</code> to complete the final four-character block: <code>RG9ncw==</code>.
+            </p>
+
+            <div class="b64-callout">
+              <strong>IO Calculators Pro Tip:</strong> If a Base64 decoder throws an invalid-length error, check for accidental line breaks, missing <code>=</code> padding at the end, or spaces copied from a terminal window.
+            </div>
+
+            <h2>Where Base64 Is Used in Real-World Software</h2>
+            <p>
+              Even though modern networks support 8-bit binary transfers natively, Base64 remains deeply woven into everyday software infrastructure:
+            </p>
+            <ul>
+              <li><strong>Email Attachments (MIME / SMTP):</strong> Classic SMTP was engineered around 7-bit ASCII text. By encoding images, spreadsheets, and PDFs into Base64, mail clients safely carry binary attachments through legacy relays without corrupting bytes.</li>
+              <li><strong>Data URIs in HTML and CSS:</strong> Developers embed small icons, SVGs, or placeholder images directly inside stylesheets or markup to eliminate an extra HTTP request. Here is the standard HTML pattern for a PNG image:</li>
+            </ul>
+            <div class="b64-code">
+              &lt;img src="data:image/png;base64,BASE64_ENCODED_IMAGE_DATA" alt="Embedded graphic" /&gt;
+            </div>
+            <ul>
+              <li><strong>APIs, JSON, and XML Payloads:</strong> Structured text formats like JSON and XML cannot hold raw arbitrary bytes directly. Encoding thumbnails, certificates, or serialized buffers into Base64 lets APIs deliver everything inside a single valid JSON object.</li>
+              <li><strong>HTTP Basic Authentication &amp; Web Tokens:</strong> Basic Auth encodes <code>username:password</code> in Base64 inside the <code>Authorization</code> header (always over HTTPS). Similarly, JSON Web Tokens (JWT) use a URL-safe variant of Base64 for their header and payload segments.</li>
+            </ul>
+
+            <h2>Standard Base64 vs. Base64URL</h2>
+            <p>
+              Because standard Base64 includes <code>+</code>, <code>/</code>, and <code>=</code>—characters that have special meaning inside web query strings and file paths—RFC 4648 also defines <strong>Base64URL</strong>. It replaces <code>+</code> with <code>-</code> (hyphen), <code>/</code> with <code>_</code> (underscore), and often omits trailing <code>=</code> padding. If you try decoding a JWT token or URL parameter in a standard Base64 tool and hit an error, swapping those two characters usually resolves it immediately.
+            </p>
+
+            <h2>Base64 Overhead and Performance Considerations</h2>
+            <p>
+              While inlining images with Base64 can speed up tiny icons, embedding large hero photos or videos inside HTML or CSS backfires quickly. A 1 MB image balloons to roughly 1.33 MB as Base64 text, blocks stylesheet parsing, and prevents the browser from caching the image independently of the page. As a practical guideline, reserve inline Base64 Data URIs for tiny assets (typically under 2&ndash;4 KB) and serve larger media as normal cached files over a CDN.
+            </p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <h3>1. Is Base64 encoding the same as encryption?</h3>
+            <p>
+              No. Base64 is strictly an <strong>encoding scheme</strong> meant for safe transport and formatting, not security. Anyone with a decoder—including the IO Calculators tool above—can reverse a Base64 string in a fraction of a second with no key or password required. Never rely on Base64 to hide sensitive passwords, API secrets, or private documents.
+            </p>
+            <h3>2. Why do I get weird characters when decoding non-English text?</h3>
+            <p>
+              That almost always indicates a <strong>character set mismatch</strong>. Text containing Urdu, Arabic, Chinese, emoji, or accented European letters uses multi-byte sequences in UTF-8. Make sure the character dropdown in the encoder matches the original encoding (UTF-8 is the modern web default).
+            </p>
+            <h3>3. Are my files or text uploaded to a server when I use this tool?</h3>
+            <p>
+              Never. Every calculation inside IO Calculators' Base64 tool executes locally in your browser via native JavaScript APIs (<code>TextEncoder</code>, <code>btoa</code>, <code>atob</code>, and <code>FileReader</code>). Your text and files never leave your device.
+            </p>
+
+            <div class="io-art-footer-note">
+              <strong>IO Calculators</strong> &mdash; Fast, privacy-first online tools for Base64 encoding, IP subnetting, bandwidth planning, password generation, and everyday calculations.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="base64-tool-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // Base64 Engine
+    (function(){
+      "use strict";
+      const $ = id => document.getElementById(id);
+
+      function bytesToBase64(bytes) {
+        let binary = "";
+        const chunk = 8192;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + chunk, bytes.length)));
+        }
+        return btoa(binary);
+      }
+
+      function base64ToBytes(str) {
+        str = str.replace(/\s/g, "");
+        if (!str || !/^[A-Za-z0-9+/]*={0,2}$/.test(str) || str.length % 4 !== 0) {
+          throw new Error("The input text cannot be Base64-decoded.");
+        }
+        const binary = atob(str);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      }
+
+      function encodeText(text, charset) {
+        if (charset === "utf-8") return new TextEncoder().encode(text);
+        if (charset === "ascii") {
+          const bytes = new Uint8Array(text.length);
+          for (let i = 0; i < text.length; i++) {
+            if (text.charCodeAt(i) > 127) throw new Error("ASCII supports characters from 0 to 127 only.");
+            bytes[i] = text.charCodeAt(i);
+          }
+          return bytes;
+        }
+        if (charset === "utf-16le" || charset === "utf-16be") {
+          const bytes = new Uint8Array(text.length * 2);
+          for (let i = 0; i < text.length; i++) {
+            const c = text.charCodeAt(i);
+            if (charset === "utf-16le") { bytes[i * 2] = c & 255; bytes[i * 2 + 1] = c >> 8; }
+            else { bytes[i * 2] = c >> 8; bytes[i * 2 + 1] = c & 255; }
+          }
+          return bytes;
+        }
+        throw new Error("Encoding this character set is not supported by the browser. Please use UTF-8.");
+      }
+
+      function decodeText(bytes, charset) {
+        if (charset === "ascii") return Array.from(bytes, b => String.fromCharCode(b)).join("");
+        if (charset === "utf-16le" || charset === "utf-16be") {
+          if (bytes.length % 2) throw new Error("Invalid UTF-16 data.");
+          return new TextDecoder(charset).decode(bytes);
+        }
+        return new TextDecoder(charset, { fatal: true }).decode(bytes);
+      }
+
+      window.b64Encode = function() {
+        $("b64error").textContent = "";
+        try {
+          const bytes = encodeText($("b64input").value, $("b64charset").value);
+          $("b64result").value = bytesToBase64(bytes);
+          $("b64resultlabel").textContent = "Encoded result:";
+        } catch (e) {
+          $("b64error").textContent = e.message;
+          $("b64result").value = "";
+        }
+      };
+
+      window.b64Decode = function() {
+        $("b64error").textContent = "";
+        try {
+          const bytes = base64ToBytes($("b64input").value);
+          $("b64result").value = decodeText(bytes, $("b64charset").value);
+          $("b64resultlabel").textContent = "Decoded result:";
+        } catch (e) {
+          $("b64error").textContent = e.message;
+          $("b64result").value = "";
+        }
+      };
+
+      window.b64Clear = function() {
+        $("b64input").value = "";
+        $("b64result").value = "";
+        $("b64error").textContent = "";
+        $("b64resultlabel").textContent = "Encoded result:";
+      };
+
+      window.b64Copy = async function() {
+        try { await navigator.clipboard.writeText($("b64result").value); }
+        catch (e) { $("b64result").select(); document.execCommand("copy"); }
+      };
+
+      function downloadBlob(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      window.b64DownloadText = function() {
+        downloadBlob(new Blob([$("b64result").value], { type: "text/plain" }), "base64-result.txt");
+      };
+
+      window.b64FileMode = function() {
+        const mode = $("b64filemode").value;
+        $("b64fileencode").style.display = mode === "encode" ? "block" : "none";
+        $("b64filedecode").style.display = mode === "decode" ? "block" : "none";
+        $("b64fileerror").textContent = "";
+      };
+
+      window.b64EncodeFile = async function() {
+        $("b64fileerror").textContent = "";
+        const file = $("b64file").files[0];
+        if (!file) { $("b64fileerror").textContent = "Please choose a file first."; return; }
+        try {
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          $("b64fileresult").value = bytesToBase64(bytes);
+        } catch (e) {
+          $("b64fileerror").textContent = "Unable to encode this file.";
+        }
+      };
+
+      window.b64DecodeFile = function() {
+        $("b64fileerror").textContent = "";
+        try {
+          const bytes = base64ToBytes($("b64decodefile").value);
+          let name = $("b64filename").value.trim() || "decoded-file.bin";
+          name = name.replace(/[\\/:*?"<>|]/g, "_");
+          downloadBlob(new Blob([bytes], { type: "application/octet-stream" }), name);
+        } catch (e) {
+          $("b64fileerror").textContent = e.message;
+        }
+      };
+
+      window.b64CopyFile = async function() {
+        try { await navigator.clipboard.writeText($("b64fileresult").value); }
+        catch (e) { $("b64fileresult").select(); document.execCommand("copy"); }
+      };
+
+      window.b64DownloadFileText = function() {
+        downloadBlob(new Blob([$("b64fileresult").value], { type: "text/plain" }), "encoded-file.txt");
+      };
+    })();
+  </script>
+</body>
+</html>
