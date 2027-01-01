@@ -91,9 +91,9 @@
       line-height: 1.28;
     }
     .io-grd-intro {
-      margin: 0 0 12px 0;
+      margin: 0 0 13px 0;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: #111111;
       text-align: justify;
     }
@@ -426,6 +426,13 @@
       font-weight: 400;
       color: #1f2937;
     }
+    .io-grd-list {
+      margin: 8px 0 16px 0;
+      padding-left: 22px;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+    .io-grd-list li { margin-bottom: 7px; }
     .io-grd-err { color: #b00020; font-weight: 700; font-size: 14px; }
     .io-art-footer-note {
       margin-top: 26px;
@@ -460,7 +467,7 @@
         <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/grade-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">grade calculator</a></div>
         <div id="catTopIntroBox">
           <h1 class="cat-page-title" id="catPageTitle">Grade Calculator</h1>
-          <div class="cat-page-sub" id="catPageSub">Compute weighted course averages from mixed percentages, points, or letter grades—and see what you need on your final exam.</div>
+          <div class="cat-page-sub" id="catPageSub">Compute weighted course grades from mixed percentages, points, or letter grades—and see what you need on your final exam.</div>
         </div>
 
         <div id="io-grd-page">
@@ -597,10 +604,10 @@
             </div>
           </div>
 
-          <!-- Branded SEO Guide -->
-          <h2 class="io-grd-h2">Letter Grade, GPA, and Percentage Reference Scale</h2>
+          <!-- Detailed 500–1000 Word Branded SEO Guide -->
+          <h2 class="io-grd-h2">Letter Grade, GPA, and Percentage Scale</h2>
           <p class="io-grd-intro">
-            When a syllabus mixes percentages and letters—for example, a 90% homework, a B project, and an 88% midterm—converting every item to a common scale makes the math transparent. The table below shows the standard reference equivalents used by IO Calculators.
+            Most syllabi mix assessment formats throughout a semester—for example, a 90% homework score, a letter-graded B project, and an 88% midterm exam. Before averaging them, a calculator translates every entry onto a consistent reference scale so weights are applied accurately. At <strong>IO Calculators</strong>, the table below represents the standard plus/minus equivalents used for conversion and reporting.
           </p>
 
           <table class="io-grd-tbl is-scale">
@@ -628,35 +635,38 @@
             </tbody>
           </table>
 
+          <h2 class="io-grd-h2">How Weighted Course Averages &amp; Final Exams Work</h2>
+          <p class="io-grd-intro">
+            In a weighted grading system, each assignment is multiplied by its syllabus weight, and the resulting products are summed and divided by the total weight completed. A 20% midterm affects your final standing far more than a 5% quiz, which is why tracking weights early prevents surprises at the end of the term.
+          </p>
+
           <div class="io-grd-callout">
-            <strong>Final exam formula:</strong> Required Final = <code>[Goal &minus; Current &times; (1 &minus; Weight)] / Weight</code>. If the result is over 100%, a curve, extra credit, or syllabus adjustment would be needed to hit that target.
+            <strong>Final exam formula:</strong> <code>Required Final = [Goal &minus; Current &times; (1 &minus; Weight)] / Weight</code>. For instance, if you hold an 88% across 60% of the course and want an 85% overall (40% final), the math is <code>[85 &minus; 88 &times; 0.60] / 0.40 = 80.5</code>. If the result exceeds 100%, reaching that target would depend on a curve, extra credit, or dropped assignments.
           </div>
 
-          <h2 class="io-grd-h2">Brief History of Grading Systems</h2>
+          <h2 class="io-grd-h2">Brief History of Different Grading Systems</h2>
           <p class="io-grd-intro">
-            Early universities ranked students qualitatively or by rigid class tiers. In 1785, Yale grouped students into ranks such as <em>optimi</em>, second <em>optimi</em>, <em>inferiores</em>, and <em>pejores</em>, while William and Mary distinguished top performers as No. 1 and orderly peers as No. 2. Harvard experimented with numerical bands (such as 1&ndash;200, or 1&ndash;100 in math and philosophy) before shifting to numbered classes later in the 19th century.
+            Modern letter grades did not appear overnight. In 1785, students at Yale were ranked qualitatively into tiers led by <em>optimi</em>, followed by second <em>optimi</em>, <em>inferiores</em> (lower), and <em>pejores</em> (worse). At William and Mary, students were often separated into No. 1 for top performers and No. 2 for those who were orderly, correct, and attentive. Meanwhile, Harvard experimented with numerical bands—such as 1&ndash;200 across most subjects and 1&ndash;100 in math and philosophy—before shifting toward numbered classes later in the nineteenth century.
           </p>
           <p class="io-grd-intro">
-            In 1887, Mount Holyoke College became an early pioneer of letter-based grading—initially using a strict threshold where anything below 75% was failing—before letter scales spread across high schools and colleges worldwide. Even today, exact cutoffs and plus/minus rules vary significantly by institution.
-          </p>
-
-          <h3 class="io-grd-h3">Letter Grades vs. Narrative Feedback</h3>
-          <p class="io-grd-intro">
-            Letter grades excel at summarizing objective coursework quickly, especially in large classes where written narratives for hundreds of students are impractical. Still, schools like Saint Ann's School in New York City have shown that anecdotal evaluations can offer richer qualitative feedback. In practice, pairing a weighted grade tracker with targeted instructor feedback gives students the clearest picture of both standing and skill growth.
+            In 1887, Mount Holyoke College became an early pioneer of letter-based evaluation similar to today's scales, initially using letters with a strict failing cutoff below 75% before adding F. Over time, colleges and high schools adopted letter scales for administrative clarity, though institutions still differ on whether A+ exists, how plus/minus steps are valued, or whether E replaces F.
           </p>
 
-          <h2 class="io-grd-h2">Frequently Asked Questions</h2>
-          <h3 class="io-grd-h3">1. Do my weights have to add up to 100%?</h3>
+          <h3 class="io-grd-h3">An Alternative to the Letter Grading System</h3>
           <p class="io-grd-intro">
-            For a completed course, yes—weights normally sum to 100%. For an ongoing course, the calculator divides by the sum of weights entered so far, and you can use <strong>Final Grade Planning</strong> to factor in remaining weight.
+            Letter grades summarize objective assessments—like algebra problem sets or multiple-choice exams—efficiently, yet a single letter rarely captures nuance in a research paper or studio critique. Narrative evaluations, practiced at institutions such as Saint Ann's School in New York City, emphasize qualitative feedback and growth over rank. Still, in large university lecture halls serving hundreds of students per section, written reports for every assignment are hard to scale, so most students end up balancing both: using a weighted grade tracker for visibility while relying on instructor feedback to improve craft.
           </p>
-          <h3 class="io-grd-h3">2. Can I mix points and percentages in one calculation?</h3>
+
+          <h2 class="io-grd-h2">Practical Tips for Managing Grades &amp; Frequently Asked Questions</h2>
+          <ul class="io-grd-list">
+            <li><strong>Verify syllabus weights first:</strong> Confirm whether lab scores, participation, or homework drops are included before projecting finals.</li>
+            <li><strong>Separate course grades from GPA:</strong> Use this page for individual classes, then move to our <a href="/gpa-calculator.html">GPA Calculator</a> to weight results by credit hours.</li>
+            <li><strong>Watch for mixed point totals:</strong> If an instructor grades out of uneven raw points rather than percentages, convert each item to a percentage first.</li>
+          </ul>
+
+          <h3 class="io-grd-h3">FAQs</h3>
           <p class="io-grd-intro">
-            Keep <strong>Points, percentage, mix</strong> selected in Settings, convert raw scores into percentages if your syllabus uses uneven point totals, and enter each item's weight.
-          </p>
-          <h3 class="io-grd-h3">3. How do I turn a course grade into cumulative GPA?</h3>
-          <p class="io-grd-intro">
-            Once you know your course grade, head over to our <a href="/gpa-calculator.html">GPA Calculator</a> to weight it by credit hours alongside your other classes.
+            <strong>Do weights always have to equal 100%?</strong> For a completed course, yes. For an ongoing course, enter completed weights and use the planning fields to test remaining weight. <strong>Can I save my calculation?</strong> Yes—click <em>save</em> in the result header to copy a quick summary to your clipboard.
           </p>
 
           <div class="io-art-footer-note">
@@ -1026,7 +1036,7 @@
           return;
         }
 
-        var avgGpa = sumWtGpa / sumWt, avgPct = sumWtPct / sumWt, avgLetter = gpaToLetter(avgGpa);
+        var avgGpa = sumWtGpa / sumWt, avgLetter = gpaToLetter(avgGpa);
         var extra = '';
         if (document.getElementById('io-grd-chk-plan').checked) {
           var goalRaw = document.getElementById('io-grd-goal').value.trim();
