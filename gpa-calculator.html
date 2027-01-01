@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Calculate weighted GPA, cumulative semester GPA, and required future GPA with our free online GPA Calculator and Planning Tool from IO Calculators." />
+  <title>GPA Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hide sidebar ad + calculator box on mobile view */
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    #io-gpa-page {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111111;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.58;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    #io-gpa-page * { box-sizing: border-box; }
+
+    .io-gpa-h2 {
+      color: #0b4a8b;
+      font-size: 21px;
+      font-weight: 700;
+      margin: 26px 0 8px 0;
+      line-height: 1.28;
+    }
+    .io-gpa-h3 {
+      color: #0b4a8b;
+      font-size: 17.5px;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      line-height: 1.3;
+    }
+    .io-gpa-intro {
+      margin: 0 0 13px 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #222222;
+      text-align: justify;
+    }
+
+    /* Banner */
+    .io-gpa-banner {
+      background-color: #2f5f94;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 0;
+    }
+    .io-gpa-banner-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2f5f94;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Result Box */
+    .io-gpa-box {
+      display: none;
+      width: 100%;
+      margin: 0 0 14px 0;
+      background-color: #ffffff;
+      border: 2px solid #4d7c27;
+      scroll-margin-top: 72px;
+    }
+    .io-gpa-hdr {
+      background-color: #518428;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 12px;
+    }
+    .io-gpa-body {
+      padding: 12px 14px;
+      font-size: 15.5px;
+      color: #111111;
+    }
+    .io-gpa-big { font-size: 20px; font-weight: 700; margin: 0 0 4px 0; }
+    .io-gpa-val { color: #1b6b1b; font-weight: 700; }
+
+    /* Panel */
+    .io-gpa-panel {
+      background-color: #efefef;
+      border: 1.5px solid #bcbcbc;
+      padding: 11px 10px 13px 10px;
+      margin: 0 0 18px 0;
+      width: 100%;
+    }
+    .io-gpa-sem-bar {
+      background-color: #0b4a8b;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 10px;
+      margin: 10px 0 8px 0;
+    }
+    .io-gpa-sem-bar:first-child { margin-top: 0; }
+    .io-gpa-grid-hdr {
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr 0.73fr;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .io-gpa-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr 0.73fr;
+      gap: 6px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+    .io-gpa-input,
+    .io-gpa-select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15.5px;
+      color: #111111;
+      background-color: #ffffff;
+      border: 1.5px solid #435e7a;
+      border-radius: 2px;
+      padding: 6px 7px;
+      height: 39px;
+      width: 100%;
+      min-width: 0;
+    }
+    .io-gpa-add-wrap {
+      text-align: center;
+      margin: 8px 0 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .io-gpa-link-btn {
+      background: none;
+      border: none;
+      color: #0b4a8b;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 3px 6px;
+    }
+
+    /* Prior Semester Box */
+    .io-gpa-prior-wrap { display: none; margin: 12px 0 10px 0; }
+    .io-gpa-prior-grid { padding: 6px 6px 2px 6px; }
+    .io-gpa-prior-row {
+      display: grid;
+      grid-template-columns: 1fr 125px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .io-gpa-prior-lbl { text-align: right; font-size: 15px; color: #111111; }
+
+    /* Settings Drawer */
+    .io-gpa-settings {
+      display: none;
+      background-color: #efefef;
+      border-top: 1px solid #d5d5d5;
+      margin: 12px 0 10px 0;
+    }
+    .io-gpa-settings-hdr {
+      background-color: #0b4a8b;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-gpa-settings-close {
+      background-color: #d93025;
+      color: #ffffff;
+      border: none;
+      border-radius: 2px;
+      width: 24px;
+      height: 24px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .io-gpa-settings-body { padding: 12px 10px 6px 10px; font-size: 15.5px; }
+    .io-gpa-setting-grp { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+    .io-gpa-setting-lbl { font-weight: 500; min-width: 112px; text-align: right; padding-top: 2px; }
+    .io-gpa-radio-list label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; }
+    .io-gpa-radio-list input[type="radio"] { width: 18px; height: 18px; accent-color: #0b4a8b; margin: 0; }
+    .io-gpa-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 11px 28px;
+      cursor: pointer;
+      font-size: 15.5px;
+    }
+    .io-gpa-check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #0b4a8b; margin: 0; flex-shrink: 0; }
+
+    /* Buttons */
+    .io-gpa-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: nowrap;
+    }
+    .io-gpa-calc-btn {
+      background-color: #4d7c27;
+      color: #ffffff;
+      border: 1px solid #3c621d;
+      padding: 9px 16px 9px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .io-gpa-calc-btn:active { background-color: #3c621d; }
+    .io-gpa-play-icon {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.25);
+      border: 1.5px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .io-gpa-play-tri {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6.5px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-gpa-clear-btn {
+      background-color: #a8a8a8;
+      color: #ffffff;
+      border: 1px solid #8c8c8c;
+      padding: 9px 15px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    /* Planning Form */
+    .io-gpa-plan-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+    .io-gpa-plan-lbl {
+      text-align: right;
+      font-size: 14.5px;
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .io-gpa-help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid #666;
+      color: #555;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .io-gpa-tip-box {
+      display: none;
+      background: #fff;
+      border: 1px solid #999;
+      padding: 7px 9px;
+      font-size: 13px;
+      margin: -4px 0 8px 0;
+      color: #222;
+    }
+
+    /* Tables */
+    .io-gpa-tbl { width: 100%; border-collapse: collapse; margin: 12px 0 18px 0; font-size: 14px; }
+    .io-gpa-tbl th {
+      background-color: #2f5f94;
+      color: #ffffff;
+      border: 1px solid #234973;
+      padding: 7px 6px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .io-gpa-tbl td { border: 1px solid #c5c5c5; padding: 6px 6px; }
+    .io-gpa-tbl tr:nth-child(even) td { background-color: #f4f6f8; }
+    .io-gpa-tbl.is-dark th { background-color: #111111; border-color: #111111; }
+    .io-gpa-tbl-tot td {
+      background-color: #2f5f94 !important;
+      color: #ffffff;
+      font-weight: 700;
+      border-color: #234973;
+    }
+    .io-gpa-tbl-sub td { background-color: #777777 !important; color: #ffffff; font-weight: 700; }
+
+    /* Related Section */
+    .io-gpa-related-wrap { margin: 18px 0 22px 0; }
+    .io-gpa-related-tab {
+      display: inline-block;
+      background-color: #f1f1f1;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 14px 6px 14px;
+      border-radius: 3px 3px 0 0;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 1;
+    }
+    .io-gpa-related-box { background-color: #f1f1f1; padding: 13px; border-radius: 0 3px 3px 3px; }
+    .io-gpa-related-btn {
+      display: inline-block;
+      background-color: #0b4a8b;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 2px;
+      transition: background-color 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .io-gpa-related-btn:active,
+    .io-gpa-related-btn.is-pressed { background-color: #c97a4b; }
+
+    .io-gpa-scale-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin: 10px 0 16px 0;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .io-gpa-callout {
+      background-color: #f4f8fb;
+      border-left: 4px solid #0b4a8b;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15.5px;
+      color: #1f2937;
+    }
+    .io-gpa-err { color: #b00020; font-weight: 700; }
+    .io-art-footer-note {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #dddddd;
+      font-size: 15.5px;
+      color: #444444;
+    }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/gpa-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">gpa calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">GPA Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Calculate weighted semester and cumulative GPA, switch grading formats, and plan the grades needed for your target GPA.</div>
+        </div>
+
+        <div id="io-gpa-page">
+          <p class="io-gpa-intro">
+            Use this calculator to calculate grade point average (GPA) and generate a GPA report. If you use percentage grades, have grades on a different scale or in high school with AP/IB classes, open <strong>Settings</strong> to switch formats, group courses into semesters, or include prior GPA.
+          </p>
+
+          <div id="io-gpa-res" class="io-gpa-box">
+            <div class="io-gpa-hdr">Result</div>
+            <div id="io-gpa-body" class="io-gpa-body"></div>
+          </div>
+
+          <div class="io-gpa-banner">
+            <span class="io-gpa-banner-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div class="io-gpa-panel">
+            <div id="io-gpa-semesters"></div>
+
+            <!-- Prior Semester's GPA (optional) bar -->
+            <div id="io-gpa-prior-wrap" class="io-gpa-prior-wrap">
+              <div class="io-gpa-sem-bar">Prior Semester's GPA (optional)</div>
+              <div class="io-gpa-prior-grid">
+                <div class="io-gpa-prior-row">
+                  <label class="io-gpa-prior-lbl" for="io-gpa-prior-gpa">Prior Semester's GPA</label>
+                  <input id="io-gpa-prior-gpa" class="io-gpa-input" type="number" step="any" min="0" />
+                </div>
+                <div class="io-gpa-prior-row">
+                  <label class="io-gpa-prior-lbl" for="io-gpa-prior-cr">Credits Completed</label>
+                  <input id="io-gpa-prior-cr" class="io-gpa-input" type="number" step="any" min="0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div id="io-gpa-settings" class="io-gpa-settings">
+              <div class="io-gpa-settings-hdr">
+                <span>Settings</span>
+                <button type="button" class="io-gpa-settings-close" onclick="ioGpaToggleSettings(false)" aria-label="Close settings">&times;</button>
+              </div>
+              <div class="io-gpa-settings-body">
+                <div class="io-gpa-setting-grp">
+                  <div class="io-gpa-setting-lbl">Grade Format:</div>
+                  <div class="io-gpa-radio-list">
+                    <label><input type="radio" name="io-gpa-fmt" value="letter" checked onchange="ioGpaChangeFormat('letter')" /> Letter</label>
+                    <label><input type="radio" name="io-gpa-fmt" value="percent" onchange="ioGpaChangeFormat('percent')" /> Percentage</label>
+                    <label><input type="radio" name="io-gpa-fmt" value="point" onchange="ioGpaChangeFormat('point')" /> Point Value</label>
+                  </div>
+                </div>
+                <label class="io-gpa-check-row">
+                  <input type="checkbox" id="io-gpa-chk-prior" onchange="ioGpaTogglePrior()" /> Add GPA of prior semesters
+                </label>
+                <label class="io-gpa-check-row">
+                  <input type="checkbox" id="io-gpa-chk-sem" onchange="ioGpaToggleSemesters()" /> Group courses into semesters
+                </label>
+              </div>
+            </div>
+
+            <div class="io-gpa-btns">
+              <button type="button" class="io-gpa-calc-btn" onclick="ioGpaCalc()">
+                Calculate <span class="io-gpa-play-icon"><span class="io-gpa-play-tri"></span></span>
+              </button>
+              <button type="button" class="io-gpa-clear-btn" onclick="ioGpaClear()">Clear</button>
+              <button type="button" class="io-gpa-link-btn" onclick="ioGpaToggleSettings()">Settings</button>
+            </div>
+          </div>
+
+          <!-- GPA Planning Calculator -->
+          <h2 class="io-gpa-h2">GPA Planning Calculator</h2>
+          <p class="io-gpa-intro">
+            Use this planning tool to estimate the minimum GPA required in upcoming credits to reach a target cumulative GPA or protect academic standing.
+          </p>
+
+          <div id="io-plan-res" class="io-gpa-box">
+            <div class="io-gpa-hdr">Result</div>
+            <div id="io-plan-body" class="io-gpa-body"></div>
+          </div>
+
+          <div class="io-gpa-panel">
+            <div class="io-gpa-plan-row">
+              <label class="io-gpa-plan-lbl" for="io-plan-cur-gpa">Current GPA</label>
+              <input id="io-plan-cur-gpa" class="io-gpa-input" type="number" step="any" min="0" value="3.663" />
+            </div>
+            <div class="io-gpa-plan-row">
+              <label class="io-gpa-plan-lbl" for="io-plan-tgt-gpa">Target GPA</label>
+              <input id="io-plan-tgt-gpa" class="io-gpa-input" type="number" step="any" min="0" value="3" />
+            </div>
+            <div class="io-gpa-plan-row">
+              <label class="io-gpa-plan-lbl" for="io-plan-cur-cr">
+                Current Credits
+                <button type="button" class="io-gpa-help" onclick="ioPlanTip('io-tip-cur')">?</button>
+              </label>
+              <input id="io-plan-cur-cr" class="io-gpa-input" type="number" step="any" min="0" value="8" />
+            </div>
+            <div id="io-tip-cur" class="io-gpa-tip-box">Total credit hours you have already completed for your current GPA.</div>
+
+            <div class="io-gpa-plan-row">
+              <label class="io-gpa-plan-lbl" for="io-plan-add-cr">
+                Additional Credits
+                <button type="button" class="io-gpa-help" onclick="ioPlanTip('io-tip-add')">?</button>
+              </label>
+              <input id="io-plan-add-cr" class="io-gpa-input" type="number" step="any" min="0" value="15" />
+            </div>
+            <div id="io-tip-add" class="io-gpa-tip-box">Number of credit hours you plan to take in upcoming courses/semesters.</div>
+
+            <div class="io-gpa-btns">
+              <button type="button" class="io-gpa-calc-btn" onclick="ioPlanCalc()">
+                Calculate <span class="io-gpa-play-icon"><span class="io-gpa-play-tri"></span></span>
+              </button>
+              <button type="button" class="io-gpa-clear-btn" onclick="ioPlanClear()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Related Button -->
+          <div class="io-gpa-related-wrap">
+            <div class="io-gpa-related-tab">Related</div>
+            <div class="io-gpa-related-box">
+              <a class="io-gpa-related-btn" href="https://www.iocalculators.com/grade-calculator.html">Grade Calculator</a>
+            </div>
+          </div>
+
+          <!-- Full Branded SEO Guide -->
+          <h2 class="io-gpa-h2">Letter Grades and Numerical Equivalents on IO Calculators</h2>
+          <p class="io-gpa-intro">
+            Grade Point Average (GPA) summarizes academic performance across courses by weighting each grade according to its credit hours. Because a 4-credit lab or core subject carries more influence than a 1-credit seminar, a simple average of letters can mislead you. When you switch the calculator to <strong>Point Value</strong> mode, you can also enter weighted high-school AP, IB, or honors scales.
+          </p>
+
+          <div class="io-gpa-scale-box">
+            <strong>Standard Letter Scale:</strong><br />
+            A+ = 4.3 &nbsp;|&nbsp; A = 4.0 &nbsp;|&nbsp; A&minus; = 3.7 &nbsp;|&nbsp;
+            B+ = 3.3 &nbsp;|&nbsp; B = 3.0 &nbsp;|&nbsp; B&minus; = 2.7 &nbsp;|&nbsp;
+            C+ = 2.3 &nbsp;|&nbsp; C = 2.0 &nbsp;|&nbsp; C&minus; = 1.7 &nbsp;|&nbsp;
+            D+ = 1.3 &nbsp;|&nbsp; D = 1.0 &nbsp;|&nbsp; D&minus; = 0.7 &nbsp;|&nbsp; F = 0.0<br />
+            <em>Non-GPA marks (P, NP, I, W) are excluded from credit-weighted GPA math.</em>
+          </div>
+
+          <h3 class="io-gpa-h3">Weighted GPA Examples</h3>
+          <table class="io-gpa-tbl">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Credit</th>
+                <th>Score</th>
+                <th>Grade Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Math</td><td>4</td><td>A+</td><td>4 &times; 4.3 = 17.2</td></tr>
+              <tr><td>Physics</td><td>2</td><td>B</td><td>2 &times; 3 = 6</td></tr>
+              <tr><td>English</td><td>3</td><td>A</td><td>3 &times; 4 = 12</td></tr>
+              <tr class="io-gpa-tbl-tot"><td>Total</td><td>9</td><td>NA</td><td>35.2</td></tr>
+              <tr class="io-gpa-tbl-tot"><td>GPA</td><td colspan="3">35.2 / 9 = 3.91</td></tr>
+            </tbody>
+          </table>
+
+          <table class="io-gpa-tbl">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Credit</th>
+                <th>Score</th>
+                <th>Grade Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Biology</td><td>4</td><td>3</td><td>4 &times; 3 = 12</td></tr>
+              <tr><td>Chemistry</td><td>3</td><td>2</td><td>3 &times; 2 = 6</td></tr>
+              <tr><td>Chemistry Lab</td><td>2</td><td>4</td><td>2 &times; 4 = 8</td></tr>
+              <tr class="io-gpa-tbl-tot"><td>Total</td><td>9</td><td>NA</td><td>26</td></tr>
+              <tr class="io-gpa-tbl-tot"><td>GPA</td><td colspan="3">26 / 9 = 2.89</td></tr>
+            </tbody>
+          </table>
+
+          <div class="io-gpa-callout">
+            <strong>Planning formula:</strong> Required GPA = <code>[(Target GPA &times; (Current Credits + New Credits)) &minus; (Current GPA &times; Current Credits)] / New Credits</code>. If the number exceeds your school's maximum scale, you may need extra semesters or grade-replacement policies.
+          </div>
+
+          <h2 class="io-gpa-h2">Practical Strategies for Raising Your GPA</h2>
+          <p class="io-gpa-intro">
+            Improving a cumulative GPA takes consistency rather than last-minute cramming—especially once you have completed dozens of credit hours and each new term shifts the average more slowly.
+          </p>
+
+          <h3 class="io-gpa-h3">Actively Attending &amp; Engaging in Classes</h3>
+          <p class="io-gpa-intro">
+            Skipping lectures often costs more than slide decks alone reveal. Instructors frequently clarify grading rubrics, highlight exam traps, and answer peer questions that never appear in posted notes. Showing up consistently also builds professional rapport in smaller seminars.
+          </p>
+
+          <h3 class="io-gpa-h3">Structured Planning &amp; Spaced Review</h3>
+          <p class="io-gpa-intro">
+            Balance credit load before drop deadlines, map weekly study blocks to your highest-weight courses, and review summaries short-and-often instead of pulling all-nighters. Pairing this GPA calculator with our <a href="/grade-calculator.html">Grade Calculator</a> helps you see exactly which final exam score you need before finals week.
+          </p>
+
+          <h2 class="io-gpa-h2">Frequently Asked Questions</h2>
+          <h3 class="io-gpa-h3">1. Why does my school's GPA differ slightly from 4.3?</h3>
+          <p class="io-gpa-intro">
+            Many universities cap A and A+ at 4.0 or omit plus/minus steps. Use the <strong>Point Value</strong> option in Settings to match your registrar's exact scale.
+          </p>
+          <h3 class="io-gpa-h3">2. How do Pass/Fail or Withdraw (W) courses affect GPA?</h3>
+          <p class="io-gpa-intro">
+            Standard P, NP, I, and W entries do not contribute quality points to GPA calculations, though some scholarships or programs still track completion rates separately.
+          </p>
+          <h3 class="io-gpa-h3">3. Can I combine prior semesters with current courses?</h3>
+          <p class="io-gpa-intro">
+            Yes. Open <strong>Settings</strong>, check <strong>Add GPA of prior semesters</strong>, and enter your prior GPA and completed credits to compute your updated cumulative GPA.
+          </p>
+
+          <div class="io-art-footer-note">
+            <strong>IO Calculators</strong> &mdash; Fast, transparent academic tools for GPA tracking, target planning, and course grade estimation.
+          </div>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="gpa-calculator-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html",
+      "Time Zone Calculator": "/time-zone-calculator.html",
+      "Time Card Calculator": "/time-card-calculator.html",
+      "Time Duration Calculator": "/time-duration-calculator.html",
+      "Day Counter": "/day-counter-calculator.html",
+      "Day Counter Calculator": "/day-counter-calculator.html",
+      "Day of the Week Calculator": "/day-of-the-week-calculator.html",
+      "IP Subnet Calculator": "/ip-subnet-calculator.html",
+      "Bandwidth Calculator": "/bandwidth-calculator.html",
+      "Binary Calculator": "/binary-calculator.html",
+      "Base64 Encode and Decode": "/base64-encode-and-decode.html",
+      "URL Encode and Decode": "/url-encode-decode.html",
+      "GPA Calculator": "/gpa-calculator.html",
+      "Grade Calculator": "/grade-calculator.html",
+      "Concrete Calculator": "/concrete-calculator.html",
+      "Bra Size Calculator": "/bra-size-calculator.html",
+      "Password Generator": "/password-generator.html",
+      "Dice Roller": "/dice-roller.html",
+      "Conversion": "/conversion-calculator.html",
+      "Scientific Calculator": "/scientific-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator",
+            "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator",
+            "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator",
+            "Password Generator", "Dice Roller",
+            "Conversion", "Sleep Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    // GPA Engine
+    (function () {
+      var GRADE_MAP = {
+        'A+': 4.3, 'A': 4.0, 'A-': 3.7,
+        'B+': 3.3, 'B': 3.0, 'B-': 2.7,
+        'C+': 2.3, 'C': 2.0, 'C-': 1.7,
+        'D+': 1.3, 'D': 1.0, 'D-': 0.7,
+        'F': 0.0
+      };
+      var LETTER_OPTS = ['-', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'P', 'NP', 'I', 'W'];
+
+      var gradeFormat = 'letter';
+      var groupSemesters = false;
+
+      var semesters = [
+        {
+          title: 'Semester 1',
+          courses: [
+            { name: 'Math', credit: '3', grade: 'A' },
+            { name: 'English', credit: '3', grade: 'B+' },
+            { name: 'History', credit: '2', grade: 'A-' },
+            { name: '', credit: '', grade: '-' },
+            { name: '', credit: '', grade: '-' }
+          ]
+        },
+        {
+          title: 'Semester 2',
+          courses: [{ name: '', credit: '', grade: '-' }]
+        }
+      ];
+
+      function pctToPts(p) {
+        if (p >= 97) return 4.3;
+        if (p >= 93) return 4.0;
+        if (p >= 90) return 3.7;
+        if (p >= 87) return 3.3;
+        if (p >= 83) return 3.0;
+        if (p >= 80) return 2.7;
+        if (p >= 77) return 2.3;
+        if (p >= 73) return 2.0;
+        if (p >= 70) return 1.7;
+        if (p >= 67) return 1.3;
+        if (p >= 63) return 1.0;
+        if (p >= 60) return 0.7;
+        return 0.0;
+      }
+
+      function syncFromDOM() {
+        var rows = document.querySelectorAll('#io-gpa-semesters .io-gpa-row');
+        for (var i = 0; i < rows.length; i++) {
+          var sIdx = parseInt(rows[i].getAttribute('data-s'), 10);
+          var cIdx = parseInt(rows[i].getAttribute('data-c'), 10);
+          if (semesters[sIdx] && semesters[sIdx].courses[cIdx]) {
+            semesters[sIdx].courses[cIdx].name = rows[i].querySelector('.c-name').value;
+            semesters[sIdx].courses[cIdx].credit = rows[i].querySelector('.c-cred').value;
+            semesters[sIdx].courses[cIdx].grade = rows[i].querySelector('.c-grd').value;
+          }
+        }
+      }
+
+      function renderGradeInput(gradeVal) {
+        if (gradeFormat === 'letter') {
+          var opts = '';
+          for (var j = 0; j < LETTER_OPTS.length; j++) {
+            var g = LETTER_OPTS[j];
+            opts += '<option value="' + g + '"' + (gradeVal === g ? ' selected' : '') + '>' + g + '</option>';
+          }
+          return '<select class="io-gpa-select c-grd">' + opts + '</select>';
+        }
+        var ph = gradeFormat === 'percent' ? '%' : '0-4.3';
+        var val = gradeVal === '-' ? '' : gradeVal;
+        return '<input class="io-gpa-input c-grd" type="number" step="any" min="0" placeholder="' + ph + '" value="' + val + '">';
+      }
+
+      function renderSemesters() {
+        var wrap = document.getElementById('io-gpa-semesters');
+        var html = '';
+        var visibleCount = groupSemesters ? semesters.length : 1;
+
+        for (var s = 0; s < visibleCount; s++) {
+          var sem = semesters[s];
+          html += '<div class="io-gpa-sem-block">';
+          if (groupSemesters) html += '<div class="io-gpa-sem-bar">' + sem.title + '</div>';
+          html +=
+            '<div class="io-gpa-grid-hdr">' +
+              '<div>Course (optional)</div><div>Credits</div><div>Grade</div>' +
+            '</div>';
+
+          for (var c = 0; c < sem.courses.length; c++) {
+            var item = sem.courses[c];
+            html +=
+              '<div class="io-gpa-row" data-s="' + s + '" data-c="' + c + '">' +
+                '<input class="io-gpa-input c-name" type="text" value="' + (item.name || '').replace(/"/g, '&quot;') + '">' +
+                '<input class="io-gpa-input c-cred" type="number" step="any" min="0" value="' + (item.credit || '') + '">' +
+                renderGradeInput(item.grade) +
+              '</div>';
+          }
+
+          html += '<div class="io-gpa-add-wrap">';
+          html += '<button type="button" class="io-gpa-link-btn" onclick="ioGpaAddCourse(' + s + ')">+ add more courses</button>';
+          if (groupSemesters && s === visibleCount - 1) {
+            html += '<button type="button" class="io-gpa-link-btn" onclick="ioGpaAddSemester()">+ add a semester</button>';
+          }
+          html += '</div></div>';
+        }
+        wrap.innerHTML = html;
+      }
+
+      window.ioGpaAddCourse = function (sIdx) {
+        syncFromDOM();
+        var target = groupSemesters ? semesters[sIdx] : semesters[0];
+        target.courses.push({ name: '', credit: '', grade: gradeFormat === 'letter' ? '-' : '' });
+        renderSemesters();
+      };
+
+      window.ioGpaAddSemester = function () {
+        syncFromDOM();
+        semesters.push({
+          title: 'Semester ' + (semesters.length + 1),
+          courses: [{ name: '', credit: '', grade: gradeFormat === 'letter' ? '-' : '' }]
+        });
+        renderSemesters();
+      };
+
+      window.ioGpaChangeFormat = function (fmt) {
+        syncFromDOM();
+        gradeFormat = fmt;
+        for (var s = 0; s < semesters.length; s++) {
+          for (var c = 0; c < semesters[s].courses.length; c++) {
+            var g = semesters[s].courses[c].grade;
+            if (fmt === 'letter' && !GRADE_MAP.hasOwnProperty(g) && LETTER_OPTS.indexOf(g) === -1) semesters[s].courses[c].grade = '-';
+            else if (fmt !== 'letter' && g === '-') semesters[s].courses[c].grade = '';
+          }
+        }
+        renderSemesters();
+      };
+
+      window.ioGpaToggleSettings = function (force) {
+        var el = document.getElementById('io-gpa-settings');
+        if (typeof force === 'boolean') el.style.display = force ? 'block' : 'none';
+        else el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      };
+
+      window.ioGpaTogglePrior = function () {
+        var show = document.getElementById('io-gpa-chk-prior').checked;
+        document.getElementById('io-gpa-prior-wrap').style.display = show ? 'block' : 'none';
+      };
+
+      window.ioGpaToggleSemesters = function () {
+        syncFromDOM();
+        groupSemesters = document.getElementById('io-gpa-chk-sem').checked;
+        renderSemesters();
+      };
+
+      function showExclusiveResult(activeId, otherId) {
+        var activeBox = document.getElementById(activeId);
+        var otherBox = document.getElementById(otherId);
+        if (otherBox) otherBox.style.display = 'none';
+        activeBox.style.display = 'block';
+
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            var rect = activeBox.getBoundingClientRect();
+            var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 72;
+            try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+            catch (e) { window.scrollTo(0, Math.max(0, top)); }
+          }, 40);
+        });
+      }
+
+      window.ioGpaCalc = function () {
+        syncFromDOM();
+        var body = document.getElementById('io-gpa-body');
+        var totalCr = 0, totalPts = 0, tableRows = '';
+
+        if (document.getElementById('io-gpa-chk-prior').checked) {
+          var pGpa = parseFloat(document.getElementById('io-gpa-prior-gpa').value);
+          var pCr = parseFloat(document.getElementById('io-gpa-prior-cr').value);
+          if (isFinite(pGpa) && isFinite(pCr) && pCr > 0) {
+            var pPts = pGpa * pCr;
+            totalCr += pCr; totalPts += pPts;
+            tableRows += '<tr><td>Prior Semester\'s GPA</td><td>' + pCr + '</td><td>-</td><td style="text-align:right;">' + Number(pPts.toFixed(3)) + '</td></tr>';
+          }
+        }
+
+        var semCount = groupSemesters ? semesters.length : 1;
+        for (var s = 0; s < semCount; s++) {
+          var sem = semesters[s], sCr = 0, sPts = 0, sRows = '';
+          for (var c = 0; c < sem.courses.length; c++) {
+            var item = sem.courses[c], cr = parseFloat(item.credit);
+            if (!isFinite(cr) || cr <= 0) continue;
+
+            var pts = null, grdLabel = item.grade;
+            if (gradeFormat === 'letter') {
+              if (GRADE_MAP.hasOwnProperty(item.grade)) pts = GRADE_MAP[item.grade];
+              else continue;
+            } else if (gradeFormat === 'percent') {
+              var p = parseFloat(item.grade);
+              if (!isFinite(p)) continue;
+              pts = pctToPts(p); grdLabel = p + '%';
+            } else {
+              var pv = parseFloat(item.grade);
+              if (!isFinite(pv)) continue;
+              pts = pv;
+            }
+
+            var gp = cr * pts;
+            sCr += cr; sPts += gp;
+            sRows += '<tr><td>' + (item.name || ('Course ' + (c + 1))) + '</td><td>' + cr + '</td><td>' + grdLabel + '</td><td style="text-align:right;">' + cr + '&times;' + Number(pts.toFixed(2)) + ' = ' + Number(gp.toFixed(3)) + '</td></tr>';
+          }
+          if (sRows) {
+            if (groupSemesters) tableRows += '<tr class="io-gpa-tbl-sub"><td colspan="4">' + sem.title + '</td></tr>';
+            tableRows += sRows;
+            totalCr += sCr; totalPts += sPts;
+          }
+        }
+
+        if (totalCr <= 0) {
+          body.innerHTML = '<div class="io-gpa-err">Please enter credits and grades for at least one course.</div>';
+          showExclusiveResult('io-gpa-res', 'io-plan-res');
+          return;
+        }
+
+        var gpa = totalPts / totalCr;
+        body.innerHTML =
+          '<div class="io-gpa-big">GPA: ' + gpa.toFixed(3) + '</div>' +
+          '<div style="margin-bottom:10px;font-size:15px;">Total Credits: ' + Number(totalCr.toFixed(2)) + '</div>' +
+          '<table class="io-gpa-tbl is-dark">' +
+            '<thead><tr><th>Course</th><th>Credit</th><th>Grade</th><th style="text-align:right;">Grade Points</th></tr></thead>' +
+            '<tbody>' + tableRows +
+              '<tr><td><strong>Total Credits</strong></td><td colspan="3"><strong>' + Number(totalCr.toFixed(2)) + '</strong></td></tr>' +
+              '<tr class="io-gpa-tbl-sub"><td>Overall GPA</td><td colspan="3">' + gpa.toFixed(3) + '</td></tr>' +
+            '</tbody>' +
+          '</table>';
+        showExclusiveResult('io-gpa-res', 'io-plan-res');
+      };
+
+      window.ioGpaClear = function () {
+        for (var s = 0; s < semesters.length; s++) {
+          for (var c = 0; c < semesters[s].courses.length; c++) {
+            semesters[s].courses[c].name = '';
+            semesters[s].courses[c].credit = '';
+            semesters[s].courses[c].grade = gradeFormat === 'letter' ? '-' : '';
+          }
+        }
+        document.getElementById('io-gpa-prior-gpa').value = '';
+        document.getElementById('io-gpa-prior-cr').value = '';
+        document.getElementById('io-gpa-res').style.display = 'none';
+        renderSemesters();
+      };
+
+      window.ioPlanTip = function (id) {
+        var el = document.getElementById(id);
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      };
+
+      window.ioPlanCalc = function () {
+        var curGpa = parseFloat(document.getElementById('io-plan-cur-gpa').value);
+        var tgtGpa = parseFloat(document.getElementById('io-plan-tgt-gpa').value);
+        var curCr = parseFloat(document.getElementById('io-plan-cur-cr').value);
+        var addCr = parseFloat(document.getElementById('io-plan-add-cr').value);
+        var body = document.getElementById('io-plan-body');
+
+        if (!isFinite(curGpa) || !isFinite(tgtGpa) || !isFinite(curCr) || !isFinite(addCr) || addCr <= 0 || curCr < 0) {
+          body.innerHTML = '<div class="io-gpa-err">Please enter valid numbers (Additional Credits must be greater than 0).</div>';
+          showExclusiveResult('io-plan-res', 'io-gpa-res');
+          return;
+        }
+
+        var req = ((tgtGpa * (curCr + addCr)) - (curGpa * curCr)) / addCr;
+        body.innerHTML = 'To achieve a target GPA of <strong>' + Number(tgtGpa.toFixed(3)) + '</strong>, the GPA for the next <strong>' + Number(addCr.toFixed(2)) + '</strong> credits needs to be <span class="io-gpa-val">' + req.toFixed(3) + '</span> or higher.';
+        showExclusiveResult('io-plan-res', 'io-gpa-res');
+      };
+
+      window.ioPlanClear = function () {
+        document.getElementById('io-plan-cur-gpa').value = '';
+        document.getElementById('io-plan-tgt-gpa').value = '';
+        document.getElementById('io-plan-cur-cr').value = '';
+        document.getElementById('io-plan-add-cr').value = '';
+        document.getElementById('io-plan-res').style.display = 'none';
+      };
+
+      var relBtn = document.querySelector('.io-gpa-related-btn');
+      if (relBtn) {
+        var pressOn = function () { relBtn.classList.add('is-pressed'); };
+        var pressOff = function () { relBtn.classList.remove('is-pressed'); };
+        relBtn.addEventListener('touchstart', pressOn, { passive: true });
+        relBtn.addEventListener('touchend', pressOff);
+        relBtn.addEventListener('touchcancel', pressOff);
+        relBtn.addEventListener('mousedown', pressOn);
+        relBtn.addEventListener('mouseup', pressOff);
+        relBtn.addEventListener('mouseleave', pressOff);
+        window.addEventListener('pageshow', pressOff);
+      }
+
+      renderSemesters();
+    })();
+  </script>
+</body>
+</html>
