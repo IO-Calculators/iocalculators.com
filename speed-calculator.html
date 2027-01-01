@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="description" content="Free online Speed Calculator and Speed Converter by IO Calculators. Calculate speed, distance, or time with step-by-step solutions and convert between common and other speed units." />
+  <title>Speed Calculator - IO Calculators</title>
+  <link id="ioDynamicSvgIcon" rel="icon" type="image/svg+xml" />
+  <link id="ioDynamicFavicon" rel="icon" sizes="64x64" type="image/png" />
+  <link id="ioDynamicShortcutIcon" rel="shortcut icon" type="image/png" />
+  <style id="ioIndexStyle"></style>
+  <style id="ioCatOverrideStyle">
+    .cat-wrap .cat-page-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+    .cat-wrap .cat-page-sub {
+      font-size: 18px;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .sidebar-ad-slot {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .cat-wrap .side-cat-footer {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 58px;
+      padding: 13px 10px;
+      background: #e9eef3;
+      border-top: 1px solid #cbd5e1;
+      overflow: visible;
+    }
+    .cat-wrap .side-cat-footer a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    @media (max-width: 767px) {
+      .cat-wrap .cat-page-sidebar,
+      #catPageSidebar {
+        display: none !important;
+      }
+      .cat-wrap .cat-page-layout {
+        display: block !important;
+      }
+    }
+
+    /* Speed Calculator Styles (Date Calculator Box Aesthetic) */
+    #io-speed-wrapper {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+      line-height: 1.58;
+    }
+    #io-speed-wrapper * { box-sizing: border-box; }
+    #io-speed-wrapper h2 {
+      color: #003366;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 26px 0 10px 0;
+    }
+    #io-speed-wrapper h3 {
+      color: #003366;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 18px 0 7px 0;
+    }
+    #io-speed-wrapper p.io-art-p {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    #io-speed-wrapper ul.io-art-list {
+      font-size: 16px;
+      color: #111111;
+      margin: 0 0 16px 0;
+      padding-left: 22px;
+      line-height: 1.62;
+    }
+
+    .io-eq-block {
+      text-align: center;
+      font-size: 18px;
+      color: #111111;
+      margin: 10px 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .io-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .io-frac-top {
+      border-bottom: 1.5px solid #111111;
+      padding: 0 6px 2px 6px;
+    }
+    .io-frac-bot {
+      padding: 2px 6px 0 6px;
+    }
+
+    .io-notice-bar {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+    .io-notice-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2c5aa0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .io-error-list {
+      color: #cc0000;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 10px 0;
+      padding-left: 4px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .io-res-container {
+      display: none;
+      margin: 14px 0 16px 0;
+      scroll-margin-top: 75px;
+    }
+    .io-res-header {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .io-res-body {
+      padding: 12px 12px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: none;
+      font-size: 16.5px;
+      color: #000000;
+    }
+    .io-res-main {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1f5e27;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .io-steps-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+    .io-steps-eq {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .io-tabs-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 3px;
+      margin-top: 10px;
+    }
+    .io-tab-btn {
+      background-color: #2c5aa0;
+      color: #ffffff;
+      border: 1px solid #2c5aa0;
+      border-bottom: none;
+      padding: 8px 11px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .io-tab-btn.active {
+      background-color: #eeeeee;
+      color: #000000;
+      border-color: #bbbbbb;
+    }
+
+    .io-calc-panel {
+      background-color: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 15px 12px 17px 12px;
+      margin-bottom: 22px;
+    }
+    .io-s-row {
+      margin-bottom: 12px;
+    }
+    .io-s-lbl {
+      display: block;
+      font-size: 15.5px;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+    .io-s-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 7px;
+      align-items: center;
+    }
+    .io-field-input,
+    .io-unit-select {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      background-color: #ffffff;
+      font-size: 15.5px;
+      color: #000000;
+      padding: 0 7px;
+    }
+    .io-unknown-val {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #111111;
+      padding-left: 2px;
+    }
+    .io-time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .io-time-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1px solid #486b8a;
+      border-radius: 2px;
+      height: 36px;
+      padding-right: 6px;
+    }
+    .io-time-cell input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      font-size: 15.5px;
+      color: #000000;
+      padding: 0 4px 0 7px;
+      min-width: 0;
+    }
+    .io-time-sfx {
+      font-size: 13px;
+      color: #666666;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .io-conv-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .io-conv-lbl {
+      font-size: 15.5px;
+      color: #111111;
+    }
+
+    .io-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .io-btn-calc {
+      background-color: #4d7c2b;
+      color: #ffffff;
+      border: 1px solid #3f6821;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .io-btn-calc:hover { background-color: #416a23; }
+    .io-play-circle {
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .io-play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 5.5px solid transparent;
+      border-bottom: 5.5px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+    .io-btn-clear {
+      background-color: #999999;
+      color: #ffffff;
+      border: 1px solid #888888;
+      border-radius: 2px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .io-btn-clear:hover { background-color: #888888; }
+
+    .io-example-box {
+      background-color: #eeeeee;
+      border: 1px solid #cccccc;
+      padding: 12px 14px;
+      margin: 14px 0 18px 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .io-example-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .io-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 22px 0;
+      font-size: 14.5px;
+      border: 1px solid #cccccc;
+    }
+    .io-data-table th {
+      background-color: #336699;
+      color: #ffffff;
+      padding: 7px 6px;
+      border: 1px solid #2b5783;
+      font-weight: bold;
+      text-align: center;
+    }
+    .io-data-table td {
+      padding: 6px 6px;
+      border: 1px solid #dddddd;
+      color: #111111;
+      text-align: center;
+    }
+    .io-data-table td.left-col { text-align: left; font-weight: 500; }
+    .io-data-table tr:nth-child(odd) td { background-color: #f5f5f5; }
+    .io-data-table tr:nth-child(even) td { background-color: #ffffff; }
+
+    @media (min-width: 768px) {
+      .cat-wrap .cat-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 340px;
+        gap: 32px;
+        align-items: start;
+      }
+      .cat-wrap .cat-page-sidebar {
+        width: 340px;
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-desk-view">
+  <div id="ioHeaderSlot"></div>
+  <div id="ioDrawerSlot"></div>
+
+  <div class="wrap cat-wrap">
+    <div class="cat-page-layout">
+      <div class="cat-page-main">
+        <div class="breadcrumb-bar" id="catBreadcrumbBar"><a href="/">home</a> / <a href="/other-calculator.html">other</a> / <a href="/speed-calculator.html" onclick="window.scrollTo(0,0);window.location.reload();return false;">speed calculator</a></div>
+        <div id="catTopIntroBox">
+          <h1 class="cat-page-title" id="catPageTitle">Speed Calculator</h1>
+          <div class="cat-page-sub" id="catPageSub">Please provide any two values in the fields below to calculate the third value in the speed distance time equation:</div>
+        </div>
+
+        <div id="io-speed-wrapper">
+          <div class="io-eq-block">
+            <span>speed =</span>
+            <span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">time</span></span>
+          </div>
+
+          <div class="io-notice-bar">
+            <span class="io-notice-icon">&#9660;</span>
+            <span>Modify values and click Calculate to use</span>
+          </div>
+
+          <div id="io-err-s" class="io-error-list"></div>
+
+          <div id="io-res-s" class="io-res-container">
+            <div class="io-res-header"><span>Result</span></div>
+            <div id="io-res-s-body" class="io-res-body"></div>
+          </div>
+
+          <div class="io-tabs-bar" role="tablist">
+            <button type="button" id="tab-speed" class="io-tab-btn active" onclick="ioSetMode('speed')">Find Speed</button>
+            <button type="button" id="tab-distance" class="io-tab-btn" onclick="ioSetMode('distance')">Find Distance</button>
+            <button type="button" id="tab-time" class="io-tab-btn" onclick="ioSetMode('time')">Find Time</button>
+          </div>
+
+          <div id="io-panel-s" class="io-calc-panel">
+            <div id="io-row-speed" class="io-s-row">
+              <label class="io-s-lbl" for="s-speed-val">Speed</label>
+              <div class="io-s-controls">
+                <div id="s-speed-unknown" class="io-unknown-val" style="display:none;">= ?</div>
+                <input type="text" inputmode="decimal" id="s-speed-val" class="io-field-input" autocomplete="off" />
+                <select id="s-speed-unit" class="io-unit-select" aria-label="Speed unit"></select>
+              </div>
+            </div>
+
+            <div id="io-row-distance" class="io-s-row">
+              <label class="io-s-lbl" for="s-dist-val">Distance</label>
+              <div class="io-s-controls">
+                <div id="s-dist-unknown" class="io-unknown-val" style="display:none;">= ?</div>
+                <input type="text" inputmode="decimal" id="s-dist-val" class="io-field-input" value="100" autocomplete="off" />
+                <select id="s-dist-unit" class="io-unit-select" aria-label="Distance unit"></select>
+              </div>
+            </div>
+
+            <div id="io-row-time" class="io-s-row">
+              <label class="io-s-lbl">Time</label>
+              <div id="s-time-unknown" class="io-unknown-val" style="display:none;">= ?</div>
+              <div id="s-time-inputs" class="io-time-grid">
+                <div class="io-time-cell"><input type="text" inputmode="decimal" id="s-time-h" value="1" autocomplete="off" /><span class="io-time-sfx">hour</span></div>
+                <div class="io-time-cell"><input type="text" inputmode="decimal" id="s-time-m" value="1" autocomplete="off" /><span class="io-time-sfx">min</span></div>
+                <div class="io-time-cell"><input type="text" inputmode="decimal" id="s-time-s" value="20" autocomplete="off" /><span class="io-time-sfx">sec</span></div>
+              </div>
+            </div>
+
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioSCalc()">
+                Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioSClear()">Clear</button>
+            </div>
+          </div>
+
+          <h2>Speed Converter</h2>
+          <p class="io-art-p">The following converter converts between common units of speed[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).</p>
+
+          <div id="io-err-conv" class="io-error-list"></div>
+          <div id="io-res-conv" class="io-res-container">
+            <div class="io-res-header"><span>Result</span></div>
+            <div id="io-res-conv-body" class="io-res-body"></div>
+          </div>
+
+          <div class="io-calc-panel">
+            <div class="io-conv-row">
+              <label class="io-conv-lbl" for="conv-amount">Amount</label>
+              <input type="text" inputmode="decimal" id="conv-amount" class="io-field-input" value="1" autocomplete="off" />
+            </div>
+            <div class="io-conv-row">
+              <label class="io-conv-lbl" for="conv-from">From</label>
+              <select id="conv-from" class="io-unit-select"></select>
+            </div>
+            <div class="io-conv-row">
+              <label class="io-conv-lbl" for="conv-to">To</label>
+              <select id="conv-to" class="io-unit-select"></select>
+            </div>
+            <div class="io-btn-row">
+              <button type="button" class="io-btn-calc" onclick="ioSConvert()">
+                Convert <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+              </button>
+              <button type="button" class="io-btn-clear" onclick="ioSConvClear()">Clear</button>
+            </div>
+          </div>
+
+          <h2>Speed, distance, and time</h2>
+          <h3>What is speed?</h3>
+          <p class="io-art-p">
+            Speed is defined as the change of position of an object over time. In other words, it measures the rate at which an object travels over a given distance. In the International System of Units (SI), speed is measured in meters per second (m/s), while everyday and regional contexts use kilometers per hour (km/h), miles per hour (mph), knots (kn), or feet per second (ft/s). Choosing a unit depends on scale—measuring a snail in m/s or a race car in mm/s creates inconvenient numbers.
+          </p>
+
+          <h3>The relationship between speed, distance, and time</h3>
+          <div class="io-eq-block">
+            <span>speed =</span>
+            <span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">time</span></span>
+          </div>
+          <ul class="io-art-list">
+            <li>Speed increases if more distance is covered in the same time, or the same distance is covered in less time.</li>
+            <li>Distance can be calculated from speed and time using <strong>distance = speed &times; time</strong>.</li>
+            <li>Time required can be calculated from distance and speed using <strong>time = distance / speed</strong>.</li>
+          </ul>
+
+          <div class="io-example-box">
+            <div class="io-example-title">Example:</div>
+            <p class="io-art-p" style="margin-bottom:8px;">
+              Imagine riding a bicycle at a constant speed of 10 meters per second (m/s) for 1 minute. Convert 1 minute to 60 seconds, then apply the distance formula:
+            </p>
+            <div class="io-eq-block" style="margin:6px 0;">
+              <span>distance = speed &times; time = 10 m/s &times; 60 s = 600 m</span>
+            </div>
+            <p class="io-art-p" style="margin-bottom:0;">You travel 600 meters in one minute.</p>
+          </div>
+
+          <h2>Common units of speed</h2>
+          <table class="io-data-table">
+            <thead>
+              <tr>
+                <th class="left-col">Unit</th>
+                <th>m/s</th>
+                <th>km/h</th>
+                <th>mph</th>
+                <th>kn</th>
+                <th>ft/s</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="left-col">1 meter/second [m/s]</td><td>1</td><td>3.6</td><td>2.236928</td><td>1.943844</td><td>3.280840</td></tr>
+              <tr><td class="left-col">1 kilometer/hour [km/h]</td><td>0.277778</td><td>1</td><td>0.621369</td><td>0.539957</td><td>0.911344</td></tr>
+              <tr><td class="left-col">1 mile/hour [mph]</td><td>0.44704</td><td>1.60935</td><td>1</td><td>0.868979</td><td>1.466672</td></tr>
+              <tr><td class="left-col">1 knot [kn]</td><td>0.514444</td><td>1.852</td><td>1.150775</td><td>1</td><td>1.687810</td></tr>
+              <tr><td class="left-col">1 foot/second [ft/s]</td><td>0.3048</td><td>1.097280</td><td>0.681816</td><td>0.592484</td><td>1</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Examples of different speeds</h2>
+          <table class="io-data-table">
+            <thead>
+              <tr>
+                <th class="left-col">Reference</th>
+                <th>m/s</th>
+                <th>km/h</th>
+                <th>mph</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="left-col">Average walking speed</td><td>1.4</td><td>5</td><td>3.1</td></tr>
+              <tr><td class="left-col">Peak human running speed</td><td>12.42</td><td>44.7</td><td>27.8</td></tr>
+              <tr><td class="left-col">Peak cheetah running speed</td><td>33.53</td><td>120.7</td><td>75</td></tr>
+              <tr><td class="left-col">Average orbital speed of the Earth</td><td>29,783</td><td>107,218</td><td>66,623</td></tr>
+              <tr><td class="left-col">Average orbital speed of the Sun</td><td>251,000</td><td>904,000</td><td>561,000</td></tr>
+              <tr><td class="left-col">Speed of sound in air (sea level, 20&deg;C)</td><td>343</td><td>1,235</td><td>768</td></tr>
+              <tr><td class="left-col">Speed of light in vacuum</td><td>299,792,458</td><td>1,079,252,848</td><td>670,616,629</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="cat-page-sidebar" id="catPageSidebar">
+        <div class="sidebar-ad-slot" id="sidebarAdSlot" data-ad-slot="speed-sidebar"></div>
+        <form class="side-search-form" onsubmit='handleSearchSubmit(event, "sideSearchInput", "sideSearchDropdown")'>
+          <input autocomplete="off" id="sideSearchInput" oninput='showSearchDropdown("sideSearchInput", "sideSearchDropdown")' placeholder="Search calculators..." type="text" />
+          <button type="submit">Search</button>
+          <div class="search-dropdown" id="sideSearchDropdown"></div>
+        </form>
+        <div id="sideQuickBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ioFooterSlot"></div>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    const CACHE_KEY = "io_index_sync_v2";
+    const EXACT_LINKS = {
+      "Hours Calculator": "/hours-calculator.html",
+      "Sleep Calculator": "/sleep-calculator.html",
+      "Density Calculator": "https://www.iocalculators.com/density-calculator",
+      "Mass Calculator": "/mass-calculator.html",
+      "Weight Calculator": "/weight-calculator.html",
+      "Speed Calculator": "/speed-calculator.html",
+      "Age Calculator": "/age-calculator.html",
+      "Date Calculator": "/date-calculator.html",
+      "Time Calculator": "/time-calculator.html"
+    };
+    const FALLBACK_CAT = {
+      id: "cat-other",
+      slug: "other",
+      route: "/other-calculator.html",
+      subSlug: "other",
+      title: "Other Calculators",
+      subgroups: [
+        {
+          heading: "Popular Other Calculators",
+          items: [
+            "Age Calculator", "Date Calculator", "Time Calculator", "Hours Calculator",
+            "GPA Calculator", "Grade Calculator", "Height Calculator", "Concrete Calculator",
+            "IP Subnet Calculator", "Bra Size Calculator", "Password Generator", "Dice Roller",
+            "Conversion", "Density Calculator", "Mass Calculator", "Weight Calculator", "Speed Calculator"
+          ]
+        }
+      ]
+    };
+
+    let ioFaviconCanvas = null, ioFaviconCtx = null, ioLastSecTick = -1, ioRafId = null;
+    let allSearchItems = [];
+
+    function slugifyName(name) {
+      if (EXACT_LINKS[name]) return EXACT_LINKS[name];
+      return "/" + String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".html";
+    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function ensureOverrideLast() { const ov = document.getElementById("ioCatOverrideStyle"); if (ov && ov.parentNode) ov.parentNode.appendChild(ov); }
+
+    function renderIndexQuickBox(catObj) {
+      const box = document.getElementById("sideQuickBox"); if (!box) return;
+      const flat = [];
+      for (const sg of (catObj.subgroups || [])) for (const nm of (sg.items || [])) flat.push(nm);
+      const selfRoute = (catObj && catObj.route) || "/other-calculator.html";
+      box.innerHTML =
+        "<div class='side-cat-box'><div class='side-cat-header'>" + escapeHtml(catObj.title || "Other Calculators") + "</div>" +
+        "<div class='side-cat-cols'>" + flat.slice(0, 12).map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm.replace(" Calculator", "")) + "</a>").join("") + "</div>" +
+        "<div class='side-cat-more'><a href='" + escapeHtml(selfRoute) + "'>More " + escapeHtml(catObj.subSlug || "other") + " Calculators</a></div>" +
+        "<div class='side-cat-footer'><a href='/financial-calculator.html'>Financial</a><a href='/fitness-and-health-calculator.html'>Fitness and Health</a><a href='/math-calculator.html'>Math</a><a href='/other-calculator.html'>Other</a></div></div>";
+    }
+
+    function rebuildSearchIndex(catsRaw) {
+      allSearchItems = [];
+      const list = Array.isArray(catsRaw) && catsRaw.length ? catsRaw : [FALLBACK_CAT];
+      for (const c of list) for (const sg of (c.subgroups || [])) for (const nm of (sg.items || [])) allSearchItems.push(nm);
+    }
+    function showSearchDropdown(inputId, dropdownId) {
+      const inp = document.getElementById(inputId), drop = document.getElementById(dropdownId); if (!inp || !drop) return;
+      const q = inp.value.trim().toLowerCase(); if (!q) { drop.innerHTML = ""; drop.classList.remove("show"); return; }
+      const matches = allSearchItems.filter(nm => nm.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = matches.length ? matches.map(nm => "<a href='" + slugifyName(nm) + "'>" + escapeHtml(nm) + "</a>").join("") : "<div class='no-res'>No matching calculator found</div>";
+      drop.classList.add("show");
+    }
+    function handleSearchSubmit(e, inputId) {
+      e.preventDefault();
+      const q = ((document.getElementById(inputId) || {}).value || "").trim().toLowerCase();
+      const hit = allSearchItems.find(nm => nm.toLowerCase().includes(q));
+      if (hit) window.location.href = slugifyName(hit);
+    }
+
+    function getDeviceTimeParts() {
+      const now = new Date();
+      return { hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0"), ss: String(now.getSeconds()).padStart(2, "0"), cs: String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0"), hNum: now.getHours(), mNum: now.getMinutes(), sNum: now.getSeconds(), ms: now.getMilliseconds() };
+    }
+    function updateLiveClockFavicon(tp) {
+      try {
+        if (!ioFaviconCanvas) { ioFaviconCanvas = document.createElement("canvas"); ioFaviconCanvas.width = 64; ioFaviconCanvas.height = 64; ioFaviconCtx = ioFaviconCanvas.getContext("2d"); }
+        const ctx = ioFaviconCtx; if (!ctx) return;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches), cx = 32, cy = 32, r = 30.8;
+        ctx.clearRect(0, 0, 64, 64); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = dark ? "#ffffff" : "#141920"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "#cbd5e1" : "#384352"; ctx.stroke();
+        const smoothSec = tp.sNum + tp.ms / 1000, smoothMin = tp.mNum + smoothSec / 60, smoothHour = (tp.hNum % 12) + smoothMin / 60;
+        const drawHand = (ang, back, len, w, col) => { const a = ang - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * back, cy - Math.sin(a) * back); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.strokeStyle = col; ctx.stroke(); };
+        drawHand(smoothHour * Math.PI / 6, 4.2, 15.8, 4.4, dark ? "#0f172a" : "#ffffff");
+        drawHand(smoothMin * Math.PI / 30, 5.2, 22.0, 3.2, dark ? "#1e293b" : "#e2e8f0");
+        drawHand(smoothSec * Math.PI / 30, 6.4, 24.8, 2.0, "#ef4444");
+        const url = ioFaviconCanvas.toDataURL("image/png");
+        ["ioDynamicFavicon", "ioDynamicShortcutIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      } catch (e) {}
+    }
+    function renderHeaderClock24(tp) {
+      const hh = document.getElementById("ioClkHH"), mm = document.getElementById("ioClkMM"), ss = document.getElementById("ioClkSS"), cs = document.getElementById("ioClkCS"), wrap = document.getElementById("headerLiveClock");
+      if (hh && hh.textContent !== tp.hh) hh.textContent = tp.hh;
+      if (mm && mm.textContent !== tp.mm) mm.textContent = tp.mm;
+      if (ss && ss.textContent !== tp.ss) ss.textContent = tp.ss;
+      if (cs && cs.textContent !== tp.cs) cs.textContent = tp.cs;
+      if (wrap) wrap.classList.toggle("colon-off", tp.ms >= 500);
+    }
+    function startLiveClock() {
+      const step = () => { const tp = getDeviceTimeParts(); renderHeaderClock24(tp); if (ioLastSecTick !== tp.sNum) { ioLastSecTick = tp.sNum; updateLiveClockFavicon(tp); } ioRafId = window.requestAnimationFrame(step); };
+      if (ioRafId) window.cancelAnimationFrame(ioRafId);
+      step();
+    }
+    function toggleDrawer() { const d = document.getElementById("drawerNav"); if (d) d.classList.toggle("open"); }
+
+    function applyBundle(bundle) {
+      if (!bundle) return;
+      if (bundle.style) document.getElementById("ioIndexStyle").textContent = bundle.style;
+      ensureOverrideLast();
+      if (bundle.header) document.getElementById("ioHeaderSlot").innerHTML = bundle.header;
+      if (bundle.drawer) document.getElementById("ioDrawerSlot").innerHTML = bundle.drawer;
+      if (bundle.footer) document.getElementById("ioFooterSlot").innerHTML = bundle.footer;
+      document.querySelectorAll("#deskTopNav a").forEach(a => a.classList.toggle("active-tab", a.getAttribute("data-cat") === "cat-other"));
+      if (Array.isArray(bundle.catsRaw) && bundle.catsRaw.length) {
+        rebuildSearchIndex(bundle.catsRaw);
+        const cat = bundle.catsRaw.find(c => c.id === "cat-other" || c.slug === "other");
+        renderIndexQuickBox(cat || FALLBACK_CAT);
+      }
+      startLiveClock();
+    }
+
+    document.addEventListener("click", ev => {
+      const inp = document.getElementById("sideSearchInput"), drp = document.getElementById("sideSearchDropdown");
+      if (drp && inp && !drp.contains(ev.target) && ev.target !== inp) drp.classList.remove("show");
+    });
+
+    async function syncFromIndex() {
+      rebuildSearchIndex([FALLBACK_CAT]);
+      renderIndexQuickBox(FALLBACK_CAT);
+      startLiveClock();
+      try { const cached = sessionStorage.getItem(CACHE_KEY); if (cached) applyBundle(JSON.parse(cached)); } catch (e) {}
+      try {
+        const res = await fetch("/index.html");
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const styleEl = doc.querySelector("head style");
+        const header = doc.querySelector("header.calc-header");
+        const drawer = doc.querySelector("nav.drawer-nav");
+        const footer = doc.querySelector("footer.site-footer");
+        const match = html.match(/var\s+catsData\s*=\s*(\[[\s\S]*?\]);/);
+        const catsRaw = match ? Function('"use strict"; return (' + match[1] + ');')() : null;
+        const bundle = {
+          style: styleEl ? styleEl.textContent : "",
+          header: header ? header.outerHTML : "",
+          drawer: drawer ? drawer.outerHTML : "",
+          footer: footer ? footer.outerHTML : "",
+          catsRaw
+        };
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(bundle)); } catch (e) {}
+        applyBundle(bundle);
+      } catch (e) {}
+    }
+
+    syncFromIndex();
+
+    (function () {
+      const DIST_UNITS = [
+        { id: "mm", label: "millimeters [mm]", m: 0.001, sfx: "mm" },
+        { id: "cm", label: "centimeters [cm]", m: 0.01, sfx: "cm" },
+        { id: "m", label: "meters [m]", m: 1, sfx: "m" },
+        { id: "km", label: "kilometers [km]", m: 1000, sfx: "km" },
+        { id: "in", label: "inches [in]", m: 0.0254, sfx: "in" },
+        { id: "ft", label: "feet [ft]", m: 0.3048, sfx: "ft" },
+        { id: "yd", label: "yards [yd]", m: 0.9144, sfx: "yd" },
+        { id: "mi", label: "miles [mi]", m: 1609.344, sfx: "mi" },
+        { id: "nmi", label: "nautical miles [nmi]", m: 1852, sfx: "nmi" },
+        { id: "ly", label: "light years [ly]", m: 9460730472580800, sfx: "ly" }
+      ];
+      const SPEED_UNITS = [
+        { id: "mps", label: "meters/second [m/s]", mps: 1, sfx: "m/s" },
+        { id: "kmh", label: "kilometers/hour [km/h]", mps: 1 / 3.6, sfx: "km/h" },
+        { id: "mph", label: "miles/hour [mph]", mps: 0.44704, sfx: "mph" },
+        { id: "kn", label: "knots [kn]", mps: 0.5144444444444445, sfx: "kn" },
+        { id: "fps", label: "feet/second [ft/s]", mps: 0.3048, sfx: "ft/s" },
+        { id: "kmm", label: "kilometers/minute [km/min]", mps: 1000 / 60, sfx: "km/min" },
+        { id: "kms", label: "kilometers/second [km/s]", mps: 1000, sfx: "km/s" },
+        { id: "mh", label: "meters/hour [m/h]", mps: 1 / 3600, sfx: "m/h" },
+        { id: "mm_min", label: "meters/minute [m/min]", mps: 1 / 60, sfx: "m/min" },
+        { id: "cmh", label: "centimeters/hour [cm/h]", mps: 0.01 / 3600, sfx: "cm/h" },
+        { id: "cmm", label: "centimeters/minute [cm/min]", mps: 0.01 / 60, sfx: "cm/min" },
+        { id: "cms", label: "centimeters/second [cm/s]", mps: 0.01, sfx: "cm/s" },
+        { id: "mmh", label: "millimeters/hour [mm/h]", mps: 0.001 / 3600, sfx: "mm/h" },
+        { id: "mmm", label: "millimeters/minute [mm/min]", mps: 0.001 / 60, sfx: "mm/min" },
+        { id: "mms", label: "millimeters/second [mm/s]", mps: 0.001, sfx: "mm/s" },
+        { id: "mim", label: "miles/minute [mi/min]", mps: 1609.344 / 60, sfx: "mi/min" },
+        { id: "mis", label: "miles/second [mi/s]", mps: 1609.344, sfx: "mi/s" },
+        { id: "ydh", label: "yards/hour [yd/h]", mps: 0.9144 / 3600, sfx: "yd/h" },
+        { id: "ydm", label: "yards/minute [yd/min]", mps: 0.9144 / 60, sfx: "yd/min" },
+        { id: "yds", label: "yards/second [yd/s]", mps: 0.9144, sfx: "yd/s" },
+        { id: "fth", label: "feet/hour [ft/h]", mps: 0.3048 / 3600, sfx: "ft/h" },
+        { id: "ftm", label: "feet/minute [ft/min]", mps: 0.3048 / 60, sfx: "ft/min" },
+        { id: "inh", label: "inches/hour [in/h]", mps: 0.0254 / 3600, sfx: "in/h" },
+        { id: "inm", label: "inches/minute [in/min]", mps: 0.0254 / 60, sfx: "in/min" },
+        { id: "ins", label: "inches/second [in/s]", mps: 0.0254, sfx: "in/s" },
+        { id: "c", label: "light speed [c]", mps: 299792458, sfx: "c" }
+      ];
+
+      const D_MAP = Object.fromEntries(DIST_UNITS.map(u => [u.id, u]));
+      const S_MAP = Object.fromEntries(SPEED_UNITS.map(u => [u.id, u]));
+
+      const sUnitSel = document.getElementById("s-speed-unit");
+      const dUnitSel = document.getElementById("s-dist-unit");
+      const cFromSel = document.getElementById("conv-from");
+      const cToSel = document.getElementById("conv-to");
+
+      SPEED_UNITS.forEach(u => {
+        sUnitSel.add(new Option(u.label, u.id));
+        cFromSel.add(new Option(u.label, u.id));
+        cToSel.add(new Option(u.label, u.id));
+      });
+      DIST_UNITS.forEach(u => dUnitSel.add(new Option(u.label, u.id)));
+
+      sUnitSel.value = "mps";
+      dUnitSel.value = "m";
+      cFromSel.value = "mph";
+      cToSel.value = "mps";
+
+      let currentMode = "speed";
+
+      function parseNum(id) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const raw = el.value.trim().replace(/,/g, "");
+        if (raw === "") return null;
+        const v = Number(raw);
+        return Number.isFinite(v) ? v : null;
+      }
+      function fmtNum(n) {
+        if (!Number.isFinite(n)) return "0";
+        if (Math.abs(n) >= 1e15 || (Math.abs(n) > 0 && Math.abs(n) < 1e-9)) return n.toExponential(8);
+        return String(Number(n.toPrecision(12)));
+      }
+      function scrollToEl(el) {
+        setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - 75;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 30);
+      }
+
+      window.ioSetMode = function (mode) {
+        currentMode = mode;
+        ["speed", "distance", "time"].forEach(m => {
+          document.getElementById("tab-" + m).classList.toggle("active", m === mode);
+        });
+        document.getElementById("s-speed-unknown").style.display = mode === "speed" ? "flex" : "none";
+        document.getElementById("s-speed-val").style.display = mode === "speed" ? "none" : "block";
+        document.getElementById("s-dist-unknown").style.display = mode === "distance" ? "flex" : "none";
+        document.getElementById("s-dist-val").style.display = mode === "distance" ? "none" : "block";
+        document.getElementById("s-time-unknown").style.display = mode === "time" ? "flex" : "none";
+        document.getElementById("s-time-inputs").style.display = mode === "time" ? "grid" : "none";
+        document.getElementById("io-err-s").style.display = "none";
+      };
+
+      window.ioSCalc = function () {
+        const errEl = document.getElementById("io-err-s");
+        const resEl = document.getElementById("io-res-s");
+        const resBody = document.getElementById("io-res-s-body");
+        const errs = [];
+
+        const sUnit = S_MAP[sUnitSel.value] || S_MAP.mps;
+        const dUnit = D_MAP[dUnitSel.value] || D_MAP.m;
+
+        const h = parseNum("s-time-h") || 0;
+        const m = parseNum("s-time-m") || 0;
+        const s = parseNum("s-time-s") || 0;
+        const totalSec = h * 3600 + m * 60 + s;
+
+        if (currentMode === "speed") {
+          const dist = parseNum("s-dist-val");
+          if (dist === null || dist < 0) errs.push("Please enter a valid non-negative distance.");
+          if (totalSec <= 0) errs.push("Time must be greater than 0 seconds.");
+          if (errs.length) {
+            resEl.style.display = "none";
+            errEl.innerHTML = errs.join("<br>");
+            errEl.style.display = "block";
+            scrollToEl(errEl);
+            return;
+          }
+          errEl.style.display = "none";
+          const distM = dist * dUnit.m;
+          const speedMps = distM / totalSec;
+          const speedOut = speedMps / sUnit.mps;
+          resBody.innerHTML =
+            `<div class="io-res-main">speed = ${fmtNum(speedOut)} ${sUnit.label.split(" [")[0]}</div>` +
+            `<div class="io-steps-title">Steps:</div>` +
+            `<div class="io-steps-eq"><span>speed =</span><span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">time</span></span><span>=</span><span class="io-frac"><span class="io-frac-top">${fmtNum(distM)} m</span><span class="io-frac-bot">${fmtNum(totalSec)} sec</span></span><span>= ${fmtNum(speedOut)} ${sUnit.label.split(" [")[0]}</span></div>`;
+        } else if (currentMode === "distance") {
+          const speed = parseNum("s-speed-val");
+          if (speed === null || speed < 0) errs.push("Please enter a valid non-negative speed.");
+          if (totalSec < 0) errs.push("Time cannot be negative.");
+          if (errs.length) {
+            resEl.style.display = "none";
+            errEl.innerHTML = errs.join("<br>");
+            errEl.style.display = "block";
+            scrollToEl(errEl);
+            return;
+          }
+          errEl.style.display = "none";
+          const speedMps = speed * sUnit.mps;
+          const distM = speedMps * totalSec;
+          const distOut = distM / dUnit.m;
+          resBody.innerHTML =
+            `<div class="io-res-main">Distance = ${fmtNum(distOut)} ${dUnit.label.split(" [")[0]}</div>` +
+            `<div class="io-steps-title">Steps:</div>` +
+            `<div>distance = speed &times; time = ${fmtNum(speed)} ${sUnit.label.split(" [")[0]} &times; ${fmtNum(totalSec)} sec = ${fmtNum(distOut)} ${dUnit.label.split(" [")[0]}</div>`;
+        } else {
+          const speed = parseNum("s-speed-val");
+          const dist = parseNum("s-dist-val");
+          if (speed === null || speed <= 0) errs.push("Speed must be greater than 0.");
+          if (dist === null || dist < 0) errs.push("Please enter a valid non-negative distance.");
+          if (errs.length) {
+            resEl.style.display = "none";
+            errEl.innerHTML = errs.join("<br>");
+            errEl.style.display = "block";
+            scrollToEl(errEl);
+            return;
+          }
+          errEl.style.display = "none";
+          const distM = dist * dUnit.m;
+          const speedMps = speed * sUnit.mps;
+          const secOut = distM / speedMps;
+          resBody.innerHTML =
+            `<div class="io-res-main">Time = ${fmtNum(secOut)} sec</div>` +
+            `<div class="io-steps-title">Steps:</div>` +
+            `<div class="io-steps-eq"><span>time =</span><span class="io-frac"><span class="io-frac-top">distance</span><span class="io-frac-bot">speed</span></span><span>=</span><span class="io-frac"><span class="io-frac-top">${fmtNum(distM)} m</span><span class="io-frac-bot">${fmtNum(speedMps)} m/s</span></span><span>= ${fmtNum(secOut)} sec</span></div>`;
+        }
+
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioSClear = function () {
+        document.getElementById("s-speed-val").value = "";
+        document.getElementById("s-dist-val").value = "";
+        document.getElementById("s-time-h").value = "";
+        document.getElementById("s-time-m").value = "";
+        document.getElementById("s-time-s").value = "";
+        document.getElementById("io-err-s").style.display = "none";
+        document.getElementById("io-res-s").style.display = "none";
+      };
+
+      window.ioSConvert = function () {
+        const errEl = document.getElementById("io-err-conv");
+        const resEl = document.getElementById("io-res-conv");
+        const raw = document.getElementById("conv-amount").value.trim().replace(/,/g, "");
+        const amt = Number(raw);
+        if (raw === "" || !Number.isFinite(amt)) {
+          resEl.style.display = "none";
+          errEl.textContent = "Please enter a valid numeric amount.";
+          errEl.style.display = "block";
+          scrollToEl(errEl);
+          return;
+        }
+        errEl.style.display = "none";
+        const fU = S_MAP[cFromSel.value] || S_MAP.mph;
+        const tU = S_MAP[cToSel.value] || S_MAP.mps;
+        const out = (amt * fU.mps) / tU.mps;
+        const fName = fU.label.split(" [")[0];
+        const tName = tU.label.split(" [")[0];
+        document.getElementById("io-res-conv-body").innerHTML =
+          `<div class="io-res-main">${fmtNum(amt)} ${amt === 1 ? fName : fName + "s"} = ${fmtNum(out)} ${tName}</div>`;
+        resEl.style.display = "block";
+        scrollToEl(resEl);
+      };
+
+      window.ioSConvClear = function () {
+        document.getElementById("conv-amount").value = "";
+        document.getElementById("io-err-conv").style.display = "none";
+        document.getElementById("io-res-conv").style.display = "none";
+      };
+    })();
+  </script>
+</body>
+</html>
